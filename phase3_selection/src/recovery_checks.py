@@ -72,6 +72,7 @@ EXTERNAL_SEARCH_STATUS = [
     {
         "target": "LEP RAG corpus",
         "status": "not_available_in_executor",
+        "phase3_audit_record": "retrieval_log.md: 2026-05-22 21:18 UTC Phase 3 public-source recovery audit",
         "evidence": (
             "The requested RAG tools are not exposed in this execution "
             "environment; Phase 1 and Phase 2 used public web fallback."
@@ -80,6 +81,7 @@ EXTERNAL_SEARCH_STATUS = [
     {
         "target": "Final ALEPH luminosity and beam-energy table",
         "status": "not_recovered_machine_readable",
+        "phase3_audit_record": "retrieval_log.md: 2026-05-22 21:18 UTC Phase 3 public-source recovery audit",
         "queries": [
             "HEPData ALEPH Precise determination Z resonance parameters LEP Zedometry luminosity table",
             "site:hepdata.net ALEPH Z resonance parameters 1999 HEPData",
@@ -93,10 +95,10 @@ EXTERNAL_SEARCH_STATUS = [
             },
             {
                 "title": "HEPData search for ALEPH Z-resonance records",
-                "url": "https://www.hepdata.net/",
+                "url": "https://www.hepdata.net/search/?collaboration=ALEPH&observables=SIG&page=1&q=&sort_by=title&sort_order=&subject_areas=hep-ex",
                 "status": (
-                    "no matching final 1990-1995 ALEPH per-energy "
-                    "luminosity/beam table recovered in this executor session"
+                    "older ALEPH Z-resonance records were present, but no matching final 1990-1995 "
+                    "ALEPH per-energy/period luminosity and beam-energy table was recovered"
                 ),
             },
         ],
@@ -104,15 +106,22 @@ EXTERNAL_SEARCH_STATUS = [
     {
         "target": "Archive PID or lepton-ID mapping",
         "status": "not_recovered",
+        "phase3_audit_record": "retrieval_log.md: 2026-05-22 21:18 UTC Phase 3 public-source recovery audit",
         "queries": [
             "ALEPH open data LEP1 recons aftercut pid mapping particle ID",
             "CERN ALEPH open data LEP1 recons aftercut pid mapping",
+            "site:opendata.cern.ch ALEPH pid mapping recons aftercut",
         ],
         "sources_checked": [
             {
                 "title": "Local ROOT branch schema and public open-data search",
                 "url": "local:/sandbox/work/data and local:/sandbox/work/mc",
                 "status": "no authoritative mapping found",
+            },
+            {
+                "title": "CERN ALEPH detector overview and CERN Open Data portal searches",
+                "url": "https://home.cern/science/experiments/aleph/",
+                "status": "detector capability context found; no compact archive pid mapping recovered",
             }
         ],
     },

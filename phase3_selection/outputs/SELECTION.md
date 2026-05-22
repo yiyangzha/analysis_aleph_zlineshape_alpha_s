@@ -21,7 +21,7 @@ If any missing input is recovered later, the strategy must be updated and re-rev
 
 ## Targeted Recovery Checks
 
-The recovery script inspected local files, ROOT tree and branch metadata, local auxiliary-file candidates, branch-value summaries for channel labels and energies, and the public-search status recorded during this phase. The RAG corpus tools requested in the analysis methodology remain unavailable in this executor session, so the external component is recorded as public web-search status rather than a corpus query result.
+The recovery script inspected local files, ROOT tree and branch metadata, local auxiliary-file candidates, branch-value summaries for channel labels and energies, and the Phase 3 public-search audit recorded in `retrieval_log.md`. The RAG corpus tools requested in the analysis methodology remain unavailable in this executor session, so the external component is recorded as public web-search status rather than a corpus query result.
 
 | Check | Status | Evidence |
 | --- | --- | --- |
@@ -29,9 +29,9 @@ The recovery script inspected local files, ROOT tree and branch metadata, local 
 | inclusive or leptonic sample availability | blocked | Local ROOT filenames suggesting leptonic samples: 0.<br>Phase 2 strict two-charged data seed count: 0.<br>Phase 2 low-multiplicity data seed count: 15. |
 | pid or lepton id mapping | blocked | No local auxiliary PID mapping file was found.<br>Reconstructed `pid` does not provide validated electron or muon seeds in data.<br>Generator-level compact `pid` values are not an analysis-grade ALEPH lepton-ID schema. |
 | independent luminosity and beam energy table | blocked | Local non-ROOT luminosity/beam-energy candidates: 0.<br>The Phase 3 public-search record did not recover a machine-readable final ALEPH per-energy/period table.<br>Luminosity must not be derived from local event counts. |
-| off peak detector level mc | blocked | Data energy range from local metadata: 89.444 to 93.007004 GeV.<br>MC energy range from local metadata: 91.199997 to 91.199997 GeV.<br>MC unique reconstructed energy values: 1. |
+| off peak detector level mc | blocked | Data energy range from local metadata: 89.37799835205078 to 93.04399871826172 GeV.<br>MC energy range from local metadata: 91.19999694824219 to 91.19999694824219 GeV.<br>MC unique reconstructed energy values: 1. |
 
-External recovery status: the ALEPH final Zedometry paper at https://cds.cern.ch/record/396345/files/ep-99-104.pdf is available as a reference, but no machine-readable per-energy/period luminosity and beam-energy table matching the local files was recovered in this phase. HEPData and public web searches did not recover an authoritative PID/lepton-ID mapping for the compact archive `pid` values.
+External recovery status: the ALEPH final Zedometry paper at https://cds.cern.ch/record/396345/files/ep-99-104.pdf is available as a reference. The Phase 3 public-source audit in `retrieval_log.md` did not recover a machine-readable per-energy/period luminosity and beam-energy table matching the local files, and HEPData/CERN public searches did not recover an authoritative PID/lepton-ID mapping for the compact archive `pid` values.
 
 ## Original-Measurement Decision
 

@@ -38,3 +38,11 @@ Role: targeted fixer for Phase 3 review iteration
 - Fix: added a full scalar `Energy` branch scan for raw min/max and full rounded energy-count aggregation. The top-count summary remains for display only.
 - Verification: `pixi run p3-recovery` succeeded. `recovery_status.json` now reports data energy range 89.37799835205078 to 93.04399871826172 GeV and MC range 91.19999694824219 to 91.19999694824219 GeV.
 - Neighborhood check: verified `unique_energy_values` is no longer derived from per-file top-count truncation; the data aggregate now uses full rounded energy counts.
+
+## 2026-05-22 21:18 UTC — Category B external recovery auditability
+
+- Understanding: the artifact described a Phase 3 public-search record, but the audit trail only showed Phase 1 retrieval entries.
+- Located: `retrieval_log.md`, `phase3_selection/src/recovery_checks.py`, and the Targeted Recovery Checks text in `phase3_selection/src/write_selection.py`.
+- Fix: added a Phase 3 public-source recovery audit entry with search queries, URLs, date, and outcomes; added `phase3_audit_record` fields to external recovery status; updated `SELECTION.md` wording to point to `retrieval_log.md`.
+- Verification: `pixi run p3-recovery` and `pixi run p3-artifact` succeeded. `recovery_status.json` external search entries now cite the 2026-05-22 Phase 3 audit record, and `SELECTION.md` states that the external conclusion comes from the Phase 3 public-source audit.
+- Neighborhood check: verified all three external status blocks, including RAG unavailability, luminosity/beam-energy recovery, and PID/lepton-ID mapping recovery, now carry the audit-record pointer.

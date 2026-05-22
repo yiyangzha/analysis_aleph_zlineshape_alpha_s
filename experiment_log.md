@@ -96,3 +96,9 @@
 - Finding: Category B review finding that Phase 3 recovery energy min/max was computed from truncated top-count `Energy` values, omitting the true scan extrema.
 - Files changed: `phase3_selection/src/recovery_checks.py`, `phase3_selection/outputs/recovery_status.json`, `phase3_selection/outputs/strategy_blockers.json`, and `phase3_selection/logs/fixer_phase3_selection_20260522T.md`.
 - Verification: `pixi run p3-recovery` passed. `recovery_status.json` now reports data energy range 89.37799835205078 to 93.04399871826172 GeV and MC range 91.19999694824219 to 91.19999694824219 GeV. The energy aggregate now uses full rounded energy counts for uniqueness and raw scalar branch extrema for min/max.
+
+## 2026-05-22 21:18 UTC — Phase 3 fixer: external recovery audit trail
+
+- Finding: Category B review finding that the Phase 3 external recovery status was not auditable as a Phase 3 search.
+- Files changed: `retrieval_log.md`, `phase3_selection/src/recovery_checks.py`, `phase3_selection/src/write_selection.py`, `phase3_selection/outputs/recovery_status.json`, `phase3_selection/outputs/SELECTION.md`, and `phase3_selection/logs/fixer_phase3_selection_20260522T.md`.
+- Verification: `pixi run p3-recovery` and `pixi run p3-artifact` passed. `retrieval_log.md` now records the Phase 3 public-source recovery audit with queries, URLs, dates, and outcomes; `recovery_status.json` external status entries cite that audit record; `SELECTION.md` points the public-search conclusion to `retrieval_log.md`.
