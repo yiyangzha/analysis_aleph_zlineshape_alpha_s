@@ -109,3 +109,11 @@
 - Files changed: `phase3_selection/src/hadronic_diagnostics.py`, `phase3_selection/src/plot_hadronic_diagnostics.py`, `phase3_selection/src/write_selection.py`, Phase 3 JSON/NPZ outputs, regenerated Phase 3 figures, `phase3_selection/outputs/figure_captions.json`, `phase3_selection/outputs/SELECTION.md`, and `phase3_selection/logs/fixer_phase3_selection_20260522T.md`.
 - Verification: `pixi run p3-diagnostics`, `pixi run p3-plots`, `pixi run p3-artifact`, and `pixi run lint-plots` passed. The final archive cutflow row is now `stored passesAll + finite diagnostics` with 2,889,543 data and 731,006 MC events, matching the archive approach-comparison selected counts. Sparse-bin ratio-panel display policy is documented in captions and artifact text, and visual inspection found the regenerated affected ratio panels readable.
 - Category C cleanup: regenerated captions no longer contain `[gev]`; unit strings remain `[GeV]`.
+
+## 2026-05-22 UTC — Phase 4a expected-results plan
+
+- Phase 4a executor started from `agents/executor.md` and `phase4_inference/CLAUDE.md`.
+- Read the required methodology, convention, strategy, exploration, selection, review, experiment-log, retrieval-log, and pixi context. This runtime has no separate Read tool, so complete-file reads and full-file parsers were used as fallback without chunked `cat`, `sed`, `head`, or `tail` reads.
+- Confirmed `COMMITMENTS.md` is absent at Phase 4a start. Phase 4a will create it from Phase 1 [D] labels and relevant extraction-convention commitments, marking blocked/downscoped items with evidence.
+- Produced `phase4_inference/4a_expected/plan.md` before implementing Phase 4a code or artifacts.
+- Planned deliverable is a rigorous blocked-method expected-results artifact, not a fabricated Asimov fit: the local inputs still lack lepton samples/channel labels, independent luminosity and beam-energy tables, and off-peak detector-level MC or validated acceptance corrections.
