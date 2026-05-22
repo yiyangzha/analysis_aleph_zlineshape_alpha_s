@@ -111,6 +111,29 @@ def ratio(
     return values, errors, valid
 
 
+def density_ylabel(unit: object) -> str:
+    if unit == "GeV":
+        return r"Unit-area density [GeV$^{-1}$]"
+    if isinstance(unit, str) and unit:
+        return rf"Unit-area density [{unit}$^{{-1}}$]"
+    return "Unit-area density"
+
+
+def ratio_ylim(values: np.ndarray, errors: np.ndarray, mask: np.ndarray) -> tuple[float, float]:
+    plotted = mask & np.isfinite(values) & np.isfinite(errors)
+    if not np.any(plotted):
+        return 0.5, 1.5
+    interval_low = values[plotted] - errors[plotted]
+    interval_high = values[plotted] + errors[plotted]
+    low = min(float(np.min(interval_low)), 1.0)
+    high = max(float(np.max(interval_high)), 1.0)
+    if not np.isfinite(low) or not np.isfinite(high):
+        return 0.5, 1.5
+    span = high - low
+    margin = max(0.05 * span, 0.05)
+    return low - margin, high + margin
+
+
 def plot_comparison(key: str, cfg: dict[str, str], survey: dict[str, object], arrays: np.lib.npyio.NpzFile) -> None:
     edges = arrays[f"{key}_edges"]
     data_counts = arrays[f"{key}_data"]
@@ -150,7 +173,7 @@ def plot_comparison(key: str, cfg: dict[str, str], survey: dict[str, object], ar
         color="#1f77b4",
         label="MC",
     )
-    ax.set_ylabel("Normalized events")
+    ax.set_ylabel(density_ylabel(survey.get("unit", "")))
     ax.tick_params(labelbottom=False)
     ax.legend(loc="upper right", fontsize="x-small")
     chi2_ndf = survey.get("chi2_ndf")
@@ -174,14 +197,7 @@ def plot_comparison(key: str, cfg: dict[str, str], survey: dict[str, object], ar
     rax.set_ylabel("Data / MC")
     rax.set_xlabel(cfg["xlabel"])
     rax.set_xlim(edges[0], edges[-1])
-    finite_ratio = ratio_values[np.isfinite(ratio_values)]
-    if finite_ratio.size:
-        low, high = np.percentile(finite_ratio, [2, 98])
-        span = max(high - low, 0.2)
-        center = 0.5 * (low + high)
-        rax.set_ylim(max(0.0, center - span), center + span)
-    else:
-        rax.set_ylim(0.5, 1.5)
+    rax.set_ylim(*ratio_ylim(ratio_values, ratio_err, ratio_mask))
 
     fig.savefig(FIG / f"{cfg['filename']}.pdf", bbox_inches="tight", dpi=200, transparent=True)
     fig.savefig(FIG / f"{cfg['filename']}.png", bbox_inches="tight", dpi=200, transparent=True)

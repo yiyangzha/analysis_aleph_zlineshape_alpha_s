@@ -69,3 +69,11 @@
 - Resolved the `lint-plots` ratio-label finding in `phase2_exploration/src/plot_exploration.py` by consolidating the ALEPH open-data `exp_label` call into one helper and using it only on the main axes of shared-x ratio figures.
 - Regenerated Phase 2 plots with `pixi run p2-plots`.
 - Verification: `pixi run lint-plots` passed with no violations; `git diff --check` passed.
+
+## 2026-05-22 19:32 UTC — Phase 2 plot validation fixer
+
+- Addressed the Phase 2 plot-validator RED FLAG findings from `phase2_exploration/review/validation/phase2_plot_validation_20260522T.md`.
+- Updated `phase2_exploration/src/plot_exploration.py` so ratio-panel y-limits are derived from the displayed `Data/MC` interval extents (`ratio ± uncertainty`) with margin, preventing clipped central values or error bars.
+- Updated unit-area density y-axis labels so GeV-valued normalized distributions use `Unit-area density [GeV^-1]`.
+- Regenerated Phase 2 figure PDF/PNG outputs with `pixi run p2-plots`.
+- Verification before commit: `pixi run lint-plots` passed and `git diff --check` passed.
