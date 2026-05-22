@@ -1,0 +1,10 @@
+{
+  "cleanup_complete": true,
+  "command": "pixi run build-pdf",
+  "created_utc": "2026-05-22T19:02:17+00:00",
+  "elapsed_seconds": 6.445487449062057,
+  "nonfatal_glob_warning": true,
+  "output": "postprocess_tex: 3 fixes applied (margins, 1 FloatBarriers, 1 needspace)\nnote: Running TeX ...\nnote: Rerunning TeX because \"ANALYSIS_NOTE_5_v1.toc\" changed ...\nnote: Running xdvipdfmx ...\nnote: Writing `ANALYSIS_NOTE_5_v1.pdf` (16.3828125 KiB)\nnote: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)\nPixi task (build-pdf): cd phase5_documentation/outputs && EXTRA_PREAMBLE=''; [ -f analysis_preamble.tex ] && EXTRA_PREAMBLE='--include-in-header=analysis_preamble.tex'; pandoc ANALYSIS_NOTE_5_v1.md -o ANALYSIS_NOTE_5_v1.tex --standalone --include-in-header=../../conventions/preamble.tex $EXTRA_PREAMBLE --number-sections --toc --filter pandoc-crossref --citeproc && python ../../conventions/postprocess_tex.py ANALYSIS_NOTE_5_v1.tex && tectonic ANALYSIS_NOTE_5_v1.tex\nglob: no matches found '/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase5_documentation/outputs/['. Pattern syntax error near position 81: invalid range pattern\n",
+  "return_code": 0,
+  "status": "pass"
+}

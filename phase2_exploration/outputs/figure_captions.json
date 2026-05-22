@@ -16,7 +16,7 @@
     }
   },
   "energy": {
-    "caption": "Energy coverage of the archived ALEPH reconstructed data and 1994 MC, normalized to unit area. The plot shows that the data contain off-peak scan points while the local MC is concentrated at one near-peak energy, so Phase 3 and Phase 4 cannot assume full scan MC coverage.",
+    "caption": "Energy coverage of the archived ALEPH reconstructed data and 1994 MC, shown as raw event counts. The plot shows that the data contain off-peak scan points while the local MC is concentrated at one near-peak energy, so Phase 3 and Phase 4 cannot assume full scan MC coverage.",
     "pdf": "figures/energy_coverage.pdf",
     "png": "figures/energy_coverage.png",
     "survey": {

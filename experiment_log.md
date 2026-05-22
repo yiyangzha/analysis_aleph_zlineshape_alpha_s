@@ -55,3 +55,11 @@
 - Split metadata inventory from value audits so `sample_inventory.json` and `schema_summary.json` remain complete tree/branch inventories while `weight_flag_audit.json` holds value summaries for genuine audit branches.
 - Applied the scale-out rule: a serial full audit exceeded the 2 minute threshold, so per-file inventory/audit now uses `ProcessPoolExecutor` with `forkserver` and four workers.
 - Validated `pixi run p2-inventory`: 48 files discovered, 47 ROOT files opened successfully, one non-ROOT `Version` file recorded, and no ROOT open failures. Produced `sample_inventory.json`, `schema_summary.json`, and `weight_flag_audit.json`.
+
+## 2026-05-22 19:05 UTC — Phase 2 artifact and PDF toolchain repair
+
+- Read the Phase 2 executor role, phase template, plan, Phase 1 strategy/arbiter, methodology, pixi tasks, logs, and committed JSON outputs with complete-file reads or full-file parsing fallbacks.
+- Verified the committed survey outputs already contain the key Phase 2 strategy revision input: the `aftercut` ntuples are compatible with hadronic preselection, strict two-prong data events are absent, and no validated lepton-channel labels are available.
+- Ran the required temporary `phase5_documentation/outputs/ANALYSIS_NOTE_5_v1.md` PDF stub test. The first attempt failed because `tectonic` was missing from the pixi environment, so `tectonic >=0.15` was added to `pixi.toml` as a minimal build-task repair.
+- Reran `pixi run build-pdf`; the stub compiled successfully after Tectonic initialized its cache. The temporary stub markdown, stub bibliography, generated TeX, and generated PDF were removed after the test.
+- Added `phase2_exploration/src/self_review.py`, the `p2-self-review` pixi task, and Phase 2 chain wiring so `p2` and `all` regenerate the artifact, run self-review/PDF stub cleanup, and regenerate the artifact with the latest stub-test status.

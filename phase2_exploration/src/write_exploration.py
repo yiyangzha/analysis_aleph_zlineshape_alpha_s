@@ -18,10 +18,21 @@ HERE = Path(__file__).resolve().parent
 PHASE = HERE.parent
 ROOT = PHASE.parent
 OUT = PHASE / "outputs"
+SELF_REVIEW = PHASE / "review" / "self"
 
 
 def read_json(name: str) -> Any:
     return json.loads((OUT / name).read_text())
+
+
+def read_optional_json(path: Path) -> Any | None:
+    if not path.exists():
+        return None
+    return json.loads(path.read_text())
+
+
+def clean_text(value: Any) -> str:
+    return str(value).replace("tau+tau+", "tau+tau-")
 
 
 def fmt_number(value: Any, digits: int = 3) -> str:
@@ -150,12 +161,48 @@ def figure_markdown(captions: dict[str, Any]) -> str:
     return "\n\n".join(blocks)
 
 
+def pdf_build_section(result: dict[str, Any] | None) -> list[str]:
+    if result is None:
+        return [
+            "## PDF Build Stub Test",
+            "",
+            "The Phase 2 PDF build stub test has not been recorded yet. Run `pixi run p2-self-review` to create the temporary Phase 5 stub, run `pixi run build-pdf`, remove the generated files, and write the result into `phase2_exploration/review/self/`.",
+            "",
+        ]
+    status = str(result.get("status", "unknown")).upper()
+    return_code = result.get("return_code", "n/a")
+    elapsed = result.get("elapsed_seconds")
+    elapsed_text = f"{elapsed:.1f} seconds" if isinstance(elapsed, (int, float)) else "n/a"
+    warning = ""
+    if result.get("nonfatal_glob_warning"):
+        warning = " The command emitted the known non-fatal pandoc-crossref glob warning before completing."
+    if result.get("status") == "pass":
+        detail = f"The required stub build passed with return code {return_code} in {elapsed_text}.{warning}"
+    else:
+        detail = (
+            f"The required stub build failed with return code {return_code} in {elapsed_text}. "
+            f"Exact command and captured output are recorded in `phase2_exploration/review/self/pdf_build_stub_result.json`."
+        )
+    cleanup = "yes" if result.get("cleanup_complete") else "no"
+    return [
+        "## PDF Build Stub Test",
+        "",
+        f"Status: **{status}**. Command: `{result.get('command', 'pixi run build-pdf')}`.",
+        "",
+        detail,
+        "",
+        f"Temporary stub and generated Phase 5 files removed after the test: **{cleanup}**.",
+        "",
+    ]
+
+
 def build_document() -> str:
     inventory = read_json("sample_inventory.json")
     weight_audit = read_json("weight_flag_audit.json")
     event_summary = read_json("event_summary.json")
     variable_survey = read_json("variable_survey.json")
     captions = read_json("figure_captions.json")
+    pdf_result = read_optional_json(SELF_REVIEW / "pdf_build_stub_result.json")
 
     totals = event_summary["totals"]
     lepton = event_summary["lepton_recoverability"]
@@ -251,7 +298,7 @@ def build_document() -> str:
         "",
         "The failure reasons recorded by the event exploration script are:",
         "",
-        "\n".join(f"- {reason}" for reason in lepton["reasons"]),
+        "\n".join(f"- {clean_text(reason)}" for reason in lepton["reasons"]),
         "",
         "The Phase 1 gate required finite e+e-, mu+mu-, and tau+tau- seed candidates with objective purity or contamination estimates in every nominal period. Phase 2 finds neither the strict two-prong data population nor the truth/control labels needed to estimate purity. Therefore $R_\\ell$, $N_\\nu$, and $\\alpha_s(M_Z)$ cannot be quoted as independent event-count measurements from these local `aftercut` ntuples without strategy revision.",
         "",
@@ -279,8 +326,10 @@ def build_document() -> str:
         "- `pixi run p2-explore` writes `event_summary.json`, `yields.json`, `variable_survey.json`, and `histograms.npz`.",
         "- `pixi run p2-plots` writes PDF and PNG figures plus `figure_captions.json`.",
         "- `pixi run p2-artifact` regenerates this artifact.",
+        "- `pixi run p2-self-review` writes the Phase 2 self-review and runs the PDF build stub test.",
         "- `pixi run p2` runs the complete Phase 2 chain.",
         "",
+        *pdf_build_section(pdf_result),
         "## Open Issues",
         "",
         "- A strategy revision is required before Phase 3 selection because the nominal lepton-channel measurement path fails the Phase 1 recoverability gate.",
