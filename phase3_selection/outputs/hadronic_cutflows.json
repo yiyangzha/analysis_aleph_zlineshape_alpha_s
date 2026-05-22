@@ -4,7 +4,7 @@
     "explicit_loose": "Explicit loose hadronic diagnostic selection",
     "explicit_tight": "Explicit tight hadronic diagnostic selection"
   },
-  "created_utc": "2026-05-22T20:48:47+00:00",
+  "created_utc": "2026-05-22T21:19:45+00:00",
   "cutflows": {
     "archive_passes_all": [
       {
@@ -56,16 +56,10 @@
         "step": "passes_ww"
       },
       {
-        "count": 2876187,
-        "label": "neutral-charged flag",
+        "count": 2889543,
+        "label": "stored passesAll + finite diagnostics",
         "sample": "data",
-        "step": "passes_neutral_charged"
-      },
-      {
-        "count": 2876187,
-        "label": "passesAll",
-        "sample": "data",
-        "step": "passes_all"
+        "step": "stored_passes_all_finite"
       },
       {
         "count": 771597,
@@ -116,16 +110,10 @@
         "step": "passes_ww"
       },
       {
-        "count": 729216,
-        "label": "neutral-charged flag",
+        "count": 731006,
+        "label": "stored passesAll + finite diagnostics",
         "sample": "mc",
-        "step": "passes_neutral_charged"
-      },
-      {
-        "count": 729216,
-        "label": "passesAll",
-        "sample": "mc",
-        "step": "passes_all"
+        "step": "stored_passes_all_finite"
       }
     ],
     "explicit_loose": [

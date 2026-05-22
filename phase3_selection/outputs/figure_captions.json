@@ -1,53 +1,89 @@
 {
   "archive_cutflow": {
-    "caption": "Archive hadronic cutflow for the stored `passesAll` selection. The sequence applies the available component flags before the final archive flag and is shown only as an archival diagnostic. The monotonic retention confirms that the Phase 3 use of the stored flags is internally consistent for data and the single-energy 1994 MC.",
+    "caption": "Archive hadronic cutflow for the stored `passesAll` diagnostic mask. The sequence applies the component flags that remain cumulative with the stored final mask, then applies the exact `passesAll` plus finite-diagnostics mask used in the approach comparison and histograms. The available `passesNeuNch` component flag is not included in this final-mask cutflow because it defines a stricter component-flag intersection rather than the stored archive sample.",
     "pdf": "figures/archive_cutflow.pdf",
     "png": "figures/archive_cutflow.png"
   },
   "nminus1_charged_multiplicity": {
-    "caption": "N-1 distribution for the explicit loose diagnostic charged hadron multiplicity cut. All other explicit loose cuts are applied, and the plotted red line shows the minimum threshold derived from data events passing the archive flag. The plot motivates the cross-check selection only; it is not used to tune a precision measurement or assign a correction.",
+    "caption": "N-1 distribution for the explicit loose diagnostic charged hadron multiplicity cut. All other explicit loose cuts are applied, and the plotted red line shows the minimum threshold derived from data events passing the archive flag. The plot motivates the cross-check selection only; it is not used to tune a precision measurement or assign a correction. The ratio panel omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; those bins remain included in the normalized spectra.",
     "pdf": "figures/nminus1_charged_multiplicity.pdf",
-    "png": "figures/nminus1_charged_multiplicity.png"
+    "png": "figures/nminus1_charged_multiplicity.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 40,
+      "masked_ratio_bins": 8
+    }
   },
   "nminus1_missing_momentum": {
-    "caption": "N-1 distribution for the explicit loose diagnostic missing momentum [gev] cut. All other explicit loose cuts are applied, and the plotted red line shows the maximum threshold derived from data events passing the archive flag. The plot motivates the cross-check selection only; it is not used to tune a precision measurement or assign a correction.",
+    "caption": "N-1 distribution for the explicit loose diagnostic missing momentum [GeV] cut. All other explicit loose cuts are applied, and the plotted red line shows the maximum threshold derived from data events passing the archive flag. The plot motivates the cross-check selection only; it is not used to tune a precision measurement or assign a correction. The ratio panel omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; those bins remain included in the normalized spectra.",
     "pdf": "figures/nminus1_missing_momentum.pdf",
-    "png": "figures/nminus1_missing_momentum.png"
+    "png": "figures/nminus1_missing_momentum.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 33,
+      "masked_ratio_bins": 10
+    }
   },
   "nminus1_missing_transverse_momentum": {
-    "caption": "N-1 distribution for the explicit loose diagnostic missing transverse momentum [gev] cut. All other explicit loose cuts are applied, and the plotted red line shows the maximum threshold derived from data events passing the archive flag. The plot motivates the cross-check selection only; it is not used to tune a precision measurement or assign a correction.",
+    "caption": "N-1 distribution for the explicit loose diagnostic missing transverse momentum [GeV] cut. All other explicit loose cuts are applied, and the plotted red line shows the maximum threshold derived from data events passing the archive flag. The plot motivates the cross-check selection only; it is not used to tune a precision measurement or assign a correction. The ratio panel omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; those bins remain included in the normalized spectra.",
     "pdf": "figures/nminus1_missing_transverse_momentum.pdf",
-    "png": "figures/nminus1_missing_transverse_momentum.png"
+    "png": "figures/nminus1_missing_transverse_momentum.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 19,
+      "masked_ratio_bins": 0
+    }
   },
   "nminus1_visible_momentum": {
-    "caption": "N-1 distribution for the explicit loose diagnostic scalar visible momentum [gev] cut. All other explicit loose cuts are applied, and the plotted red line shows the minimum threshold derived from data events passing the archive flag. The plot motivates the cross-check selection only; it is not used to tune a precision measurement or assign a correction.",
+    "caption": "N-1 distribution for the explicit loose diagnostic scalar visible momentum [GeV] cut. All other explicit loose cuts are applied, and the plotted red line shows the minimum threshold derived from data events passing the archive flag. The plot motivates the cross-check selection only; it is not used to tune a precision measurement or assign a correction. The ratio panel omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; those bins remain included in the normalized spectra.",
     "pdf": "figures/nminus1_visible_momentum.pdf",
-    "png": "figures/nminus1_visible_momentum.png"
+    "png": "figures/nminus1_visible_momentum.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 40,
+      "masked_ratio_bins": 9
+    }
   },
   "selected_charged_multiplicity": {
-    "caption": "Charged hadron multiplicity after the stored hadronic archive selection, normalized to unit area. The comparison is an archival data/MC diagnostic, not a correction or validation of the full Z-lineshape measurement. The normalized-shape chi2/ndf is 25.05, so the Phase 3 variable-quality decision is: reject as precision input; plot only as diagnostic.",
+    "caption": "Charged hadron multiplicity after the stored hadronic archive selection, normalized to unit area. The comparison is an archival data/MC diagnostic, not a correction or validation of the full Z-lineshape measurement. The normalized-shape chi2/ndf is 25.05, so the Phase 3 variable-quality decision is: reject as precision input; plot only as diagnostic. The ratio panel omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; those bins remain included in the normalized spectra.",
     "pdf": "figures/selected_charged_multiplicity.pdf",
-    "png": "figures/selected_charged_multiplicity.png"
+    "png": "figures/selected_charged_multiplicity.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 40,
+      "masked_ratio_bins": 7
+    }
   },
   "selected_missing_momentum": {
-    "caption": "Missing momentum after the stored hadronic archive selection, normalized to unit area. The comparison is an archival data/MC diagnostic, not a correction or validation of the full Z-lineshape measurement. The normalized-shape chi2/ndf is 6.62, so the Phase 3 variable-quality decision is: reject as precision input; plot only as diagnostic.",
+    "caption": "Missing momentum after the stored hadronic archive selection, normalized to unit area. The comparison is an archival data/MC diagnostic, not a correction or validation of the full Z-lineshape measurement. The normalized-shape chi2/ndf is 6.62, so the Phase 3 variable-quality decision is: reject as precision input; plot only as diagnostic. The ratio panel omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; those bins remain included in the normalized spectra.",
     "pdf": "figures/selected_missing_momentum.pdf",
-    "png": "figures/selected_missing_momentum.png"
+    "png": "figures/selected_missing_momentum.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 20,
+      "masked_ratio_bins": 0
+    }
   },
   "selected_sphericity": {
-    "caption": "Sphericity after the stored hadronic archive selection, normalized to unit area. The comparison is an archival data/MC diagnostic, not a correction or validation of the full Z-lineshape measurement. The normalized-shape chi2/ndf is 4.62, so the Phase 3 variable-quality decision is: diagnostic only, not precision input.",
+    "caption": "Sphericity after the stored hadronic archive selection, normalized to unit area. The comparison is an archival data/MC diagnostic, not a correction or validation of the full Z-lineshape measurement. The normalized-shape chi2/ndf is 4.62, so the Phase 3 variable-quality decision is: diagnostic only, not precision input. The ratio panel omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; those bins remain included in the normalized spectra.",
     "pdf": "figures/selected_sphericity.pdf",
-    "png": "figures/selected_sphericity.png"
+    "png": "figures/selected_sphericity.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 40,
+      "masked_ratio_bins": 6
+    }
   },
   "selected_thrust": {
-    "caption": "Thrust after the stored hadronic archive selection, normalized to unit area. The comparison is an archival data/MC diagnostic, not a correction or validation of the full Z-lineshape measurement. The normalized-shape chi2/ndf is 6.57, so the Phase 3 variable-quality decision is: reject as precision input; plot only as diagnostic.",
+    "caption": "Thrust after the stored hadronic archive selection, normalized to unit area. The comparison is an archival data/MC diagnostic, not a correction or validation of the full Z-lineshape measurement. The normalized-shape chi2/ndf is 6.57, so the Phase 3 variable-quality decision is: reject as precision input; plot only as diagnostic. The ratio panel omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; those bins remain included in the normalized spectra.",
     "pdf": "figures/selected_thrust.pdf",
-    "png": "figures/selected_thrust.png"
+    "png": "figures/selected_thrust.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 39,
+      "masked_ratio_bins": 5
+    }
   },
   "selected_visible_momentum": {
-    "caption": "Scalar visible momentum after the stored hadronic archive selection, normalized to unit area. The comparison is an archival data/MC diagnostic, not a correction or validation of the full Z-lineshape measurement. The normalized-shape chi2/ndf is 78.81, so the Phase 3 variable-quality decision is: reject as precision input; plot only as diagnostic.",
+    "caption": "Scalar visible momentum after the stored hadronic archive selection, normalized to unit area. The comparison is an archival data/MC diagnostic, not a correction or validation of the full Z-lineshape measurement. The normalized-shape chi2/ndf is 78.81, so the Phase 3 variable-quality decision is: reject as precision input; plot only as diagnostic. The ratio panel omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; those bins remain included in the normalized spectra.",
     "pdf": "figures/selected_visible_momentum.pdf",
-    "png": "figures/selected_visible_momentum.png"
+    "png": "figures/selected_visible_momentum.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 35,
+      "masked_ratio_bins": 12
+    }
   },
   "selection_approach_comparison": {
     "caption": "Hadronic diagnostic approach comparison using the same event-level variables for each approach. The vertical axis is the median normalized-shape chi2/ndf across the diagnostic variables, and the horizontal axis is the retained fraction of data events. The stored archive flag is kept as the final diagnostic selection because it reflects the ntuple production semantics, while the explicit selections are retained as feasibility cross-checks.",

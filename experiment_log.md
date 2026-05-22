@@ -102,3 +102,10 @@
 - Finding: Category B review finding that the Phase 3 external recovery status was not auditable as a Phase 3 search.
 - Files changed: `retrieval_log.md`, `phase3_selection/src/recovery_checks.py`, `phase3_selection/src/write_selection.py`, `phase3_selection/outputs/recovery_status.json`, `phase3_selection/outputs/SELECTION.md`, and `phase3_selection/logs/fixer_phase3_selection_20260522T.md`.
 - Verification: `pixi run p3-recovery` and `pixi run p3-artifact` passed. `retrieval_log.md` now records the Phase 3 public-source recovery audit with queries, URLs, dates, and outcomes; `recovery_status.json` external status entries cite that audit record; `SELECTION.md` points the public-search conclusion to `retrieval_log.md`.
+
+## 2026-05-22 21:24 UTC — Phase 3 fixer: archive accounting and plot readability
+
+- Finding: Category A critical-review finding that archive selection accounting was internally inconsistent, plus plot-validation Category A/B findings for `archive_cutflow.png` label overlap and sparse-bin ratio-panel domination.
+- Files changed: `phase3_selection/src/hadronic_diagnostics.py`, `phase3_selection/src/plot_hadronic_diagnostics.py`, `phase3_selection/src/write_selection.py`, Phase 3 JSON/NPZ outputs, regenerated Phase 3 figures, `phase3_selection/outputs/figure_captions.json`, `phase3_selection/outputs/SELECTION.md`, and `phase3_selection/logs/fixer_phase3_selection_20260522T.md`.
+- Verification: `pixi run p3-diagnostics`, `pixi run p3-plots`, `pixi run p3-artifact`, and `pixi run lint-plots` passed. The final archive cutflow row is now `stored passesAll + finite diagnostics` with 2,889,543 data and 731,006 MC events, matching the archive approach-comparison selected counts. Sparse-bin ratio-panel display policy is documented in captions and artifact text, and visual inspection found the regenerated affected ratio panels readable.
+- Category C cleanup: regenerated captions no longer contain `[gev]`; unit strings remain `[GeV]`.

@@ -61,9 +61,8 @@ ARCHIVE_CUTFLOW_FLAGS = [
     ("passes_missing_momentum", "missing-momentum flag", "passesMissP"),
     ("passes_isr", "ISR flag", "passesISR"),
     ("passes_ww", "WW flag", "passesWW"),
-    ("passes_neutral_charged", "neutral-charged flag", "passesNeuNch"),
-    ("passes_all", "passesAll", "passesAll"),
 ]
+ARCHIVE_FINAL_STEP = ("stored_passes_all_finite", "stored passesAll + finite diagnostics")
 EXPLICIT_CUTFLOW_STEPS = [
     ("all_events", "All events"),
     ("finite_core", "finite diagnostics"),
@@ -73,7 +72,7 @@ EXPLICIT_CUTFLOW_STEPS = [
     ("miss_pt", "missing transverse momentum"),
 ]
 CUTFLOW_STEP_ORDER = {
-    "archive_passes_all": [step[0] for step in ARCHIVE_CUTFLOW_FLAGS],
+    "archive_passes_all": [step[0] for step in ARCHIVE_CUTFLOW_FLAGS] + [ARCHIVE_FINAL_STEP[0]],
     "explicit_loose": [step[0] for step in EXPLICIT_CUTFLOW_STEPS],
     "explicit_tight": [step[0] for step in EXPLICIT_CUTFLOW_STEPS],
 }
@@ -319,7 +318,12 @@ def sequential_cutflow(
     return rows
 
 
-def archive_cutflow(batch: ak.Array, sample_type: str, file_name: str) -> list[dict[str, Any]]:
+def archive_cutflow(
+    batch: ak.Array,
+    values: dict[str, np.ndarray],
+    sample_type: str,
+    file_name: str,
+) -> list[dict[str, Any]]:
     n_events = len(batch)
     steps = []
     for key, label, branch in ARCHIVE_CUTFLOW_FLAGS:
@@ -328,6 +332,8 @@ def archive_cutflow(batch: ak.Array, sample_type: str, file_name: str) -> list[d
         else:
             condition = bool_array(batch, branch)
         steps.append((key, label, condition))
+    final_condition = bool_array(batch, "passesAll") & finite_mask(values)
+    steps.append((ARCHIVE_FINAL_STEP[0], ARCHIVE_FINAL_STEP[1], final_condition))
     return sequential_cutflow(steps, sample_type, file_name)
 
 
@@ -393,7 +399,7 @@ def process_file(args: tuple[dict[str, Any], dict[str, Any]]) -> dict[str, Any]:
                 if "year" in batch.fields:
                     update_counter(result["year_counts"], array_or_default(batch, "year"))
                 result["cutflows"]["archive_passes_all"].extend(
-                    archive_cutflow(batch, record["sample_type"], record["name"])
+                    archive_cutflow(batch, values, record["sample_type"], record["name"])
                 )
                 result["cutflows"]["explicit_loose"].extend(
                     explicit_cutflow(values, thresholds, "loose", record["sample_type"], record["name"])

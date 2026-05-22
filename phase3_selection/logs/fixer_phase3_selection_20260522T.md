@@ -46,3 +46,12 @@ Role: targeted fixer for Phase 3 review iteration
 - Fix: added a Phase 3 public-source recovery audit entry with search queries, URLs, date, and outcomes; added `phase3_audit_record` fields to external recovery status; updated `SELECTION.md` wording to point to `retrieval_log.md`.
 - Verification: `pixi run p3-recovery` and `pixi run p3-artifact` succeeded. `recovery_status.json` external search entries now cite the 2026-05-22 Phase 3 audit record, and `SELECTION.md` states that the external conclusion comes from the Phase 3 public-source audit.
 - Neighborhood check: verified all three external status blocks, including RAG unavailability, luminosity/beam-energy recovery, and PID/lepton-ID mapping recovery, now carry the audit-record pointer.
+
+## 2026-05-22 21:24 UTC — Category A archive accounting and plot readability
+
+- Understanding: the archive approach selected the stored `passesAll` plus finite-diagnostics mask, while the archive cutflow final row was a stricter component-flag intersection including `passesNeuNch`. Separately, `archive_cutflow.png` had label/data overlap, and several ratio panels were dominated by sparse-bin ratio error bars.
+- Located: `phase3_selection/src/hadronic_diagnostics.py`, `phase3_selection/src/plot_hadronic_diagnostics.py`, `phase3_selection/src/write_selection.py`, and regenerated Phase 3 outputs/figures.
+- Fix: changed the archive cutflow final step to `stored passesAll + finite diagnostics`, excluded `passesNeuNch` from the final-mask cutflow with explicit artifact text, added headroom to the archive cutflow plot, and added a uniform sparse-bin display policy for all ratio panels.
+- Verification: `pixi run p3-diagnostics`, `pixi run p3-plots`, `pixi run p3-artifact`, and `pixi run lint-plots` succeeded. The final archive cutflow row now reports 2,889,543 data and 731,006 MC events, matching the approach-comparison counts exactly. Figure captions and `SELECTION.md` document the sparse-bin display policy.
+- Visual inspection: `archive_cutflow.png` no longer has experiment-label overlap; the affected charged-multiplicity, missing-momentum, visible-momentum, sphericity, and thrust ratio panels are readable after sparse-bin masking.
+- Neighborhood check: verified all ratio-panel captions carry the display policy metadata, `selected_thrust` uses the same policy as the Category A figures, and no `[gev]` caption strings remain.

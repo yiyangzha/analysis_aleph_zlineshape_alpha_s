@@ -76,6 +76,12 @@ NMINUS1_PLOTS = {
         "threshold_side": "maximum",
     },
 }
+RATIO_MIN_RAW_BIN_COUNT = 25.0
+RATIO_MAX_RELATIVE_UNCERTAINTY = 1.0
+RATIO_POLICY_SENTENCE = (
+    "The ratio panel omits sparse bins with fewer than 25 data or MC events, "
+    "or with relative ratio uncertainty above 100%; those bins remain included in the normalized spectra."
+)
 
 
 def read_json(name: str) -> dict[str, Any]:
@@ -148,6 +154,24 @@ def ratio_ylim(values: np.ndarray, errors: np.ndarray, mask: np.ndarray) -> tupl
     return low - margin, high + margin
 
 
+def ratio_display_mask(
+    data_counts: np.ndarray,
+    mc_counts: np.ndarray,
+    values: np.ndarray,
+    errors: np.ndarray,
+    valid: np.ndarray,
+) -> np.ndarray:
+    finite = valid & np.isfinite(values) & np.isfinite(errors) & (values > 0.0)
+    relative_uncertainty = np.full_like(values, np.inf, dtype=np.float64)
+    relative_uncertainty[finite] = errors[finite] / values[finite]
+    return (
+        finite
+        & (data_counts >= RATIO_MIN_RAW_BIN_COUNT)
+        & (mc_counts >= RATIO_MIN_RAW_BIN_COUNT)
+        & (relative_uncertainty <= RATIO_MAX_RELATIVE_UNCERTAINTY)
+    )
+
+
 def y_max_with_margin(*arrays: np.ndarray) -> float:
     maxima = [float(np.nanmax(array)) for array in arrays if array.size and np.any(np.isfinite(array))]
     if not maxima:
@@ -165,12 +189,13 @@ def plot_ratio_distribution(
     legend_title: str | None = None,
     threshold: float | None = None,
     threshold_label: str | None = None,
-) -> None:
+) -> dict[str, int]:
     centers = 0.5 * (edges[:-1] + edges[1:])
     xerr = 0.5 * np.diff(edges)
     data_density, data_err = density(data_counts, edges)
     mc_density, mc_err = density(mc_counts, edges)
     ratio_values, ratio_err, ratio_mask = ratio(data_density, data_err, mc_density, mc_err)
+    display_mask = ratio_display_mask(data_counts, mc_counts, ratio_values, ratio_err, ratio_mask)
 
     fig, (ax, rax) = plt.subplots(
         2,
@@ -220,10 +245,10 @@ def plot_ratio_distribution(
     mh.mpl_magic(ax, soft_fail=True)
 
     rax.errorbar(
-        centers[ratio_mask],
-        ratio_values[ratio_mask],
-        xerr=xerr[ratio_mask],
-        yerr=ratio_err[ratio_mask],
+        centers[display_mask],
+        ratio_values[display_mask],
+        xerr=xerr[display_mask],
+        yerr=ratio_err[display_mask],
         marker="o",
         linestyle="none",
         color="black",
@@ -232,8 +257,12 @@ def plot_ratio_distribution(
     rax.set_ylabel("Data / MC")
     rax.set_xlabel(xlabel)
     rax.set_xlim(edges[0], edges[-1])
-    rax.set_ylim(*ratio_ylim(ratio_values, ratio_err, ratio_mask))
+    rax.set_ylim(*ratio_ylim(ratio_values, ratio_err, display_mask))
     save_figure(fig, filename)
+    return {
+        "displayed_ratio_bins": int(np.count_nonzero(display_mask)),
+        "masked_ratio_bins": int(np.count_nonzero(ratio_mask & ~display_mask)),
+    }
 
 
 def cutflow_rows(cutflows: dict[str, Any], approach: str, sample: str) -> list[dict[str, Any]]:
@@ -266,19 +295,19 @@ def plot_cutflow(cutflows: dict[str, Any]) -> dict[str, Any]:
     low = float(np.nanmin([data_retention - data_err, mc_retention - mc_err]))
     high = float(np.nanmax([data_retention + data_err, mc_retention + mc_err]))
     margin = max(0.02 * (high - low), 0.01)
-    ax.set_ylim(max(0.0, low - margin), high + margin)
+    top_headroom = max(0.12, 0.25 * (high - low))
+    ax.set_ylim(max(0.0, low - margin), high + top_headroom)
     ax.legend(loc="upper right", fontsize="x-small")
     add_open_data_label(ax)
     mh.mpl_magic(ax, soft_fail=True)
-    ax.set_ylim(max(0.0, low - margin), high + margin)
     save_figure(fig, "archive_cutflow")
     return {
         "pdf": "figures/archive_cutflow.pdf",
         "png": "figures/archive_cutflow.png",
         "caption": (
-            "Archive hadronic cutflow for the stored `passesAll` selection. "
-            "The sequence applies the available component flags before the final archive flag and is shown only as an archival diagnostic. "
-            "The monotonic retention confirms that the Phase 3 use of the stored flags is internally consistent for data and the single-energy 1994 MC."
+            "Archive hadronic cutflow for the stored `passesAll` diagnostic mask. "
+            "The sequence applies the component flags that remain cumulative with the stored final mask, then applies the exact `passesAll` plus finite-diagnostics mask used in the approach comparison and histograms. "
+            "The available `passesNeuNch` component flag is not included in this final-mask cutflow because it defines a stricter component-flag intersection rather than the stored archive sample."
         ),
     }
 
@@ -340,7 +369,7 @@ def plot_selected_variables(arrays: np.lib.npyio.NpzFile, variable_quality: dict
         mc_counts = arrays[f"mc_{approach}_{key}"]
         item = quality[key]
         legend_title = f"chi2/ndf = {item['chi2_ndf']:.2f}"
-        plot_ratio_distribution(
+        ratio_summary = plot_ratio_distribution(
             data_counts,
             mc_counts,
             edges,
@@ -353,6 +382,7 @@ def plot_selected_variables(arrays: np.lib.npyio.NpzFile, variable_quality: dict
             "pdf": f"figures/{cfg['filename']}.pdf",
             "png": f"figures/{cfg['filename']}.png",
             "caption": selected_caption(key, item),
+            "ratio_display": ratio_summary,
         }
     return captions
 
@@ -364,8 +394,16 @@ def selected_caption(key: str, item: dict[str, Any]) -> str:
     return (
         f"{label} after the stored hadronic archive selection, normalized to unit area. "
         "The comparison is an archival data/MC diagnostic, not a correction or validation of the full Z-lineshape measurement. "
-        f"The normalized-shape chi2/ndf is {chi2:.2f}, so the Phase 3 variable-quality decision is: {decision}."
+        f"The normalized-shape chi2/ndf is {chi2:.2f}, so the Phase 3 variable-quality decision is: {decision}. "
+        f"{RATIO_POLICY_SENTENCE}"
     )
+
+
+def caption_observable(label: str) -> str:
+    if " [" not in label:
+        return label.lower()
+    name, unit = label.split(" [", maxsplit=1)
+    return f"{name.lower()} [{unit}"
 
 
 def plot_nminus1(arrays: np.lib.npyio.NpzFile, cutflows: dict[str, Any]) -> dict[str, Any]:
@@ -377,7 +415,7 @@ def plot_nminus1(arrays: np.lib.npyio.NpzFile, cutflows: dict[str, Any]) -> dict
         mc_counts = arrays[f"mc_explicit_loose_nminus1_{key}"]
         threshold = float(thresholds[cfg["threshold_key"]])
         label = "Loose threshold"
-        plot_ratio_distribution(
+        ratio_summary = plot_ratio_distribution(
             data_counts,
             mc_counts,
             edges,
@@ -393,10 +431,12 @@ def plot_nminus1(arrays: np.lib.npyio.NpzFile, cutflows: dict[str, Any]) -> dict
             "pdf": f"figures/{cfg['filename']}.pdf",
             "png": f"figures/{cfg['filename']}.png",
             "caption": (
-                f"N-1 distribution for the explicit loose diagnostic {cfg['xlabel'].lower()} cut. "
+                f"N-1 distribution for the explicit loose diagnostic {caption_observable(cfg['xlabel'])} cut. "
                 f"All other explicit loose cuts are applied, and the plotted red line shows the {side} threshold derived from data events passing the archive flag. "
-                "The plot motivates the cross-check selection only; it is not used to tune a precision measurement or assign a correction."
+                "The plot motivates the cross-check selection only; it is not used to tune a precision measurement or assign a correction. "
+                f"{RATIO_POLICY_SENTENCE}"
             ),
+            "ratio_display": ratio_summary,
         }
     return captions
 
