@@ -1,0 +1,110 @@
+{
+  "created_utc": "2026-05-22T20:48:47+00:00",
+  "final_diagnostic_approach": "archive_passes_all",
+  "variable_quality": {
+    "aplanarity": {
+      "chi2": 607.1105462340086,
+      "chi2_ndf": 14.455013005571633,
+      "data_entries": 2889543.0,
+      "decision": "reject as precision input; plot only as diagnostic",
+      "label": "Aplanarity",
+      "mc_entries": 731006.0,
+      "ndf": 42,
+      "populated_bins": 43,
+      "quality": "poor diagnostic modelling",
+      "unit": "",
+      "variable": "aplanarity"
+    },
+    "miss_p": {
+      "chi2": 125.71071878408159,
+      "chi2_ndf": 6.616353620214821,
+      "data_entries": 2889543.0,
+      "decision": "reject as precision input; plot only as diagnostic",
+      "label": "Missing momentum",
+      "mc_entries": 731006.0,
+      "ndf": 19,
+      "populated_bins": 20,
+      "quality": "poor diagnostic modelling",
+      "unit": "GeV",
+      "variable": "miss_p"
+    },
+    "miss_pt": {
+      "chi2": 79.844175150995,
+      "chi2_ndf": 4.202325007947105,
+      "data_entries": 2889543.0,
+      "decision": "diagnostic only, not precision input",
+      "label": "Missing transverse momentum",
+      "mc_entries": 731006.0,
+      "ndf": 19,
+      "populated_bins": 20,
+      "quality": "marginal diagnostic modelling",
+      "unit": "GeV",
+      "variable": "miss_pt"
+    },
+    "n_charged": {
+      "chi2": 1277.4806056992213,
+      "chi2_ndf": 25.048639327435712,
+      "data_entries": 2889543.0,
+      "decision": "reject as precision input; plot only as diagnostic",
+      "label": "Charged hadron multiplicity",
+      "mc_entries": 731006.0,
+      "ndf": 51,
+      "populated_bins": 52,
+      "quality": "poor diagnostic modelling",
+      "unit": "",
+      "variable": "n_charged"
+    },
+    "n_particle": {
+      "chi2": 4387.299671756301,
+      "chi2_ndf": 66.47423745085304,
+      "data_entries": 2889543.0,
+      "decision": "reject as precision input; plot only as diagnostic",
+      "label": "Particle multiplicity",
+      "mc_entries": 731006.0,
+      "ndf": 66,
+      "populated_bins": 67,
+      "quality": "poor diagnostic modelling",
+      "unit": "",
+      "variable": "n_particle"
+    },
+    "sphericity": {
+      "chi2": 217.2122844839107,
+      "chi2_ndf": 4.621537967742781,
+      "data_entries": 2889543.0,
+      "decision": "diagnostic only, not precision input",
+      "label": "Sphericity",
+      "mc_entries": 731006.0,
+      "ndf": 47,
+      "populated_bins": 48,
+      "quality": "marginal diagnostic modelling",
+      "unit": "",
+      "variable": "sphericity"
+    },
+    "thrust": {
+      "chi2": 289.14614573008464,
+      "chi2_ndf": 6.571503312047378,
+      "data_entries": 2889543.0,
+      "decision": "reject as precision input; plot only as diagnostic",
+      "label": "Thrust",
+      "mc_entries": 731006.0,
+      "ndf": 44,
+      "populated_bins": 45,
+      "quality": "poor diagnostic modelling",
+      "unit": "",
+      "variable": "thrust"
+    },
+    "visible_p": {
+      "chi2": 4255.770778986396,
+      "chi2_ndf": 78.81056998122956,
+      "data_entries": 2889543.0,
+      "decision": "reject as precision input; plot only as diagnostic",
+      "label": "Scalar visible momentum",
+      "mc_entries": 731006.0,
+      "ndf": 54,
+      "populated_bins": 55,
+      "quality": "poor diagnostic modelling",
+      "unit": "GeV",
+      "variable": "visible_p"
+    }
+  }
+}

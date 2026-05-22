@@ -1,0 +1,359 @@
+{
+  "approaches": {
+    "archive_passes_all": "Stored `passesAll` archive selection",
+    "explicit_loose": "Explicit loose hadronic diagnostic selection",
+    "explicit_tight": "Explicit tight hadronic diagnostic selection"
+  },
+  "created_utc": "2026-05-22T20:48:47+00:00",
+  "cutflows": {
+    "archive_passes_all": [
+      {
+        "count": 3050610,
+        "label": "All events",
+        "sample": "data",
+        "step": "all_events"
+      },
+      {
+        "count": 3050610,
+        "label": "aftercut flag",
+        "sample": "data",
+        "step": "passes_ntuples_aftercut"
+      },
+      {
+        "count": 3049993,
+        "label": "charged-energy flag",
+        "sample": "data",
+        "step": "passes_total_charged_energy"
+      },
+      {
+        "count": 3049588,
+        "label": "track-multiplicity flag",
+        "sample": "data",
+        "step": "passes_track_multiplicity"
+      },
+      {
+        "count": 2979778,
+        "label": "sphericity-axis flag",
+        "sample": "data",
+        "step": "passes_sphericity_axis"
+      },
+      {
+        "count": 2902788,
+        "label": "missing-momentum flag",
+        "sample": "data",
+        "step": "passes_missing_momentum"
+      },
+      {
+        "count": 2889824,
+        "label": "ISR flag",
+        "sample": "data",
+        "step": "passes_isr"
+      },
+      {
+        "count": 2889543,
+        "label": "WW flag",
+        "sample": "data",
+        "step": "passes_ww"
+      },
+      {
+        "count": 2876187,
+        "label": "neutral-charged flag",
+        "sample": "data",
+        "step": "passes_neutral_charged"
+      },
+      {
+        "count": 2876187,
+        "label": "passesAll",
+        "sample": "data",
+        "step": "passes_all"
+      },
+      {
+        "count": 771597,
+        "label": "All events",
+        "sample": "mc",
+        "step": "all_events"
+      },
+      {
+        "count": 771597,
+        "label": "aftercut flag",
+        "sample": "mc",
+        "step": "passes_ntuples_aftercut"
+      },
+      {
+        "count": 771442,
+        "label": "charged-energy flag",
+        "sample": "mc",
+        "step": "passes_total_charged_energy"
+      },
+      {
+        "count": 771383,
+        "label": "track-multiplicity flag",
+        "sample": "mc",
+        "step": "passes_track_multiplicity"
+      },
+      {
+        "count": 753730,
+        "label": "sphericity-axis flag",
+        "sample": "mc",
+        "step": "passes_sphericity_axis"
+      },
+      {
+        "count": 734040,
+        "label": "missing-momentum flag",
+        "sample": "mc",
+        "step": "passes_missing_momentum"
+      },
+      {
+        "count": 731029,
+        "label": "ISR flag",
+        "sample": "mc",
+        "step": "passes_isr"
+      },
+      {
+        "count": 731006,
+        "label": "WW flag",
+        "sample": "mc",
+        "step": "passes_ww"
+      },
+      {
+        "count": 729216,
+        "label": "neutral-charged flag",
+        "sample": "mc",
+        "step": "passes_neutral_charged"
+      },
+      {
+        "count": 729216,
+        "label": "passesAll",
+        "sample": "mc",
+        "step": "passes_all"
+      }
+    ],
+    "explicit_loose": [
+      {
+        "count": 3050610,
+        "label": "All events",
+        "sample": "data",
+        "step": "all_events"
+      },
+      {
+        "count": 3050610,
+        "label": "finite diagnostics",
+        "sample": "data",
+        "step": "finite_core"
+      },
+      {
+        "count": 3021668,
+        "label": "charged multiplicity",
+        "sample": "data",
+        "step": "n_charged"
+      },
+      {
+        "count": 2966274,
+        "label": "visible momentum",
+        "sample": "data",
+        "step": "visible_p"
+      },
+      {
+        "count": 2869504,
+        "label": "missing momentum",
+        "sample": "data",
+        "step": "miss_p"
+      },
+      {
+        "count": 2855325,
+        "label": "missing transverse momentum",
+        "sample": "data",
+        "step": "miss_pt"
+      },
+      {
+        "count": 771597,
+        "label": "All events",
+        "sample": "mc",
+        "step": "all_events"
+      },
+      {
+        "count": 771597,
+        "label": "finite diagnostics",
+        "sample": "mc",
+        "step": "finite_core"
+      },
+      {
+        "count": 766415,
+        "label": "charged multiplicity",
+        "sample": "mc",
+        "step": "n_charged"
+      },
+      {
+        "count": 752857,
+        "label": "visible momentum",
+        "sample": "mc",
+        "step": "visible_p"
+      },
+      {
+        "count": 727611,
+        "label": "missing momentum",
+        "sample": "mc",
+        "step": "miss_p"
+      },
+      {
+        "count": 724091,
+        "label": "missing transverse momentum",
+        "sample": "mc",
+        "step": "miss_pt"
+      }
+    ],
+    "explicit_tight": [
+      {
+        "count": 3050610,
+        "label": "All events",
+        "sample": "data",
+        "step": "all_events"
+      },
+      {
+        "count": 3050610,
+        "label": "finite diagnostics",
+        "sample": "data",
+        "step": "finite_core"
+      },
+      {
+        "count": 2796693,
+        "label": "charged multiplicity",
+        "sample": "data",
+        "step": "n_charged"
+      },
+      {
+        "count": 2473330,
+        "label": "visible momentum",
+        "sample": "data",
+        "step": "visible_p"
+      },
+      {
+        "count": 2235785,
+        "label": "missing momentum",
+        "sample": "data",
+        "step": "miss_p"
+      },
+      {
+        "count": 2179204,
+        "label": "missing transverse momentum",
+        "sample": "data",
+        "step": "miss_pt"
+      },
+      {
+        "count": 771597,
+        "label": "All events",
+        "sample": "mc",
+        "step": "all_events"
+      },
+      {
+        "count": 771597,
+        "label": "finite diagnostics",
+        "sample": "mc",
+        "step": "finite_core"
+      },
+      {
+        "count": 707816,
+        "label": "charged multiplicity",
+        "sample": "mc",
+        "step": "n_charged"
+      },
+      {
+        "count": 632216,
+        "label": "visible momentum",
+        "sample": "mc",
+        "step": "visible_p"
+      },
+      {
+        "count": 571887,
+        "label": "missing momentum",
+        "sample": "mc",
+        "step": "miss_p"
+      },
+      {
+        "count": 557772,
+        "label": "missing transverse momentum",
+        "sample": "mc",
+        "step": "miss_pt"
+      }
+    ]
+  },
+  "final_diagnostic_approach": "archive_passes_all",
+  "processing_errors": [],
+  "thresholds": {
+    "loose": {
+      "miss_p_max": 18.48646060943604,
+      "miss_pt_max": 16.57017169952393,
+      "n_charged_min": 8,
+      "visible_p_min": 59.690422821044926
+    },
+    "quantiles": {
+      "miss_p": {
+        "p01": 0.6856991076469422,
+        "p05": 1.3102041721343995,
+        "p10": 1.8126339435577394,
+        "p90": 12.674668693542486,
+        "p95": 15.036271572113037,
+        "p99": 18.48646060943604
+      },
+      "miss_pt": {
+        "p01": 0.3580223661661148,
+        "p05": 0.8422321379184723,
+        "p10": 1.2581051349639893,
+        "p90": 10.608801651000991,
+        "p95": 12.7613691329956,
+        "p99": 16.57017169952393
+      },
+      "n_charged": {
+        "p01": 8.0,
+        "p05": 10.0,
+        "p10": 12.0,
+        "p90": 26.0,
+        "p95": 29.0,
+        "p99": 34.0
+      },
+      "visible_p": {
+        "p01": 59.690422821044926,
+        "p05": 67.98100280761719,
+        "p10": 71.8389892578125,
+        "p90": 93.4010009765625,
+        "p95": 96.3300163269043,
+        "p99": 102.5475743103028
+      }
+    },
+    "source": "quantiles of data events passing the archived `passesAll` flag",
+    "tight": {
+      "miss_p_max": 12.674668693542486,
+      "miss_pt_max": 10.608801651000991,
+      "n_charged_min": 12,
+      "visible_p_min": 71.8389892578125
+    },
+    "usage": "diagnostic approach comparison only; not a measurement optimization"
+  },
+  "totals": {
+    "data": {
+      "entries": 3050610,
+      "selected": {
+        "archive_passes_all": 2889543,
+        "explicit_loose": 2855325,
+        "explicit_tight": 2179204
+      },
+      "year_counts": {
+        "1992": 551474,
+        "1993": 538601,
+        "1994": 1365440,
+        "1995": 595095
+      }
+    },
+    "mc": {
+      "entries": 771597,
+      "selected": {
+        "archive_passes_all": 731006,
+        "explicit_loose": 724091,
+        "explicit_tight": 557772
+      },
+      "year_counts": {
+        "1994": 771597
+      }
+    }
+  }
+}

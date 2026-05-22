@@ -1,0 +1,68 @@
+{
+  "approaches": {
+    "archive_passes_all": "Stored `passesAll` archive selection",
+    "explicit_loose": "Explicit loose hadronic diagnostic selection",
+    "explicit_tight": "Explicit tight hadronic diagnostic selection"
+  },
+  "created_utc": "2026-05-22T20:48:47+00:00",
+  "final_diagnostic_approach": "archive_passes_all",
+  "selection_comparison": {
+    "archive_passes_all": {
+      "data_retention": 0.9472017071995437,
+      "data_selected": 2889543,
+      "decision": "final diagnostic",
+      "description": "Stored `passesAll` archive selection",
+      "mc_retention": 0.9473935227845625,
+      "mc_selected": 731006,
+      "median_diagnostic_chi2_ndf": 10.535683312893227,
+      "variable_chi2_ndf": {
+        "aplanarity": 14.455013005571633,
+        "miss_p": 6.616353620214821,
+        "miss_pt": 4.202325007947105,
+        "n_charged": 25.048639327435712,
+        "n_particle": 66.47423745085304,
+        "sphericity": 4.621537967742781,
+        "thrust": 6.571503312047378,
+        "visible_p": 78.81056998122956
+      }
+    },
+    "explicit_loose": {
+      "data_retention": 0.9359849341607088,
+      "data_selected": 2855325,
+      "decision": "comparison only",
+      "description": "Explicit loose hadronic diagnostic selection",
+      "mc_retention": 0.9384315905842039,
+      "mc_selected": 724091,
+      "median_diagnostic_chi2_ndf": 7.976851400129097,
+      "variable_chi2_ndf": {
+        "aplanarity": 14.42810696136809,
+        "miss_p": 6.671887248985335,
+        "miss_pt": 4.1332578391458465,
+        "n_charged": 5.513901975002692,
+        "n_particle": 9.281815551272858,
+        "sphericity": 3.7906054281345876,
+        "thrust": 9.3808449183316,
+        "visible_p": 102.55777614519384
+      }
+    },
+    "explicit_tight": {
+      "data_retention": 0.7143502447051573,
+      "data_selected": 2179204,
+      "decision": "comparison only",
+      "description": "Explicit tight hadronic diagnostic selection",
+      "mc_retention": 0.7228799489889152,
+      "mc_selected": 557772,
+      "median_diagnostic_chi2_ndf": 7.815253271486448,
+      "variable_chi2_ndf": {
+        "aplanarity": 8.71882544110202,
+        "miss_p": 6.223601445605609,
+        "miss_pt": 3.5616002236881066,
+        "n_charged": 4.173098934913523,
+        "n_particle": 9.005062044241448,
+        "sphericity": 7.33977154429197,
+        "thrust": 8.290734998680925,
+        "visible_p": 88.68456749978081
+      }
+    }
+  }
+}
