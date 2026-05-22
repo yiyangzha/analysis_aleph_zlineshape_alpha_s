@@ -63,3 +63,9 @@
 - Ran the required temporary `phase5_documentation/outputs/ANALYSIS_NOTE_5_v1.md` PDF stub test. The first attempt failed because `tectonic` was missing from the pixi environment, so `tectonic >=0.15` was added to `pixi.toml` as a minimal build-task repair.
 - Reran `pixi run build-pdf`; the stub compiled successfully after Tectonic initialized its cache. The temporary stub markdown, stub bibliography, generated TeX, and generated PDF were removed after the test.
 - Added `phase2_exploration/src/self_review.py`, the `p2-self-review` pixi task, and Phase 2 chain wiring so `p2` and `all` regenerate the artifact, run self-review/PDF stub cleanup, and regenerate the artifact with the latest stub-test status.
+
+## 2026-05-22 19:05 UTC — Phase 2 plot lint fixer
+
+- Resolved the `lint-plots` ratio-label finding in `phase2_exploration/src/plot_exploration.py` by consolidating the ALEPH open-data `exp_label` call into one helper and using it only on the main axes of shared-x ratio figures.
+- Regenerated Phase 2 plots with `pixi run p2-plots`.
+- Verification: `pixi run lint-plots` passed with no violations; `git diff --check` passed.

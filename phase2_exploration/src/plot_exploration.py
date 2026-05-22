@@ -71,6 +71,17 @@ FIGURES = {
 }
 
 
+def add_open_data_label(ax: plt.Axes) -> None:
+    mh.label.exp_label(
+        exp="ALEPH",
+        data=True,
+        llabel="Open Data",
+        rlabel="1992-1995 data; 1994 MC",
+        loc=2,
+        ax=ax,
+    )
+
+
 def density(counts: np.ndarray, edges: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     total = np.sum(counts)
     widths = np.diff(edges)
@@ -147,14 +158,7 @@ def plot_comparison(key: str, cfg: dict[str, str], survey: dict[str, object], ar
     if isinstance(chi2_ndf, (int, float)):
         legend_title = f"chi2/ndf = {chi2_ndf:.2f}; {quality}"
         ax.legend(loc="upper right", fontsize="x-small", title=legend_title)
-    mh.label.exp_label(
-        exp="ALEPH",
-        data=True,
-        llabel="Open Data",
-        rlabel="1992-1995 data; 1994 MC",
-        loc=2,
-        ax=ax,
-    )
+    add_open_data_label(ax)
     mh.mpl_magic(ax)
 
     rax.errorbar(
@@ -198,14 +202,7 @@ def plot_energy(cfg: dict[str, str], arrays: np.lib.npyio.NpzFile) -> None:
     ax.set_yscale("log")
     ax.set_xlim(edges[0], edges[-1])
     ax.legend(loc="upper right", fontsize="x-small")
-    mh.label.exp_label(
-        exp="ALEPH",
-        data=True,
-        llabel="Open Data",
-        rlabel="1992-1995 data; 1994 MC",
-        loc=2,
-        ax=ax,
-    )
+    add_open_data_label(ax)
     mh.mpl_magic(ax)
     fig.savefig(FIG / f"{cfg['filename']}.pdf", bbox_inches="tight", dpi=200, transparent=True)
     fig.savefig(FIG / f"{cfg['filename']}.png", bbox_inches="tight", dpi=200, transparent=True)
