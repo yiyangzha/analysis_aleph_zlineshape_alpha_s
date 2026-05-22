@@ -40,3 +40,10 @@
 - Applied Category C cleanup: electron-channel nominal/cross-check boundary, split-sample closure wording, and pixi status prose matching `pixi.toml`.
 - Neighborhood check performed on nearby decision labels, convention rows, limitations, handoff gates, and pixi prose to reduce stale contradictions.
 - Verification: `pixi run all` passed using the current `all = "true"` placeholder; `git diff --check` passed with no whitespace errors.
+
+## 2026-05-22 17:37 UTC — Phase 1 fixer iteration 2
+
+- Read `agents/fixer.md`, the arbiter re-review, `STRATEGY.md`, `prompt.md`, `experiment_log.md`, `conventions/extraction.md`, and Phase 1 context from `methodology/03-phases.md`.
+- Addressed the residual Category B by replacing the undefined "stable high-purity seed selections" phrase in the Phase 2/3 lepton-channel recoverability gate with operational candidate-presence, purity/contamination-source, stability, marginal, and failed-state criteria.
+- Neighborhood check: verified the revised row links to the adjacent four-channel migration/control-label closure gate and uses chi2/ndf thresholds consistent with the neighboring handoff gates.
+- Verification: `pixi run all` passed using the current `all = "true"` placeholder; `git diff --check` passed with no whitespace errors.
