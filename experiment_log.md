@@ -77,3 +77,9 @@
 - Updated unit-area density y-axis labels so GeV-valued normalized distributions use `Unit-area density [GeV^-1]`.
 - Regenerated Phase 2 figure PDF/PNG outputs with `pixi run p2-plots`.
 - Verification before commit: `pixi run lint-plots` passed and `git diff --check` passed.
+
+## 2026-05-22 19:59 UTC — Phase 1 strategy revision after Phase 2
+
+- Read `agents/fixer.md`, the current `STRATEGY.md` diff, `phase2_exploration/outputs/EXPLORATION.md`, and Phase 1/Phase 2 review methodology.
+- Verified the uncommitted Phase 1 strategy revision satisfies the Phase 2 strategy revision gate: it cites `EXPLORATION.md`, records the local `aftercut` lepton-channel recoverability failure, blocks archive-only $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ quotations from local files alone, preserves the original objective if required inputs are recovered, lists the recovery inputs, and limits revised Phase 3 work to targeted recovery or hadronic-only feasibility/archival validation.
+- No additional `STRATEGY.md` edits were needed beyond the existing uncommitted revision.
