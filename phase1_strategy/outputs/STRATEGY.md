@@ -23,7 +23,7 @@ The analysis uses the LEP pseudo-observable convention for Z-pole fits [LEP EWWG
 - $\sigma^0_\mathrm{had}$: the deconvoluted hadronic pole cross section after the standard LEP treatment of photon exchange, gamma-Z interference, QED radiation, and the pole extrapolation. It is related to the partial widths by the standard pole expression $\sigma^0_\mathrm{had} = 12\pi\,\Gamma_{ee}\Gamma_\mathrm{had}/(M_Z^2\Gamma_Z^2)$, with unit conversion handled explicitly in Phase 4. This expression is the LEP pseudo-observable definition, not a raw event-count ratio [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008).
 - $R_\ell$: the ratio $\Gamma_\mathrm{had}/\Gamma_{\ell\ell}$ for $\ell=e,\mu,\tau$. The counting estimator starts from the identity `observed selected count = efficiency × signal count + background count`, giving $N^\mathrm{corr}_{c,k}=(N^\mathrm{obs}_{c,k}-N^\mathrm{bkg}_{c,k})/\epsilon_{c,k}$ for category $c$ and energy bin $k$. At matched energy/luminosity periods, the raw counting ratio $N^\mathrm{corr}_\mathrm{had}/N^\mathrm{corr}_{\ell\ell}$ cancels luminosity; Phase 4 then maps the corrected ratios into the LEP pseudo-observable $R_\ell$ using the cited radiative-correction framework.
 - $\Gamma_\mathrm{inv}$ and $N_\nu$: [D2] The nominal path is the LEP invisible-width extraction, not a direct missing-energy event search. The strategy is to derive $\Gamma_\mathrm{inv}/\Gamma_{\ell\ell}$ from $\sigma^0_\mathrm{had}$ and $R_\ell$, then compute $N_\nu=(\Gamma_\mathrm{inv}/\Gamma_{\ell\ell})/(\Gamma_{\nu\nu}/\Gamma_{\ell\ell})_\mathrm{SM}$. LEP EWWG quotes $(\Gamma_{\nu\nu}/\Gamma_{\ell\ell})_\mathrm{SM}=1.99125 ± 0.00083$ for this conversion [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008).
-- $\alpha_s(M_Z)$: [D3] The nominal extraction uses $R_\ell$ and the N4LO QCD correction to the hadronic Z width. The implementation must use cited coefficients through $O(\alpha_s^4)$ from the Adler-function and hadronic-Z-decay literature, including Baikov, Chetyrkin, Kuehn, and Rittinger [arXiv:1001.3606](https://arxiv.org/abs/1001.3606), [arXiv:1201.5804](https://arxiv.org/abs/1201.5804), with the PDG QCD review as the cross-check source [PDG QCD review](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf). Phase 4 must not hard-code QCD coefficients from memory.
+- $\alpha_s(M_Z)$: [D3] The nominal extraction uses $R_\ell$ and the N4LO QCD correction to the hadronic Z width. The implementation must use cited coefficients through $O(\alpha_s^4)$ from the Adler-function and hadronic-Z-decay literature, including Baikov, Chetyrkin, Kuehn, and Rittinger [arXiv:1001.3606](https://arxiv.org/abs/1001.3606), [arXiv:1201.5804](https://arxiv.org/abs/1201.5804), with the PDG QCD review as the cross-check source [PDG QCD 2025](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf). Phase 4 must not hard-code QCD coefficients from memory.
 
 ## Data and MC Inventory
 
@@ -50,14 +50,23 @@ Representative reconstructed branches include `RunNo`, `EventNo`, `year`, `Energ
 
 ## Reference Analyses and Validation Targets
 
-| Reference | Published numerical targets | Method and systematic program to match or cross-check |
-|---|---|---|
-| ALEPH final Z resonance parameters [ALEPH 1999](https://cds.cern.ch/record/396345/files/ep-99-104.pdf) | Five-parameter ZFITTER fit: $M_Z = 91.1885 ± 0.0031$ GeV, $\Gamma_Z = 2.4951 ± 0.0043$ GeV, $\sigma^0_\mathrm{had} = 41.559 ± 0.058$ nb, $R_\ell = 20.725 ± 0.039$ | Primary method-parity target because it is the same experiment. It used hadronic and leptonic cross-section measurements, luminosity calibration, lepton-pair selection, Bhabha treatment, QED/radiative corrections, beam-energy uncertainties, detector acceptance, event-selection efficiency, background estimates, and covariance-aware Z-parameter fits. [D4] This analysis must reproduce the same correction categories or explicitly document why the archived ntuples cannot support one. |
-| LEP/SLD EWWG final Z-pole combination [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008) | Combined validation target includes $N_\nu = 2.9840 ± 0.0082$ and the SM conversion $(\Gamma_{\nu\nu}/\Gamma_{\ell\ell})_\mathrm{SM}=1.99125 ± 0.00083$ | Global method target. It combines cross sections and asymmetries with common beam-energy, luminosity, t-channel Bhabha, QED/EW theory, and inter-experiment correlated uncertainties. The LEP luminosity theory uncertainty contribution is quoted as 0.061% for relevant cross-section inputs [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008). |
-| OPAL final Zedometry [OPAL 2000](https://arxiv.org/abs/hep-ex/0012018) | OPAL reports final Z resonance parameters from the full OPAL LEP1 data set. | Cross-experiment method-parity target for lineshape fitting. The systematic program parallels ALEPH: luminosity, beam energy, selection efficiency, backgrounds, lepton-pair treatment, QED/EW theory corrections, and correlated fit covariance. |
-| L3 final Z cross sections and asymmetries [L3 2000](https://arxiv.org/abs/hep-ex/0002046) | L3 reports Z-resonance cross sections, leptonic forward-backward asymmetries, and electroweak parameters using its final 1990-1995 data. | Useful independent reference for lepton-channel selection and data subdivision. L3 explicitly treats 1993-1995 data in multiple samples and studies acceptance, background, and trigger efficiency per sample [L3 2000](https://arxiv.org/abs/hep-ex/0002046). |
+[D4] The binding numerical validation targets for Phase 4 are the same-experiment ALEPH Zedometry result, the LEP/SLD EWWG final Z-pole combination, and the PDG QCD/electroweak-fit alpha_s context. OPAL and L3 remain method-context references only; they are not binding numerical targets for this analysis unless a later strategy revision explicitly extracts their values and systematic covariance.
 
-The ALEPH and LEP EWWG numbers are binding Phase 4 comparison targets. If the local archived data do not permit an independent reproduction of a given target, the later artifact must label that result as a limitation or self-consistency check, not a new measurement.
+| Requested output | ALEPH same-experiment target | LEP EWWG or PDG target | Binding use in Phase 4 |
+|---|---|---|---|
+| $M_Z$ | $91.1885 ± 0.0031$ GeV from the ALEPH five-parameter ZFITTER fit [ALEPH 1999](https://cds.cern.ch/record/396345/files/ep-99-104.pdf) | $91.1875 ± 0.0021$ GeV from the LEP/SLD five-parameter combination [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008) | Compare any quoted lineshape fit to both values with pull and covariance treatment. |
+| $\Gamma_Z$ | $2.4951 ± 0.0043$ GeV [ALEPH 1999](https://cds.cern.ch/record/396345/files/ep-99-104.pdf) | $2.4952 ± 0.0023$ GeV [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008) | Binding target for total-width validation. |
+| $\sigma^0_\mathrm{had}$ | $41.559 ± 0.058$ nb [ALEPH 1999](https://cds.cern.ch/record/396345/files/ep-99-104.pdf) | $41.540 ± 0.037$ nb [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008) | Binding target for luminosity, radiative-correction, and pole-extrapolation checks. |
+| $R_\ell$ | $20.725 ± 0.039$ [ALEPH 1999](https://cds.cern.ch/record/396345/files/ep-99-104.pdf) | $20.767 ± 0.025$ [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008) | Binding target for the corrected counting-ratio extraction. |
+| $N_\nu$ | $2.983 ± 0.013$ from the ALEPH invisible-width extraction [ALEPH 1999](https://cds.cern.ch/record/396345/files/ep-99-104.pdf) | $2.9840 ± 0.0082$ from the LEP/SLD lineshape combination [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008) | Binding target for the derived invisible-width result. |
+| $\alpha_s(M_Z)$ | $0.114 ± 0.004$ experimental and ± $0.002$ QCD uncertainty from the ALEPH $R_\ell$ extraction, with the quoted Higgs-mass dependence in the source [ALEPH 1999](https://cds.cern.ch/record/396345/files/ep-99-104.pdf) | $0.1221 ± 0.0027$ from electroweak precision fits and $0.1180 ± 0.0009$ as the PDG 2025 world average [PDG QCD 2025](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf) | The ALEPH value is the method-parity target for an $R_\ell$-based extraction; the PDG values are external consistency targets, not tuning inputs. |
+
+| Method-context reference | Numerical role | Method and systematic program to match or cross-check |
+|---|---|---|
+| OPAL final Zedometry [OPAL 2000](https://arxiv.org/abs/hep-ex/0012018) | Method context only in this Phase 1 artifact. | Cross-experiment method-parity source for lineshape fitting, luminosity treatment, beam energy, selection efficiency, backgrounds, lepton-pair treatment, QED/EW theory corrections, and correlated fit covariance. |
+| L3 final Z cross sections and asymmetries [L3 2000](https://arxiv.org/abs/hep-ex/0002046) | Method context only in this Phase 1 artifact. | Useful independent reference for lepton-channel selection and data subdivision. L3 treats 1993-1995 data in multiple samples and studies acceptance, background, and trigger efficiency per sample [L3 2000](https://arxiv.org/abs/hep-ex/0002046). |
+
+If the local archived data do not permit an independent reproduction of a binding target, the later artifact must label that output as a limitation or self-consistency check, not as a full measurement. Phase 4 comparisons must use the cited central values and uncertainties above, not numbers typed from memory.
 
 ## Background Classification
 
@@ -85,6 +94,20 @@ The ALEPH and LEP EWWG numbers are binding Phase 4 comparison targets. If the lo
 - Reducible: low-multiplicity hadronic events, e+e-/mu+mu- pairs with hard radiation or detector losses, and two-photon events. Tau classification will likely be the most migration-sensitive lepton category because visible decay modes overlap with hadronic and light-lepton features.
 - Instrumental: tau visible-energy scale, missing momentum, charged multiplicity, neutral reconstruction, and acceptance.
 
+### Source-by-Source Background and Control Plan
+
+Phase 2 must convert this plan into measured fractions per year/period/energy bin. The table deliberately uses Phase 2 measurement targets where no source-specific number has yet been retrieved for the archived ntuples; no normalization may be fixed from a guessed fraction.
+
+| Source | Main affected categories | Expected priority or Phase 2 target | Estimate source | Control or sideband handle | Normalization strategy | Uncertainty source |
+|---|---|---|---|---|---|---|
+| Two-photon production | Hadronic, e+e-, tau+tau- | Measure the residual fraction after visible-energy, missing-transverse-momentum, and acoplanarity selections. | Dedicated two-photon MC if present or generated; otherwise ALEPH/LEP background estimates from the reference papers. | Low visible energy, low transverse momentum, forward activity, and high acoplanarity sidebands. | Normalize MC to independent luminosity and generator cross section; if MC is missing, derive sideband-to-signal transfer factor from a cited reference and assign the transfer uncertainty. | Sideband statistics, generator transfer factor, and data/MC sideband closure. |
+| Four-fermion final states | Hadronic and all leptonic categories | Measure or bound per category before final selection. | Four-fermion generator sample if available/generated; otherwise LEP reference estimates. | Events with extra isolated leptons, high missing momentum, or multi-prong structures inconsistent with two-body Z decay. | Normalize to generator cross section and published luminosity; validate with enriched control selections. | Generator cross section, control-sample closure, and limited MC statistics. |
+| Cosmic rays | mu+mu-, tau+tau-, hadronic tails | Measure from timing/vertex/impact-parameter-like variables if available; otherwise use topology sidebands. | Data sidebands dominate; MC is not sufficient for cosmic rates. | Back-to-back muon-like candidates with poor vertex compatibility, non-collision timing if present, or abnormal missing momentum. | Use sideband extrapolation into the signal region. | Sideband extrapolation, timing/vertex variable availability, and year-by-year stability. |
+| Beam-gas/beam-wall | Hadronic and tau+tau- | Measure from non-collision topology sidebands and run/period dependence. | Data sidebands plus ALEPH data-quality references if available. | Longitudinal imbalance, poor primary-vertex compatibility, forward energy, and anomalous charged multiplicity. | Normalize from sideband rates per period/run block, never from the final signal yield. | Sideband purity, run-dependence, and transfer-factor closure. |
+| Bhabha t-channel and s/t interference | e+e- | Dominant electron-channel model issue. [D12] The electron channel enters the nominal $R_\ell$ average only if this correction and covariance are implemented; otherwise it is a cross-check channel. | ALEPH/LEP Bhabha and ZFITTER-style treatment; independent generator where available. | Angular distributions and fiducial-region variations that enhance or suppress t-channel contributions. | Use the published treatment or a generator-corrected s-channel extraction; do not subtract with a free normalization fit to the final $R_\ell$ target. | Generator/theory uncertainty, fiducial acceptance, angular modelling, and luminosity-correlation covariance. |
+| Lepton mis-ID | All leptonic channels and hadronic tails | Measure category migration matrix elements for e, mu, and tau selections. | MC truth labels plus tag-and-probe or high-purity data control samples. | High-purity e+e-, mu+mu-, and one-prong tau-like regions; charge, PID, and back-to-back topology checks. | Apply data/MC scale factors if an independent control sample exists; otherwise use MC central values with data/MC differences as systematic variations. | Control-sample purity, scale-factor statistics, and migration-matrix covariance. |
+| Tau/hadron migration | Hadronic and tau+tau- | Measure the tau-to-hadron and hadron-to-tau migration matrix elements; this is expected to be the leading migration issue. | MC truth labels, split-sample closure, and data control regions. | Low-multiplicity hadronic sidebands, visible-energy and missing-momentum regions, and tau-prong-count regions. | Use the four-channel migration matrix; validate the corrected yields with split-sample closure and period stability. | MC statistics, data/MC shape disagreement, control-sample closure, and flavour/hadronization model comparison. |
+
 ## Candidate Selection Approaches for Phase 3
 
 [D5] Phase 3 must test at least two qualitatively different event-classification approaches on the same Phase 2 variable set and compare them with common metrics: efficiency, purity, migration matrix, corrected $R_\ell$ stability, closure pull, and per-period consistency.
@@ -99,13 +122,27 @@ Expected advantages are interpretability, method parity with reference analyses,
 
 This approach trains a gradient-boosted decision tree or comparable lightweight MVA to classify hadronic, e+e-, mu+mu-, and tau+tau- candidates using event-shape, missing-momentum, multiplicity, PID, and kinematic summary variables. The MVA is only valid if Phase 2 establishes reliable training labels from generator-level MC, channel-specific MC files, or high-purity control samples independent of the final $R_\ell$ result.
 
-[D6] The MVA is planned as a candidate approach, not as an automatic primary method. If Phase 2 finds that all local MC is hadronic-only or lacks usable channel labels, MVA training for the four-channel classification becomes infeasible without additional channel MC. In that case the executor must document the failed label search, attempt to obtain or generate channel-specific samples if feasible within the environment, and carry the MVA downscope as a labelled limitation rather than silently dropping it.
+[D6] The MVA is planned as a candidate approach, not as an automatic primary method. If Phase 2 finds that all local MC is hadronic-only or lacks usable channel labels, MVA training for the four-channel classification becomes infeasible without additional channel MC. In that case the executor must document the failed label search, perform the channel-MC search and particle-level generation attempts listed in the downscope evidence table, and carry the MVA downscope as a labelled limitation rather than silently dropping it.
 
 Expected advantages are better use of correlated observables and a data-driven way to quantify selection tradeoffs. Costs are stronger dependence on data/MC modelling, MVA input validation, and possible classifier-induced correlations. Phase 3 must reject or calibrate any MVA input with poor data/MC agreement before training.
 
 ### Approach C: Hybrid Control-Region Classification
 
 This fallback/cross-check uses high-purity cut-based categories to derive a category migration matrix and then solves for true channel yields with efficiency corrections. It is less flexible than the MVA but more robust if MC labels are partial. It is especially useful for diagnosing whether tau/hadronic migration dominates the $R_\ell$ uncertainty.
+
+### Generator and Model Comparison Contract
+
+[D13] The archived ALEPH MC remains the detector-level correction source unless Phase 2 discovers a more appropriate detector-simulated sample. An independent generator must be used only as a model comparison or particle-level stress test; it must not replace detector-level efficiencies unless a documented detector simulation and reconstruction path exists.
+
+The first independent model-comparison attempt is to generate particle-level e+e- -> hadrons and leptons at the Z pole with PYTHIA 8 using the Monash tune [Skands, Carrazza, and Rojo 2014](https://arxiv.org/abs/1404.5630) and, if installation succeeds, HERWIG 7 as a cluster-hadronization comparison [Herwig 7](https://arxiv.org/abs/1512.01178). These samples test hadronization, visible-energy, multiplicity, event-shape, and tau/hadron migration modelling. They do not provide detector efficiencies by themselves.
+
+The actionable Phase 2/3 sequence is:
+
+1. Search local MC metadata for generator/process labels and channel-specific files.
+2. If no independent detector-level MC exists, try to add and run PYTHIA 8 through `pixi`; try HERWIG 7 if available from the environment or a maintained package.
+3. Compare particle-level variables that have robust reconstructed analogues after applying the same fiducial and visible-particle definitions.
+4. Keep ALEPH MC as the correction source; use independent generator differences as model systematic inputs only after mapping them to correction-sensitive variables.
+5. Declare independent comparison infeasible only after documenting package availability, generation commands or errors, requested event counts, and the reason no particle-level comparison can be made. A split of the same ALEPH MC is a split-sample closure test, not independent model validation.
 
 ## Technique Selection and Justification
 
@@ -116,6 +153,21 @@ This fallback/cross-check uses high-purity cut-based categories to derive a cate
 [D9] `N_nu` will be extracted from the invisible width inferred from the fitted/corrected Z-pole observables. Direct missing-energy event counting is not the nominal path because invisible Z decays are not observed as ordinary selected final states in ALEPH Z-pole event samples, and LEP reference measurements use the width-based extraction [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008).
 
 [D10] `alpha_s(M_Z)` will be extracted from $R_\ell$ using N4LO QCD corrections to the hadronic Z width. Event-shape alpha_s extraction is a different measurement with different dominant systematics and is not the requested nominal path. If $R_\ell$ cannot be measured from the archived event categories, then no independent $\alpha_s(M_Z)$ result should be quoted from these files.
+
+## Luminosity and Beam-Energy Recovery Contract
+
+[D14] A machine-readable luminosity and beam-energy table is a hard prerequisite for Phase 4 absolute cross sections and lineshape fitting. The required file must contain, at minimum, the data-taking period, year, run or run-range key if available, nominal $\sqrt{s}$, beam-energy uncertainty, integrated luminosity, luminosity uncertainty, source citation, and covariance/correlation labels. Phase 4 may not quote $M_Z$, $\Gamma_Z$, or $\sigma^0_\mathrm{had}$ as measurements until this table exists.
+
+Ordered recovery checklist for Phase 2:
+
+1. Read the ALEPH Zedometry paper and auxiliary tables for published luminosity, $\sqrt{s}$, and cross-section binning [ALEPH 1999](https://cds.cern.ch/record/396345/files/ep-99-104.pdf).
+2. Search HEPData for the ALEPH publication and record whether a machine-readable table exists. If HEPData is absent for ALEPH, log the search result rather than substituting OPAL or L3 tables.
+3. Check LEP EWWG inputs for combined scan-point energies, common beam-energy uncertainties, luminosity uncertainties, and correlation models [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008).
+4. Match local events to recovered bins using `RunNo` first, then `Energy`, `year`, and file period. The matching rule and unmatched-event count must be written to Phase 2 outputs.
+5. Carry luminosity, beam-energy, and theory components with their published covariance structure. If only block-level correlations are available, encode the block labels explicitly rather than treating all uncertainties as diagonal.
+6. If only aggregate luminosity is recovered, quote aggregate rate or counting-ratio diagnostics only. Do not fit an energy-dependent lineshape from aggregate-only luminosity.
+7. If a local energy bin has no independent luminosity or beam-energy assignment, exclude it from absolute cross-section fits and document the exclusion before unblinding. Excluding bins after inspecting fit pulls is not allowed.
+8. If no independent table can be recovered after the checklist above, Phase 4 may only show a self-consistency diagnostic clearly labelled as such; it must not present fitted lineshape parameters as measurements.
 
 ## Correction and Fit Inputs Required
 
@@ -131,6 +183,80 @@ Phase 2 and Phase 3 must provide:
 - Covariance model for statistical, efficiency, luminosity, beam-energy, background, and theory uncertainties.
 
 [A3] The local MC being single-energy means energy-dependent acceptance cannot be assumed away. Phase 2 must quantify how much of the data scan range is off the MC point and Phase 4 must assign or reduce an acceptance-versus-energy uncertainty using a cited or measured method.
+
+## Phase 4 Formula Contract
+
+Phase 4 must implement the width and alpha_s transformations in a reviewed, unit-tested numerical module and in an independent cross-check implementation. The contract below fixes the algebra while leaving numerical constants to cited sources.
+
+### Width Algebra
+
+The pole relation used by LEP is
+
+$$
+\sigma^0_\mathrm{had} =
+\frac{12\pi}{M_Z^2}\,
+\frac{\Gamma_{ee}\Gamma_\mathrm{had}}{\Gamma_Z^2},
+$$
+
+with the cross-section converted to natural units using a cited PDG/CODATA conversion constant. Under the lepton-universality assumption $\Gamma_{ee}=\Gamma_{\mu\mu}=\Gamma_{\tau\tau}\equiv\Gamma_{\ell\ell}$ and $R_\ell=\Gamma_\mathrm{had}/\Gamma_{\ell\ell}$, Phase 4 must compute
+
+$$
+\Gamma_{\ell\ell}
+= \Gamma_Z M_Z
+\sqrt{
+\frac{\sigma^0_\mathrm{had,nat}}{12\pi R_\ell}
+},
+\qquad
+\Gamma_\mathrm{had}=R_\ell\,\Gamma_{\ell\ell},
+$$
+
+and
+
+$$
+\Gamma_\mathrm{inv}
+=\Gamma_Z-\Gamma_\mathrm{had}-3\Gamma_{\ell\ell},
+\qquad
+N_\nu =
+\frac{\Gamma_\mathrm{inv}/\Gamma_{\ell\ell}}
+{(\Gamma_{\nu\nu}/\Gamma_{\ell\ell})_\mathrm{SM}}.
+$$
+
+The SM ratio $(\Gamma_{\nu\nu}/\Gamma_{\ell\ell})_\mathrm{SM}=1.99125 ± 0.00083$ is taken from the LEP/SLD final combination [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008). The fitted observables $(M_Z,\Gamma_Z,\sigma^0_\mathrm{had},R_\ell)$ must be propagated with their full covariance matrix. For an observable vector $x$ and derived vector $y=f(x)$, the nominal analytic propagation is
+
+$$
+V_y = J V_x J^T,
+\qquad
+J_{ij} = \frac{\partial f_i}{\partial x_j},
+$$
+
+with toy propagation as a cross-check for the non-linear transformations.
+
+### $R_\ell \to \alpha_s(M_Z)$ Inversion
+
+The alpha_s extraction must solve the cited electroweak/QCD prediction for $R_\ell$,
+
+$$
+R_\ell^\mathrm{pred}(\alpha_s)
+= R_\ell^\mathrm{EW}
+\times
+\left[
+1+\sum_{n=1}^{4} c_n
+\left(\frac{\alpha_s(M_Z)}{\pi}\right)^n
++\delta_\mathrm{mass}
++\delta_\mathrm{singlet}
++\delta_\mathrm{EW-QCD}
+\right],
+$$
+
+where the expression and normalization must be verified against the cited reference before use. The $O(\alpha_s^4)$ coefficients must come from the Adler-function and hadronic-Z-decay calculations [Baikov, Chetyrkin, and Kuehn 2010](https://arxiv.org/abs/1001.3606), [Baikov, Chetyrkin, Kuehn, and Rittinger 2012](https://arxiv.org/abs/1201.5804), with the PDG QCD review as the numerical cross-check [PDG QCD 2025](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf). The equation above is a Phase 1 placeholder for the dependency structure; Phase 4a must replace it with the exact cited formula before any alpha_s result is quoted.
+
+External inputs still to retrieve before Phase 4a:
+
+- The electroweak scheme and $R_\ell^\mathrm{EW}$ normalization used for the $R_\ell$ inversion.
+- Quark masses, top-mass and Higgs-mass inputs, and their covariance if they enter the electroweak/QCD prediction.
+- The singlet, non-singlet, quark-mass, mixed EW-QCD, and missing-higher-order terms used by the reference implementation.
+- The exact N4LO coefficients and their normalization convention.
+- The numerical root-finding tolerance and a second implementation that independently reproduces at least the ALEPH and PDG alpha_s reference values above.
 
 ## Extraction Convention Enumeration
 
@@ -148,14 +274,14 @@ Phase 2 and Phase 3 must provide:
 | Calibration independence | Will implement. No calibration may assume the final target equals the reference value. |
 | Tag/selection efficiency | Will implement for every category and energy/period bin. |
 | Efficiency correlation | Will implement as category migration/correlation evaluation. Hemisphere-specific double-tag correlations are not the nominal topology, but event-category correlations and MVA-induced correlations are relevant. |
-| MC efficiency model | Will implement via generator/model comparison if alternative MC can be obtained or generated; otherwise carry a limitation and literature-based uncertainty. |
+| MC efficiency model | Will implement via detector-level ALEPH MC corrections plus independent generator/model comparisons defined in [D13]. Particle-level generator differences may constrain modelling systematics but cannot replace detector-level efficiency corrections. |
 | Non-signal contamination | Will implement from MC/control regions with measured uncertainties. |
 | Background composition | Will implement by varying composition within measured or cited uncertainties. |
-| Hadronization model | Will implement for hadronic efficiency, acceptance, and $R_\ell$ corrections using alternative generator information where available. |
+| Hadronization model | Will implement for hadronic efficiency, acceptance, and $R_\ell$ corrections using PYTHIA/HERWIG particle-level comparisons or a documented infeasibility fallback. |
 | Physics parameters | Will implement using cited variations for Z-pole, heavy-flavour, tau, and QCD inputs; no arbitrary variations. |
 | Flavour composition | Will implement because hadronic selection and tau/hadron migration depend on flavour composition. |
 | Production fractions | Will implement if external production fractions enter efficiency or background estimates. |
-| Independent closure test | Will implement with an MC split if no fully independent MC sample exists. Pulls must be non-tautological. |
+| Independent closure test | Will implement with an independent detector-level MC sample if found. If only the local ALEPH MC exists, use a fixed-seed derivation/validation split and label it split-sample closure, not independent model validation. Pulls must be non-tautological. |
 | Parameter sensitivity table | Will implement in Phase 4a for all MC-derived and external inputs. |
 | Operating point stability | Will implement for selection thresholds and MVA score working points with fit quality or equivalent GoF. |
 | Per-subperiod consistency | Will implement by year/period/energy bin. |
@@ -194,6 +320,9 @@ Every systematic variation must be motivated by a measured uncertainty or cited 
 - [D9] Do not use direct missing-energy counting as the nominal $N_\nu$ path.
 - [D10] Do not substitute event-shape $\alpha_s$ for the requested $R_\ell$-based extraction.
 - [D11] Size systematic variations from measured/cited uncertainties, not arbitrary inflations.
+- [D12] Include the electron channel in the nominal $R_\ell$ average only if the Bhabha t-channel and s/t-interference correction and covariance are implemented; otherwise use it as a cross-check.
+- [D13] Use the archived ALEPH MC as the detector-level correction source and independent PYTHIA/HERWIG-style samples only for model comparison unless a detector-simulated alternative is found.
+- [D14] Require a machine-readable luminosity/beam-energy table before quoting absolute cross sections or lineshape parameters as measurements.
 
 ### Constraints
 
@@ -204,23 +333,36 @@ Every systematic variation must be motivated by a measured uncertainty or cited 
 
 ### Limitations to Carry Forward
 
-- [L1] If lepton channels are absent from the archived ntuples, $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ cannot be independently measured from local event counts without additional data or published channel counts.
-- [L2] Single-energy MC may limit energy-dependent efficiency corrections across the scan.
+- [L1] If lepton channels are absent from the archived ntuples after the channel-MC and data-control searches described below, $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ cannot be independently measured from local event counts without additional data or published channel counts.
+- [L2] Single-energy MC may limit energy-dependent efficiency corrections across the scan unless Phase 2/3 can demonstrate negligible acceptance dependence or derive a validated reweighting/systematic.
 - [L3] The local branch metadata show generic particle IDs and event-shape variables, but not a confirmed, validated lepton-ID schema. Phase 2 must establish the meaning and quality of `pid`.
 - [L4] Web retrieval is less auditable than the requested LEP RAG corpus. The orchestrator should rerun retrieval with RAG tools if they become available.
+- [L5] Independent detector-level generator comparison may be infeasible if no alternative detector-simulated sample exists; particle-level comparisons are required before accepting this limitation.
+
+### Downscope Evidence Requirements
+
+Downscope is allowed only after concrete attempted improvements fail for documented reasons:
+
+| Potential downscope | Required attempts before accepting limitation | Failure criteria to document |
+|---|---|---|
+| Missing lepton-channel MC or labels | Search all local MC trees and filenames for process/channel labels; inspect generator truth; try high-purity data control labels; attempt channel-specific particle-level generation if detector-level samples are absent. | No usable truth/channel labels, no high-purity control sample that passes split-sample closure, and generation unavailable or not mappable to detector-level corrections. |
+| Off-peak efficiency with single-energy MC | Quantify data energy coverage; test whether reconstructed selection variables change with `Energy`; compute published-luminosity preselection efficiency versus energy; attempt reweighting or acceptance parameterization. | Energy dependence remains uncorrected, published luminosity is unavailable, or reweighting fails closure/stability requirements. |
+| Independent generator/model comparison | Attempt PYTHIA 8 particle-level generation and HERWIG 7 if available; compare robust particle-level analogues to archived MC truth or reconstructed variables after fiducial matching. | Maintained packages unavailable, generation fails with logged commands/errors, or no comparable particle-level definition can be constructed. |
+| Data-driven lepton-ID/control samples | Build high-purity e, mu, and tau control regions; attempt tag-and-probe or sideband scale factors; validate with split-sample closure and period stability. | Control sample purity or closure is insufficient for calibration, or the required PID/timing/vertex variables are absent from the archive. |
 
 ## Phase 2 and Phase 3 Handoff
 
-Phase 2 must answer these gates before Phase 3 selection work is finalized:
+Phase 2 must answer the decision gates below before Phase 3 selection work is finalized.
 
-1. Are e+e-, mu+mu-, and tau+tau- candidates present after ntuple production?
-2. What does `pid` mean in reconstructed and generator-level trees, and can it support channel labels?
-3. Can events be grouped into published ALEPH energy/luminosity bins using `Energy`, `RunNo`, `year`, and file period?
-4. Are independent published luminosities available for the archived periods and energy points?
-5. What is the preselection efficiency implied by published luminosity × published cross section versus local event counts?
-6. Is the local MC only hadronic, or does generator truth contain all four target final states?
-7. Which MVA inputs pass data/MC agreement quality gates?
-8. Are event weights such as `weight`, `particleWeight`, and `artificAcceptEffCorrection` non-trivial, and what is their intended use?
+| Gate | Pass threshold | Conditional action | Fail action |
+|---|---|---|---|
+| Lepton-channel recoverability | e+e-, mu+mu-, and tau+tau- candidates are present in data and can form stable high-purity seed selections in the periods used for $R_\ell$. | If one channel is marginal, keep it as a cross-check and quantify the effect on the lepton-universality average. | Trigger a strategy revision for $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$; do not quote those as independent event-count measurements from the archive. |
+| Generator labels or control-sample purity | MC truth or data control labels support a four-channel migration matrix that passes split-sample closure with pull < 2 sigma, the extraction-convention closure target [conventions/extraction.md](../../conventions/extraction.md). | If only some channels pass, use cut-based or hybrid selections for the failing channels and document the limitation. | Reject MVA training for four-channel classification and use cut-based/hybrid diagnostics only. |
+| MVA input data/MC agreement | Candidate inputs with chi2/ndf <= 3 are acceptable; 3 < chi2/ndf <= 5 require reweighting/calibration and a before/after check; chi2/ndf > 5 is rejected unless independent calibration brings it below the accept threshold. These thresholds follow the Phase 3 MVA-input and GoF rules in `methodology/03-phases.md` and `conventions/extraction.md`. | Keep calibrated variables only if closure and period stability remain acceptable. | Remove the variable from the MVA; if too many discriminating variables fail, downscope the MVA and use cut-based/hybrid selection. |
+| Preselection efficiency energy dependence | The published-luminosity cross-check must show preselection efficiency variation no larger than the Phase 2 methodology threshold of 2% across energy points, or a correction with uncertainty must be derived. | Carry an energy-dependent acceptance correction and systematic into Phase 4. | Do not quote lineshape shape parameters from affected bins; use them only for diagnostics or after formal strategy revision. |
+| Event-weight handling | Every branch that could be a weight or acceptance correction is checked for non-triviality; non-constant weights have a documented source and a weighted/unweighted impact test. | If the intended use is ambiguous but impact is small compared with statistical uncertainty, carry a systematic and flag for review. | If a non-trivial weight materially changes yields and cannot be interpreted, block Phase 3 final selection until resolved. |
+| Cut-based versus MVA versus hybrid selection | Primary figure of merit is the expected total uncertainty on $R_\ell$ and derived $\alpha_s(M_Z)$ from Phase 4a pseudo-data, subject to closure pull < 2 sigma, operating-point chi2/ndf <= 3, period consistency, and electron-channel [D12] requirements. | If the best-precision option has poorer GoF than a slightly less precise option, prefer the acceptable-GoF option unless the GoF failure is quantitatively understood. | Reject any approach that fails closure, stability, or MVA-input modelling, regardless of nominal precision. |
+| Luminosity/energy matching | A machine-readable table maps all bins used for absolute cross sections to independent luminosity and beam-energy entries with covariance labels. | Use only matched bins for the lineshape and keep unmatched bins for counting-ratio diagnostics. | Do not quote $M_Z$, $\Gamma_Z$, or $\sigma^0_\mathrm{had}$ as measurements. |
 
 ## Flagship Figures Planned for Later Phases
 
@@ -239,7 +381,7 @@ Phase 2 must answer these gates before Phase 3 selection work is finalized:
 
 ## Code and Pixi References
 
-No persistent Phase 1 analysis code was written. Inventory used one-off pixi commands with `uproot`, recorded in `experiment_log.md`. `pixi.toml` was not modified and no `all` task update was needed for Phase 1.
+No persistent Phase 1 analysis code was written. Inventory used one-off pixi commands with `uproot`, recorded in `experiment_log.md`. `pixi.toml` was modified during Phase 1 to add the current no-op reproducibility placeholder `all = "true"` because no persistent analysis scripts exist yet. Later executors must replace this placeholder with the full chain as scripts are added.
 
 ## Open Issues
 

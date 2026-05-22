@@ -20,3 +20,12 @@
   Source used: PDG live Z-boson listing, https://pdgprod.lbl.gov/pdgprod/pdgLive/Particle.action?init=0&node=S044.
 - Query: "QCD corrections hadronic Z width alpha_s R_l N4LO Baikov Chetyrkin Kuehn".
   Sources used: Baikov, Chetyrkin, Kuehn, "Adler Function, Bjorken Sum Rule, and the Crewther Relation to Order alpha_s^4 in a General Gauge Theory", Phys. Rev. Lett. 104, 132004, arXiv:1001.3606; Baikov, Chetyrkin, Kuehn, Rittinger, "Complete O(alpha_s^4) QCD Corrections to Hadronic Z-Decays", arXiv:1201.5804.
+
+## 2026-05-22 18:05 UTC — Phase 1 fixer source checks
+
+- LEP RAG tools remain unavailable in this fixer session; web retrieval fallback was used.
+- Rechecked ALEPH final Zedometry PDF at https://cds.cern.ch/record/396345/files/ep-99-104.pdf for same-experiment validation targets including $M_Z$, $\Gamma_Z$, $\sigma^0_\mathrm{had}$, $R_\ell$, $N_\nu$, and the ALEPH $R_\ell$-based alpha_s result.
+- Rechecked LEP/SLD EWWG final combination at https://arxiv.org/pdf/hep-ex/0509008 for combined values of $M_Z$, $\Gamma_Z$, $\sigma^0_\mathrm{had}$, $R_\ell$, $N_\nu$, and $(\Gamma_{\nu\nu}/\Gamma_{\ell\ell})_\mathrm{SM}$.
+- Rechecked PDG QCD 2025 review at https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf for the electroweak-fit alpha_s value and the PDG world average.
+- Added generator/model comparison references for PYTHIA Monash tune (https://arxiv.org/abs/1404.5630) and HERWIG 7 (https://arxiv.org/abs/1512.01178).
+- Rechecked N4LO QCD source references https://arxiv.org/abs/1001.3606 and https://arxiv.org/abs/1201.5804 for the Phase 4 formula contract. Exact coefficients are intentionally left as Phase 4a retrieval inputs; no coefficient values were typed from memory.

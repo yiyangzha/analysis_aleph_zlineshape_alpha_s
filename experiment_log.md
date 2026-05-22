@@ -29,3 +29,14 @@
 - Added `all = "true"` to `pixi.toml` as the current no-op full-chain placeholder because no persistent Phase 1 analysis scripts were written yet.
 - Verified `pixi run all` and `git diff --check` both pass.
 - Corrected the ALEPH validation values in `STRATEGY.md` to the five-parameter ZFITTER fit values from the ALEPH paper.
+
+## 2026-05-22 18:05 UTC — Phase 1 fixer iteration 1
+
+- Read `agents/fixer.md`, the Phase 1 arbiter verdict, `STRATEGY.md`, `prompt.md`, `experiment_log.md`, `retrieval_log.md`, `conventions/extraction.md`, and the Phase 1/review methodology context.
+- LEP RAG tools were still unavailable, so public web-source checks were used and logged in `retrieval_log.md`.
+- Addressed the arbiter Category A validation-target finding by expanding the numerical target table to include $M_Z$, $\Gamma_Z$, $\sigma^0_\mathrm{had}$, $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ with cited ALEPH, LEP EWWG, and PDG values. OPAL and L3 were moved to method-context-only status.
+- Addressed Category B strategy findings by adding: a source-by-source background/control table; an actionable PYTHIA/HERWIG model-comparison contract with particle-level fallback; a luminosity and beam-energy recovery checklist; a Phase 4 formula contract for widths, $N_\nu$, covariance propagation, and $R_\ell \to \alpha_s(M_Z)$; and concrete downscope evidence requirements.
+- Replaced the Phase 2/3 handoff questions with a decision table covering lepton-channel recoverability, label/control purity, MVA input chi2/ndf actions, preselection energy dependence, event weights, selection figure of merit, and luminosity/energy matching.
+- Applied Category C cleanup: electron-channel nominal/cross-check boundary, split-sample closure wording, and pixi status prose matching `pixi.toml`.
+- Neighborhood check performed on nearby decision labels, convention rows, limitations, handoff gates, and pixi prose to reduce stale contradictions.
+- Verification: `pixi run all` passed using the current `all = "true"` placeholder; `git diff --check` passed with no whitespace errors.
