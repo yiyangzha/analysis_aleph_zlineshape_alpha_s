@@ -30,3 +30,11 @@ Role: targeted fixer for Phase 3 review iteration
    - Visually inspect the regenerated PNGs relevant to the review findings.
    - Append `experiment_log.md` entries for each A/B finding with finding, files changed, and verification outcome.
    - Commit each resolved finding or tightly coupled finding group with conventional commit messages.
+
+## 2026-05-22 21:13 UTC — Category B energy-range truncation
+
+- Understanding: Phase 3 reported data energy min/max from truncated top-count values, so the extrema omitted low-stat scan energies.
+- Located: `phase3_selection/src/recovery_checks.py`, `phase3_selection/outputs/recovery_status.json`, and downstream `SELECTION.md` after artifact regeneration.
+- Fix: added a full scalar `Energy` branch scan for raw min/max and full rounded energy-count aggregation. The top-count summary remains for display only.
+- Verification: `pixi run p3-recovery` succeeded. `recovery_status.json` now reports data energy range 89.37799835205078 to 93.04399871826172 GeV and MC range 91.19999694824219 to 91.19999694824219 GeV.
+- Neighborhood check: verified `unique_energy_values` is no longer derived from per-file top-count truncation; the data aggregate now uses full rounded energy counts.

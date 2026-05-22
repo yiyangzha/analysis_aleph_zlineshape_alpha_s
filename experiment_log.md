@@ -90,3 +90,9 @@
 - Read the revised strategy, Phase 1 strategy-revision critical review, Phase 2 artifact and reviews, required methodology/convention sections, Phase 2 machine-readable outputs, `experiment_log.md`, `retrieval_log.md`, `prompt.md`, and `pixi.toml`.
 - The revised strategy scope is active: Phase 3 will run targeted recovery checks and hadronic-only diagnostics, not a claimed four-channel measurement from the local `aftercut` files.
 - Produced `phase3_selection/plan.md` before writing Phase 3 scripts.
+
+## 2026-05-22 21:13 UTC — Phase 3 fixer: recovery energy range
+
+- Finding: Category B review finding that Phase 3 recovery energy min/max was computed from truncated top-count `Energy` values, omitting the true scan extrema.
+- Files changed: `phase3_selection/src/recovery_checks.py`, `phase3_selection/outputs/recovery_status.json`, `phase3_selection/outputs/strategy_blockers.json`, and `phase3_selection/logs/fixer_phase3_selection_20260522T.md`.
+- Verification: `pixi run p3-recovery` passed. `recovery_status.json` now reports data energy range 89.37799835205078 to 93.04399871826172 GeV and MC range 91.19999694824219 to 91.19999694824219 GeV. The energy aggregate now uses full rounded energy counts for uniqueness and raw scalar branch extrema for min/max.

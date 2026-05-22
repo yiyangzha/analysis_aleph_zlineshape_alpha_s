@@ -251,7 +251,8 @@ def summarize_tree_values(records: list[dict[str, Any]]) -> dict[str, Any]:
                     if "process" in branches:
                         tree_summary["process_counts"] = count_scalar_branch(tree, "process")
                     if "Energy" in branches:
-                        tree_summary["energy_counts"] = count_scalar_branch(tree, "Energy", precision=6)
+                        tree_summary["energy_summary"] = summarize_energy_branch(tree)
+                        tree_summary["energy_counts"] = tree_summary["energy_summary"]["top_counts"]
                     if "pid" in branches:
                         tree_summary["abs_pid_top"] = count_abs_pid(tree)
                     file_summary[tree_name] = tree_summary
@@ -281,6 +282,32 @@ def count_scalar_branch(
     return dict(counter.most_common(30))
 
 
+def summarize_energy_branch(tree: uproot.behaviors.TBranch.TTree) -> dict[str, Any]:
+    counter: Counter[str] = Counter()
+    min_energy: float | None = None
+    max_energy: float | None = None
+    for batch in tree.iterate(["Energy"], step_size="100 MB", library="ak"):
+        values = np.asarray(ak.to_numpy(batch["Energy"]), dtype=np.float64)
+        values = values[np.isfinite(values)]
+        if values.size == 0:
+            continue
+        local_min = float(np.min(values))
+        local_max = float(np.max(values))
+        min_energy = local_min if min_energy is None else min(min_energy, local_min)
+        max_energy = local_max if max_energy is None else max(max_energy, local_max)
+        rounded = np.round(values, 6)
+        unique, counts = np.unique(rounded, return_counts=True)
+        for value, count in zip(unique, counts, strict=True):
+            counter[str(value)] += int(count)
+    return {
+        "min_energy": min_energy,
+        "max_energy": max_energy,
+        "unique_energy_values": len(counter),
+        "counts": dict(counter),
+        "top_counts": dict(counter.most_common(30)),
+    }
+
+
 def count_abs_pid(tree: uproot.behaviors.TBranch.TTree) -> dict[str, int]:
     counter: Counter[str] = Counter()
     for batch in tree.iterate(["pid"], step_size="100 MB", library="ak"):
@@ -295,16 +322,23 @@ def count_abs_pid(tree: uproot.behaviors.TBranch.TTree) -> dict[str, int]:
 
 def aggregate_energy_status(value_summary: dict[str, Any], sample_type: str) -> dict[str, Any]:
     energies: Counter[str] = Counter()
+    min_values: list[float] = []
+    max_values: list[float] = []
     for filename, file_summary in value_summary.items():
         if ("Data" in filename) != (sample_type == "data"):
             continue
         tree_summary = file_summary.get("t", {})
-        energies.update(tree_summary.get("energy_counts", {}))
+        energy_summary = tree_summary.get("energy_summary", {})
+        energies.update(energy_summary.get("counts", tree_summary.get("energy_counts", {})))
+        if energy_summary.get("min_energy") is not None:
+            min_values.append(float(energy_summary["min_energy"]))
+        if energy_summary.get("max_energy") is not None:
+            max_values.append(float(energy_summary["max_energy"]))
     energy_values = sorted(float(value) for value in energies)
     return {
         "unique_energy_values": len(energy_values),
-        "min_energy": min(energy_values) if energy_values else None,
-        "max_energy": max(energy_values) if energy_values else None,
+        "min_energy": min(min_values) if min_values else None,
+        "max_energy": max(max_values) if max_values else None,
         "top_energy_counts": dict(energies.most_common(20)),
     }
 
