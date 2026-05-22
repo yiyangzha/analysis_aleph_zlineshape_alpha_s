@@ -1,0 +1,146 @@
+{
+  "aplanarity": {
+    "caption": "Aplanarity in the reconstructed `aftercut` trees, normalized to unit area. The comparison is useful as an event-shape diagnostic, but the exploratory chi2 classifies it as poorly modelled for precision selection inputs.",
+    "pdf": "figures/aplanarity.pdf",
+    "png": "figures/aplanarity.png",
+    "survey": {
+      "chi2": 701.4862690486998,
+      "chi2_ndf": 14.925239766993613,
+      "data_entries": 3050610.0,
+      "label": "Aplanarity",
+      "mc_entries": 771597.0,
+      "ndf": 47,
+      "populated_bins": 48,
+      "quality": "poor",
+      "unit": ""
+    }
+  },
+  "energy": {
+    "caption": "Energy coverage of the archived ALEPH reconstructed data and 1994 MC, normalized to unit area. The plot shows that the data contain off-peak scan points while the local MC is concentrated at one near-peak energy, so Phase 3 and Phase 4 cannot assume full scan MC coverage.",
+    "pdf": "figures/energy_coverage.pdf",
+    "png": "figures/energy_coverage.png",
+    "survey": {
+      "chi2": 2586356.9968114123,
+      "chi2_ndf": 172423.79978742747,
+      "data_entries": 3050610.0,
+      "label": "Center-of-mass energy",
+      "mc_entries": 771597.0,
+      "ndf": 15,
+      "populated_bins": 16,
+      "quality": "poor",
+      "unit": "GeV"
+    }
+  },
+  "miss_p": {
+    "caption": "Missing momentum in the reconstructed `aftercut` trees, normalized to unit area. This variable has acceptable normalized data/MC agreement in the exploratory chi2 test, but it cannot by itself provide tau-pair purity without a channel label or sideband closure.",
+    "pdf": "figures/missing_momentum.pdf",
+    "png": "figures/missing_momentum.png",
+    "survey": {
+      "chi2": 209.38684913789177,
+      "chi2_ndf": 2.352661226268447,
+      "data_entries": 3050447.0,
+      "label": "Missing momentum",
+      "mc_entries": 771589.0,
+      "ndf": 89,
+      "populated_bins": 90,
+      "quality": "acceptable",
+      "unit": "GeV"
+    }
+  },
+  "miss_pt": {
+    "caption": "Missing transverse momentum in the reconstructed `aftercut` trees, normalized to unit area. The modelling quality is acceptable for exploratory use, making it a plausible Phase 3 diagnostic variable for two-photon and tau-like sidebands.",
+    "pdf": "figures/missing_transverse_momentum.pdf",
+    "png": "figures/missing_transverse_momentum.png",
+    "survey": {
+      "chi2": 208.42368163284544,
+      "chi2_ndf": 2.395674501526959,
+      "data_entries": 3050504.0,
+      "label": "Missing transverse momentum",
+      "mc_entries": 771589.0,
+      "ndf": 87,
+      "populated_bins": 88,
+      "quality": "acceptable",
+      "unit": "GeV"
+    }
+  },
+  "n_charged": {
+    "caption": "Charged hadron multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The absence of strict two-prong data events and the poor normalized data/MC chi2 support the Phase 2 conclusion that these ntuples are hadronic-preselected rather than inclusive lepton-pair samples.",
+    "pdf": "figures/charged_multiplicity.pdf",
+    "png": "figures/charged_multiplicity.png",
+    "survey": {
+      "chi2": 1912.8755461706899,
+      "chi2_ndf": 36.09199143718283,
+      "data_entries": 3050610.0,
+      "label": "Charged hadron multiplicity",
+      "mc_entries": 771597.0,
+      "ndf": 53,
+      "populated_bins": 54,
+      "quality": "poor",
+      "unit": ""
+    }
+  },
+  "n_particle": {
+    "caption": "Total reconstructed particle multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The multiplicity scale is characteristic of hadronic Z decays, and the low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements.",
+    "pdf": "figures/particle_multiplicity.pdf",
+    "png": "figures/particle_multiplicity.png",
+    "survey": {
+      "chi2": 6005.016035033171,
+      "chi2_ndf": 90.98509143989652,
+      "data_entries": 3050610.0,
+      "label": "Particle multiplicity",
+      "mc_entries": 771597.0,
+      "ndf": 66,
+      "populated_bins": 67,
+      "quality": "poor",
+      "unit": ""
+    }
+  },
+  "sphericity": {
+    "caption": "Sphericity in the reconstructed `aftercut` trees, normalized to unit area. The data/MC discrepancy is a modelling warning for event-shape based selections and must be revisited if this variable enters a Phase 3 classifier.",
+    "pdf": "figures/sphericity.pdf",
+    "png": "figures/sphericity.png",
+    "survey": {
+      "chi2": 280.4587495711255,
+      "chi2_ndf": 5.842890616065115,
+      "data_entries": 3050610.0,
+      "label": "Sphericity",
+      "mc_entries": 771597.0,
+      "ndf": 48,
+      "populated_bins": 49,
+      "quality": "poor",
+      "unit": ""
+    }
+  },
+  "thrust": {
+    "caption": "Thrust in the reconstructed `aftercut` trees, normalized to unit area. The observed shape difference is too large for direct MVA input use without calibration or rejection under the Phase 3 data/MC agreement gate.",
+    "pdf": "figures/thrust.pdf",
+    "png": "figures/thrust.png",
+    "survey": {
+      "chi2": 358.59239408005965,
+      "chi2_ndf": 7.795486827827384,
+      "data_entries": 3050610.0,
+      "label": "Thrust",
+      "mc_entries": 771597.0,
+      "ndf": 46,
+      "populated_bins": 47,
+      "quality": "poor",
+      "unit": ""
+    }
+  },
+  "visible_p": {
+    "caption": "Scalar visible momentum from the sum of reconstructed particle momentum magnitudes, normalized to unit area. The broad data/MC difference is a Phase 3 input-variable warning and should not be corrected by an ad hoc scale factor without an independent calibration.",
+    "pdf": "figures/visible_momentum.pdf",
+    "png": "figures/visible_momentum.png",
+    "survey": {
+      "chi2": 4087.5793560328857,
+      "chi2_ndf": 55.23755886530927,
+      "data_entries": 3050396.0,
+      "label": "Scalar visible momentum",
+      "mc_entries": 771592.0,
+      "ndf": 74,
+      "populated_bins": 75,
+      "quality": "poor",
+      "unit": "GeV"
+    }
+  }
+}

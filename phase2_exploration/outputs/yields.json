@@ -1,0 +1,39 @@
+{
+  "data": {
+    "entries": 3050610,
+    "process_counts": {
+      "-1": 3050610
+    },
+    "seed_counts": {
+      "electron_pid_seed": 0,
+      "hadronic_seed": 2889543,
+      "low_multiplicity": 15,
+      "muon_pid_seed": 0,
+      "strict_two_charged": 0,
+      "tau_topology_seed": 10607
+    },
+    "year_counts": {
+      "1992": 551474,
+      "1993": 538601,
+      "1994": 1365440,
+      "1995": 595095
+    }
+  },
+  "mc": {
+    "entries": 771597,
+    "process_counts": {
+      "-1": 771597
+    },
+    "seed_counts": {
+      "electron_pid_seed": 0,
+      "hadronic_seed": 731006,
+      "low_multiplicity": 13,
+      "muon_pid_seed": 0,
+      "strict_two_charged": 19,
+      "tau_topology_seed": 1054
+    },
+    "year_counts": {
+      "1994": 771597
+    }
+  }
+}

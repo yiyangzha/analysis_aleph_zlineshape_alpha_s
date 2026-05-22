@@ -1,0 +1,101 @@
+{
+  "aplanarity": {
+    "chi2": 701.4862690486998,
+    "chi2_ndf": 14.925239766993613,
+    "data_entries": 3050610.0,
+    "label": "Aplanarity",
+    "mc_entries": 771597.0,
+    "ndf": 47,
+    "populated_bins": 48,
+    "quality": "poor",
+    "unit": ""
+  },
+  "energy": {
+    "chi2": 2586356.9968114123,
+    "chi2_ndf": 172423.79978742747,
+    "data_entries": 3050610.0,
+    "label": "Center-of-mass energy",
+    "mc_entries": 771597.0,
+    "ndf": 15,
+    "populated_bins": 16,
+    "quality": "poor",
+    "unit": "GeV"
+  },
+  "miss_p": {
+    "chi2": 209.38684913789177,
+    "chi2_ndf": 2.352661226268447,
+    "data_entries": 3050447.0,
+    "label": "Missing momentum",
+    "mc_entries": 771589.0,
+    "ndf": 89,
+    "populated_bins": 90,
+    "quality": "acceptable",
+    "unit": "GeV"
+  },
+  "miss_pt": {
+    "chi2": 208.42368163284544,
+    "chi2_ndf": 2.395674501526959,
+    "data_entries": 3050504.0,
+    "label": "Missing transverse momentum",
+    "mc_entries": 771589.0,
+    "ndf": 87,
+    "populated_bins": 88,
+    "quality": "acceptable",
+    "unit": "GeV"
+  },
+  "n_charged": {
+    "chi2": 1912.8755461706899,
+    "chi2_ndf": 36.09199143718283,
+    "data_entries": 3050610.0,
+    "label": "Charged hadron multiplicity",
+    "mc_entries": 771597.0,
+    "ndf": 53,
+    "populated_bins": 54,
+    "quality": "poor",
+    "unit": ""
+  },
+  "n_particle": {
+    "chi2": 6005.016035033171,
+    "chi2_ndf": 90.98509143989652,
+    "data_entries": 3050610.0,
+    "label": "Particle multiplicity",
+    "mc_entries": 771597.0,
+    "ndf": 66,
+    "populated_bins": 67,
+    "quality": "poor",
+    "unit": ""
+  },
+  "sphericity": {
+    "chi2": 280.4587495711255,
+    "chi2_ndf": 5.842890616065115,
+    "data_entries": 3050610.0,
+    "label": "Sphericity",
+    "mc_entries": 771597.0,
+    "ndf": 48,
+    "populated_bins": 49,
+    "quality": "poor",
+    "unit": ""
+  },
+  "thrust": {
+    "chi2": 358.59239408005965,
+    "chi2_ndf": 7.795486827827384,
+    "data_entries": 3050610.0,
+    "label": "Thrust",
+    "mc_entries": 771597.0,
+    "ndf": 46,
+    "populated_bins": 47,
+    "quality": "poor",
+    "unit": ""
+  },
+  "visible_p": {
+    "chi2": 4087.5793560328857,
+    "chi2_ndf": 55.23755886530927,
+    "data_entries": 3050396.0,
+    "label": "Scalar visible momentum",
+    "mc_entries": 771592.0,
+    "ndf": 74,
+    "populated_bins": 75,
+    "quality": "poor",
+    "unit": "GeV"
+  }
+}
