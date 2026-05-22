@@ -47,3 +47,11 @@
 - Addressed the residual Category B by replacing the undefined "stable high-purity seed selections" phrase in the Phase 2/3 lepton-channel recoverability gate with operational candidate-presence, purity/contamination-source, stability, marginal, and failed-state criteria.
 - Neighborhood check: verified the revised row links to the adjacent four-channel migration/control-label closure gate and uses chi2/ndf thresholds consistent with the neighboring handoff gates.
 - Verification: `pixi run all` passed using the current `all = "true"` placeholder; `git diff --check` passed with no whitespace errors.
+
+## 2026-05-22 18:20 UTC — Phase 2 inventory validation and repair
+
+- Resumed Phase 2 after the previous executor stalled with uncommitted `inventory_samples.py` and pixi task edits.
+- Adopted the existing inventory script structure, but repaired the audit branch policy after validation showed broad substring matches were sweeping in jet-grooming `ZCut` and `GenIneff` arrays rather than only weight, flag, quality, ID, and channel-label candidates.
+- Split metadata inventory from value audits so `sample_inventory.json` and `schema_summary.json` remain complete tree/branch inventories while `weight_flag_audit.json` holds value summaries for genuine audit branches.
+- Applied the scale-out rule: a serial full audit exceeded the 2 minute threshold, so per-file inventory/audit now uses `ProcessPoolExecutor` with `forkserver` and four workers.
+- Validated `pixi run p2-inventory`: 48 files discovered, 47 ROOT files opened successfully, one non-ROOT `Version` file recorded, and no ROOT open failures. Produced `sample_inventory.json`, `schema_summary.json`, and `weight_flag_audit.json`.
