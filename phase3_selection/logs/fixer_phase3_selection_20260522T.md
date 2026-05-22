@@ -1,0 +1,32 @@
+# Phase 3 Fixer Log
+
+Date: 2026-05-22
+Role: targeted fixer for Phase 3 review iteration
+
+## Fix Plan
+
+1. Resolve archive selection accounting inconsistency.
+   - Keep the revised Phase 3 scope unchanged: the final diagnostic selection remains the stored archive `passesAll` flag with finite diagnostic values.
+   - Update archive cutflow accounting or labels so the table no longer implies that the component-flag cumulative intersection is the same quantity as the stored final mask.
+   - Regenerate Phase 3 outputs and verify selected-count claims are either equal where claimed or explicitly labeled as different quantities.
+
+2. Resolve recovery energy-range truncation.
+   - Change recovery energy min/max computation to use full scalar `Energy` branch extrema, not the top-N frequency table.
+   - Preserve top-count summaries as display metadata only.
+   - Regenerate recovery outputs and verify the data range matches the Phase 2 full range, approximately 89.37799835205078 to 93.04399871826172 GeV.
+
+3. Resolve external recovery auditability.
+   - Add an auditable Phase 3 retrieval record with commands/URLs/dates/results to `retrieval_log.md` and the fixer log.
+   - Prefer inherited-public-source wording only if network/source checks are unavailable.
+
+4. Resolve plot validation findings.
+   - Fix `archive_cutflow` label/data overlap by preserving mplhep y-axis headroom or manually adding headroom after label placement.
+   - Add a documented low-statistics ratio-display policy for all Phase 3 ratio panels, masking bins with unstable ratios or very large relative ratio uncertainty while leaving the histogram inputs unchanged.
+   - Apply the same policy to `selected_thrust`.
+   - Fix nearby `[gev]` caption capitalization while regenerating captions.
+
+5. Verification and propagation.
+   - Run `pixi run p3`, `pixi run lint-plots`, `pixi run all`, `git diff --check`, and a `pixi run py` JSON/NPZ integrity check for finite values and non-negative histograms.
+   - Visually inspect the regenerated PNGs relevant to the review findings.
+   - Append `experiment_log.md` entries for each A/B finding with finding, files changed, and verification outcome.
+   - Commit each resolved finding or tightly coupled finding group with conventional commit messages.
