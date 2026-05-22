@@ -83,3 +83,10 @@
 - Read `agents/fixer.md`, the current `STRATEGY.md` diff, `phase2_exploration/outputs/EXPLORATION.md`, and Phase 1/Phase 2 review methodology.
 - Verified the uncommitted Phase 1 strategy revision satisfies the Phase 2 strategy revision gate: it cites `EXPLORATION.md`, records the local `aftercut` lepton-channel recoverability failure, blocks archive-only $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ quotations from local files alone, preserves the original objective if required inputs are recovered, lists the recovery inputs, and limits revised Phase 3 work to targeted recovery or hadronic-only feasibility/archival validation.
 - No additional `STRATEGY.md` edits were needed beyond the existing uncommitted revision.
+
+## 2026-05-22 20:15 UTC — Phase 3 plan checkpoint
+
+- Phase 3 executor started from `agents/executor.md` and `phase3_selection/CLAUDE.md`.
+- Read the revised strategy, Phase 1 strategy-revision critical review, Phase 2 artifact and reviews, required methodology/convention sections, Phase 2 machine-readable outputs, `experiment_log.md`, `retrieval_log.md`, `prompt.md`, and `pixi.toml`.
+- The revised strategy scope is active: Phase 3 will run targeted recovery checks and hadronic-only diagnostics, not a claimed four-channel measurement from the local `aftercut` files.
+- Produced `phase3_selection/plan.md` before writing Phase 3 scripts.
