@@ -1,0 +1,50 @@
+{
+  "can_quote": {
+    "M_Z_Gamma_Z_sigma0_had": false,
+    "R_l_N_nu_alpha_s": false
+  },
+  "closure_tests": [],
+  "figures_produced": [],
+  "local_diagnostics_from_prior_phases": {
+    "data_energy_max": 93.04399871826172,
+    "data_energy_min": 89.37799835205078,
+    "data_unique_energy_values": 301,
+    "local_auxiliary_candidates": 0,
+    "mc_energy_max": 91.19999694824219,
+    "mc_energy_min": 91.19999694824219,
+    "mc_unique_energy_values": 1
+  },
+  "physics_results": {
+    "Gamma_Z": null,
+    "M_Z": null,
+    "N_nu": null,
+    "R_l": null,
+    "alpha_s_M_Z": null,
+    "sigma0_had": null
+  },
+  "reason_no_expected_results": "The inputs required to construct the nominal Asimov model are absent; producing expected values would require circular luminosity, unvalidated channel categories, or invented correction factors.",
+  "recovery_checks": [
+    {
+      "name": "local_tree_and_branch_label_recovery",
+      "status": "blocked"
+    },
+    {
+      "name": "inclusive_or_leptonic_sample_availability",
+      "status": "blocked"
+    },
+    {
+      "name": "pid_or_lepton_id_mapping",
+      "status": "blocked"
+    },
+    {
+      "name": "independent_luminosity_and_beam_energy_table",
+      "status": "blocked"
+    },
+    {
+      "name": "off_peak_detector_level_mc",
+      "status": "blocked"
+    }
+  ],
+  "scope": "Phase 4a expected-results feasibility, not a physics-result extraction.",
+  "systematics_propagated": []
+}

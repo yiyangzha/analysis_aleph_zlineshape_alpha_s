@@ -1,0 +1,37 @@
+[
+  {
+    "evidence": "Phase 2 reports no strict two-charged data events and only diagnostic low-multiplicity seeds; Phase 3 reports no local leptonic sample filenames and no published per-channel counts recovered.",
+    "exact_input_required": "Inclusive or channel-specific event records, or citable per-energy/per-period counts for hadronic, e+e-, mu+mu-, and tau+tau- channels, with selection definitions, backgrounds, efficiencies, and covariance.",
+    "needed_for": "R_l, N_nu, alpha_s(M_Z)",
+    "required_input": "inclusive or leptonic event samples, or published per-channel counts",
+    "status": "missing"
+  },
+  {
+    "evidence": "Phase 2 and Phase 3 report process=-1 in reconstructed and generator trees and no authoritative compact-pid mapping.",
+    "exact_input_required": "Authoritative ALEPH archive documentation mapping compact pid values and/or event labels to q qbar, e+e-, mu+mu-, tau+tau-, plus validation of channel purity or contamination.",
+    "needed_for": "four-channel selection and migration corrections",
+    "required_input": "validated q qbar/e/mu/tau labels or authoritative PID/lepton-ID mapping",
+    "status": "missing"
+  },
+  {
+    "evidence": "Phase 3 public-source audit did not recover a machine-readable final ALEPH per-energy/period luminosity and beam-energy table.",
+    "exact_input_required": "Machine-readable per-energy/per-period integrated luminosity and beam-energy values from a dedicated luminosity/energy source, including statistical, systematic, and correlation information.",
+    "needed_for": "absolute cross sections and lineshape parameters",
+    "required_input": "independent luminosity and beam-energy table with uncertainties/correlations",
+    "status": "missing"
+  },
+  {
+    "evidence": "Recovery JSON records data energy coverage across the scan while local detector-level MC has one reconstructed energy value.",
+    "exact_input_required": "Detector-level MC at the scan energies, or a measured/cited acceptance-versus-energy correction with uncertainty and closure evidence.",
+    "needed_for": "scan-dependent efficiency and acceptance across data energies",
+    "required_input": "off-peak detector-level MC or validated acceptance-versus-energy correction",
+    "status": "missing"
+  },
+  {
+    "evidence": "STRATEGY.md lists exact N4LO coefficients, EW normalization, mass, singlet, EW-QCD, and inversion checks as Phase 4 retrieval inputs.",
+    "exact_input_required": "Cited formula and coefficients, electroweak normalization, mass/singlet/mixed corrections, uncertainties, and independent numerical validation.",
+    "needed_for": "alpha_s(M_Z)",
+    "required_input": "Exact R_l to alpha_s(M_Z) theory contract",
+    "status": "blocked_after_R_l"
+  }
+]

@@ -117,3 +117,12 @@
 - Confirmed `COMMITMENTS.md` is absent at Phase 4a start. Phase 4a will create it from Phase 1 [D] labels and relevant extraction-convention commitments, marking blocked/downscoped items with evidence.
 - Produced `phase4_inference/4a_expected/plan.md` before implementing Phase 4a code or artifacts.
 - Planned deliverable is a rigorous blocked-method expected-results artifact, not a fabricated Asimov fit: the local inputs still lack lepton samples/channel labels, independent luminosity and beam-energy tables, and off-peak detector-level MC or validated acceptance corrections.
+
+## 2026-05-22 UTC — Phase 4a expected-results artifact
+
+- Implemented `phase4_inference/src/write_expected_feasibility.py`, a deterministic writer that consumes Phase 3 blocker/recovery JSON plus prior artifacts and emits the Phase 4a blocked-method deliverable.
+- Created root-level `COMMITMENTS.md` because it was missing at Phase 4a start. The file tracks Phase 1 [D] decisions and extraction-convention commitments with `[x]` resolved/enforced or `[D]` formally blocked/downscoped statuses.
+- Wrote `phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED.md`, `blocker_matrix.json`, `commitment_status.json`, and `expected_diagnostics.json`.
+- Added `phase4_inference/src/check_expected_artifact.py` and pixi tasks `p4a-expected`, `p4a-check`, and `p4a`; updated `all` to include Phase 4a.
+- Verification: `pixi run p4a-expected`, `pixi run p4a-check`, `pixi run p4a`, `pixi run lint-plots`, and `git diff --check` passed.
+- Scientific status remains blocked. No expected $M_Z$, $\Gamma_Z$, $\sigma^0_{had}$, $R_l$, $N_\nu$, or $\alpha_s(M_Z)$ values were quoted from local files, and no circular luminosity or event-shape-alpha_s substitute was introduced.

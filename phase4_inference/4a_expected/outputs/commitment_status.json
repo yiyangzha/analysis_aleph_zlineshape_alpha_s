@@ -1,0 +1,299 @@
+{
+  "extraction_commitments": [
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "Blocked because the nominal four-channel/counting or lineshape model cannot be constructed from current inputs.",
+      "source": "MC pseudo-data for Phase 4a",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "Not used in Phase 4a because no pseudo-data generation or subsampling is performed.",
+      "source": "Fixed random seed",
+      "status": "not_applicable"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "Year and energy metadata exist, but no luminosity table supports per-period extraction.",
+      "source": "Per-subperiod granularity",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "Blocked because the nominal four-channel/counting or lineshape model cannot be constructed from current inputs.",
+      "source": "Counting vs likelihood extraction",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "No result, covariance, or transformed quantity exists to propagate.",
+      "source": "Uncertainty propagation",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "No four-channel efficiency or acceptance model can be defined.",
+      "source": "Efficiency binning",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "No independent control sample or PID mapping exists for the missing lepton channels.",
+      "source": "Data-derived calibration or scale factors",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "Implemented as a guard: no back-substitution or circular calibration is used.",
+      "source": "Calibration independence",
+      "status": "implemented"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "Blocked because the nominal four-channel/counting or lineshape model cannot be constructed from current inputs.",
+      "source": "Tag/selection efficiency",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "Blocked because the nominal four-channel/counting or lineshape model cannot be constructed from current inputs.",
+      "source": "Efficiency correlation",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "Single-energy local MC cannot support scan-dependent detector corrections.",
+      "source": "MC efficiency model",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "No signal-region category model or background-control model can be built.",
+      "source": "Non-signal contamination",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "No category background mixture exists without lepton samples and labels.",
+      "source": "Background composition",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "No corrected hadronic or R_l observable exists for generator comparison.",
+      "source": "Hadronization model",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "External parameter variations are not meaningful without an active extraction formula.",
+      "source": "Physics parameters",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "No hadronic/leptonic migration model exists.",
+      "source": "Flavour composition",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "No external production fractions enter an active model.",
+      "source": "Production fractions",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "A closure test would be tautological or impossible without labels and independent inputs.",
+      "source": "Independent closure test",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "No model parameters enter an active extraction.",
+      "source": "Parameter sensitivity table",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "Phase 3 operating points were diagnostic only; Phase 4a has no measurement operating point.",
+      "source": "Operating point stability",
+      "status": "not_applicable"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "No extracted result exists to compare across periods.",
+      "source": "Per-subperiod consistency",
+      "status": "blocked"
+    },
+    {
+      "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
+      "phase4a_status": "Deferred until a valid expected model exists; Phase 4b cannot proceed while Phase 4a is blocked.",
+      "source": "10% diagnostic sensitivity",
+      "status": "blocked"
+    }
+  ],
+  "reference_systematics": [
+    {
+      "conventions": "Required",
+      "references": "ALEPH/LEP/OPAL/L3 method context",
+      "source": "Luminosity",
+      "this_analysis": "Blocked: no independent machine-readable table recovered."
+    },
+    {
+      "conventions": "Required",
+      "references": "ALEPH/LEP/OPAL/L3 method context",
+      "source": "Beam energy",
+      "this_analysis": "Blocked: no beam-energy table with uncertainties/correlations recovered."
+    },
+    {
+      "conventions": "Required",
+      "references": "ALEPH/LEP/OPAL/L3 method context",
+      "source": "Selection efficiency and acceptance",
+      "this_analysis": "Blocked for the full measurement; only hadronic diagnostics exist."
+    },
+    {
+      "conventions": "Required",
+      "references": "ALEPH/LEP/L3 method context",
+      "source": "Lepton ID, category migration, and Bhabha treatment",
+      "this_analysis": "Blocked: lepton samples, labels, PID mapping, and electron-channel corrections are missing."
+    },
+    {
+      "conventions": "Required",
+      "references": "ALEPH/LEP/OPAL/L3 method context",
+      "source": "Background normalization and composition",
+      "this_analysis": "Blocked: no channel model or control-region model can be built."
+    },
+    {
+      "conventions": "Required",
+      "references": "LEP pseudo-observable method context",
+      "source": "ISR, FSR, and electroweak radiative corrections",
+      "this_analysis": "Blocked: no corrected cross sections or R_l input exist."
+    },
+    {
+      "conventions": "Required",
+      "references": "ALEPH/PDG/QCD references",
+      "source": "Hadronization and QCD model for alpha_s",
+      "this_analysis": "Blocked: R_l is unavailable, so no alpha_s inversion is attempted."
+    },
+    {
+      "conventions": "Required when efficiencies/backgrounds are derived",
+      "references": "Reference analyses propagate finite simulated samples",
+      "source": "MC statistics",
+      "this_analysis": "Blocked: no efficiency or background estimate is derived."
+    },
+    {
+      "conventions": "Required",
+      "references": "LEP EWWG and final lineshape analyses",
+      "source": "Correlated covariance and fit model",
+      "this_analysis": "Blocked: no valid likelihood or chi2 model exists."
+    }
+  ],
+  "strategy_decisions": [
+    {
+      "commitment": "Do not derive luminosity from the same event counts and theory cross sections.",
+      "evidence": "STRATEGY.md [D1]; strategy_blockers.json blocks absolute measurements without independent luminosity and beam energy.",
+      "id": "D1",
+      "phase4a_status": "Implemented as a hard guard: no luminosity is derived and no absolute result is quoted.",
+      "status": "implemented"
+    },
+    {
+      "commitment": "Extract N_nu through the invisible-width method.",
+      "evidence": "strategy_blockers.json has can_quote_M_Z_Gamma_Z_sigma0_had=false and can_quote_R_l_N_nu_alpha_s=false.",
+      "id": "D2",
+      "phase4a_status": "Blocked because sigma0_had and R_l inputs cannot be measured from available files.",
+      "status": "blocked"
+    },
+    {
+      "commitment": "Extract alpha_s(M_Z) through N4LO QCD corrections to R_l.",
+      "evidence": "STRATEGY.md [D3], [D10]; strategy_blockers.json blocks R_l, N_nu, alpha_s(M_Z).",
+      "id": "D3",
+      "phase4a_status": "Blocked because R_l is not recoverable and exact QCD/EW inputs remain downstream retrieval requirements.",
+      "status": "blocked"
+    },
+    {
+      "commitment": "Use ALEPH 1999 and LEP EWWG 2006 as binding validation targets.",
+      "evidence": "STRATEGY.md reference table; retrieval_log.md Phase 1 source checks.",
+      "id": "D4",
+      "phase4a_status": "Implemented by preserving those references as validation targets, without quoting local expected results.",
+      "status": "implemented"
+    },
+    {
+      "commitment": "Do not proceed as if four physics channels are selectable from local aftercut files alone.",
+      "evidence": "EXPLORATION.md lepton-channel recoverability failure; SELECTION.md original-measurement decision.",
+      "id": "D5",
+      "phase4a_status": "Implemented as a hard guard: four-channel extraction is not attempted.",
+      "status": "implemented"
+    },
+    {
+      "commitment": "Treat MVA-based four-channel classification as infeasible unless external labels or samples are recovered.",
+      "evidence": "SELECTION.md targeted recovery checks and method-health assessment.",
+      "id": "D6",
+      "phase4a_status": "Implemented: no MVA, migration matrix, or four-channel classifier is built.",
+      "status": "implemented"
+    },
+    {
+      "commitment": "Treat R_l as the nominal counting-ratio extraction only if missing channel inputs are recovered.",
+      "evidence": "strategy_blockers.json first blocking input; recovery_status.json inclusive_or_leptonic_sample_availability.",
+      "id": "D7",
+      "phase4a_status": "Blocked because inclusive/leptonic samples or published per-channel counts remain missing.",
+      "status": "blocked"
+    },
+    {
+      "commitment": "Attempt lineshape fitting only after multiple scan points and independent luminosities and beam energies are recovered.",
+      "evidence": "strategy_blockers.json third and fourth blocking inputs; recovery_status.json energy coverage.",
+      "id": "D8",
+      "phase4a_status": "Blocked because independent luminosity/beam-energy inputs and off-peak detector modelling are absent.",
+      "status": "blocked"
+    },
+    {
+      "commitment": "Do not use direct missing-energy counting as the nominal N_nu path.",
+      "evidence": "STRATEGY.md [D9]; Phase 4a expected diagnostics contain no N_nu result.",
+      "id": "D9",
+      "phase4a_status": "Implemented: no missing-energy N_nu result or proxy is quoted.",
+      "status": "implemented"
+    },
+    {
+      "commitment": "Do not substitute event-shape alpha_s for the requested R_l-based extraction.",
+      "evidence": "STRATEGY.md [D10]; Phase 4a expected diagnostics contain no alpha_s result.",
+      "id": "D10",
+      "phase4a_status": "Implemented: no event-shape alpha_s calculation or result is produced.",
+      "status": "implemented"
+    },
+    {
+      "commitment": "Size systematic variations from measured or cited uncertainties, not arbitrary inflations.",
+      "evidence": "AGENTS.md and methodology/03-phases.md systematic variation sizing rule.",
+      "id": "D11",
+      "phase4a_status": "Implemented as a guard: no systematic variation is invented while the measurement model is blocked.",
+      "status": "implemented"
+    },
+    {
+      "commitment": "Use the electron channel in nominal R_l only if Bhabha and s/t-interference correction and covariance are implemented.",
+      "evidence": "STRATEGY.md [D12]; strategy_blockers.json missing lepton samples and labels.",
+      "id": "D12",
+      "phase4a_status": "Blocked with the rest of the lepton-channel extraction.",
+      "status": "blocked"
+    },
+    {
+      "commitment": "Use archived ALEPH MC as detector-level correction source and independent generators only for model comparison.",
+      "evidence": "SELECTION.md says correction factors are not built; strategy_blockers.json blocks off-peak detector modelling.",
+      "id": "D13",
+      "phase4a_status": "Downscoped for Phase 4a because no detector-level correction chain or corrected observable can be activated.",
+      "status": "blocked"
+    },
+    {
+      "commitment": "Require a machine-readable luminosity and beam-energy table before quoting absolute cross sections or lineshape parameters.",
+      "evidence": "strategy_blockers.json can_quote_M_Z_Gamma_Z_sigma0_had=false.",
+      "id": "D14",
+      "phase4a_status": "Implemented as a hard guard: absolute expected results are not quoted.",
+      "status": "implemented"
+    },
+    {
+      "commitment": "Preserve the original measurement goal if inputs are recovered; do not redefine success around hadronic-only diagnostics.",
+      "evidence": "SELECTION.md summary and open issues; this INFERENCE_EXPECTED.md blocker matrix.",
+      "id": "D15",
+      "phase4a_status": "Implemented: Phase 4a labels the original measurement blocked instead of replacing it.",
+      "status": "implemented"
+    }
+  ]
+}
