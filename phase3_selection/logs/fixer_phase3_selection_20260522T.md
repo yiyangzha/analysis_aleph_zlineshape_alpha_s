@@ -55,3 +55,11 @@ Role: targeted fixer for Phase 3 review iteration
 - Verification: `pixi run p3-diagnostics`, `pixi run p3-plots`, `pixi run p3-artifact`, and `pixi run lint-plots` succeeded. The final archive cutflow row now reports 2,889,543 data and 731,006 MC events, matching the approach-comparison counts exactly. Figure captions and `SELECTION.md` document the sparse-bin display policy.
 - Visual inspection: `archive_cutflow.png` no longer has experiment-label overlap; the affected charged-multiplicity, missing-momentum, visible-momentum, sphericity, and thrust ratio panels are readable after sparse-bin masking.
 - Neighborhood check: verified all ratio-panel captions carry the display policy metadata, `selected_thrust` uses the same policy as the Category A figures, and no `[gev]` caption strings remain.
+
+## 2026-05-22 21:32 UTC — Final verification checkpoint
+
+- `pixi run p3`: passed.
+- `pixi run lint-plots`: passed with no plotting violations.
+- `pixi run all`: passed. It regenerated Phase 2 timestamp/runtime/PDF noise only, so reviewed `phase2_exploration/` artifacts were restored with `git restore phase2_exploration` per the fixer instructions.
+- JSON/NPZ integrity check through `pixi run py`: passed with no non-finite JSON/NPZ values, no negative histogram counts, monotonic histogram edges, and archive accounting data=2,889,543 and MC=731,006.
+- Final noise cleanup: restored regenerated Phase 3 timestamp/PDF-metadata-only diffs after verification; `git diff --check` passed.
