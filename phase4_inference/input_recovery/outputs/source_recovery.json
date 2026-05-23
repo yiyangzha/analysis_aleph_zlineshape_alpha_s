@@ -1,0 +1,202 @@
+{
+  "session": {
+    "date_utc": "2026-05-23",
+    "agent": "executor_input_recovery_sources",
+    "scope": "External/corpus source recovery for ALEPH Z lineshape, invisible width, four-channel classification, R_l, and alpha_s(M_Z).",
+    "opus_compatibility_limitation": "Repository instructions require model: opus for subagents, but this execution tool exposes no opus model selector.",
+    "phase4b_advanced": false,
+    "physics_results_produced": false
+  },
+  "corpus_interface_status": {
+    "lep_corpus_tools_exposed": false,
+    "checked": [
+      "local filesystem search under /sandbox for rag/mcp/corpus/lep/retrieval entry points",
+      "environment variable scan for rag/mcp/corpus/lep/retrieval interfaces"
+    ],
+    "evidence": "No search_lep_corpus/get_paper/compare_measurements interface or equivalent local LEP corpus CLI was exposed. Existing retrieval_log.md records the same limitation in earlier phases.",
+    "fallback_used": "Authoritative public sources: CERN CDS/ALEPH paper PDF, LEP EWWG arXiv report, arXiv/PRL QCD paper, CERN/Indico DPHEP ALEPH data-preservation material, CERN Open Data documentation, and HEPData/public search results."
+  },
+  "sources": [
+    {
+      "key": "ALEPHZedometry1999",
+      "title": "Measurement of the Z Resonance Parameters at LEP",
+      "collaboration": "ALEPH Collaboration",
+      "report_number": "CERN-EP-99-104",
+      "journal": "European Physical Journal C 14 (2000) 1-50",
+      "doi": "10.1007/s100520000319",
+      "url": "https://cds.cern.ch/record/396345",
+      "pdf": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf",
+      "recovered_inputs": [
+        "official record and validation values for M_Z, Gamma_Z, sigma0_had, R_l, N_nu, and alpha_s(M_Z)",
+        "Table 2 centre-of-mass-energy covariance content for 1993-1995 scan points",
+        "Table 4 luminosity-weighted energies and integrated luminosities by ALEPH period",
+        "Tables 5-7 luminosity systematic uncertainties and correlations",
+        "Table 21 visible hadronic and leptonic cross sections by energy point",
+        "sections describing hadronic/leptonic selections, PID, MC generation, backgrounds, efficiencies, and correlation handling"
+      ],
+      "limitations": [
+        "Paper states the full set of cross-section/asymmetry measurements, systematic errors, and correlation matrices is in Ref. 41; that complementary material was not recovered.",
+        "The paper documents ALEPH's own analysis, not a mapping from the local compact ROOT pid/process branches to ALEPH object IDs."
+      ]
+    },
+    {
+      "key": "ALEPHComplementary1999",
+      "title": "Complementary information on the paper Measurement of the Z Resonance Parameters at LEP",
+      "collaboration": "ALEPH Collaboration",
+      "report_number": "ALEPH 99-086, PHYSIC 99-033",
+      "printed_url": "http://alephwww.cern.ch/ALPUB/paper/paper 99.html",
+      "status": "not_recovered",
+      "evidence": "Referenced as Ref. 41 in CERN-EP-99-104. Prior URL attempts recorded DNS failure, TLS mismatch, or HTTP 403; this pass found no public indexed copy.",
+      "needed_for": "full cross-section/asymmetry systematic errors and correlation matrices"
+    },
+    {
+      "key": "LEPEWWG2006",
+      "title": "Precision Electroweak Measurements on the Z Resonance",
+      "collaboration": "ALEPH, DELPHI, L3, OPAL, SLD Collaborations and LEP/SLD Working Groups",
+      "report_number": "CERN-PH-EP/2005-041, SLAC-R-774",
+      "arxiv": "hep-ex/0509008",
+      "url": "https://arxiv.org/abs/hep-ex/0509008",
+      "pdf": "https://arxiv.org/pdf/hep-ex/0509008",
+      "recovered_inputs": [
+        "LEP pseudo-observable definitions for sigma0_had and R_l",
+        "invisible-width relation and N_nu conversion",
+        "combined LEP/SLD validation values and covariance context"
+      ],
+      "limitations": [
+        "Does not provide ALEPH local-event pid/process schema mapping.",
+        "Does not supply the missing ALEPH Ref. 41 per-energy covariance package for local period matching."
+      ]
+    },
+    {
+      "key": "BaikovChetyrkinKuehnRittinger2012",
+      "title": "Complete QCD Corrections to Hadronic Z-Decays in Order alpha_s^4",
+      "authors": "P. A. Baikov, K. G. Chetyrkin, J. H. Kuehn, J. Rittinger",
+      "journal": "Physical Review Letters 108, 222003 (2012)",
+      "doi": "10.1103/PhysRevLett.108.222003",
+      "arxiv": "1201.5804",
+      "url": "https://arxiv.org/abs/1201.5804",
+      "recovered_inputs": [
+        "N4LO QCD source for hadronic Z-decay corrections, including non-singlet and singlet terms"
+      ],
+      "limitations": [
+        "Usable only after an R_l input exists and after electroweak normalization, mass corrections, singlet terms, mixed EW-QCD corrections, and inversion validation are specified."
+      ]
+    },
+    {
+      "key": "PDGQCD2025",
+      "title": "Quantum Chromodynamics review",
+      "publisher": "Particle Data Group",
+      "url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf",
+      "recovered_inputs": [
+        "current PDG QCD context and electroweak-fit alpha_s comparison"
+      ],
+      "limitations": [
+        "Context/reference source only for this pass; not a complete R_l inversion contract."
+      ]
+    },
+    {
+      "key": "ALEPH2EDM4hep2024",
+      "title": "ALEPH DATA IN EDM4HEP",
+      "authors": "Jacopo Fanini",
+      "event": "DPHEP Workshop, 2024-10-02",
+      "url": "https://indico.cern.ch/event/1432766/contributions/6096160/attachments/2939068/5162972/ALEPH2EDM4hep_DPHEP.pdf",
+      "recovered_inputs": [
+        "ALEPH LEP1 RAW/POT/DST/Mini-DST format descriptions and sizes",
+        "statement that Mini-DST event records include tracks, vertices, calorimetric objects, energy flow and jets, gamma/e/mu identification, HV detector status, and trigger",
+        "statement that Mini-DST and DST are available on EOS at /eos/experiment/aleph and software is available at /cvmfs/aleph.cern.ch",
+        "ALPHA to text exchange to EDM4hep/ROOT conversion workflow",
+        "MIT format described as hadronic events with at least five charged particles and high-level reconstructed-particle information",
+        "example 1995 LEP1 Mini-DST file path and example standard CLAS 16 hadronic selection"
+      ],
+      "limitations": [
+        "Does not provide the compact local ROOT pid integer mapping.",
+        "Does not expose the EOS/CVMFS data to this local environment.",
+        "Documents a hadronic MIT subset, which supports the conclusion that local files are not inclusive lepton-channel samples."
+      ]
+    },
+    {
+      "key": "CERNOpenDataAbout",
+      "title": "CERN Open Data Portal documentation",
+      "url": "https://opendata.cern/docs/about",
+      "recovered_inputs": [
+        "General CERN open-data level definitions, DOI citation policy, and documentation expectations"
+      ],
+      "limitations": [
+        "CERN Open Data portal search did not expose ALEPH LEP1 reconstructed data records or a local schema mapping for this ROOT format during this pass."
+      ]
+    }
+  ],
+  "blocker_status": [
+    {
+      "required_input": "inclusive or leptonic event samples, or published per-channel counts",
+      "status": "PARTIAL",
+      "evidence": [
+        "ALEPH paper Table 21 gives published hadronic and e/mu/tau cross sections by energy point with statistical and experimental systematic uncertainties, but not raw event counts in a machine-readable local-period form.",
+        "ALEPH paper states the full measurements including systematic errors and correlation matrices are in Ref. 41, which remains unrecovered.",
+        "ALEPH2EDM4hep DPHEP slides describe the MIT format as hadronic events with at least five charged particles, consistent with the local aftercut files lacking lepton channels."
+      ],
+      "still_missing": [
+        "raw or corrected per-energy/per-period event counts with selection definitions, backgrounds, efficiencies, and covariance",
+        "or inclusive/leptonic event records available to this environment"
+      ]
+    },
+    {
+      "required_input": "validated q qbar/e/mu/tau labels or authoritative PID/lepton-ID mapping",
+      "status": "PARTIAL",
+      "evidence": [
+        "ALEPH paper documents official particle identification algorithms and lepton-channel selections/efficiencies.",
+        "ALEPH2EDM4hep slides document that Mini-DST event records contain gamma/e/mu identification and describe ALPHA-based conversion."
+      ],
+      "still_missing": [
+        "authoritative mapping from the compact local ROOT pid values to ALEPH particle-ID categories",
+        "event-level q qbar/e/mu/tau process labels for the local files",
+        "channel-purity validation for local compact branches"
+      ]
+    },
+    {
+      "required_input": "independent luminosity and beam-energy table with uncertainties/correlations",
+      "status": "PARTIAL",
+      "evidence": [
+        "ALEPH paper Table 4 supplies luminosity-weighted centre-of-mass energies and integrated luminosities by data-taking period.",
+        "ALEPH paper Table 2 supplies centre-of-mass-energy covariance content for 1993-1995 scan points.",
+        "ALEPH paper Tables 5-7 supply luminosity systematic uncertainties and correlation coefficients.",
+        "Existing aleph_ep_99_104_inputs.json transcribes these published tables."
+      ],
+      "still_missing": [
+        "full Ref. 41 covariance package",
+        "reviewed exact mapping from merged local ROOT files/RunNo ranges to ALEPH Table 4 periods",
+        "treatment for periods where ALEPH labels luminosities as indicative from selected hadrons"
+      ]
+    },
+    {
+      "required_input": "off-peak detector-level MC or validated acceptance-versus-energy correction",
+      "status": "PARTIAL",
+      "evidence": [
+        "ALEPH paper states its detector simulation was generated at the peak and off-peak and processed through the full detector simulation and reconstruction chain.",
+        "ALEPH paper gives several channel-specific efficiency and background treatment examples, including energy-dependence checks.",
+        "ALEPH2EDM4hep slides state Mini-DST and DST are available on EOS and describe a modern conversion workflow."
+      ],
+      "still_missing": [
+        "off-peak detector-level MC files accessible in /sandbox/work or through a usable source interface",
+        "a citable acceptance-versus-energy correction matched to the local compact aftercut schema and selection",
+        "closure evidence for applying published ALEPH corrections to the local files"
+      ]
+    },
+    {
+      "required_input": "Exact R_l to alpha_s(M_Z) theory contract",
+      "status": "PARTIAL",
+      "evidence": [
+        "Baikov et al. 2012 supplies the complete O(alpha_s^4) QCD correction source for hadronic Z decays.",
+        "LEP EWWG supplies the R_l pseudo-observable definition.",
+        "PDG QCD review supplies current external alpha_s context."
+      ],
+      "still_missing": [
+        "measured or published R_l input usable by this analysis",
+        "complete electroweak normalization and correction contract",
+        "quark-mass, singlet, mixed EW-QCD, uncertainty, and numerical inversion validation package"
+      ],
+      "usable_now": false
+    }
+  ],
+  "overall_conclusion": "PARTIAL. External sources strengthen the source map and explain the local-file limitations, but no Phase 4a blocker is fully recovered for a reviewed local measurement. Phase 4b must not advance."
+}

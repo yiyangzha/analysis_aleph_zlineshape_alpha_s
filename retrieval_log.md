@@ -58,3 +58,33 @@
 - Checked public metadata records for the ALEPH final Z-resonance paper after the Phase 4a BibTeX validation finding. CDS/INSPIRE-style records identify the official title as "Measurement of the Z Resonance Parameters at LEP", European Physical Journal C 14, pages 1-50, issued 2000, DOI `10.1007/s100520000319`.
 - Used the arbiter-provided verified OPAL metadata: DOI `10.1007/s100520100627`, European Physical Journal C 19, pages 587-651, issued 2001.
 - Used the arbiter-provided verified L3 metadata: DOI `10.1007/s100520050001`, European Physical Journal C 16, pages 1-40, issued 2000.
+
+## 2026-05-23 UTC — Phase 4a external source recovery pass
+
+- LEP RAG/corpus tools remain unavailable in this executor session; no local
+  MCP/RAG/corpus interface was found under `/sandbox` or in environment
+  variables. Public authoritative sources were used as fallback.
+- Rechecked ALEPH CERN-EP-99-104 / EPJ C 14 (2000) 1-50 at
+  https://cds.cern.ch/record/396345 and
+  https://cds.cern.ch/record/396345/files/ep-99-104.pdf. Confirmed Table 2
+  energy covariance, Table 4 luminosity/energy periods, Tables 5-7 luminosity
+  systematic/correlation inputs, Table 21 cross sections, and the statement
+  that the full measurements with systematic errors and correlation matrices
+  are in Ref. 41.
+- Searched for ALEPH Ref. 41, "Complementary information on the paper
+  Measurement of the Z Resonance Parameters at LEP", ALEPH 99-086,
+  PHYSIC 99-033. No public indexed copy was recovered; previous URL failures
+  remain the current evidence.
+- Rechecked LEP EWWG pseudo-observable definitions and invisible-width
+  relations in https://arxiv.org/pdf/hep-ex/0509008.
+- Recovered useful ALEPH data-preservation/schema context from Jacopo Fanini,
+  "ALEPH DATA IN EDM4HEP", DPHEP Workshop 2024,
+  https://indico.cern.ch/event/1432766/contributions/6096160/attachments/2939068/5162972/ALEPH2EDM4hep_DPHEP.pdf:
+  Mini-DST/DST are described as available on EOS, Mini-DST event records
+  include high-level objects and photon/electron/muon identification, and the
+  "MIT format" is described as hadronic events with at least five charged
+  particles.
+- Rechecked N4LO QCD source status using Baikov, Chetyrkin, Kuehn, and
+  Rittinger, https://arxiv.org/abs/1201.5804, and PDG QCD 2025
+  https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf. Classified the theory
+  source as partial and not yet usable because `R_l` remains unavailable.

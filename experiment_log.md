@@ -147,3 +147,25 @@
 - Finding: Phase 4a BibTeX validation flagged the ALEPH title as an official-record mismatch and OPAL/L3 as missing published DOI and journal metadata.
 - Change: `phase4_inference/4a_expected/outputs/references.bib` now gives `ALEPHZedometry1999` the official title "Measurement of the Z Resonance Parameters at LEP", European Physical Journal C 14, pages 1-50, issued 2000, DOI `10.1007/s100520000319`.
 - Change: `OPALZedometry2000` now includes DOI `10.1007/s100520100627`, European Physical Journal C 19, pages 587-651, issued 2001; `L3ZPole2000` now includes DOI `10.1007/s100520050001`, European Physical Journal C 16, pages 1-40, issued 2000.
+
+## 2026-05-23 UTC — Phase 4a external source recovery pass
+
+- Started targeted EXECUTOR-style source recovery from
+  `agents/executor.md` and the requested Phase 4a recovery context. The
+  repository requests `model: "opus"`, but this execution tool exposes no opus
+  selector; this compatibility limitation is recorded in
+  `phase4_inference/logs/executor_input_recovery_sources_20260523T.md`.
+- Produced the required plan artifact before research:
+  `phase4_inference/input_recovery/source_recovery_plan.md`.
+- No LEP RAG/corpus/MCP interface was exposed. Public authoritative fallback
+  sources were used and logged in `retrieval_log.md`.
+- Recovered stronger source context but no full unblock: ALEPH Ref. 41
+  complementary covariance remains unrecovered; the 2024 ALEPH-to-EDM4hep
+  DPHEP slides document the MIT-format subset as hadronic events with at least
+  five charged particles; no compact local `pid` mapping or inclusive/leptonic
+  local sample was recovered.
+- Wrote
+  `phase4_inference/input_recovery/outputs/source_recovery.md` and
+  `phase4_inference/input_recovery/outputs/source_recovery.json`. All blocker
+  statuses are PARTIAL; no physics result was produced and Phase 4b was not
+  advanced.
