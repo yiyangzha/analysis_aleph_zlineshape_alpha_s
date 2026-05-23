@@ -325,6 +325,14 @@ def diagonal_chi2(diff: np.ndarray, covariance: np.ndarray, drop_last: bool = Tr
     }
 
 
+def pull_rms(pulls: np.ndarray, drop_last: bool = True) -> float | None:
+    values = pulls[:-1] if drop_last else pulls
+    finite = values[np.isfinite(values)]
+    if finite.size == 0:
+        return None
+    return float(np.sqrt(np.mean(finite * finite)))
+
+
 def nnls_unfold(derivation_matrix: np.ndarray, reco_counts: np.ndarray) -> dict[str, Any]:
     truth_counts = derivation_matrix.sum(axis=0)
     response = np.divide(
@@ -359,16 +367,43 @@ def weighted_stress(
     truth_counts = matrix.sum(axis=0)
     truth_sumw2 = sumw2.sum(axis=0)
     corrected = corrected_counts(reco_counts, factors)
-    variance_counts = factors * factors * reco_sumw2 + reco_counts * reco_counts * factor_uncertainty * factor_uncertainty + truth_sumw2
+    reco_variance_counts = factors * factors * reco_sumw2
+    factor_variance_counts = reco_counts * reco_counts * factor_uncertainty * factor_uncertainty
+    truth_variance_counts = truth_sumw2
+    variance_counts = reco_variance_counts + factor_variance_counts + truth_variance_counts
     count_cov = np.diag(np.where(np.isfinite(variance_counts), variance_counts, 0.0))
     corrected_density = density_from_counts(corrected)
     truth_density = density_from_counts(truth_counts)
     density_cov = density_covariance(corrected, count_cov)
+    reco_density_cov = density_covariance(
+        corrected,
+        np.diag(np.where(np.isfinite(reco_variance_counts), reco_variance_counts, 0.0)),
+    )
+    factor_density_cov = density_covariance(
+        corrected,
+        np.diag(np.where(np.isfinite(factor_variance_counts), factor_variance_counts, 0.0)),
+    )
+    truth_density_cov = density_covariance(
+        truth_counts,
+        np.diag(np.where(np.isfinite(truth_variance_counts), truth_variance_counts, 0.0)),
+    )
     diff = corrected_density - truth_density
+    full_chi2 = chi2_with_covariance(diff, density_cov, drop_last=True)
     chi2 = diagonal_chi2(diff, density_cov, drop_last=True)
     sigma = np.sqrt(np.diag(density_cov))
     pulls = np.divide(diff, sigma, out=np.zeros_like(diff), where=sigma > 0)
+    reco_sigma = np.sqrt(np.clip(np.diag(reco_density_cov), 0.0, None))
+    factor_sigma = np.sqrt(np.clip(np.diag(factor_density_cov), 0.0, None))
+    truth_sigma = np.sqrt(np.clip(np.diag(truth_density_cov), 0.0, None))
+    pull_rms_full = pull_rms(pulls, drop_last=True)
     max_abs_pull = float(np.max(np.abs(pulls[np.isfinite(pulls)]))) if pulls.size else None
+    variance_sum = float(np.nansum(np.diag(density_cov[:-1, :-1])))
+    component_sums = {
+        "corrected_reco_weighted_counts": float(np.nansum(np.diag(reco_density_cov[:-1, :-1]))),
+        "correction_factor_uncertainty": float(np.nansum(np.diag(factor_density_cov[:-1, :-1]))),
+        "weighted_truth_reference_counts": float(np.nansum(np.diag(truth_density_cov[:-1, :-1]))),
+    }
+    dominant_component = max(component_sums, key=component_sums.get) if component_sums else None
     return {
         "amplitude": amplitude,
         "weight_formula": "1 + amplitude * (tau_truth - mean_tau_truth) / max_abs_deviation",
@@ -378,9 +413,33 @@ def weighted_stress(
         "truth_density": truth_density,
         "closure_difference_density": diff,
         "pulls": pulls,
+        "pull_rms_reduced": pull_rms_full,
+        "full_covariance_chi2": full_chi2,
         "diagonal_chi2": chi2,
+        "diagonal_chi2_role": "diagnostic_only",
         "max_abs_pull": max_abs_pull,
-        "passes": bool((chi2.get("p_value") is not None and chi2["p_value"] > 0.05) and (max_abs_pull is not None and max_abs_pull < 5.0)),
+        "coverage_diagnostics": {
+            "pull_rms_threshold": 0.7,
+            "status": "overcovered" if pull_rms_full is not None and pull_rms_full < 0.7 else "nominal",
+            "variance_trace_reduced": variance_sum,
+            "variance_trace_components_reduced": component_sums,
+            "dominant_variance_component_reduced": dominant_component,
+            "component_fraction_reduced": {
+                key: value / variance_sum if variance_sum > 0 else None
+                for key, value in component_sums.items()
+            },
+            "median_sigma_components_reduced": {
+                "corrected_reco_weighted_counts": float(np.nanmedian(reco_sigma[:-1])),
+                "correction_factor_uncertainty": float(np.nanmedian(factor_sigma[:-1])),
+                "weighted_truth_reference_counts": float(np.nanmedian(truth_sigma[:-1])),
+                "total": float(np.nanmedian(sigma[:-1])),
+            },
+            "interpretation": "Pull RMS below 0.7 reflects limited resolving power for these smooth truth-shape tilts once validation-target statistics, corrected reco statistics, and correction-factor uncertainty are all included.",
+        },
+        "passes": bool(
+            (full_chi2.get("p_value") is not None and full_chi2["p_value"] > 0.05)
+            and (max_abs_pull is not None and max_abs_pull < 5.0)
+        ),
     }
 
 
@@ -461,14 +520,15 @@ def main() -> None:
     reduced_cov_diag = covariance_diagnostics(stat_density_cov, drop_last=True)
     total_cov_diag = covariance_diagnostics(total_density_cov, drop_last=True)
     method_comparison = chi2_with_covariance(method_shift_density, total_density_cov, drop_last=True)
+    method_comparison_stat = chi2_with_covariance(method_shift_density, stat_density_cov, drop_last=True)
     max_method_pull = float(
         np.max(
             np.abs(
                 np.divide(
                     method_shift_density,
-                    np.sqrt(np.clip(np.diag(total_density_cov), 0.0, None)),
+                    np.sqrt(np.clip(np.diag(stat_density_cov), 0.0, None)),
                     out=np.zeros_like(method_shift_density),
-                    where=np.diag(total_density_cov) > 0,
+                    where=np.diag(stat_density_cov) > 0,
                 )
             )
         )
@@ -536,11 +596,14 @@ def main() -> None:
             **alternative,
             "unfolded_density": alternative_density,
             "difference_from_bin_by_bin_density": method_shift_density,
-            "full_covariance_chi2": method_comparison,
-            "max_abs_total_covariance_pull": max_method_pull,
+            "stat_covariance_chi2": method_comparison_stat,
+            "primary_chi2": method_comparison_stat,
+            "primary_chi2_covariance": "stat_density_covariance_reduced_drop_last_bin",
+            "total_covariance_chi2_budget_diagnostic": method_comparison,
+            "max_abs_stat_covariance_pull": max_method_pull,
             "passes": bool(
-                method_comparison.get("p_value") is not None
-                and method_comparison["p_value"] > 0.05
+                method_comparison_stat.get("p_value") is not None
+                and method_comparison_stat["p_value"] > 0.05
                 and max_method_pull < 5.0
             ),
         },

@@ -12,16 +12,17 @@
       0.0010780503309691936,
       -8.285236399015877e-05
     ],
-    "full_covariance_chi2": {
-      "chi2": 0.9352327484930135,
-      "chi2_ndf": 0.10391474983255705,
-      "ndf": 9,
-      "p_value": 0.9995728269907944,
-      "status": "computed"
-    },
-    "max_abs_total_covariance_pull": 0.9359315938104998,
+    "max_abs_stat_covariance_pull": 2.657523685575025,
     "method": "non-negative least squares inversion of P(reco bin | truth bin)",
     "passes": true,
+    "primary_chi2": {
+      "chi2": 14.439901751764765,
+      "chi2_ndf": 1.6044335279738628,
+      "ndf": 9,
+      "p_value": 0.10751500172463915,
+      "status": "computed"
+    },
+    "primary_chi2_covariance": "stat_density_covariance_reduced_drop_last_bin",
     "residual_norm": 0.0,
     "response_column_sums": [
       0.9999999999999999,
@@ -35,6 +36,20 @@
       0.9999999999999999,
       1.0
     ],
+    "stat_covariance_chi2": {
+      "chi2": 14.439901751764765,
+      "chi2_ndf": 1.6044335279738628,
+      "ndf": 9,
+      "p_value": 0.10751500172463915,
+      "status": "computed"
+    },
+    "total_covariance_chi2_budget_diagnostic": {
+      "chi2": 0.9352327484930135,
+      "chi2_ndf": 0.10391474983255705,
+      "ndf": 9,
+      "p_value": 0.9995728269907944,
+      "status": "computed"
+    },
     "unfolded_counts": [
       47387.6395482094,
       115413.1622145443,
@@ -121,7 +136,7 @@
       "rank": 9
     }
   },
-  "created_utc": "2026-05-23T11:44:08+00:00",
+  "created_utc": "2026-05-23T16:50:33+00:00",
   "remediation_attempts": [
     {
       "attempt": "independent_even_odd_split",
@@ -212,16 +227,48 @@
         0.47324591288962947,
         0.03881647483412561
       ],
+      "coverage_diagnostics": {
+        "component_fraction_reduced": {
+          "corrected_reco_weighted_counts": 0.2541274881332696,
+          "correction_factor_uncertainty": 0.49907380779753563,
+          "weighted_truth_reference_counts": 0.2471593544288271
+        },
+        "dominant_variance_component_reduced": "correction_factor_uncertainty",
+        "interpretation": "Pull RMS below 0.7 reflects limited resolving power for these smooth truth-shape tilts once validation-target statistics, corrected reco statistics, and correction-factor uncertainty are all included.",
+        "median_sigma_components_reduced": {
+          "corrected_reco_weighted_counts": 0.022487972213430782,
+          "correction_factor_uncertainty": 0.030664533495939224,
+          "total": 0.04356223331465039,
+          "weighted_truth_reference_counts": 0.021267438112085164
+        },
+        "pull_rms_threshold": 0.7,
+        "status": "overcovered",
+        "variance_trace_components_reduced": {
+          "corrected_reco_weighted_counts": 0.004943345766168298,
+          "correction_factor_uncertainty": 0.00970809735264705,
+          "weighted_truth_reference_counts": 0.004807800042645914
+        },
+        "variance_trace_reduced": 0.019452227708542526
+      },
       "diagonal_chi2": {
         "chi2": 3.171594847900821,
         "chi2_ndf": 0.3523994275445357,
         "ndf": 9,
         "p_value": 0.9571011944457064
       },
+      "diagonal_chi2_role": "diagnostic_only",
+      "full_covariance_chi2": {
+        "chi2": 3.278886355479577,
+        "chi2_ndf": 0.36432070616439743,
+        "ndf": 9,
+        "p_value": 0.9522045036835983,
+        "status": "computed"
+      },
       "max_abs_pull": 1.1609539384020704,
       "max_weight": 1.05,
       "min_weight": 0.9902862455825656,
       "passes": true,
+      "pull_rms_reduced": 0.5936324010231716,
       "pulls": [
         -0.29133942203488894,
         0.0013119835941439602,
@@ -274,16 +321,48 @@
         0.4844753456480525,
         0.040127810344361255
       ],
+      "coverage_diagnostics": {
+        "component_fraction_reduced": {
+          "corrected_reco_weighted_counts": 0.2544039935529003,
+          "correction_factor_uncertainty": 0.4993049349145034,
+          "weighted_truth_reference_counts": 0.2471233683312157
+        },
+        "dominant_variance_component_reduced": "correction_factor_uncertainty",
+        "interpretation": "Pull RMS below 0.7 reflects limited resolving power for these smooth truth-shape tilts once validation-target statistics, corrected reco statistics, and correction-factor uncertainty are all included.",
+        "median_sigma_components_reduced": {
+          "corrected_reco_weighted_counts": 0.022434708936188548,
+          "correction_factor_uncertainty": 0.03075773508660768,
+          "total": 0.04368219157977186,
+          "weighted_truth_reference_counts": 0.021326197125454707
+        },
+        "pull_rms_threshold": 0.7,
+        "status": "overcovered",
+        "variance_trace_components_reduced": {
+          "corrected_reco_weighted_counts": 0.004937008709267195,
+          "correction_factor_uncertainty": 0.009689599513855158,
+          "weighted_truth_reference_counts": 0.004795719613815583
+        },
+        "variance_trace_reduced": 0.019406176138664282
+      },
       "diagonal_chi2": {
         "chi2": 3.2000272333539534,
         "chi2_ndf": 0.3555585814837726,
         "ndf": 9,
         "p_value": 0.9558335010428196
       },
+      "diagonal_chi2_role": "diagnostic_only",
+      "full_covariance_chi2": {
+        "chi2": 3.3393641640879226,
+        "chi2_ndf": 0.37104046267643587,
+        "ndf": 9,
+        "p_value": 0.9493088604892808,
+        "status": "computed"
+      },
       "max_abs_pull": 1.1426826268590307,
       "max_weight": 1.1,
       "min_weight": 0.9805724911651313,
       "passes": true,
+      "pull_rms_reduced": 0.5962873313124911,
       "pulls": [
         -0.3211706511236062,
         -0.0281875746782553,
@@ -336,16 +415,48 @@
         0.5068699403526015,
         0.042742976034843366
       ],
+      "coverage_diagnostics": {
+        "component_fraction_reduced": {
+          "corrected_reco_weighted_counts": 0.2549612890037243,
+          "correction_factor_uncertainty": 0.499763283838163,
+          "weighted_truth_reference_counts": 0.24704698831470218
+        },
+        "dominant_variance_component_reduced": "correction_factor_uncertainty",
+        "interpretation": "Pull RMS below 0.7 reflects limited resolving power for these smooth truth-shape tilts once validation-target statistics, corrected reco statistics, and correction-factor uncertainty are all included.",
+        "median_sigma_components_reduced": {
+          "corrected_reco_weighted_counts": 0.022137605280164202,
+          "correction_factor_uncertainty": 0.030944014833527843,
+          "total": 0.043922257160985925,
+          "weighted_truth_reference_counts": 0.02144404189544514
+        },
+        "pull_rms_threshold": 0.7,
+        "status": "overcovered",
+        "variance_trace_components_reduced": {
+          "corrected_reco_weighted_counts": 0.0049250674507010025,
+          "correction_factor_uncertainty": 0.009653888603657118,
+          "weighted_truth_reference_counts": 0.004772187517943862
+        },
+        "variance_trace_reduced": 0.019316922462802033
+      },
       "diagonal_chi2": {
         "chi2": 3.2590078324433374,
         "chi2_ndf": 0.36211198138259304,
         "ndf": 9,
         "p_value": 0.9531349464117945
       },
+      "diagonal_chi2_role": "diagnostic_only",
+      "full_covariance_chi2": {
+        "chi2": 3.465430242630211,
+        "chi2_ndf": 0.3850478047366901,
+        "ndf": 9,
+        "p_value": 0.9429593707302731,
+        "status": "computed"
+      },
       "max_abs_pull": 1.1090778576061262,
       "max_weight": 1.2,
       "min_weight": 0.9611449823302627,
       "passes": true,
+      "pull_rms_reduced": 0.6017574107417315,
       "pulls": [
         -0.3761801834279025,
         -0.08109327195830995,
@@ -398,16 +509,48 @@
         0.5735439470371841,
         0.05052894300718028
       ],
+      "coverage_diagnostics": {
+        "component_fraction_reduced": {
+          "corrected_reco_weighted_counts": 0.2566638729371739,
+          "correction_factor_uncertainty": 0.5011047156381223,
+          "weighted_truth_reference_counts": 0.24678708666630902
+        },
+        "dominant_variance_component_reduced": "correction_factor_uncertainty",
+        "interpretation": "Pull RMS below 0.7 reflects limited resolving power for these smooth truth-shape tilts once validation-target statistics, corrected reco statistics, and correction-factor uncertainty are all included.",
+        "median_sigma_components_reduced": {
+          "corrected_reco_weighted_counts": 0.021252124374303315,
+          "correction_factor_uncertainty": 0.031501976277629615,
+          "total": 0.04464372401558166,
+          "weighted_truth_reference_counts": 0.021800265893030368
+        },
+        "pull_rms_threshold": 0.7,
+        "status": "overcovered",
+        "variance_trace_components_reduced": {
+          "corrected_reco_weighted_counts": 0.00489480289586354,
+          "correction_factor_uncertainty": 0.00955650199292658,
+          "weighted_truth_reference_counts": 0.004706444006522348
+        },
+        "variance_trace_reduced": 0.019070868213157868
+      },
       "diagonal_chi2": {
         "chi2": 3.4063090957598803,
         "chi2_ndf": 0.3784787884177645,
         "ndf": 9,
         "p_value": 0.9459897755404825
       },
+      "diagonal_chi2_role": "diagnostic_only",
+      "full_covariance_chi2": {
+        "chi2": 3.8470302463805925,
+        "chi2_ndf": 0.4274478051533992,
+        "ndf": 9,
+        "p_value": 0.921188912550416,
+        "status": "computed"
+      },
       "max_abs_pull": 1.030480422632164,
       "max_weight": 1.5,
       "min_weight": 0.9028624558256566,
       "passes": true,
+      "pull_rms_reduced": 0.6152062974464456,
       "pulls": [
         -0.5019338592811423,
         -0.19010612117473724,
