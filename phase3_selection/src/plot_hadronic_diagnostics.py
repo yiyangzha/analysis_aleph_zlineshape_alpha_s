@@ -179,6 +179,12 @@ def y_max_with_margin(*arrays: np.ndarray) -> float:
     return max(maxima) * 1.35
 
 
+def remove_lower_boundary_ytick(ax: plt.Axes) -> None:
+    ymin, _ = ax.get_ylim()
+    ticks = [tick for tick in ax.get_yticks() if not np.isclose(tick, ymin)]
+    ax.set_yticks(ticks)
+
+
 def plot_ratio_distribution(
     data_counts: np.ndarray,
     mc_counts: np.ndarray,
@@ -243,6 +249,7 @@ def plot_ratio_distribution(
     ax.legend(loc="upper right", fontsize="x-small", title=legend_title)
     add_open_data_label(ax)
     mh.mpl_magic(ax, soft_fail=True)
+    remove_lower_boundary_ytick(ax)
 
     rax.errorbar(
         centers[display_mask],

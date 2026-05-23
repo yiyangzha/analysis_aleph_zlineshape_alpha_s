@@ -408,3 +408,23 @@
   `phase4_inference/src/write_expected_feasibility.py` so it preserves an
   existing root commitments tracker, restored the corrected commitments file,
   and verified `pixi run p4a` now preserves it.
+
+## 2026-05-23 UTC — Phase 3 fixer: ratio boundary tick labels
+
+- Finding: Category A plot-validation finding A1 reported that all nine Phase 3
+  ratio diagnostics had a main-panel lower-bound y tick label crowding the
+  lower-panel `Data / MC` label area at the shared ratio boundary.
+- Compatibility limitation: repository instructions require subagents to run as
+  model `opus`, but this execution tool exposes no `opus` selector. This is also
+  recorded in `phase3_selection/logs/fixer_plot_boundary_ticks_20260523T.md`.
+- Change: `phase3_selection/src/plot_hadronic_diagnostics.py` now removes the
+  main-panel lower-bound y tick after `mh.mpl_magic` finalizes scaling, while
+  preserving `sharex=True` and `fig.subplots_adjust(hspace=0)`.
+- Regenerated Phase 3 diagnostics with `pixi run p3-plots`. The nine affected
+  ratio-plot PNG/PDF pairs changed; the plotting task also rewrote
+  `archive_cutflow.pdf` and `selection_approach_comparison.pdf` without changing
+  their PNGs.
+- Verification: all nine ratio plots passed an in-memory mechanical check with
+  `boundary_tick_count=0`, `sharex=True`, and `hspace=0`; visual inspection of
+  the regenerated affected PNGs found the boundary tick-label collision gone.
+  `pixi run lint-plots` and `git diff --check` passed.
