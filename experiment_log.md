@@ -686,3 +686,19 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Verification passed for this group: `pixi run py -m py_compile` on the
   changed scripts, `pixi run p4b-plots`, `pixi run p4b-artifact`,
   `pixi run p4b-check`, `pixi run lint-plots`, and `git diff --check`.
+
+## 2026-05-23 UTC - Phase 4b v2 note and PDF
+
+- Produced non-destructive `ANALYSIS_NOTE_4b_v2.{md,tex,pdf,log}` from the
+  v1 note, with the D19-aligned peak partition as the primary validation and
+  `all_scan` labelled cross-check only.
+- The v2 note propagates the partition results: peak chi2/ndf =
+  35.5490/9 = 3.9499 with p = 4.77e-05, maximum absolute pull 3.018, pull
+  RMS 1.618, and status `review_required_chi2_alarm`.
+- Built the PDF through pandoc, `postprocess_tex.py`, deterministic table
+  caption repair, and Tectonic. The Tectonic log records 45 pages, no
+  undefined references/citations, no multiply-defined-reference diagnostics,
+  and no fatal errors. Seven non-fatal overfull boxes remain, all from compact
+  source-summary table rows after table tightening.
+- Final scoped verification passed: `pixi run p4b-check`,
+  `pixi run lint-plots`, and `git diff --check`.

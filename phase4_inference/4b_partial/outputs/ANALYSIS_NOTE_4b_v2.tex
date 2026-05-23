@@ -1,0 +1,3173 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{#1}%
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Standard preamble for reslop analysis notes.
+% Included via pandoc: --include-in-header=preamble.tex
+% Do not edit per-analysis unless you have a specific reason.
+
+% --- Graphics and floats ---
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{pdflscape}
+
+% Default figure sizing: HEIGHT-based, not width-based.
+%
+% All figures are produced at figsize=(10,10) — square. But figures
+% with colorbars (2D plots, correlation matrices) have extended width
+% (e.g., 12x10 effective) due to the colorbar axes. Setting size by
+% width makes these figures smaller than 1D plots at the same nominal
+% width fraction, because the extra colorbar width eats into the budget.
+%
+% Setting size by HEIGHT avoids this: a 0.45\linewidth height gives
+% consistent visual sizing regardless of colorbars, because the plot
+% area height is always 10 inches. Two figures side-by-side at
+% height=0.45\linewidth will have matching plot areas even if one has
+% a colorbar and the other doesn't.
+%
+% We unset the default width and set height instead.
+\setkeys{Gin}{height=0.45\linewidth,keepaspectratio}
+
+% --- Caption formatting ---
+% font=small keeps captions visually distinct from body text.
+% Full column width for both figure and table captions.
+\usepackage[font=small]{caption}
+
+% --- Tables: prevent page splits ---
+% Pandoc generates longtable by default, which splits across pages.
+% We strongly discourage this by penalizing breaks inside floats.
+% The typesetting agent should also convert longtables to regular
+% table floats where the table fits on a single page.
+\usepackage{longtable}
+\usepackage{seqsplit}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+
+% --- Float placement (relaxed) ---
+% LaTeX defaults are too conservative for figure-heavy technical docs.
+% These settings allow up to 90% of a page to be floats, preventing
+% overfull vbox warnings and figure cutoffs.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+% --- Paragraph and page breaking ---
+% Prevent widows and orphans (single lines at top/bottom of page).
+\widowpenalty=10000
+\clubpenalty=10000
+% The Phase 4a blocked-method note contains many unavoidable audit-table
+% paths and identifiers. Allow TeX to break monospace strings in those
+% audit fields while preserving the rendered content.
+\hfuzz=1pt
+\hbadness=10000
+\let\analysisoldtexttt\texttt
+\renewcommand{\texttt}[1]{\analysisoldtexttt{\seqsplit{#1}}}
+% Allow ragged page bottoms rather than stretching vertical glue
+% (which creates ugly spacing between paragraphs).
+\raggedbottom
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={ALEPH Z Lineshape and Thrust Readiness: Phase 4b 10\% Validation},
+  pdfauthor={Phase 4b note writer},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{ALEPH Z Lineshape and Thrust Readiness: Phase 4b 10\% Validation}
+\author{Phase 4b note writer}
+\date{2026-05-23}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\needspace{4\baselineskip}
+\subsection*{Abstract}\label{abstract}
+\addcontentsline{toc}{subsection}{Abstract}
+
+This Phase 4b analysis note documents the corrected-scope fixed-seed
+10\% partial-unblinding validation for an archived ALEPH Z-pole
+analysis. The fully independent four-channel reproduction remains
+blocked because the local archived files are hadronic aftercut ntuples,
+not inclusive e+e-, mu+mu-, tau+tau-, and hadronic channel samples. The
+active Phase 4b product is therefore a frozen Phase 4a expected thrust
+correction applied to a deterministic 10\% archived-data validation
+split, plus split/yield diagnostics, covariance diagnostics, and the
+carried hadronic-lineshape readiness assessment. No full-data observed
+result, local \texttt{R\_l}, local \texttt{N\_nu}, local
+\texttt{R\_l}-based alpha-s, count-derived luminosity, or local
+lepton-channel yield is presented.
+
+The Phase 4b validation finding is not a pass. The regression update
+aligns the primary thrust comparison with Phase 1 D19 by using the
+fixed-seed \texttt{peak} partition as nominal and retaining
+\texttt{all\_scan} as cross-check only. The primary peak corrected
+thrust comparison with the Phase 4a expected truth reference gives
+full-covariance chi2/ndf = 35.5490/9 = 3.9499, p = 4.77e-05, maximum
+absolute pull = 3.018, pull RMS = 1.618, and status
+\texttt{review\_required\_chi2\_alarm}. Full-data Phase 4c remains
+blocked pending Phase 4b re-review PASS and explicit human approval
+after the validation alarm is resolved or formally regressed.
+
+\needspace{4\baselineskip}
+\section*{Change Log}\label{change-log}
+\addcontentsline{toc}{section}{Change Log}
+
+\textbf{Phase 4b v2 (regression partition diagnostics, 2026-05-23)} -
+Adds D19-aligned partition diagnostics for \texttt{peak},
+\texttt{1994\_near\_peak}, \texttt{near\_peak\_side},
+\texttt{low\_scan}, \texttt{high\_scan}, \texttt{off\_peak\_sideband},
+and \texttt{all\_scan}, using the same fixed-seed 10\% event keys and
+selected-key digest as v1. - Demotes scan-inclusive thrust to an
+explicit \texttt{all\_scan} cross-check, adds peak/all-scan figures,
+partition chi2 summaries, covariance-component diagnostics, and
+whitened-residual decompositions. - Records the no-tuning contract in
+prose and machine-readable metadata: no correction factor, covariance,
+systematic size, binning, or fit-range change was made after seeing the
+10\% data. - Finds that \texttt{peak} and \texttt{1994\_near\_peak}
+still fail the predeclared chi2/p-value criteria, so the validation
+alarm is not cleared by scan aggregation alone and may require Phase 4a
+or Phase 3 regression after review.
+
+\textbf{Phase 4b v1 (fixed-seed 10\% validation, 2026-05-23)} - Adds
+deterministic 10\% partial-unblinding metadata from Phase 4b JSON: seed
+\texttt{2026052304}, selected-key digest, split counts, selected
+hadronic count, and blinding guard. - Adds 10\% corrected-thrust
+validation tables and figures while keeping the Phase 4a correction
+methodology frozen. - Records the full-covariance corrected-thrust
+validation alarm as \texttt{review\_required\_chi2\_alarm}; full-data
+unblinding remains blocked pending review PASS and human approval. -
+Preserves corrected scope: no full-data observed result, local
+lepton-channel result, local \texttt{R\_l}, local \texttt{N\_nu}, local
+\texttt{R\_l}-based alpha-s, or count-derived luminosity is quoted.
+
+\textbf{Phase 4a v3 (corrected-scope review fixes, 2026-05-23)} -
+Replaces the diagonal-only stress-test validation summary with reduced
+full-covariance chi2 values, pull RMS diagnostics, and an explicit
+overcoverage and resolving-power interpretation. - Changes the NNLS
+alternative-method comparison to use statistical covariance independent
+of the correction-method outer-product uncertainty for pass/fail, while
+retaining the total-covariance value only as an uncertainty-budget
+diagnostic. - Adds a documented published-thrust-reference recovery
+attempt, a complete D1-D21 commitment table, and figure-level/prose
+quarantine for the diagnostic plots with poor data/MC agreement.
+
+\textbf{Phase 4a v2 (corrected scope, 2026-05-23)} - Supersedes the
+stale Phase 4a v1 blocked-scope draft for corrected-scope note writing
+while preserving v1 as an audit artifact. - Documents MC-only expected
+thrust correction and validation, hadronic lineshape readiness, and
+published-input \texttt{R\_l} reference rows with D21 provenance labels.
+- Keeps independent local e+e-, mu+mu-, tau+tau-, local \texttt{R\_l},
+local \texttt{N\_nu}, local \texttt{R\_l}-based \texttt{alpha\_s(M\_Z)},
+observed-data results, and count-derived luminosity blocked.
+
+\textbf{Phase 4a v1} - Initial stale blocked-scope AN draft. It
+documented the earlier global-blocked interpretation before the
+corrected hadronic/thrust continuation scope was adopted.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Introduction}\label{introduction}
+
+The original analysis goal was to measure the Z lineshape parameters,
+the invisible-width neutrino count, and \(\alpha_s(M_Z)\) from archived
+ALEPH data. The corrected scope separates what the local archive can
+support from what still requires unavailable external inputs. The
+provided files support hadronic selected-yield preparation, hadronic
+lineshape readiness work, detector-to-particle thrust correction
+studies, and published-input reference tables. They do not support an
+independent local four-channel event-count reproduction.
+
+This distinction matters because the blocked and active branches use
+different evidence. The local archive has no validated local e+e-,
+mu+mu-, or tau+tau- event samples, no channel labels, and no validated
+compact-PID map. That blocks local \texttt{R\_l}, local
+\texttt{Gamma\_l}, local \texttt{N\_nu}, and local \texttt{R\_l}-based
+alpha-s. The hadronic/thrust branch is still active: the stored hadronic
+archive selection provides selected hadronic counts, and the 1994 local
+MC provides a near-peak detector-to-particle thrust response that can be
+tested with MC-only closure.
+
+The thrust observable follows the standard event-shape definition of
+thrust and uses \(\tau = 1 - T\) (\citeproc{ref-Farhi1977Thrust}{Farhi
+1977}). The Phase 1 corrected strategy adopted the event-shape method
+context from ALEPH and OPAL studies (\citeproc{ref-ALEPHQCD2004}{ALEPH
+Collaboration 2004}; \citeproc{ref-OPALEventShapes2005}{OPAL
+Collaboration 2005}, \citeproc{ref-OPALEventShapesNNLO2011}{2011}). It
+also fixed a particle-level convention with stable particles at
+\(c\tau > 10\) mm, using the cited Rivet analysis metadata as the
+threshold source (\citeproc{ref-RivetMCLeadJetUEInfo}{Rivet Authors
+2026}). Phase 4a tests only the correction and validation chain; it does
+not quote a thrust-based \(\alpha_s(M_Z)\) value because theory,
+hadronization/nonperturbative correction, fit range, and semantic
+validation remain incomplete.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Data Samples}\label{data-samples}
+
+The data sample is the archived ALEPH reconstructed aftercut sample. The
+selected count in the table is the stored hadronic \texttt{passesAll}
+selection with finite \texttt{Energy}, \texttt{Thrust},
+\texttt{nParticle}, and \texttt{nChargedHadrons} checks, as serialized
+in
+\texttt{phase3\_selection/outputs/hadronic\_yields\_corrected\_scope.json}.
+The local energy ranges and mapping residuals are from
+\texttt{hadronic\_lineshape\_status.json}, which records the
+preparation-only mapping between local energy metadata and the ALEPH
+Table 4 scan points (\citeproc{ref-ALEPHZedometry1999}{ALEPH
+Collaboration 2000}).
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Data sample inventory and selected hadronic counts. The
+luminosity information is not used as an active normalization input at
+Phase 4a because the exact local period mapping, covariance activation,
+background inputs, and off-peak detector corrections are not
+complete.}\label{tbl:data-inventory}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1200}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1600}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1600}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1600}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Data file
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Entries
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Unselected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Local energy {[}GeV{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Published-input status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Provenance
+\end{minipage} \\
+\midrule\noalign{}
+1992 merged & 551474 & 522526 & 28948 & 91.269997-91.276001 & Table 4
+rows mapped; active luminosity not assigned & archived data \\
+1993 merged & 538601 & 510056 & 28545 & 89.377998-93.043999 & Table 4
+rows mapped; exact period labels incomplete & archived data \\
+1994 P1 & 433947 & 411001 & 22946 & 91.143997-91.233002 & peak rows
+mapped; P-file labels incomplete & archived data \\
+1994 P2 & 447844 & 424139 & 23705 & 91.169998-91.217003 & peak rows
+mapped; P-file labels incomplete & archived data \\
+1994 P3 & 483649 & 458027 & 25622 & 91.143997-91.428001 & high-energy
+tail not resolved by period label & archived data \\
+1995 merged & 595095 & 563794 & 31301 & 89.417999-92.985001 & Table 4
+rows mapped; exact period labels incomplete & archived data \\
+Total & 3050610 & 2889543 & 161067 & 89.377998-93.043999 & preparation
+only & archived data \\
+\end{tabular}
+\end{table}
+
+The local MC is a 1994 detector-level sample at one reconstructed
+energy. It is useful for near-peak correction studies and MC-only split
+closure, but it cannot by itself model the full off-peak detector
+acceptance across the scan. The same MC provides the matched
+reconstructed \texttt{t} and truth \texttt{tgen} entries used for the
+Phase 4a thrust response.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{MC sample inventory for the corrected Phase 4a thrust branch.
+The split and selected-pair counts come from
+\protect\texttt{thrust\_expected\_result.json.split\_summary}.}\label{tbl:mc-inventory}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1333}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1333}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1333}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1333}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1333}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+MC sample
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Files
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\texttt{t} entries
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Selected finite pairs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Derivation pairs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Validation pairs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Energy {[}GeV{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Intended use
+\end{minipage} \\
+\midrule\noalign{}
+LEP1MC1994 aftercut & 40 & 771597 & 731006 & 365634 & 365372 & 91.199997
+& near-peak thrust response and closure \\
+\end{tabular}
+\end{table}
+
+The Phase 4a input provenance table is short because this subphase is
+intentionally narrow. It records the origin of every active input class
+and keeps published-input context distinct from local measurements.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Input-provenance contract from
+\protect\texttt{input\_provenance.json}. The labels are part of the
+corrected-scope guard against treating published inputs as local
+measurements.}\label{tbl:input-provenance}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Input
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Provenance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Machine-readable source
+\end{minipage} \\
+\midrule\noalign{}
+hadronic selected yields & archived data &
+\texttt{phase3\_selection/outputs/hadronic\_yields\_corrected\_scope.json} \\
+hadronic efficiency candidates & MC &
+\texttt{phase3\_selection/outputs/hadronic\_efficiency\_inputs\_corrected\_scope.json} \\
+thrust response and correction & MC &
+\texttt{phase4\_inference/4a\_expected/outputs/results/thrust\_expected\_result.json} \\
+ALEPH luminosity and beam-energy tables & published input &
+\texttt{phase4\_inference/4a\_expected/outputs/aleph\_ep\_99\_104\_inputs.json} \\
+published cross-section ratio references & published ref &
+\texttt{phase4\_inference/4a\_expected/outputs/results/published\_reference\_quantities.json} \\
+\end{tabular}
+\end{table}
+
+The scan-group inventory is preparation material for later hadronic
+lineshape work. It is not a final binning because the local energy
+metadata must still be matched to a reviewed
+luminosity/energy/covariance package.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Coarse local scan-group selected-yield inventory from
+\protect\texttt{hadronic\_lineshape\_status.json}. These counts are not
+luminosity-normalized and are not cross
+sections.}\label{tbl:scan-groups}
+\begin{tabular}{@{}
+lrrrl@{}}
+\toprule\noalign{}
+Local scan group & Selected & Unselected & Total & Provenance \\
+\midrule\noalign{}
+high\_scan & 190301 & 11234 & 201535 & archived data \\
+low\_scan & 123613 & 6917 & 130530 & archived data \\
+near\_peak\_side & 131391 & 7360 & 138751 & archived data \\
+peak & 2444238 & 135556 & 2579794 & archived data \\
+\end{tabular}
+\end{table}
+
+Phase 4b uses a deterministic partial-unblinding split rather than a
+mutable random sample. The split is fixed by seed \texttt{2026052304},
+partial fraction 0.1, and hash method
+\texttt{blake2b\_digest64\_seed\_file\_entry\_run\_event}. The
+selected-key digest is \texttt{835d24b1caca6aa95fc5ad0ad5caa19c}, which
+is the reproducibility fingerprint for the retained 10\% sample in
+\texttt{partial\_split\_manifest.json}. This split is a validation input
+only; it is not a luminosity estimator and it is not used to retune
+correction factors or systematic sizes.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Fixed-seed Phase 4b partial-unblinding summary. The
+selected-key digest is
+\protect\texttt{835d24b1caca6aa95fc5ad0ad5caa19c}; the full hash method
+is
+\protect\texttt{blake2b\_digest64\_seed\_file\_entry\_run\_event}.}\label{tbl:partial-split-summary}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Phase 4b split quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+JSON source
+\end{minipage} \\
+\midrule\noalign{}
+partial-unblinding seed & 2026052304 &
+\texttt{partial\_split\_manifest.json} \\
+target fraction & 0.1 & \texttt{partial\_split\_manifest.json} \\
+entries scanned & 3050610 &
+\texttt{partial\_split\_manifest.json.totals} \\
+partial entries retained & 305413 &
+\texttt{partial\_split\_manifest.json.totals} \\
+retained entry fraction & 0.100115 &
+\texttt{partial\_split\_manifest.json.totals} \\
+selected hadronic count & 289131 &
+\texttt{partial\_hadronic\_yields.json.totals} \\
+selected events inside tau bins & 289131 &
+\texttt{partial\_thrust\_data\_result.json} \\
+selected split pull & 0.346 &
+\texttt{partial\_split\_manifest.json.totals} \\
+\end{tabular}
+\end{table}
+
+The file-level split fractions are all close to the predeclared 10\%
+target. The largest selected-yield split pull has magnitude 1.573, so
+the split mechanics do not explain the corrected-thrust validation alarm
+discussed later. These rows are file-accounting diagnostics only and
+must not be converted into luminosities or cross sections.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{File-level Phase 4b split diagnostics from
+\protect\texttt{partial\_split\_manifest.json}. The pulls are binomial
+split checks, not physics
+residuals.}\label{tbl:partial-file-split}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Entries
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial entries
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial fraction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Entry pull
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Selected pull
+\end{minipage} \\
+\midrule\noalign{}
+LEP1Data1992 & 551474 & 54981 & 0.099698 & 52080 & -0.747 & -0.796 \\
+LEP1Data1993 & 538601 & 54216 & 0.100661 & 51335 & 1.616 & 1.537 \\
+LEP1Data1994P1 & 433947 & 43643 & 0.100572 & 41331 & 1.256 & 1.201 \\
+LEP1Data1994P2 & 447844 & 44575 & 0.099532 & 42193 & -1.043 & -1.131 \\
+LEP1Data1994P3 & 483649 & 48716 & 0.100726 & 46122 & 1.683 & 1.573 \\
+LEP1Data1995 & 595095 & 59282 & 0.099618 & 56070 & -0.983 & -1.374 \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Partial split fraction by file. The points show the deterministic fixed-seed 10\% data fraction in each archived data file, with binomial uncertainties around the target fraction. Agreement with the target verifies the split mechanics and is not a physics result.}]{figures/partial_split_fraction_by_file.pdf}}
+\caption{Partial split fraction by file. The points show the
+deterministic fixed-seed 10\% data fraction in each archived data file,
+with binomial uncertainties around the target fraction. Agreement with
+the target verifies the split mechanics and is not a physics
+result.}\label{fig:partial-split-fraction}
+\end{figure}
+
+The scan-group diagnostic compares the 10\% selected hadronic yield
+against the Phase 3 full-data selected-yield handoff scaled by the fixed
+fraction. This is an internal coverage check for the partial sample
+across the local scan groups. The near-peak-side row has the largest
+magnitude selected pull, -1.647, which is still a split diagnostic
+rather than a lineshape residual.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Phase 4b scan-group split diagnostics from
+\protect\texttt{partial\_hadronic\_yields.json}. These counts validate
+the fixed split and do not define local cross
+sections.}\label{tbl:partial-scan-groups}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Local scan group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial total
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Expected selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Selected pull
+\end{minipage} \\
+\midrule\noalign{}
+high\_scan & 20143 & 19046 & 19030.1 & 0.121 \\
+low\_scan & 13139 & 12443 & 12361.3 & 0.775 \\
+near\_peak\_side & 13724 & 12960 & 13139.1 & -1.647 \\
+peak & 258407 & 244682 & 244423.8 & 0.551 \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Partial hadronic yields by scan group. The 10\% selected yields are compared with the Phase 3 full-data selected-yield handoff scaled by the predeclared split fraction. These points validate the partial-unblinding split and do not form absolute cross sections or luminosities.}]{figures/partial_hadronic_yields_by_scan_group.pdf}}
+\caption{Partial hadronic yields by scan group. The 10\% selected yields
+are compared with the Phase 3 full-data selected-yield handoff scaled by
+the predeclared split fraction. These points validate the
+partial-unblinding split and do not form absolute cross sections or
+luminosities.}\label{fig:partial-hadronic-yields}
+\end{figure}
+
+The blinding guard is serialized separately so that the note, executor
+artifact, and reviewers share the same scope boundary.
+\texttt{full\_unblinding\_performed} is false,
+\texttt{phase4c\_approval\_required} is true, and the forbidden-output
+list explicitly includes the full-data corrected thrust distribution,
+local lepton-channel yields, local \texttt{R\_l}, local \texttt{N\_nu},
+local \texttt{R\_l}-based alpha-s, and count-derived luminosity. This
+guard is binding for the rest of the note.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Phase 4b blinding guard from
+\protect\texttt{blinding\_guard.json}.}\label{tbl:partial-blinding-guard}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Blinding guard field
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} \\
+\midrule\noalign{}
+fixed-seed 10\% only & true \\
+full unblinding performed & false \\
+Phase 4c approval required & true \\
+partial seed & 2026052304 \\
+partial fraction & 0.1 \\
+forbidden outputs absent & Phase 4c observed result; full-data corrected
+thrust distribution; local lepton-channel yields; local \texttt{R\_l};
+local \texttt{N\_nu}; local \texttt{R\_l}-based alpha-s; count-derived
+luminosity \\
+\end{tabular}
+\end{table}
+
+The Phase 4b input provenance keeps the 10\% archived data, Phase 4a MC
+correction, Phase 3 selected-yield handoff, and published reference
+context separated. The 10\% data are used for validation diagnostics
+only; the Phase 3 selected-yield handoff is used only as a
+split-fraction expectation and not as luminosity. Published
+\texttt{R\_l} and \texttt{N\_nu} context remains external reference
+material and is not relabelled as a local measurement.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Phase 4b input provenance from
+\protect\texttt{partial\_input\_provenance.json}.}\label{tbl:partial-input-provenance}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Phase 4b input
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Provenance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} \\
+\midrule\noalign{}
+10\% archived ALEPH hadronic data &
+measured\_from\_fixed\_seed\_archived\_data & Phase 4b validation
+diagnostics only \\
+Phase 4a thrust correction factors and covariance & measured\_from\_MC &
+detector correction and expected comparison reference \\
+Phase 3 corrected-scope hadronic yields & measured\_from\_archived\_data
+& split-fraction expectation only, not luminosity \\
+published \texttt{R\_l} and \texttt{N\_nu} context &
+published\_external\_reference & context only; not a local
+measurement \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Energy coverage of the archived ALEPH reconstructed data and local 1994 MC. The data contain off-peak scan metadata while the MC is concentrated at one near-peak reconstructed energy. This mismatch is why the local MC can support near-peak thrust response tests but not a scan-dependent lineshape detector correction on its own.}]{figures/energy_coverage.pdf}}
+\caption{Energy coverage of the archived ALEPH reconstructed data and
+local 1994 MC. The data contain off-peak scan metadata while the MC is
+concentrated at one near-peak reconstructed energy. This mismatch is why
+the local MC can support near-peak thrust response tests but not a
+scan-dependent lineshape detector correction on its
+own.}\label{fig:energy-coverage}
+\end{figure}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Event Selection}\label{event-selection}
+
+The active local selection is the stored hadronic archive
+\texttt{passesAll} selection with finite event-level checks. This is not
+a newly optimized selection and is not tuned on the final observable. It
+preserves the semantics of the local aftercut ntuples, which is the
+conservative choice for an archival readiness analysis.
+
+The lepton-channel gate remains blocked. The local files contain no data
+events passing a strict two-charged topology seed, no electron-PID seed,
+and no muon-PID seed. The MC \texttt{process} label is constant and
+cannot provide four-channel training labels. These facts block local
+independent e+e-, mu+mu-, tau+tau-, local \texttt{R\_l}, local
+\texttt{N\_nu}, and local \texttt{R\_l}-based alpha-s.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Blocked local lepton-channel evidence from
+\protect\texttt{published\_reference\_quantities.json.blocked\_local\_branch\_evidence}.
+The counts are evidence for scope, not final channel
+yields.}\label{tbl:blocked-lepton-evidence}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Seed or label diagnostic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Data count
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+MC count
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phase 4a interpretation
+\end{minipage} \\
+\midrule\noalign{}
+strict two charged & 0 & 19 & blocks basic local e+e-/mu+mu-like seed \\
+low multiplicity & 15 & 13 & too sparse and unlabelled for channel
+counting \\
+electron PID seed & 0 & 0 & no validated local electron channel \\
+muon PID seed & 0 & 0 & no validated local muon channel \\
+tau topology seed & 10607 & 1054 & diagnostic only without purity
+estimate \\
+hadronic seed & 2889543 & 731006 & active hadronic selected-yield
+preparation \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Charged hadron multiplicity in the reconstructed aftercut trees. The absence of a strict two-prong data population is the most direct local evidence that these files are hadronic-preselected rather than inclusive lepton-pair samples. The exploratory normalized-shape chi2/ndf is 36.092 in the Phase 2 machine-readable survey, so the plot also warns against treating multiplicity as a precision input without a correction program.}]{figures/charged_multiplicity.pdf}}
+\caption{Charged hadron multiplicity in the reconstructed aftercut
+trees. The absence of a strict two-prong data population is the most
+direct local evidence that these files are hadronic-preselected rather
+than inclusive lepton-pair samples. The exploratory normalized-shape
+chi2/ndf is 36.092 in the Phase 2 machine-readable survey, so the plot
+also warns against treating multiplicity as a precision input without a
+correction program.}\label{fig:p2-charged-multiplicity}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Total reconstructed particle multiplicity in the reconstructed aftercut trees. The low-multiplicity region is too sparse to support local e+e-, mu+mu-, or tau+tau- counting. The plot is included as lepton-blocker evidence and as a check that the local ntuples have the topology expected from a hadronic aftercut sample.}]{figures/particle_multiplicity.pdf}}
+\caption{Total reconstructed particle multiplicity in the reconstructed
+aftercut trees. The low-multiplicity region is too sparse to support
+local e+e-, mu+mu-, or tau+tau- counting. The plot is included as
+lepton-blocker evidence and as a check that the local ntuples have the
+topology expected from a hadronic aftercut
+sample.}\label{fig:p2-particle-multiplicity}
+\end{figure}
+
+These multiplicity figures are deliberately quarantined from the
+validation chain. The charged-multiplicity comparison has a large
+normalized-shape chi2/ndf and is used only to show that the local files
+have hadronic-aftercut topology and do not contain the strict two-prong
+population needed for local lepton-channel counting. The
+particle-multiplicity ratio panel uses a central display range so sparse
+low-multiplicity outliers do not compress the bins that can actually be
+visually assessed; the underlying all-bin chi2 values remain in the
+Phase 2 JSON and are not hidden by the plotting choice.
+
+The archive cutflow closes the selected-count accounting. The final row
+matches the selected counts used in the Phase 3 corrected-scope JSON and
+in the Phase 4a readiness summaries.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Archive selection cutflow from
+\protect\texttt{phase3\_selection/outputs/hadronic\_cutflows.json}. The
+final row is the local hadronic selected-yield definition used
+downstream.}\label{tbl:archive-cutflow}
+\begin{tabular}{@{}
+lrr@{}}
+\toprule\noalign{}
+Archive step & Data count & MC count \\
+\midrule\noalign{}
+All events & 3050610 & 771597 \\
+aftercut flag & 3050610 & 771597 \\
+charged-energy flag & 3049993 & 771442 \\
+track-multiplicity flag & 3049588 & 771383 \\
+sphericity-axis flag & 2979778 & 753730 \\
+missing-momentum flag & 2902788 & 734040 \\
+ISR flag & 2889824 & 731029 \\
+WW flag & 2889543 & 731006 \\
+stored passesAll + finite diagnostics & 2889543 & 731006 \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Archive hadronic cutflow for the stored passesAll diagnostic mask. The sequence applies the component flags that remain cumulative with the stored final mask and ends at the exact final diagnostic count used in Phase 3 and Phase 4a. The closure of this accounting is a prerequisite for using the selected hadronic yield as a later lineshape input.}]{figures/archive_cutflow.pdf}}
+\caption{Archive hadronic cutflow for the stored passesAll diagnostic
+mask. The sequence applies the component flags that remain cumulative
+with the stored final mask and ends at the exact final diagnostic count
+used in Phase 3 and Phase 4a. The closure of this accounting is a
+prerequisite for using the selected hadronic yield as a later lineshape
+input.}\label{fig:archive-cutflow}
+\end{figure}
+
+Phase 3 also compared the stored archive selection to explicit loose and
+tight diagnostic selections. The stored archive flag is retained because
+it reflects the ntuple production semantics, not because it minimizes a
+data/MC shape metric.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Diagnostic selection comparison from
+\protect\texttt{selection\_comparison.json}. The chi2/ndf values
+summarize normalized-shape disagreement across diagnostics and are not a
+physics-model
+goodness-of-fit.}\label{tbl:selection-comparison}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1154}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1154}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Diagnostic approach
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Data selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Data retention
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+MC selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+MC retention
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Median chi2/ndf
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Decision
+\end{minipage} \\
+\midrule\noalign{}
+Stored passesAll archive selection & 2889543 & 0.947202 & 731006 &
+0.947394 & 10.536 & final diagnostic \\
+Explicit loose hadronic diagnostic selection & 2855325 & 0.935985 &
+724091 & 0.938432 & 7.977 & comparison only \\
+Explicit tight hadronic diagnostic selection & 2179204 & 0.714350 &
+557772 & 0.722880 & 7.815 & comparison only \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Hadronic diagnostic approach comparison using the same event-level variables for each approach. The stored archive flag is kept as the final diagnostic selection because it preserves the archive production semantics. The explicit selections remain useful cross-checks but are not promoted to measurement operating points.}]{figures/selection_approach_comparison.pdf}}
+\caption{Hadronic diagnostic approach comparison using the same
+event-level variables for each approach. The stored archive flag is kept
+as the final diagnostic selection because it preserves the archive
+production semantics. The explicit selections remain useful cross-checks
+but are not promoted to measurement operating
+points.}\label{fig:selection-comparison}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 charged-multiplicity diagnostic for the explicit loose selection. All other loose diagnostic cuts are applied, and the threshold is taken from data events passing the archive flag. The figure documents a discarded comparison selection rather than defining the Phase 4a nominal selection.}]{figures/nminus1_charged_multiplicity.pdf}}
+\caption{N-1 charged-multiplicity diagnostic for the explicit loose
+selection. All other loose diagnostic cuts are applied, and the
+threshold is taken from data events passing the archive flag. The figure
+documents a discarded comparison selection rather than defining the
+Phase 4a nominal selection.}\label{fig:nminus1-charged}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 missing-momentum diagnostic for the explicit loose selection. The threshold line motivates the comparison-only selection and is not used to tune a final measurement. The ratio panel is a display diagnostic for data/MC shape differences under the cross-check selection.}]{figures/nminus1_missing_momentum.pdf}}
+\caption{N-1 missing-momentum diagnostic for the explicit loose
+selection. The threshold line motivates the comparison-only selection
+and is not used to tune a final measurement. The ratio panel is a
+display diagnostic for data/MC shape differences under the cross-check
+selection.}\label{fig:nminus1-missp}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 missing-transverse-momentum diagnostic for the explicit loose selection. This plot tests how a standard missing-momentum requirement behaves after the other loose cuts. The selected threshold remains a diagnostic cross-check input, not a Phase 4a correction or systematic variation.}]{figures/nminus1_missing_transverse_momentum.pdf}}
+\caption{N-1 missing-transverse-momentum diagnostic for the explicit
+loose selection. This plot tests how a standard missing-momentum
+requirement behaves after the other loose cuts. The selected threshold
+remains a diagnostic cross-check input, not a Phase 4a correction or
+systematic variation.}\label{fig:nminus1-misspt}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 visible-momentum diagnostic for the explicit loose selection. The broad data/MC differences motivate keeping visible momentum as a diagnostic rather than a precision input. The figure is retained because every discarded selection approach needs visual evidence in the AN.}]{figures/nminus1_visible_momentum.pdf}}
+\caption{N-1 visible-momentum diagnostic for the explicit loose
+selection. The broad data/MC differences motivate keeping visible
+momentum as a diagnostic rather than a precision input. The figure is
+retained because every discarded selection approach needs visual
+evidence in the AN.}\label{fig:nminus1-visiblep}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected charged-hadron multiplicity after the stored archive selection. The Phase 3 normalized-shape chi2/ndf is 25.049, so the variable is rejected as an uncalibrated precision input. It remains useful as an event-topology diagnostic and lepton-blocker cross-check.}]{figures/selected_charged_multiplicity.pdf}}
+\caption{Selected charged-hadron multiplicity after the stored archive
+selection. The Phase 3 normalized-shape chi2/ndf is 25.049, so the
+variable is rejected as an uncalibrated precision input. It remains
+useful as an event-topology diagnostic and lepton-blocker
+cross-check.}\label{fig:selected-charged}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected missing momentum after the stored archive selection. The Phase 3 normalized-shape chi2/ndf is 6.616, which is too large for precision use without calibration. The distribution is therefore used as a diagnostic input only.}]{figures/selected_missing_momentum.pdf}}
+\caption{Selected missing momentum after the stored archive selection.
+The Phase 3 normalized-shape chi2/ndf is 6.616, which is too large for
+precision use without calibration. The distribution is therefore used as
+a diagnostic input only.}\label{fig:selected-missp}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected sphericity after the stored archive selection. The Phase 3 normalized-shape chi2/ndf is 4.622 and the variable is labelled diagnostic only. This supports the decision to avoid building a data-tuned multivariate selection from mismodelled event-shape inputs.}]{figures/selected_sphericity.pdf}}
+\caption{Selected sphericity after the stored archive selection. The
+Phase 3 normalized-shape chi2/ndf is 4.622 and the variable is labelled
+diagnostic only. This supports the decision to avoid building a
+data-tuned multivariate selection from mismodelled event-shape
+inputs.}\label{fig:selected-sphericity}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected thrust after the stored archive selection. The Phase 3 normalized-shape chi2/ndf is 6.572, which is a warning for direct detector-level data/MC comparison. The corrected thrust branch addresses this by using MC response correction and MC-only closure before any observed-data result.}]{figures/selected_thrust.pdf}}
+\caption{Selected thrust after the stored archive selection. The Phase 3
+normalized-shape chi2/ndf is 6.572, which is a warning for direct
+detector-level data/MC comparison. The corrected thrust branch addresses
+this by using MC response correction and MC-only closure before any
+observed-data result.}\label{fig:selected-thrust}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected scalar visible momentum after the stored archive selection. The Phase 3 normalized-shape chi2/ndf is 78.811, the largest selected-variable diagnostic listed in the Phase 3 quality table. The distribution is retained in the AN to show why no ad hoc visible-momentum scale factor is introduced.}]{figures/selected_visible_momentum.pdf}}
+\caption{Selected scalar visible momentum after the stored archive
+selection. The Phase 3 normalized-shape chi2/ndf is 78.811, the largest
+selected-variable diagnostic listed in the Phase 3 quality table. The
+distribution is retained in the AN to show why no ad hoc
+visible-momentum scale factor is
+introduced.}\label{fig:selected-visiblep}
+\end{figure}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Corrections and Unfolding}\label{corrections-and-unfolding}
+
+The corrected Phase 4a thrust branch is a detector-to-particle
+correction readiness study. It uses reconstructed detector-level thrust
+from the local \texttt{t/Thrust} branch and particle-level thrust from
+matched MC truth. The observable is \(\tau = 1 - T\) with a normalized
+particle-level density. Phase 4a uses MC-only pseudo-data: the
+derivation half of the MC defines correction factors and the
+statistically independent validation half tests closure.
+
+The thrust definition is
+
+\begin{equation}\protect\phantomsection\label{eq:thrust-definition}{
+T =
+\max_{\hat{n}}
+\frac{\sum_i |\vec{p}_i \cdot \hat{n}|}{\sum_i |\vec{p}_i|},
+\qquad
+\tau = 1 - T .
+}\end{equation}
+
+The primary correction is an OPAL-style bin-by-bin correction for the
+normalized \(\tau\) distribution
+(\citeproc{ref-OPALEventShapes2005}{OPAL Collaboration 2005},
+\citeproc{ref-OPALEventShapesNNLO2011}{2011}). For particle-level bin
+\(i\) and detector-level bin \(i\), the correction factor is
+
+\begin{equation}\protect\phantomsection\label{eq:correction-factor}{
+C_i =
+\frac{N^{\text{truth, deriv}}_i}
+     {N^{\text{reco, deriv}}_i}.
+}\end{equation}
+
+The corrected validation-half pseudo-data counts are
+
+\begin{equation}\protect\phantomsection\label{eq:corrected-counts}{
+\widehat{N}^{\text{truth}}_i =
+C_i\,N^{\text{reco, val}}_i .
+}\end{equation}
+
+The normalized density is computed after correction:
+
+\begin{equation}\protect\phantomsection\label{eq:normalized-density}{
+y_i =
+\frac{\widehat{N}^{\text{truth}}_i}
+     {\Delta\tau_i \sum_j \widehat{N}^{\text{truth}}_j}.
+}\end{equation}
+
+This ordering is important. Normalizing before the correction would
+introduce a constraint and bin correlations before the correction
+factors are applied. Phase 4a normalizes after correction, then
+propagates the covariance of the normalized density. Because the
+normalized density integrates to unity, the full covariance is singular
+by construction and chi2 calculations use a reduced covariance with the
+final bin removed.
+
+For bootstrap-like replicas \(r\) of the corrected density vector
+\(\mathbf{y}^{(r)}\), the statistical covariance is
+
+\begin{equation}\protect\phantomsection\label{eq:stat-covariance}{
+C^{\text{stat}}_{ij} =
+\frac{1}{N_{\text{rep}} - 1}
+\sum_{r=1}^{N_{\text{rep}}}
+\left(y^{(r)}_i - \bar{y}_i\right)
+\left(y^{(r)}_j - \bar{y}_j\right).
+}\end{equation}
+
+The total covariance used for the Phase 4a corrected distribution adds
+the propagated statistical covariance and the included systematic
+components:
+
+\begin{equation}\protect\phantomsection\label{eq:total-covariance}{
+C^{\text{tot}} =
+C^{\text{stat}} +
+\Delta^{\text{method}}\left(\Delta^{\text{method}}\right)^T +
+\Delta^{\text{truth}}\left(\Delta^{\text{truth}}\right)^T .
+}\end{equation}
+
+The response-matrix cross-check solves a non-negative least-squares
+problem using the response matrix
+\(R_{ki} = P(\text{reco bin } k \mid \text{truth bin } i)\):
+
+\begin{equation}\protect\phantomsection\label{eq:nnls}{
+\widehat{\mathbf{n}}_{\text{NNLS}} =
+\arg\min_{\mathbf{x} \ge 0}
+\left\|R\mathbf{x} - \mathbf{n}_{\text{reco}}\right\|_2^2 .
+}\end{equation}
+
+The response diagonal fraction is 0.588961, so the matrix is not
+diagonal enough to ignore migrations. It is still usable for a method
+cross-check because every truth column is normalized and the NNLS
+residual norm is zero in the serialized validation result. The broad
+migration structure is why the AN keeps the response matrix, covariance
+matrix, and cross-check figures in the main methodology.
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust response matrix. The matrix is derived from the MC-only Phase 4a split using reconstructed detector-level thrust and matched tgen particle-level thrust, with each particle-level column normalized to unit probability. The diagonal fraction is 0.588961, so bin migration is visibly important and the response-matrix cross-check remains mandatory before any data result.}]{figures/thrust_response_matrix.pdf}}
+\caption{Thrust response matrix. The matrix is derived from the MC-only
+Phase 4a split using reconstructed detector-level thrust and matched
+\protect\texttt{tgen} particle-level thrust, with each particle-level
+column normalized to unit probability. The diagonal fraction is
+0.588961, so bin migration is visibly important and the response-matrix
+cross-check remains mandatory before any data
+result.}\label{fig:thrust-response}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust correction factors. The bin-by-bin factors use the derivation half of the MC sample and are shown with finite-MC uncertainties propagated from detector and particle counts. They were derived and validated before partial unblinding; Phase 4b applies them unchanged to the fixed-seed 10\% validation split.}]{figures/thrust_correction_factors.pdf}}
+\caption{Thrust correction factors. The bin-by-bin factors use the
+derivation half of the MC sample and are shown with finite-MC
+uncertainties propagated from detector and particle counts. They were
+derived and validated before partial unblinding; Phase 4b applies them
+unchanged to the fixed-seed 10\% validation
+split.}\label{fig:thrust-corrections}
+\end{figure}
+
+Phase 4b does not change the correction definition, correction factors,
+response matrix, or systematic covariance after seeing the 10\% data
+split. The frozen Phase 4a correction factors are applied to the
+fixed-seed detector-level selected data counts from
+\texttt{partial\_thrust\_data\_result.json}:
+
+\begin{equation}\protect\phantomsection\label{eq:partial-corrected-counts}{
+\widehat{N}^{\text{truth, 10\%}}_i =
+C_i^{\text{Phase 4a}}\,
+N^{\text{reco, 10\%}}_i .
+}\end{equation}
+
+The Phase 4b corrected density is then normalized with
+Equation~\ref{eq:normalized-density} and compared with the Phase 4a expected
+truth density using the carried diagnostic covariance. This is a
+partial-unblinding validation of data readiness, not a final observed
+particle-level thrust result. The 10\% data are not used to resize any
+systematic, modify binning, change the fit range, or quote
+\(\alpha_s(M_Z)\).
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Systematic Uncertainties}\label{systematic-uncertainties}
+
+The Phase 4a systematic program is intentionally limited to the MC-only
+expected thrust correction. It does not invent line-shape backgrounds,
+luminosity, beam-energy, hadronization, or perturbative theory
+systematics before those inputs are active. Every source in
+\texttt{thrust\_systematics.json} receives its own subsection below,
+with physical origin, evaluation method, numerical impact, and
+interpretation.
+
+The summary budget is expressed as density impact, not alpha-s impact,
+because \(\alpha_s(M_Z)\) is not quoted in Phase 4a. The
+correction-method component is included in the total covariance as an
+outer product. The stress non-closure row is kept as validation-only and
+is not added to the total covariance.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Phase 4a thrust systematic and validation-impact summary from
+\protect\texttt{thrust\_systematics.json}. The values are density
+impacts in the normalized \(\tau\)
+spectrum.}\label{tbl:systematics-summary}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variation source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Max abs density impact
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation
+\end{minipage} \\
+\midrule\noalign{}
+MC statistical uncertainty & propagated & event-category bootstrap
+equivalent & 0.056579 & finite MC correction uncertainty \\
+Correction method & propagated as outer product & bin-by-bin minus NNLS
+density & 0.138547 & method dependence included in total covariance \\
+Truth-tree semantics & candidate blocker; final alpha-s not quoted &
+matched \texttt{tgenBefore} minus \texttt{tgen} density & 0.000000 &
+zero measured impact but semantic blocker \\
+Stress non-closure & validation only; not in total covariance & graded
+deformation closure residuals & 0.043369 & resolving-power diagnostic
+only \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust systematic impact summary. The curves show measured per-bin impacts from MC statistics, correction-method comparison, truth-tree semantics, and stress non-closure diagnostics. The truth-tree semantic impact is zero in this matched-MC comparison, but the semantic source remains a blocker for final alpha-s because the branch definitions are not documented.}]{figures/thrust_systematic_impacts.pdf}}
+\caption{Thrust systematic impact summary. The curves show measured
+per-bin impacts from MC statistics, correction-method comparison,
+truth-tree semantics, and stress non-closure diagnostics. The truth-tree
+semantic impact is zero in this matched-MC comparison, but the semantic
+source remains a blocker for final alpha-s because the branch
+definitions are not documented.}\label{fig:systematic-impacts}
+\end{figure}
+
+\needspace{4\baselineskip}
+\subsection{MC Statistical
+Uncertainty}\label{mc-statistical-uncertainty}
+
+The physical origin of this source is finite MC statistics in the
+derivation and validation samples. The same local MC sample supplies
+detector-level and truth-level binned counts, so finite bin occupancies
+propagate into the correction factors and into the normalized corrected
+density. This is an ordinary counting/statistical uncertainty, not a
+model envelope.
+
+The evaluation method in \texttt{thrust\_systematics.json} is an
+event-category bootstrap equivalent to event-level resampling for this
+binned correction chain. The propagated impact is a per-bin density
+uncertainty. The largest absolute density impact is 0.056579, occurring
+in the high-rate low-\(\tau\) region where the density itself is
+largest.
+
+The interpretation is that MC statistics are subdominant to the
+correction-method difference in this Phase 4a setup. Increasing the
+detector-simulated MC size or merging bins in sparse regions would
+reduce this component. It remains included in the total covariance
+because it is a genuine uncertainty in the correction chain.
+
+\needspace{4\baselineskip}
+\subsection{Correction Method}\label{correction-method}
+
+The physical origin of this source is dependence on the
+detector-correction method. A bin-by-bin correction assumes the MC
+response adequately maps each reconstructed bin to the corresponding
+particle-level bin, while an NNLS response inversion uses the full
+migration matrix. The difference between the two methods tests whether
+the chosen correction is sensitive to off-diagonal migration.
+
+The evaluation method is the measured difference between the corrected
+bin-by-bin density and the NNLS response-matrix density. The per-bin
+shift vector is serialized in both \texttt{thrust\_systematics.json} and
+\texttt{thrust\_validation.json}. The largest absolute density impact is
+0.138547.
+
+This source is propagated as an outer-product component in the total
+covariance. It is the largest Phase 4a density-impact source. Its
+dominance is physically plausible because the response diagonal fraction
+is 0.588961; a nontrivial response migration leaves visible method
+dependence even when both methods pass the MC-only cross-check.
+
+\needspace{4\baselineskip}
+\subsection{Truth-Tree Semantics}\label{truth-tree-semantics}
+
+The physical origin of this source is the unresolved semantic mapping
+between the local truth trees and the Phase 1 D19 particle-level
+definition. The strategy requires stable particles, neutrino and photon
+inclusion, an ISR/FSR convention, and a stable-particle lifetime
+threshold. The local branches \texttt{tgen} and \texttt{tgenBefore} can
+be matched, but their exact archive-level definitions are not documented
+at the level needed for a final alpha-s extraction.
+
+The evaluation method compares the matched \texttt{tgenBefore} and
+\texttt{tgen} truth densities in the validation half. The matched
+validation-pair fraction is 1.0, the number of matched validation pairs
+is 365372, and the maximum absolute density shift is 0.000000.
+Numerically, this MC comparison has zero measured density impact.
+
+The interpretation is deliberately conservative. A zero measured density
+shift in this comparison does not prove that either branch implements
+the D19 particle-level semantics. It only shows that, for matched
+selected validation pairs and the current bins, the two serialized
+truth-density choices agree. The source remains a semantic blocker for
+final thrust-based \(\alpha_s(M_Z)\) until the branch definitions are
+documented or a validated external particle-level implementation is
+used.
+
+\needspace{4\baselineskip}
+\subsection{Stress Non-Closure}\label{stress-non-closure}
+
+The physical origin of this source is possible prior-shape dependence.
+Bin-by-bin correction factors are derived from the nominal MC shape; if
+the true data shape differs substantially, the correction can leave
+residual non-closure. A graded stress test measures the resolving power
+of the correction without pretending that a deformation envelope is a
+final systematic model.
+
+The stress-test weight formula serialized in
+\texttt{thrust\_validation.json} is
+
+\begin{equation}\protect\phantomsection\label{eq:stress-weight}{
+w(\tau) =
+1 +
+a\,
+\frac{\tau - \langle\tau\rangle}
+     {\max |\tau - \langle\tau\rangle|},
+}\end{equation}
+
+where \(a\) is the stress amplitude. Phase 4a tested amplitudes 0.05,
+0.10, 0.20, and 0.50. The largest absolute residual density impact over
+these tests is 0.043369.
+
+This source is validation-only in Phase 4a and is not added to the total
+covariance. That choice is appropriate because the graded deformation is
+not a measured or published uncertainty on the true data shape. It is
+instead a closure stress test showing the range of shape deformations
+for which the nominal correction still passes.
+
+\needspace{4\baselineskip}
+\subsection{Completeness Versus
+Conventions}\label{completeness-versus-conventions}
+
+The corrected thrust branch activates the unfolding conventions. The
+hadronic lineshape and published-input \texttt{R\_l} context touch
+extraction conventions, but no final extraction is quoted at Phase 4a.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Convention and reference-completeness table. Missing final
+alpha-s and lineshape sources are recorded as limitations rather than
+replaced with arbitrary
+variations.}\label{tbl:conventions}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Requirement/source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Conventions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reference practice
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phase 4a status
+\end{minipage} \\
+\midrule\noalign{}
+particle-level definition & required by unfolding & ALEPH/OPAL
+event-shape references define corrected hadron-level targets & defined
+by D19, semantic validation still open \\
+correction method & required by unfolding & OPAL uses bin-by-bin
+correction with response checks & bin-by-bin primary implemented \\
+independent closure & required & split or independent MC validation
+needed & even/odd split closure implemented \\
+stress tests & required & shape dependence tested in reference-style
+studies & four graded tests implemented \\
+covariance matrix & required & normalized event-shape covariance used in
+OPAL fits & covariance serialized and PSD-checked \\
+alternative method & required & response/matrix cross-check expected &
+NNLS cross-check implemented \\
+hadronization/nonperturbative model & required before alpha-s & OPAL
+uses generator alternatives & not implemented; alpha-s unquoted \\
+perturbative theory and fit range & required before alpha-s & OPAL 2011
+uses NNLO/NNLO+NLLA fit policy & not implemented; alpha-s unquoted \\
+local \texttt{R\_l} extraction & extraction convention if recovered &
+ALEPH/LEP use channel-corrected ratios & blocked locally \\
+count-derived luminosity & forbidden by anti-tautology guard & ALEPH
+uses independent luminosity system & not used \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Statistical Method and
+Validation}\label{statistical-method-and-validation}
+
+The primary validation statistic is a full-covariance chi2 on the
+reduced normalized-density vector. The final bin is dropped because the
+normalized-density covariance has a unit-area constraint. Diagonal chi2
+is reported only as a diagnostic.
+
+\begin{equation}\protect\phantomsection\label{eq:chi2}{
+\chi^2 =
+\left(\mathbf{d}_{\text{red}} - \mathbf{m}_{\text{red}}\right)^T
+\left(C^{\text{red}}\right)^{-1}
+\left(\mathbf{d}_{\text{red}} - \mathbf{m}_{\text{red}}\right).
+}\end{equation}
+
+The split closure compares the corrected validation-half pseudo-data
+with the validation-half truth distribution. It is the key MC-only Phase
+4a validation because the derivation and validation halves are
+statistically independent. The validation passes with full-covariance
+chi2 7.183 for 9 degrees of freedom, chi2/ndf 0.798, and p-value 0.618.
+The diagonal diagnostic gives chi2 5.840 for 9 degrees of freedom and
+p-value 0.756.
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Split-sample thrust closure pulls. Pulls compare the corrected validation-half pseudo-data with validation truth using the normalized-density statistical covariance. The pull range is from −1.589 to 1.243, so no bin exceeds the usual two-sigma diagnostic threshold.}]{figures/thrust_closure_pulls.pdf}}
+\caption{Split-sample thrust closure pulls. Pulls compare the corrected
+validation-half pseudo-data with validation truth using the
+normalized-density statistical covariance. The pull range is from −1.589
+to 1.243, so no bin exceeds the usual two-sigma diagnostic
+threshold.}\label{fig:closure-pulls}
+\end{figure}
+
+The NNLS alternative method is a response-matrix cross-check. The
+pass/fail comparison now uses the reduced statistical covariance, which
+is independent of the correction-method outer product constructed from
+the same NNLS-minus-bin-by-bin shift. With this non-circular covariance
+the cross-check gives chi2 14.440 for 9 degrees of freedom, chi2/ndf
+1.604, and p-value 0.108. This is a materially stronger validation
+statement than the total-covariance comparison: the NNLS method is not
+algebraically guaranteed to pass, yet it remains compatible with the
+bin-by-bin result at Phase 4a precision.
+
+The previous total-covariance number is retained only as an
+uncertainty-budget diagnostic. Using the total covariance gives chi2
+0.935 for 9 degrees of freedom and p-value 0.999573, but that covariance
+contains the correction-method outer product by construction. It is
+therefore useful for showing that the method-difference component has
+been included in the budget, not for deciding whether the alternative
+method independently validates the primary correction.
+
+The covariance diagnostics are also acceptable at Phase 4a readiness
+depth. The full statistical normalized-density covariance has rank 9
+because of the normalization constraint, with a smallest eigenvalue
+compatible with zero at −6.01e-20 and positive-eigenvalue condition
+number 1173.103. The reduced total covariance used for chi2 is positive
+semidefinite with rank 9 and positive-eigenvalue condition number
+14373.055.
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust total covariance correlation. The matrix visualizes the normalized-density covariance after adding the measured correction-method and truth-semantics components. The normalization constraint produces strong correlations, which is why validation uses the reduced full covariance rather than a diagonal-only approximation.}]{figures/thrust_covariance_correlation.pdf}}
+\caption{Thrust total covariance correlation. The matrix visualizes the
+normalized-density covariance after adding the measured
+correction-method and truth-semantics components. The normalization
+constraint produces strong correlations, which is why validation uses
+the reduced full covariance rather than a diagonal-only
+approximation.}\label{fig:covariance-correlation}
+\end{figure}
+
+The stress tests apply the weight in Equation~\ref{eq:stress-weight} to the
+validation truth shape and then run the nominal correction. All four
+tested amplitudes pass using the reduced full-covariance chi2. The tests
+characterize method resolving power; they are not an observed-data
+comparison.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Graded stress-test validation from
+\protect\texttt{thrust\_validation.json}. The p-values use the reduced
+full covariance; diagonal chi2 values are serialized as diagnostic-only
+quantities.}\label{tbl:stress-tests}
+\begin{tabular}{@{}
+>{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0968}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Stress amplitude
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Full-cov chi2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+NDF
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Chi2/ndf
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p-value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pull RMS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Max abs pull
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} \\
+\midrule\noalign{}
+0.05 & 3.279 & 9 & 0.364 & 0.952 & 0.594 & 1.161 & pass \\
+0.10 & 3.339 & 9 & 0.371 & 0.949 & 0.596 & 1.143 & pass \\
+0.20 & 3.465 & 9 & 0.385 & 0.943 & 0.602 & 1.109 & pass \\
+0.50 & 3.847 & 9 & 0.427 & 0.921 & 0.615 & 1.030 & pass \\
+\end{tabular}
+\end{table}
+
+The pull RMS values are all below 0.7, so the stress tests are
+overcovered. The serialized coverage diagnostics identify the
+correction-factor uncertainty as the largest reduced covariance trace
+component for all four amplitudes. This is physically plausible for the
+current bin-by-bin correction: the stress tests deform the validation
+truth smoothly while reusing correction factors derived from the
+independent half, and the finite-MC uncertainty on those factors is
+large enough to cover most of the deformation residuals. The practical
+consequence is a resolving-power limitation: Phase 4a can demonstrate
+that large smooth tilts do not break the correction chain, but it cannot
+claim sensitivity to few-percent smooth shape differences once the full
+validation covariance is included.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Stress-test diagnostic decomposition. These diagonal p-values
+are not used for pass/fail; they remain in the note to make the
+overcoverage source auditable.}\label{tbl:stress-diag}
+\begin{tabular}{@{}
+>{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Stress amplitude
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Diagonal chi2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Diagonal p-value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dominant variance component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation
+\end{minipage} \\
+\midrule\noalign{}
+0.05 & 3.172 & 0.957 & correction factor uncertainty & diagnostic-only
+overcoverage check \\
+0.10 & 3.200 & 0.956 & correction factor uncertainty & diagnostic-only
+overcoverage check \\
+0.20 & 3.259 & 0.953 & correction factor uncertainty & diagnostic-only
+overcoverage check \\
+0.50 & 3.406 & 0.946 & correction factor uncertainty & diagnostic-only
+overcoverage check \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust stress-test diagnostics. The points summarize the 5\%, 10\%, 20\%, and 50\% truth-shape deformations applied to the validation half before correction. The tests show that the nominal correction recovers the deformed validation truth within the Phase 4a diagnostic criteria.}]{figures/thrust_stress_tests.pdf}}
+\caption{Thrust stress-test diagnostics. The points summarize the 5\%,
+10\%, 20\%, and 50\% truth-shape deformations applied to the validation
+half before correction. The tests show that the nominal correction
+recovers the deformed validation truth within the Phase 4a diagnostic
+criteria.}\label{fig:stress-tests}
+\end{figure}
+
+\needspace{4\baselineskip}
+\subsection{Phase 4b 10\% Data
+Validation}\label{phase-4b-10-data-validation}
+
+Phase 4b adds a fixed-seed 10\% partial-data validation without changing
+the Phase 4a expected model. The regression update does not change the
+split: seed \texttt{2026052304}, fraction 0.1, hash method
+\texttt{blake2b\_digest64\_seed\_file\_entry\_run\_event}, and
+selected-key digest \texttt{835d24b1caca6aa95fc5ad0ad5caa19c} are
+unchanged. The change is in the diagnostic scope: the primary validation
+is now the D19-aligned \texttt{peak} partition, while \texttt{all\_scan}
+is retained as cross-check only until scan-dependent response closure
+exists.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Fixed-seed Phase 4b thrust partitions from
+\protect\texttt{partial\_thrust\_partition\_diagnostics.json}. All rows
+use the same already-unblinded 10\% event keys; no new random split and
+no full-data access are
+introduced.}\label{tbl:partial-thrust-partitions}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Partition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Tau in bins
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Primary
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cross-check only
+\end{minipage} \\
+\midrule\noalign{}
+peak & primary & 244682 & 244682 & true & false \\
+1994 near peak & response matched & 129040 & 129040 & false & false \\
+near peak side & off peak & 12960 & 12960 & false & false \\
+low scan & off peak & 12443 & 12443 & false & false \\
+high scan & off peak & 19046 & 19046 & false & false \\
+off peak sideband & off peak combined & 44449 & 44449 & false & false \\
+all scan & cross-check only & 289131 & 289131 & false & true \\
+\end{tabular}
+\end{table}
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Phase 4b no-tuning contract from
+\protect\texttt{partial\_thrust\_partition\_diagnostics.json}. The
+partition diagnostics localize the alarm; they do not authorize
+data-driven retuning.}\label{tbl:partial-no-tuning}
+\begin{tabular}{@{}
+ll@{}}
+\toprule\noalign{}
+No-tuning contract item & Value \\
+\midrule\noalign{}
+binning or fit range changed after 10\% data & false \\
+correction factors retuned after 10\% data & false \\
+covariance resized after 10\% data & false \\
+systematic sizes changed after 10\% data & false \\
+\end{tabular}
+\end{table}
+
+The selected detector-level peak thrust distribution is first compared
+with the Phase 4a validation-half reconstructed MC density. This
+detector-level comparison is not used as the sole pass/fail test because
+it is a diagnostic for visible shape differences before the correction,
+but it is now matched to the same peak scope as the nominal corrected
+comparison.
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Primary peak detector-level thrust data and MC comparison. The upper panel compares the fixed-seed 10\% peak-partition data tau distribution with the Phase 4a validation-half reconstructed MC shape, and the lower panel shows the data-to-MC ratio. The MC is single-energy near-peak simulation, so this is the D19-aligned detector diagnostic.}]{figures/partial_detector_thrust_data_mc_ratio.pdf}}
+\caption{Primary peak detector-level thrust data and MC comparison. The
+upper panel compares the fixed-seed 10\% peak-partition data tau
+distribution with the Phase 4a validation-half reconstructed MC shape,
+and the lower panel shows the data-to-MC ratio. The MC is single-energy
+near-peak simulation, so this is the D19-aligned detector
+diagnostic.}\label{fig:partial-detector-thrust-ratio}
+\end{figure}
+
+The primary Phase 4b validation statistic compares the corrected peak
+10\% data density with the Phase 4a expected truth density using the
+full diagnostic covariance and the same reduced-vector chi2 convention
+as Equation~\ref{eq:chi2}. The result is still a validation alarm:
+full-covariance chi2/ndf = 35.5490/9 = 3.9499, p = 4.77e-05, maximum
+absolute pull = 3.018, pull RMS = 1.618, and status
+\texttt{review\_required\_chi2\_alarm} in
+\texttt{partial\_validation\_comparisons.json}. This is not a passed
+validation and must be reviewed before any full-data unblinding.
+
+The secondary peak comparison to the Phase 4a corrected expected density
+is also poor: full-covariance chi2/ndf = 44.5601/9 = 4.9511 with p =
+1.11e-06. Both comparisons use full covariance; diagonal-only
+comparisons are not promoted to pass/fail status. The threshold note in
+the JSON states that threshold crossings are validation findings, not
+reasons to tune the correction.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Phase 4b corrected-thrust validation comparisons from
+\protect\texttt{partial\_validation\_comparisons.json}. The first row is
+the primary 10\% validation finding after D19 scope alignment, while the
+all-scan row is cross-check
+only.}\label{tbl:partial-validation-comparisons}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Phase 4b comparison
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Chi2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+NDF
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Chi2/NDF
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p-value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} \\
+\midrule\noalign{}
+peak corrected 10\% data vs Phase 4a truth & 35.5490 & 9 & 3.9499 &
+4.77e-05 & \texttt{review\_required\_chi2\_alarm} \\
+peak corrected 10\% data vs Phase 4a corrected expected & 44.5601 & 9 &
+4.9511 & 1.11e-06 & computed \\
+all\_scan corrected 10\% data vs Phase 4a truth & 34.8006 & 9 & 3.8667 &
+6.46e-05 & \texttt{review\_required\_chi2\_alarm} \\
+Phase 4a split-closure reference & 7.1827 & 9 & 0.7981 & 0.618 &
+computed \\
+\end{tabular}
+\end{table}
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Partitioned Phase 4b thrust validation diagnostics from
+\protect\texttt{partial\_validation\_comparisons.json}. The peak and
+1994 near-peak failures show that the regression is not cleared by
+demoting the scan-inclusive aggregate
+alone.}\label{tbl:partial-partition-validation}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0882}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1176}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0882}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Partition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Chi2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+NDF
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Chi2/NDF
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p-value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pull RMS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+abs pull \textgreater{} 2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+abs pull \textgreater{} 3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} \\
+\midrule\noalign{}
+peak & 35.549 & 9 & 3.9499 & 4.766e-05 & 1.618 & 2 & 1 & chi2 alarm \\
+1994 near peak & 38.1435 & 9 & 4.2382 & 1.643e-05 & 1.675 & 3 & 0 & chi2
+alarm \\
+near peak side & 14.3295 & 9 & 1.5922 & 0.1111 & 1.219 & 1 & 0 & pass \\
+low scan & 4.96133 & 9 & 0.55126 & 0.8377 & 0.749 & 0 & 0 & pass \\
+high scan & 24.2078 & 9 & 2.6898 & 0.003985 & 1.526 & 4 & 0 & p-value
+alarm \\
+off peak sideband & 15.6796 & 9 & 1.7422 & 0.07388 & 1.188 & 1 & 0 &
+pass \\
+all scan & 34.8006 & 9 & 3.8667 & 6.461e-05 & 1.574 & 2 & 0 & chi2
+alarm \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Partitioned thrust chi2 summary. The markers show full-covariance chi2/ndf for the fixed-seed 10\% peak, 1994 near-peak, off-peak, and all-scan partitions. The primary peak and all-scan cross-check are distinguished so the D19 scope is visible at review.}]{figures/partial_partition_chi2_summary.pdf}}
+\caption{Partitioned thrust chi2 summary. The markers show
+full-covariance chi2/ndf for the fixed-seed 10\% peak, 1994 near-peak,
+off-peak, and all-scan partitions. The primary peak and all-scan
+cross-check are distinguished so the D19 scope is visible at
+review.}\label{fig:partial-partition-chi2}
+\end{figure}
+
+The covariance used for the primary comparison is the sum of the 10\%
+peak data statistical covariance after applying the frozen correction
+factors and the Phase 4a expected-model covariance. The
+normalized-density covariance is singular by construction, so the
+reduced chi2 drops the final tau bin. The reduced total covariance is
+positive semidefinite with rank 9 and positive-eigenvalue condition
+number 8005.387.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Phase 4b covariance diagnostics from
+\protect\texttt{partial\_covariance\_diagnostics.json}. Small negative
+eigenvalues in the singular normalized covariances are numerical zero
+within the serialized PSD
+tolerance.}\label{tbl:partial-covariance-diagnostics}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Covariance matrix
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Rank
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Min eig.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Max eig.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Condition number
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PSD
+\end{minipage} \\
+\midrule\noalign{}
+data stat & 9 & 3.148e-20 & 0.002804 & 883.427 & true \\
+Phase 4a model & 9 & -9.978e-20 & 0.036599 & 10344.300 & true \\
+total & 9 & 7.598e-21 & 0.038820 & 5762.883 & true \\
+total reduced & 9 & 4.849e-06 & 0.038820 & 8005.387 & true \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Primary peak partial thrust covariance correlation. The matrix shows the total diagnostic correlation used for the peak corrected-thrust comparison after adding data statistics and Phase 4a expected-model covariance. The unit-area normalization constraint is handled by dropping the final bin for chi2 calculations.}]{figures/partial_covariance_correlation.pdf}}
+\caption{Primary peak partial thrust covariance correlation. The matrix
+shows the total diagnostic correlation used for the peak
+corrected-thrust comparison after adding data statistics and Phase 4a
+expected-model covariance. The unit-area normalization constraint is
+handled by dropping the final bin for chi2
+calculations.}\label{fig:partial-covariance-correlation}
+\end{figure}
+
+The covariance-component diagnostics below are diagnostics only. They
+decompose the primary peak residual with data-stat-only, Phase
+4a-model-only, and total covariance choices; they do not redefine the
+pass/fail statistic. Both individual covariance components under-cover
+the peak residual on their own, and the total covariance remains outside
+the predeclared Phase 4b validation criterion.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Covariance-component diagnostics for the primary peak Phase 4b
+comparison. These rows are localization diagnostics and do not replace
+the frozen total-covariance validation
+statistic.}\label{tbl:partial-covariance-components}
+\begin{tabular}{@{}
+lrrrrr@{}}
+\toprule\noalign{}
+Component & Chi2 & NDF & Chi2/NDF & p-value & Trace fraction \\
+\midrule\noalign{}
+data\_stat\_only & 84.3691 & 9 & 9.3743 & 2.18e-14 & 0.1455 \\
+phase4a\_model\_only & 78.5289 & 9 & 8.7254 & 3.17e-13 & 0.8545 \\
+total & 35.5490 & 9 & 3.9499 & 4.77e-05 & 1.0000 \\
+\end{tabular}
+\end{table}
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Dominant reduced-covariance eigenmode residuals for the primary
+peak Phase 4b comparison. The leading mode exceeds three whitened
+standard deviations, reinforcing that the corrected peak discrepancy is
+not only an all-scan aggregation
+effect.}\label{tbl:partial-eigenmodes}
+\begin{tabular}{@{}
+lrrr@{}}
+\toprule\noalign{}
+Mode & Eigenvalue & Whitened residual & Chi2 contribution \\
+\midrule\noalign{}
+3 & 0.0007044 & -3.245 & 10.53 \\
+4 & 0.001543 & -2.768 & 7.662 \\
+2 & 0.0003372 & 2.333 & 5.444 \\
+7 & 0.003903 & 2.287 & 5.229 \\
+1 & 0.0001082 & -1.632 & 2.664 \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Primary peak whitened residuals. The bars show the reduced-covariance eigenmode residuals for the peak corrected-thrust comparison with the Phase 4a expected truth reference. This decomposes the failing chi2 without changing correction factors, binning, or covariance sizes.}]{figures/partial_whitened_residuals_peak.pdf}}
+\caption{Primary peak whitened residuals. The bars show the
+reduced-covariance eigenmode residuals for the peak corrected-thrust
+comparison with the Phase 4a expected truth reference. This decomposes
+the failing chi2 without changing correction factors, binning, or
+covariance sizes.}\label{fig:partial-whitened-peak}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={All-scan whitened residuals. The bars show the reduced-covariance eigenmode residuals for the scan-inclusive cross-check against the Phase 4a expected truth reference. This is diagnostic only and remains separate from the D19-aligned primary validation.}]{figures/partial_whitened_residuals_all_scan.pdf}}
+\caption{All-scan whitened residuals. The bars show the
+reduced-covariance eigenmode residuals for the scan-inclusive
+cross-check against the Phase 4a expected truth reference. This is
+diagnostic only and remains separate from the D19-aligned primary
+validation.}\label{fig:partial-whitened-all-scan}
+\end{figure}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Results}\label{results}
+
+Phase 4a produced an MC-only expected thrust correction and readiness
+result. Phase 4b adds a fixed-seed 10\% data diagnostic, but it still
+does not produce a full observed ALEPH data result. The first table
+below is the frozen Phase 4a validation-half pseudo-data result compared
+to validation truth; the second table is the Phase 4b 10\%
+corrected-thrust validation diagnostic.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{MC-only expected thrust correction table from
+\protect\texttt{thrust\_expected\_result.json}. The total uncertainty is
+the square root of the diagonal of
+\protect\texttt{total\_covariance\_density}.}\label{tbl:thrust-results}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tau bin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Center
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Correction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Corr. unc.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Corrected density
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Total unc.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Validation truth density
+\end{minipage} \\
+\midrule\noalign{}
+0.00-0.02 & 0.010 & 0.592465 & 0.003413 & 6.572774 & 0.093945 &
+6.586027 \\
+0.02-0.04 & 0.030 & 1.087234 & 0.004661 & 15.655378 & 0.149655 &
+15.652814 \\
+0.04-0.06 & 0.050 & 1.117791 & 0.006506 & 8.496440 & 0.068096 &
+8.491072 \\
+0.06-0.08 & 0.070 & 1.127109 & 0.008403 & 5.199109 & 0.045020 &
+5.188548 \\
+0.08-0.10 & 0.090 & 1.129826 & 0.010200 & 3.515150 & 0.048217 &
+3.537217 \\
+0.10-0.12 & 0.110 & 1.129170 & 0.012032 & 2.513273 & 0.053284 &
+2.557120 \\
+0.12-0.16 & 0.140 & 1.145574 & 0.010718 & 1.664550 & 0.015304 &
+1.649620 \\
+0.16-0.20 & 0.180 & 1.146211 & 0.013828 & 1.016888 & 0.013525 &
+1.001377 \\
+0.20-0.30 & 0.250 & 1.158760 & 0.013259 & 0.461995 & 0.004571 &
+0.460490 \\
+0.30-0.50 & 0.400 & 1.278517 & 0.037210 & 0.037503 & 0.001018 &
+0.038276 \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Corrected expected thrust distribution. The corrected validation-half MC pseudo-data are compared with the statistically independent validation truth distribution using the total preparation covariance. Agreement in this figure is a closure diagnostic, not an observed ALEPH data result.}]{figures/thrust_expected_distribution.pdf}}
+\caption{Corrected expected thrust distribution. The corrected
+validation-half MC pseudo-data are compared with the statistically
+independent validation truth distribution using the total preparation
+covariance. Agreement in this figure is a closure diagnostic, not an
+observed ALEPH data result.}\label{fig:expected-thrust}
+\end{figure}
+
+The primary 10\% corrected-thrust diagnostic uses the same \(\tau\)
+binning and frozen correction factors, but the v2 table is explicitly
+the D19-aligned \texttt{peak} partition. The corrected density column is
+from \texttt{partial\_thrust\_data\_result.json}, and the difference and
+pulls are from \texttt{partial\_validation\_comparisons.json} against
+the Phase 4a expected truth reference. The largest pull occurs in the
+0.16-0.20 bin and exceeds three standard deviations; the review finding
+remains based on the full-covariance chi2, not on any single bin alone.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Corrected Phase 4b peak 10\% thrust diagnostic from
+\protect\texttt{partial\_thrust\_data\_result.json} and
+\protect\texttt{partial\_validation\_comparisons.json}. This is a
+validation table, not a final observed result
+table.}\label{tbl:partial-thrust-results}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tau bin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Center
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Reco count
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Corrected 10\% density
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Data - expected truth
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pull
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detector data/MC
+\end{minipage} \\
+\midrule\noalign{}
+0.00-0.02 & 0.010 & 54016 & 6.53964 & -0.04639 & -0.474 & 0.99518 \\
+0.02-0.04 & 0.030 & 71621 & 15.9123 & 0.25945 & 1.649 & 1.0166 \\
+0.04-0.06 & 0.050 & 37687 & 8.60837 & 0.11729 & 1.484 & 1.0134 \\
+0.06-0.08 & 0.070 & 22560 & 5.19605 & 0.00751 & 0.135 & 0.99964 \\
+0.08-0.10 & 0.090 & 15346 & 3.54303 & 0.00582 & 0.105 & 1.0082 \\
+0.10-0.12 & 0.110 & 10723 & 2.47425 & -0.08287 & -1.425 & 0.9847 \\
+0.12-0.16 & 0.140 & 13826 & 1.61830 & -0.03132 & -1.546 & 0.97243 \\
+0.16-0.20 & 0.180 & 8112 & 0.950016 & -0.05136 & -3.018 & 0.93445 \\
+0.20-0.30 & 0.250 & 9378 & 0.444122 & -0.01637 & -2.559 & 0.96153 \\
+0.30-0.50 & 0.400 & 1413 & 0.036916 & -0.00136 & -0.963 & 0.98459 \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Primary peak corrected 10\% thrust diagnostic. The corrected peak-partition normalized tau distribution is compared with the Phase 4a expected particle-level truth reference using the carried diagnostic covariance. This is a data-readiness check, not a final observed thrust result.}]{figures/partial_corrected_thrust_vs_expected.pdf}}
+\caption{Primary peak corrected 10\% thrust diagnostic. The corrected
+peak-partition normalized tau distribution is compared with the Phase 4a
+expected particle-level truth reference using the carried diagnostic
+covariance. This is a data-readiness check, not a final observed thrust
+result.}\label{fig:partial-corrected-thrust}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Primary peak corrected 10\% thrust pulls. Pulls compare the corrected peak-partition density with the Phase 4a expected truth reference using the total diagnostic covariance. Threshold lines mark the predeclared 3 sigma diagnostic warning level without implying any retuning of the correction.}]{figures/partial_corrected_thrust_pulls.pdf}}
+\caption{Primary peak corrected 10\% thrust pulls. Pulls compare the
+corrected peak-partition density with the Phase 4a expected truth
+reference using the total diagnostic covariance. Threshold lines mark
+the predeclared 3 sigma diagnostic warning level without implying any
+retuning of the correction.}\label{fig:partial-corrected-pulls}
+\end{figure}
+
+The all-scan figures are retained to preserve the original v1 aggregate
+comparison as a labelled cross-check. They are not the nominal
+validation under D19 because scan-dependent response closure is not
+implemented.
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={All-scan detector-level thrust cross-check. The upper panel compares the fixed-seed 10\% scan-inclusive data tau distribution with the Phase 4a validation-half reconstructed MC shape, and the lower panel shows the data-to-MC ratio. This figure is labelled cross-check only because D19 does not permit scan-inclusive nominal thrust use without scan-dependent response closure.}]{figures/partial_all_scan_detector_thrust_data_mc_ratio.pdf}}
+\caption{All-scan detector-level thrust cross-check. The upper panel
+compares the fixed-seed 10\% scan-inclusive data tau distribution with
+the Phase 4a validation-half reconstructed MC shape, and the lower panel
+shows the data-to-MC ratio. This figure is labelled cross-check only
+because D19 does not permit scan-inclusive nominal thrust use without
+scan-dependent response closure.}\label{fig:partial-all-scan-detector}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={All-scan corrected 10\% thrust cross-check. The corrected scan-inclusive normalized tau distribution is compared with the Phase 4a expected particle-level truth reference using the same frozen correction and covariance inputs. It is diagnostic only and is not promoted to the nominal Phase 4b validation.}]{figures/partial_all_scan_corrected_thrust_vs_expected.pdf}}
+\caption{All-scan corrected 10\% thrust cross-check. The corrected
+scan-inclusive normalized tau distribution is compared with the Phase 4a
+expected particle-level truth reference using the same frozen correction
+and covariance inputs. It is diagnostic only and is not promoted to the
+nominal Phase 4b validation.}\label{fig:partial-all-scan-corrected}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={All-scan corrected 10\% thrust pulls. Pulls compare the corrected scan-inclusive density with the Phase 4a expected truth reference using the total diagnostic covariance. Threshold lines mark the same predeclared warning level used for the primary peak partition.}]{figures/partial_all_scan_corrected_thrust_pulls.pdf}}
+\caption{All-scan corrected 10\% thrust pulls. Pulls compare the
+corrected scan-inclusive density with the Phase 4a expected truth
+reference using the total diagnostic covariance. Threshold lines mark
+the same predeclared warning level used for the primary peak
+partition.}\label{fig:partial-all-scan-pulls}
+\end{figure}
+
+The Phase 4b validation status is therefore still
+\texttt{review\_required\_chi2\_alarm}. The result cannot be presented
+as a successful 10\% validation until review resolves the high
+full-covariance chi2. Since the peak and 1994 near-peak partitions fail,
+the acceptable next actions are review, diagnosis, or regression to
+Phase 4a response/covariance or Phase 3 input modelling if the review
+assigns the origin upstream. Tuning the correction or the systematic
+covariance after seeing this 10\% comparison would violate the
+frozen-validation contract.
+
+The Phase 4a alpha-s status is \texttt{quoted\ =\ false}. The serialized
+reason is that corrected thrust validation is preparation-level and
+perturbative theory, fit range, and hadronization/nonperturbative
+corrections are not implemented in this executor pass. That reason is
+binding for this AN: no thrust-based \(\alpha_s(M_Z)\) value is
+presented.
+
+The hadronic lineshape branch is active as a preparation branch but
+blocked for fitted values. The result fields for \texttt{M\_Z},
+\texttt{Gamma\_Z}, and \texttt{sigma0\_had} are null in
+\texttt{hadronic\_lineshape\_status.json.physics\_results}, and
+\texttt{fit\_quoted} is false. The readiness table records the reason.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Hadronic lineshape readiness table from
+\protect\texttt{hadronic\_lineshape\_status.json}. The table
+deliberately does not quote Z-pole fitted
+values.}\label{tbl:lineshape-readiness}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Required input
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence
+\end{minipage} \\
+\midrule\noalign{}
+published luminosity & partial & ALEPH Table 4 transcribed; exact local
+period assignment still preparation-only \\
+published beam energy & partial & ALEPH Tables 2 and 4 transcribed;
+covariance convention unresolved \\
+luminosity covariance & partial & ALEPH Tables 5-7 transcribed; active
+covariance not yet built \\
+exact local period mapping & blocked & local files are merged and lack
+paper period labels \\
+hadronic backgrounds & blocked & no source-specific published/control
+uncertainties activated \\
+hadronic efficiency and acceptance & partial & near-peak local MC
+conditional efficiency exists; off-peak acceptance absent \\
+off-peak detector modelling & blocked & conditional on events already
+present in reconstructed aftercut ntuples; not a full
+generated-to-selected efficiency \\
+ISR-convoluted fit model & blocked & not implemented until non-circular
+corrected cross-section inputs exist \\
+full fit covariance & blocked & Ref. 41 or equivalent covariance package
+not recovered and activated \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Hadronic lineshape readiness. Each point marks whether a required input is blocked, partial, or ready for a non-circular hadronic lineshape fit. The branch remains preparation-only because exact period mapping, background inputs, off-peak acceptance, and active covariance are not complete.}]{figures/hadronic_lineshape_readiness.pdf}}
+\caption{Hadronic lineshape readiness. Each point marks whether a
+required input is blocked, partial, or ready for a non-circular hadronic
+lineshape fit. The branch remains preparation-only because exact period
+mapping, background inputs, off-peak acceptance, and active covariance
+are not complete.}\label{fig:lineshape-readiness}
+\end{figure}
+
+Phase 4b does not resolve the hadronic lineshape blockers. The partial
+data split validates sample mechanics and scan-group coverage, but exact
+period mapping, source-specific backgrounds, off-peak acceptance, ISR
+modelling, and active covariance remain insufficient for a non-circular
+lineshape fit. The Phase 4b readiness figure is included to document
+that the 10\% unblinding did not silently promote a preparation branch
+to a measurement branch.
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Hadronic lineshape readiness at Phase 4b. The statuses carry forward the Phase 4a readiness assessment after adding 10\% split diagnostics. Exact period mapping, backgrounds, off-peak acceptance, ISR modelling, and active covariance remain insufficient for a non-circular lineshape fit.}]{figures/partial_lineshape_readiness.pdf}}
+\caption{Hadronic lineshape readiness at Phase 4b. The statuses carry
+forward the Phase 4a readiness assessment after adding 10\% split
+diagnostics. Exact period mapping, backgrounds, off-peak acceptance, ISR
+modelling, and active covariance remain insufficient for a non-circular
+lineshape fit.}\label{fig:partial-lineshape-readiness}
+\end{figure}
+
+The hadronic efficiency candidates are retained as preparation inputs.
+The entries with efficiency 0.947394 are conditional on reconstructed
+aftercut entries and must not be described as full generated-to-selected
+efficiencies. The \texttt{tgenBefore} denominator candidate gives
+0.750698 but remains semantically unresolved.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Hadronic MC efficiency candidates from
+\protect\texttt{hadronic\_lineshape\_status.json.phase3\_efficiency\_options}.
+These are readiness inputs, not final cross-section
+corrections.}\label{tbl:efficiency-options}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Efficiency option
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Numerator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Denominator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Efficiency
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Stat. unc.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Limitation
+\end{minipage} \\
+\midrule\noalign{}
+archive selection retention & 731006 & 771597 & 0.947394 & 0.000254 &
+conditional on reconstructed aftercut entries \\
+generated-before candidate & 731006 & 973769 & 0.750698 & 0.000438 &
+\texttt{tgenBefore} semantics not validated \\
+paired \texttt{tgen} candidate & 731006 & 771597 & 0.947394 & 0.000254 &
+not generated-before-selection efficiency \\
+ISR-selected reconstructed candidate & 731006 & 771597 & 0.947394 &
+0.000254 & flag accounting only, not a radiative model \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Comparisons}\label{comparisons}
+
+There is no local Phase 4a measurement to compare quantitatively to
+ALEPH or LEP Z-pole fitted values. Any pull against published
+\texttt{M\_Z}, \texttt{Gamma\_Z}, or \texttt{sigma0\_had} would be
+fabricated because the local fitted fields are null. The only legitimate
+Phase 4a comparison is method and provenance: the local readiness table
+is checked against the input classes used in ALEPH/LEP lineshape work
+(\citeproc{ref-ALEPHZedometry1999}{ALEPH Collaboration 2000};
+\citeproc{ref-LEPEWWG2006}{ALEPH Collaboration and DELPHI Collaboration
+and L3 Collaboration and OPAL Collaboration and SLD Collaboration and
+LEP Electroweak Working Group and SLD Electroweak Group and SLD Heavy
+Flavour Group 2006}) and the thrust correction method is checked against
+event-shape practice (\citeproc{ref-ALEPHQCD2004}{ALEPH Collaboration
+2004}; \citeproc{ref-OPALEventShapes2005}{OPAL Collaboration 2005},
+\citeproc{ref-OPALEventShapesNNLO2011}{2011}).
+
+Published-input-derived \texttt{R\_l} rows may appear only as external
+reference context. They are not local archived-data measurements and
+they do not unlock a local \texttt{R\_l}-based alpha-s extraction. The
+D21 classification is repeated in every row to prevent a tautological
+comparison from being misread as validation.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Published-input reference rows from
+\protect\texttt{published\_reference\_quantities.json}. The uncertainty
+status in the JSON is
+\protect\texttt{not\ propagated\ here\ because\ full\ published\ covariance\ is\ not\ activated}.}\label{tbl:published-rl}
+\begin{tabular}{@{}
+>{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Year
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sqrt(s) {[}GeV{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sigma\_had {[}nb{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean sigma\_lep {[}nb{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Published row ratio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+D21 classification
+\end{minipage} \\
+\midrule\noalign{}
+1992 & 91.276 & 30.734 & 1.492333 & 20.594595 & external published
+ref \\
+1992 & 91.270 & 30.632 & 1.495667 & 20.480499 & external published
+ref \\
+1993 & 91.303 & 30.645 & 1.484667 & 20.640997 & external published
+ref \\
+1993 & 89.432 & 9.891 & 0.489467 & 20.207709 & external published ref \\
+1993 & 91.187 & 30.468 & 1.477333 & 20.623646 & external published
+ref \\
+1993 & 93.015 & 14.032 & 0.691467 & 20.293097 & external published
+ref \\
+1994 & 91.219 & 30.454 & 1.483333 & 20.530787 & external published
+ref \\
+1994 & 91.197 & 30.390 & 1.483900 & 20.479817 & external published
+ref \\
+1995 & 91.293 & 30.669 & 1.491667 & 20.560223 & external published
+ref \\
+1995 & 89.440 & 9.978 & 0.492467 & 20.261270 & external published ref \\
+1995 & 91.282 & 30.530 & 1.476333 & 20.679612 & external published
+ref \\
+1995 & 92.968 & 14.297 & 0.703800 & 20.314010 & external published
+ref \\
+\end{tabular}
+\end{table}
+
+\texttt{published\_reference\_quantities.json} keeps \texttt{N\_nu} at
+\texttt{not\_computed\_in\_phase4a}, with local independent measurement
+set to false. It also keeps \texttt{R\_l\_based\_alpha\_s} blocked
+because local \texttt{R\_l} is blocked and published \texttt{R\_l}
+references may not be relabelled as local alpha-s measurements.
+
+\needspace{4\baselineskip}
+\subsection{Published Thrust Reference
+Recovery}\label{published-thrust-reference-recovery}
+
+The Phase 1 corrected strategy made a published thrust comparison a
+binding target for a final event-shape result. Phase 4a attempted to
+recover a numerical binned published thrust reference for the expected
+corrected distribution, but this environment did not yield a usable
+machine-readable table with uncertainties and covariance. The recovery
+attempt is serialized in
+\texttt{published\_thrust\_reference\_recovery.json}; it is part of the
+audit trail, not an excuse to treat same-MC truth as an independent
+comparison.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Published thrust-reference recovery attempts for Phase 4a. The
+failure mode is retrieval of metadata without a machine-readable binned
+table suitable for a chi2
+overlay.}\label{tbl:thrust-reference-recovery}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source searched
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Retrieval path or search term
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} \\
+\midrule\noalign{}
+Rivet LEP plots index &
+\texttt{https://ippp.dur.ac.uk/\textasciitilde{}dreichelt/lep/}, ALEPH
+2004 event-shape entry & Verified that the ALEPH 2004 event-shape data
+record exists and that the 91.2 GeV data were reprocessed and corrected
+to include neutrinos. \\
+HEPData legacy record &
+\texttt{https://hepdata.cedar.ac.uk/view/irn5765862} from the Rivet
+index & Fetch failed in this environment with a certificate hostname
+mismatch for \texttt{hepdata.cedar.ac.uk}. \\
+HEPData public search & search terms \texttt{ALEPH\ thrust\ 91.2\ GeV},
+\texttt{ALEPH\_2004\_S5765862\ thrust}, \texttt{1-T\ event\ shapes} &
+Relevant snippets and metadata were found, but no table was recovered
+through the available tool path. \\
+Public web/arXiv search & search terms
+\texttt{HEPData\ ALEPH\ thrust\ distribution\ 91.2\ GeV\ 1-T} and
+\texttt{Rivet\ ALEPH\ 2004\ thrust\ 91.2\ GeV\ HEPData} & Recovered
+references and metadata, not a usable binned table with
+uncertainties. \\
+\end{tabular}
+\end{table}
+
+The corrected validation-half truth distribution is not a substitute for
+this published comparison. It is drawn from the same local MC production
+as the pseudo-data and tests only whether the correction factors derived
+on one half of the sample close on the other half. That closure is
+necessary, but it is not an independent physics reference. A numerical
+ALEPH, OPAL, Rivet, or HEPData thrust overlay remains a carry-forward
+requirement before a final thrust-based alpha-s result or observed-data
+thrust result can pass review.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Cross-Checks}\label{cross-checks}
+
+The most important cross-check is the anti-tautology guard. The analysis
+does not derive luminosity from local event counts and then fit cross
+sections that depend on that derived luminosity. That guard can be
+written as
+
+\begin{equation}\protect\phantomsection\label{eq:anti-tautology}{
+\mathcal{L}_{k}^{\text{fit input}}
+\ne
+\frac{N^{\text{local}}_{k}}
+     {\epsilon_k\,\sigma^{\text{target}}_{k}},
+}\end{equation}
+
+where \(k\) labels a scan point or period. In Phase 4a the published
+ALEPH luminosity and beam-energy material is preparation-only, so the
+equation is a guard rather than an active calculation.
+
+The second cross-check is the blocked local lepton branch. The local
+\texttt{process} count is \texttt{\{"-1":\ 3050610\}} in data and
+\texttt{\{"-1":\ 771597\}} in MC, and no local branch provides validated
+q qbar, e+e-, mu+mu-, or tau+tau- labels. This prevents the analysis
+from training a four-channel classifier or constructing local
+lepton-channel migration corrections.
+
+The third cross-check is the truth-tree semantic comparison described in
+the systematics section. The measured density impact of
+\texttt{tgenBefore} minus \texttt{tgen} is zero in the matched
+validation comparison, with match fraction 1.0 and 365372 matched
+validation pairs. That is a positive internal check of the current
+binned comparison, but it does not resolve the missing archive
+documentation for ISR, FSR, neutrino inclusion, and stable-particle
+semantics.
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Aplanarity in the reconstructed aftercut trees before the stored archive selection. The Phase 2 normalized-shape chi2/ndf is 14.925, so this distribution is a modelling warning rather than a precision input. It is retained as an event-shape diagnostic and as evidence that Phase 4a does not shortcut the correction program.}]{figures/aplanarity.pdf}}
+\caption{Aplanarity in the reconstructed aftercut trees before the
+stored archive selection. The Phase 2 normalized-shape chi2/ndf is
+14.925, so this distribution is a modelling warning rather than a
+precision input. It is retained as an event-shape diagnostic and as
+evidence that Phase 4a does not shortcut the correction
+program.}\label{fig:p2-aplanarity}
+\end{figure}
+
+The aplanarity plot is also quarantined. It is not presented as evidence
+that the MC validates the archived data shape; it is evidence for the
+opposite conclusion, namely that uncorrected detector-level event-shape
+comparisons are not precise enough to support a final result. The
+corrected thrust branch therefore relies on detector-to-particle
+response correction, independent split closure, stress tests, and
+covariance diagnostics rather than on these raw detector-level overlays.
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Missing momentum in the reconstructed aftercut trees before the stored archive selection. The Phase 2 normalized-shape chi2/ndf is 2.353, making it one of the better exploratory diagnostics. It still cannot define a local invisible-width measurement without channel labels and a validated control or sideband method.}]{figures/missing_momentum.pdf}}
+\caption{Missing momentum in the reconstructed aftercut trees before the
+stored archive selection. The Phase 2 normalized-shape chi2/ndf is
+2.353, making it one of the better exploratory diagnostics. It still
+cannot define a local invisible-width measurement without channel labels
+and a validated control or sideband method.}\label{fig:p2-missp}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Missing transverse momentum in the reconstructed aftercut trees before the stored archive selection. The Phase 2 normalized-shape chi2/ndf is 2.396. The variable is useful for diagnostic studies but is not an independent route to N\_nu.}]{figures/missing_transverse_momentum.pdf}}
+\caption{Missing transverse momentum in the reconstructed aftercut trees
+before the stored archive selection. The Phase 2 normalized-shape
+chi2/ndf is 2.396. The variable is useful for diagnostic studies but is
+not an independent route to
+\protect\texttt{N\_nu}.}\label{fig:p2-misspt}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Sphericity in the reconstructed aftercut trees before the stored archive selection. The Phase 2 normalized-shape chi2/ndf is 5.843. This supports the decision to treat event-shape data/MC differences as correction inputs rather than as uncalibrated selection variables.}]{figures/sphericity.pdf}}
+\caption{Sphericity in the reconstructed aftercut trees before the
+stored archive selection. The Phase 2 normalized-shape chi2/ndf is
+5.843. This supports the decision to treat event-shape data/MC
+differences as correction inputs rather than as uncalibrated selection
+variables.}\label{fig:p2-sphericity}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust in the reconstructed aftercut trees before the stored archive selection. The Phase 2 normalized-shape chi2/ndf is 7.795, which is too large for direct detector-level interpretation. The Phase 4a thrust branch therefore uses an explicit MC response and validation chain.}]{figures/thrust.pdf}}
+\caption{Thrust in the reconstructed aftercut trees before the stored
+archive selection. The Phase 2 normalized-shape chi2/ndf is 7.795, which
+is too large for direct detector-level interpretation. The Phase 4a
+thrust branch therefore uses an explicit MC response and validation
+chain.}\label{fig:p2-thrust}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Scalar visible momentum in the reconstructed aftercut trees before the stored archive selection. The Phase 2 normalized-shape chi2/ndf is 55.238, indicating a broad data/MC shape difference. The analysis does not introduce an ad hoc scale factor to hide this diagnostic.}]{figures/visible_momentum.pdf}}
+\caption{Scalar visible momentum in the reconstructed aftercut trees
+before the stored archive selection. The Phase 2 normalized-shape
+chi2/ndf is 55.238, indicating a broad data/MC shape difference. The
+analysis does not introduce an ad hoc scale factor to hide this
+diagnostic.}\label{fig:p2-visiblep}
+\end{figure}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Limitations and Open Issues}\label{limitations-and-open-issues}
+
+The hadronic lineshape branch lacks the inputs needed to quote fitted
+Z-pole values. Exact local period mapping, active luminosity and
+beam-energy covariance, hadronic background inputs, off-peak detector
+acceptance, an ISR-convoluted fit model, and a full fit covariance are
+still missing or partial. The impact is total for Phase 4a fitted
+lineshape parameters: the relevant JSON fields are null and
+\texttt{fit\_quoted} is false. The concrete next action is to build a
+reviewed, non-circular cross-section input package before any fit.
+
+The independent four-channel branch remains blocked. The impact is total
+for local \texttt{R\_l}, local \texttt{N\_nu}, and local
+\texttt{R\_l}-based alpha-s. The concrete next action is to recover
+inclusive/leptonic samples, published per-channel counts with
+efficiencies and backgrounds, or validated channel labels/PID mappings.
+Until then, published-input-derived rows are reference context only.
+
+The thrust branch has passed MC-only closure and stress tests, but it is
+not yet a final alpha-s measurement. The missing pieces are perturbative
+theory, fit range, hadronization/nonperturbative corrections,
+independent generator/model comparison or published correction
+uncertainty, and particle-level semantic validation of the local truth
+branches. The impact is explicit in \texttt{alpha\_s\_status}:
+\texttt{quoted} is false.
+
+The truth-tree semantic issue needs special care. The measured density
+impact is zero for the matched comparison in the current bins, but the
+analysis still needs documented branch definitions or an external
+particle-level implementation. A zero shift is not a license to drop the
+source; it is evidence that the current binned comparison is insensitive
+to the ambiguity.
+
+Phase 4b has now exercised the narrow allowed partial-unblinding path
+for the thrust branch, using the frozen expected thrust model and
+without using data to tune the correction. The regression update removes
+the scan-inclusive aggregate as the nominal validation, but the peak
+partition still gives full-covariance chi2/ndf = 35.5490/9 = 3.9499 with
+p = 4.77e-05 and status \texttt{review\_required\_chi2\_alarm}. A 10\%
+validation of the lineshape branch remains preparation-only because the
+non-circular luminosity/energy/background/efficiency/covariance package
+is still incomplete.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Reproducibility and Code}\label{reproducibility-and-code}
+
+The corrected-scope Phase 4a and Phase 4b artifacts are reproducible
+through pixi tasks. The note writer did not read ROOT files and did not
+write analysis code. The machine-readable Phase 4b results are in
+\texttt{phase4\_inference/4b\_partial/outputs/results/}, and those JSON
+files are the source of truth for every 10\% validation number quoted in
+this note.
+
+\vspace{1em}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Reproduction contract at Phase 4b corrected-scope depth. The
+note itself is prepared for the typesetter, which will handle
+markdown-to-PDF compilation.}\label{tbl:reproduction}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Step
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Command
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Expected output
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Step
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Command
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Expected output
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Phase 3 corrected scope & \texttt{pixi\ run\ p3-corrected-scope} &
+hadronic selected-yield, efficiency, thrust-preparation JSON \\
+Phase 3 corrected artifact & \texttt{pixi\ run\ p3-corrected-artifact} &
+\texttt{SELECTION\_CORRECTED\_SCOPE.md} \\
+Phase 4a thrust/results & \texttt{pixi\ run\ p4a-thrust} & thrust
+expected, validation, and systematic JSON \\
+Phase 4a status/results & \texttt{pixi\ run\ p4a-status} & lineshape
+readiness, provenance, published-reference JSON \\
+Phase 4a plots & \texttt{pixi\ run\ p4a-plots} & Phase 4a PDF/PNG
+figures and captions \\
+Phase 4a artifact & \texttt{pixi\ run\ p4a-artifact} &
+\texttt{INFERENCE\_EXPECTED.md} \\
+Corrected Phase 4a chain & \texttt{pixi\ run\ p4a} & full
+corrected-scope Phase 4a executor chain \\
+Phase 4b partial split & \texttt{pixi\ run\ p4b-partial} & fixed-seed
+10\% partial-data JSON and arrays \\
+Phase 4b plots & \texttt{pixi\ run\ p4b-plots} & Phase 4b PDF/PNG
+figures and captions \\
+Phase 4b artifact & \texttt{pixi\ run\ p4b-artifact} &
+\texttt{INFERENCE\_PARTIAL.md} \\
+Phase 4b checks & \texttt{pixi\ run\ p4b-check} & blinding and
+forbidden-output checks \\
+Phase 4b chain & \texttt{pixi\ run\ p4b} & full 10\% validation executor
+chain \\
+Current full chain & \texttt{pixi\ run\ all} & implemented chain through
+corrected-scope Phase 4b \\
+\end{longtable}
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Machine-readable Phase 4a result inventory. These files are the
+source of truth for the corrected-scope AN
+numbers.}\label{tbl:json-inventory}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Result JSON
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contents
+\end{minipage} \\
+\midrule\noalign{}
+\texttt{commitment\_status\_phase4a.json} & key corrected commitment
+status labels \\
+\texttt{hadronic\_lineshape\_status.json} & readiness requirements,
+mapping status, yields, efficiency options \\
+\texttt{input\_provenance.json} & active input provenance labels \\
+\texttt{published\_reference\_quantities.json} & external \texttt{R\_l}
+rows and blocked local branch evidence \\
+\texttt{thrust\_expected\_result.json} & corrected expected density,
+correction factors, response, covariance \\
+\texttt{thrust\_systematics.json} & systematic and validation impact
+sources \\
+\texttt{thrust\_validation.json} & split closure, NNLS, stress tests,
+covariance diagnostics \\
+\end{tabular}
+\end{table}
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Machine-readable Phase 4b result inventory. These files are the
+source of truth for the 10\% validation
+numbers.}\label{tbl:partial-json-inventory}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Phase 4b result JSON
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contents
+\end{minipage} \\
+\midrule\noalign{}
+\texttt{partial\_split\_manifest.json} & deterministic split
+configuration, file counts, selected-key digest \\
+\texttt{partial\_hadronic\_yields.json} & 10\% selected yields by file,
+year, and local scan group \\
+\texttt{partial\_thrust\_data\_result.json} & corrected 10\% thrust
+diagnostic, correction factors, and covariance arrays \\
+\texttt{partial\_validation\_comparisons.json} & full-covariance chi2
+comparisons, pulls, thresholds, and validation status \\
+\texttt{partial\_covariance\_diagnostics.json} & covariance matrices,
+correlations, eigenvalues, ranks, and PSD checks \\
+\texttt{partial\_thrust\_partition\_diagnostics.json} & D19-relevant
+partition diagnostics, no-tuning metadata, and covariance/eigenmode
+decompositions \\
+\texttt{partial\_input\_provenance.json} & provenance labels for Phase
+4b inputs \\
+\texttt{partial\_commitment\_status.json} & corrected-scope commitment
+carry-forward for Phase 4b \\
+\texttt{blinding\_guard.json} & fixed-seed partial-unblinding guard and
+forbidden-output checklist \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Human Gate and Unblinding
+Checklist}\label{human-gate-and-unblinding-checklist}
+
+Phase 4b is the human-gate stage, but the gate cannot proceed
+mechanically from this note alone. The primary peak corrected 10\%
+thrust comparison has status \texttt{review\_required\_chi2\_alarm},
+with full-covariance chi2/ndf = 35.5490/9 = 3.9499, p = 4.77e-05,
+maximum absolute pull = 3.018, and one bin with \textbar pull\textbar{}
+\textgreater{} 3. Therefore Phase 4c full-data unblinding is blocked
+unless the Phase 4b review panel and the human gate explicitly clear,
+resolve, or regress this validation finding.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Human-gate checklist for Phase 4b. The gate cannot clear while
+the validation alarm is
+unresolved.}\label{tbl:human-gate-checklist}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gate item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status in Phase 4b v2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Required before Phase 4c
+\end{minipage} \\
+\midrule\noalign{}
+fixed-seed 10\% split documented & complete & reviewers verify seed
+\texttt{2026052304} and digest
+\texttt{835d24b1caca6aa95fc5ad0ad5caa19c} \\
+full unblinding performed & false & must remain false until human
+approval \\
+forbidden outputs absent & true & reviewers verify no full-data result,
+local \texttt{R\_l}, local \texttt{N\_nu}, local lepton-channel result,
+\texttt{R\_l}-based alpha-s, or count-derived luminosity \\
+correction frozen after 10\% data & complete & reviewers verify no
+data-tuned correction or systematic resizing \\
+D19 partition scope & complete & reviewers verify \texttt{peak} is
+primary and \texttt{all\_scan} is cross-check only \\
+corrected peak 10\% thrust validation & alarm & review must resolve
+\texttt{review\_required\_chi2\_alarm} or assign regression origin \\
+Phase 4b review PASS & pending & required before presentation for human
+approval \\
+explicit human approval & pending & required before Phase 4c full-data
+work \\
+\end{tabular}
+\end{table}
+
+The human gate should review the compiled Phase 4b PDF, not only this
+markdown source. If the review outcome is \texttt{ITERATE}, the updates
+must stay within Phase 4b scope and be re-reviewed. If the outcome is
+\texttt{REGRESS(N)}, the investigator protocol must trace the alarm to
+its origin phase and rebuild downstream artifacts non-destructively.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Conclusions and Next Stage}\label{conclusions-and-next-stage}
+
+Phase 4a established a valid corrected-scope readiness state. Phase 4b
+adds a fixed-seed 10\% data validation and, after D19-aligned
+partitioning, still finds a corrected-thrust validation alarm rather
+than a clean pass. The independent four-channel reproduction remains
+blocked, and the hadronic lineshape branch is still waiting on exact
+period mapping, background inputs, off-peak acceptance, an
+ISR-convoluted model, and active covariance.
+
+No full-data observed result is quoted. The next stage must not proceed
+until the Phase 4b review panel and human gate resolve the peak 10\%
+corrected-thrust alarm or assign a regression origin. For thrust, the
+carried forward needs also include particle-level semantic validation
+and theory/nonperturbative inputs before any alpha-s result; for the
+hadronic lineshape, the required next step remains a non-circular
+corrected cross-section input package.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Appendices}\label{appendices}
+
+\needspace{4\baselineskip}
+\subsection{Appendix A: Per-Bin Correction
+Details}\label{appendix-a-per-bin-correction-details}
+
+The per-bin results in Table~\ref{tbl:thrust-results} are sufficient to
+reconstruct the corrected expected density and the main diagonal
+uncertainties. The full covariance and response matrices are
+machine-readable in \texttt{thrust\_expected\_result.json}. Downstream
+fits should use the full reduced covariance rather than the diagonal
+uncertainties.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Per-bin correction diagnostic metadata. These values define the
+MC split and reproducibility state of the expected thrust
+correction.}\label{tbl:thrust-metadata}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Diagnostic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+bootstrap replicas & 500 & \texttt{thrust\_expected\_result.json} \\
+selected finite pairs & 731006 &
+\texttt{thrust\_expected\_result.json.split\_summary} \\
+derivation pairs & 365634 &
+\texttt{thrust\_expected\_result.json.split\_summary} \\
+validation pairs & 365372 &
+\texttt{thrust\_expected\_result.json.split\_summary} \\
+response diagonal fraction & 0.588961 &
+\texttt{thrust\_expected\_result.json} \\
+\texttt{tgenBefore} match fraction & 1.000000 &
+\texttt{thrust\_expected\_result.json.split\_summary} \\
+random seed & 4202304 & \texttt{thrust\_expected\_result.json} \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\subsection{Appendix B: Commitment and Limitation
+Index}\label{appendix-b-commitment-and-limitation-index}
+
+The corrected commitment tracker separates the blocked local
+four-channel branch from the active hadronic/thrust branch. Phase 4a v3
+expands the local tracker to all D1-D21 strategy decisions, because a
+subset is not enough for review to verify that no binding decision was
+silently replaced. The table below is a compact rendering of
+\texttt{commitment\_status\_phase4a.json}; the JSON carries the full
+evidence path and one-line summary for each row.
+
+\vspace{1em}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Complete Phase 4a commitment-status table from
+\protect\texttt{commitment\_status\_phase4a.json}.
+\protect\texttt{carry\_forward} means the Phase 4a readiness work
+satisfies the current expected-results depth but leaves a required input
+or validation item for a later observed
+result.}\label{tbl:commitments}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+D
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status label
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+D
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status label
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D1 & resolved & no count-derived luminosity &
+\texttt{input\_provenance.json} \\
+D2 & blocked & local N\_nu blocked &
+\texttt{published\_reference\_quantities.json} \\
+D3 & carry\_forward & R\_l alpha-s blocked; thrust ready &
+\texttt{thrust\_expected\_result.json} \\
+D4 & resolved & references loaded & \texttt{references.bib} \\
+D5 & resolved & no four-channel claim &
+\texttt{published\_reference\_quantities.json} \\
+D6 & n/a & MVA infeasible without labels &
+\texttt{blocked\_lepton\_evidence\_corrected\_scope.json} \\
+D7 & blocked & local R\_l blocked &
+\texttt{published\_reference\_quantities.json} \\
+D8 & blocked & lineshape prep only &
+\texttt{hadronic\_lineshape\_status.json} \\
+D9 & resolved & no missing-energy N\_nu &
+\texttt{published\_reference\_quantities.json} \\
+D10 & carry\_forward & thrust ready; alpha-s unquoted &
+\texttt{thrust\_expected\_result.json} \\
+D11 & resolved & no arbitrary variations &
+\texttt{thrust\_systematics.json} \\
+D12 & n/a & electron R\_l not used &
+\texttt{blocked\_lepton\_evidence\_corrected\_scope.json} \\
+D13 & carry\_forward & MC response used; model comp. carried &
+\texttt{thrust\_expected\_result.json} \\
+D14 & blocked & fit covariance inactive &
+\texttt{aleph\_ep\_99\_104\_inputs.json} \\
+D15 & resolved & corrected scope active &
+\texttt{INFERENCE\_EXPECTED.md} \\
+D16 & resolved & provenance written & \texttt{input\_provenance.json} \\
+D17 & resolved & thrust unfolding gates active &
+\texttt{thrust\_validation.json} \\
+D18 & resolved & external R\_l/N\_nu only &
+\texttt{published\_reference\_quantities.json} \\
+D19 & carry\_forward & thrust definition used &
+\texttt{thrust\_expected\_result.json} \\
+D20 & resolved & non-circular NNLS check &
+\texttt{thrust\_validation.json} \\
+D21 & resolved & anti-tautology labels present &
+\texttt{published\_reference\_quantities.json} \\
+\end{longtable}
+
+Several entries deserve explicit interpretation. D13 and D19 are carried
+forward because the local MC response is usable for Phase 4a closure,
+but it does not replace independent generator/model comparison or
+external documentation of the particle-level branch semantics. D14
+remains blocked for lineshape fitted values because the ALEPH luminosity
+and beam-energy inputs are machine-readable but not yet converted into a
+reviewed active fit covariance. D20 is resolved at Phase 4a depth only
+after the v3 fix: the alternative NNLS method now passes with a
+covariance that does not include the method-shift outer product being
+tested.
+
+Phase 4b carries forward the corrected-scope guard with a narrower
+commitment table. The table below renders
+\texttt{partial\_commitment\_status.json}; it records that no
+count-derived luminosity, four-channel claim, local \texttt{R\_l}, local
+\texttt{N\_nu}, or local alpha-s result is formed. The validation status
+row is included because it is the binding Phase 4b handoff condition.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Phase 4b commitment carry-forward from
+\protect\texttt{partial\_commitment\_status.json}.}\label{tbl:partial-commitments}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Commitment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phase 4b status
+\end{minipage} \\
+\midrule\noalign{}
+D1 & Resolved guard remains active: no count-derived luminosity or
+absolute cross section is formed. \\
+D5 & Resolved guard remains active: no local four-channel classification
+is attempted. \\
+D7 & Blocked guard remains active: no local \texttt{R\_l} is formed from
+archived aftercut files. \\
+D8 & Hadronic lineshape remains readiness-only; Phase 4b adds split
+diagnostics but no fit. \\
+D10 & Thrust branch receives 10\% data-readiness diagnostics; thrust
+alpha-s remains unquoted. \\
+D11 & No systematic is resized after seeing 10\% data; Phase 4a
+covariance is carried forward. \\
+D15 & Corrected hadronic/thrust scope preserved without four-channel
+claims. \\
+D17 & Unfolding/correction conventions carried into 10\% data diagnostic
+with covariance and pulls. \\
+D18 & Published \texttt{R\_l} and \texttt{N\_nu} remain external
+reference context only. \\
+D19 & Primary Phase 4b thrust validation is peak-only under the binding
+D19 scope; 1994\_near\_peak and off-peak partitions are serialized as
+diagnostics, and all\_scan is cross-check only until scan-dependent
+response closure exists. \\
+D21 & Published-input anti-tautology rule preserved. \\
+phase4b\_validation\_status & \texttt{review\_required\_chi2\_alarm} \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\subsection{Appendix C: Extended Diagnostic Figure
+Inventory}\label{appendix-c-extended-diagnostic-figure-inventory}
+
+The output-local figure directory contains all figures needed by this
+AN. PDF files are used for the note; PNG files are quick-look renderings
+and are not referenced.
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Missing momentum after the stored archive selection. The Phase 3 selected-shape chi2/ndf is 6.616, which is a diagnostic warning for data/MC modeling. The figure is kept in the appendix because the variable enters the selection and blocker story even though it is not a precision input.}]{figures/selected_missing_momentum.pdf}}
+\caption{Missing momentum after the stored archive selection. The Phase
+3 selected-shape chi2/ndf is 6.616, which is a diagnostic warning for
+data/MC modeling. The figure is kept in the appendix because the
+variable enters the selection and blocker story even though it is not a
+precision input.}\label{fig:app-selected-missp}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected charged multiplicity after the stored archive selection. This is the post-selection partner to the Phase 2 charged-multiplicity blocker figure. It confirms that the stored hadronic selection remains a high-multiplicity sample after final archive flags.}]{figures/selected_charged_multiplicity.pdf}}
+\caption{Selected charged multiplicity after the stored archive
+selection. This is the post-selection partner to the Phase 2
+charged-multiplicity blocker figure. It confirms that the stored
+hadronic selection remains a high-multiplicity sample after final
+archive flags.}\label{fig:app-selected-charged}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected thrust after the stored archive selection. This detector-level comparison is not the corrected result; it is the diagnostic that motivates a response correction. The corrected MC-only validation result is shown separately in fig.~.}]{figures/selected_thrust.pdf}}
+\caption{Selected thrust after the stored archive selection. This
+detector-level comparison is not the corrected result; it is the
+diagnostic that motivates a response correction. The corrected MC-only
+validation result is shown separately in
+Figure~\ref{fig:expected-thrust}.}\label{fig:app-selected-thrust}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected visible momentum after the stored archive selection. The large normalized-shape disagreement remains after the stored archive selection. The figure supports the decision not to use visible momentum as an uncalibrated precision correction.}]{figures/selected_visible_momentum.pdf}}
+\caption{Selected visible momentum after the stored archive selection.
+The large normalized-shape disagreement remains after the stored archive
+selection. The figure supports the decision not to use visible momentum
+as an uncalibrated precision
+correction.}\label{fig:app-selected-visiblep}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected sphericity after the stored archive selection. The variable is labelled diagnostic-only in the Phase 3 quality table. It is included here to preserve the complete selected-variable validation set.}]{figures/selected_sphericity.pdf}}
+\caption{Selected sphericity after the stored archive selection. The
+variable is labelled diagnostic-only in the Phase 3 quality table. It is
+included here to preserve the complete selected-variable validation
+set.}\label{fig:app-selected-sphericity}
+\end{figure}
+
+\needspace{4\baselineskip}
+\subsection{Appendix D: Open Issue
+Registry}\label{appendix-d-open-issue-registry}
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Open issue registry for the corrected-scope Phase 4a handoff.
+These are not optional polish items; they define what must be solved
+before a final measurement can be
+quoted.}\label{tbl:open-issues}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Issue
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Current impact
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Concrete next action
+\end{minipage} \\
+\midrule\noalign{}
+exact local period mapping & blocks lineshape fit & map merged files to
+published period labels and covariance \\
+hadronic backgrounds & blocks corrected cross sections & recover
+published/control background fractions and uncertainties \\
+off-peak detector modelling & blocks scan-dependent correction & obtain
+off-peak MC or cited acceptance-versus-energy uncertainty \\
+full fit covariance & blocks lineshape fit & recover Ref. 41 equivalent
+or build reviewed covariance package \\
+local lepton channels & blocks local \texttt{R\_l}, \texttt{N\_nu},
+\texttt{R\_l} alpha-s & recover inclusive/leptonic samples or validated
+channel counts \\
+thrust semantics & blocks final thrust alpha-s & document
+\texttt{tgen}/\texttt{tgenBefore} particle-level definitions \\
+event-shape theory & blocks final thrust alpha-s & implement cited
+perturbative prediction, fit range, and hadronization correction \\
+\end{tabular}
+\end{table}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-ALEPHZedometry1999}
+ALEPH Collaboration. 2000. {``Measurement of the z Resonance Parameters
+at LEP.''} \emph{European Physical Journal C} 14: 1--50.
+\url{https://doi.org/10.1007/s100520000319}.
+
+\bibitem[\citeproctext]{ref-ALEPHQCD2004}
+ALEPH Collaboration. 2004. {``Studies of QCD at e+e- Centre-of-Mass
+Energies Between 91-GeV and 209-GeV.''} \emph{European Physical Journal
+C} 35: 457--86. \url{https://doi.org/10.1140/epjc/s2004-01891-4}.
+
+\bibitem[\citeproctext]{ref-LEPEWWG2006}
+ALEPH Collaboration and DELPHI Collaboration and L3 Collaboration and
+OPAL Collaboration and SLD Collaboration and LEP Electroweak Working
+Group and SLD Electroweak Group and SLD Heavy Flavour Group. 2006.
+{``Precision Electroweak Measurements on the z Resonance.''}
+\emph{Physics Reports} 427: 257--454.
+\url{https://doi.org/10.1016/j.physrep.2005.12.006}.
+
+\bibitem[\citeproctext]{ref-Farhi1977Thrust}
+Farhi, Edward. 1977. {``A QCD Test for Jets.''} \emph{Physical Review
+Letters} 39: 1587--88.
+\url{https://doi.org/10.1103/PhysRevLett.39.1587}.
+
+\bibitem[\citeproctext]{ref-OPALEventShapes2005}
+OPAL Collaboration. 2005. {``Measurement of Event Shape Distributions
+and Moments in e+e- to Hadrons at 91-GeV to 209-GeV and a Determination
+of Alpha-s.''} \emph{European Physical Journal C} 40: 287--316.
+\url{https://doi.org/10.1140/epjc/s2005-02120-6}.
+
+\bibitem[\citeproctext]{ref-OPALEventShapesNNLO2011}
+OPAL Collaboration. 2011. {``Determination of Alpha-s Using OPAL
+Hadronic Event Shapes at Sqrt(s) = 91-GeV to 209-GeV and Resummed NNLO
+Calculations.''} \emph{European Physical Journal C} 71: 1733.
+\url{https://doi.org/10.1140/epjc/s10052-011-1733-z}.
+
+\bibitem[\citeproctext]{ref-RivetMCLeadJetUEInfo}
+Rivet Authors. 2026. \emph{Rivet MC\_LEADJETUE Analysis Information
+File}.
+\url{https://gitlab.com/hepcedar/rivet/-/raw/release-4-1-x/analyses/pluginMC/MC_LEADJETUE.info}.
+
+\end{CSLReferences}
+
+\end{document}

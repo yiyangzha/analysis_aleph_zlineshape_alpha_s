@@ -49,3 +49,13 @@ with the inherited model under the user's explicit process note.
 - Verification for this group passed: `pixi run py -m py_compile` on changed
   scripts, `pixi run p4b-plots`, `pixi run p4b-artifact`,
   `pixi run p4b-check`, `pixi run lint-plots`, and `git diff --check`.
+- Non-destructive `ANALYSIS_NOTE_4b_v2.{md,tex,pdf,log}` produced. The note
+  propagates the D19 partition scope, no-tuning metadata, peak/all-scan
+  figures, partition chi2 table, covariance-component diagnostics, and
+  whitened-residual diagnostics.
+- PDF build path used pandoc, `postprocess_tex.py`, deterministic table-caption
+  repair, and Tectonic. The log records 45 pages, no undefined references or
+  citations, no fatal errors, and seven non-fatal overfull boxes from compact
+  source-summary table rows.
+- Final scoped verification passed: `pixi run p4b-check`,
+  `pixi run lint-plots`, and `git diff --check`.
