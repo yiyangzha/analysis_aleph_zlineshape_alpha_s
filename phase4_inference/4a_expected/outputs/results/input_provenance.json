@@ -1,0 +1,30 @@
+{
+  "created_utc": "2026-05-23T11:44:09+00:00",
+  "inputs": [
+    {
+      "name": "hadronic selected yields",
+      "path": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+      "provenance": "measured_from_archived_data"
+    },
+    {
+      "name": "hadronic efficiency candidates",
+      "path": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+      "provenance": "measured_from_MC"
+    },
+    {
+      "name": "thrust response and correction",
+      "path": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
+      "provenance": "measured_from_MC"
+    },
+    {
+      "name": "ALEPH luminosity and beam-energy tables",
+      "path": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json",
+      "provenance": "published_external_input"
+    },
+    {
+      "name": "published cross-section ratio references",
+      "path": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+      "provenance": "published_external_input_derived_reference"
+    }
+  ]
+}

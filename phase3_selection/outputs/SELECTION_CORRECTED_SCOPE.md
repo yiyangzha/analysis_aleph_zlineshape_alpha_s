@@ -82,7 +82,7 @@ The corrected strategy requires preparation-level comparisons rather than final 
 | --- | --- | --- | --- | --- |
 | exact_local_energy_by_year_file | prepared | 506 | maximally faithful to local metadata | many local energy values must be matched to reviewed luminosity/beam-energy inputs before cross sections |
 | coarse_local_scan_groups | prepared | 4 | useful for stability and off-peak inventory | too coarse for final lineshape fit without published point mapping |
-| nearest_published_ALEPH_table4_assignment | available_for_preparation_only | n/a | prepares period/energy matching against recovered ALEPH PDF transcription | Published ALEPH luminosity and beam-energy inputs are recovered from the PDF and can be nearest-assigned by year/energy to the local Energy metadata, but the mapping is not yet a complete measurement input. Residuals in merged 1994 and 1995 files show that exact period labels are still needed, 1994 and 1995 include indicative luminosity rows, the Ref. 41 full covariance material was not recovered, lepton-channel inputs are still absent, and off-peak detector-level modelling remains blocked. |
+| nearest_published_ALEPH_table4_assignment | available_for_preparation_only | n/a | prepares period/energy matching against recovered ALEPH PDF transcription | Published ALEPH luminosity and beam-energy inputs are recovered and nearest-assigned for preparation only; exact period labels, covariance activation, background inputs, and off-peak detector corrections remain required before a fit. |
 
 | Thrust correction option | Status | Diagonal fraction | Phase 4 requirement |
 | --- | --- | --- | --- |

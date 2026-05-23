@@ -451,3 +451,42 @@
   D10/D15/D16-D21 are either fulfilled at Phase 3 preparation depth or explicitly
   handed to Phase 4 with provenance and anti-tautology guards. No regression
   trigger is raised.
+
+## 2026-05-23 UTC — Phase 4a corrected-scope expected executor start
+
+- Executor role started from `/sandbox/work/jfc/src/agents/executor.md` for
+  corrected-scope Phase 4a expected inference. Repository instructions require
+  subagents to run as `model: "opus"`, but this execution tool exposes no opus
+  selector; the compatibility limitation is recorded in
+  `phase4_inference/logs/executor_phase4a_corrected_scope_20260523T.md`.
+- No Read tool is exposed in this session. Complete-file shell reads are used
+  as fallback, and all Python execution will run through `pixi`.
+- `rg` is unavailable, so `find`/`grep` fallbacks are used for file discovery
+  and search.
+- Wrote `phase4_inference/4a_expected/corrected_scope_plan.md` before writing
+  corrected Phase 4a code or outputs. The plan separates hadronic lineshape
+  preparation, MC-only expected thrust correction/validation, conditional
+  thrust-based alpha_s, and published-input reference quantities.
+
+## 2026-05-23 Phase 4a Corrected Scope Executor
+
+- Refreshed the corrected-scope Phase 4a plan before touching scripts or
+  outputs. Tool limitation: no full-file Read tool is exposed, `rg` is not
+  installed, and the spawn interface exposes no `model: "opus"` override.
+- Added a corrected Phase 4a executor chain for MC-only thrust expected
+  correction, hadronic lineshape readiness, published-input reference status,
+  plotting, artifact writing, and consistency checks.
+- Decision: hadronic lineshape fitted values remain preparation-only unless
+  exact period mapping, active luminosity/beam-energy covariance, background
+  inputs, off-peak acceptance, and ISR fit model are complete. Thrust-based
+  alpha_s remains unquoted until theory, hadronization corrections, and
+  particle-level semantic validation are implemented.
+- Execution completed: `pixi run p4a` and `pixi run all` both passed. The
+  thrust split closure passed with full-covariance chi2/ndf = 7.18/9
+  (p = 0.618), all graded stress tests passed, the NNLS alternative
+  correction cross-check passed, `pixi run lint-plots` passed, and
+  `git diff --check` passed.
+- Two local implementation fixes were required and resolved: `mplhep.plot`
+  did not expose `mpl_magic` in this environment, so plotting now uses
+  `mh.mpl_magic`; the artifact checker required an explicit
+  `input_provenance.json` handoff reference, which was added.

@@ -1,0 +1,267 @@
+{
+  "aleph_mapping": {
+    "conclusion": "Published ALEPH luminosity and beam-energy inputs are recovered and nearest-assigned for preparation only; exact period labels, covariance activation, background inputs, and off-peak detector corrections remain required before a fit.",
+    "file_mappings": [
+      {
+        "assigned_fraction": 1.0,
+        "entries_assigned_to_nearest_table4_point": 551474,
+        "file": "LEP1Data1992_recons_aftercut-MERGED.root",
+        "local_energy_max_gev": 91.276001,
+        "local_energy_min_gev": 91.269997,
+        "local_entries_with_energy": 551474,
+        "local_unique_energy_values": 2,
+        "max_residual_gev": 2.999999992425728e-06,
+        "nearest_table4_assignment_event_counts": {
+          "lcal": 342325,
+          "sical": 209149
+        },
+        "residual_p95_gev": 2.999999992425728e-06,
+        "year": 1992
+      },
+      {
+        "assigned_fraction": 1.0,
+        "entries_assigned_to_nearest_table4_point": 538601,
+        "file": "LEP1Data1993_recons_aftercut-MERGED.root",
+        "local_energy_max_gev": 93.043999,
+        "local_energy_min_gev": 89.377998,
+        "local_entries_with_energy": 538601,
+        "local_unique_energy_values": 213,
+        "max_residual_gev": 0.054001999999997,
+        "nearest_table4_assignment_event_counts": {
+          "peak": 230857,
+          "peak+2": 98033,
+          "peak-2": 66514,
+          "peak-pre-scan": 143197
+        },
+        "residual_p95_gev": 0.02699599999999691,
+        "year": 1993
+      },
+      {
+        "assigned_fraction": 1.0,
+        "entries_assigned_to_nearest_table4_point": 433947,
+        "file": "LEP1Data1994P1_recons_aftercut-MERGED.root",
+        "local_energy_max_gev": 91.233002,
+        "local_energy_min_gev": 91.143997,
+        "local_entries_with_energy": 433947,
+        "local_unique_energy_values": 51,
+        "max_residual_gev": 0.05300300000000391,
+        "nearest_table4_assignment_event_counts": {
+          "peak": 231667,
+          "peak-no-sical": 202280
+        },
+        "residual_p95_gev": 0.012002000000009616,
+        "year": 1994
+      },
+      {
+        "assigned_fraction": 1.0,
+        "entries_assigned_to_nearest_table4_point": 447844,
+        "file": "LEP1Data1994P2_recons_aftercut-MERGED.root",
+        "local_energy_max_gev": 91.217003,
+        "local_energy_min_gev": 91.169998,
+        "local_entries_with_energy": 447844,
+        "local_unique_energy_values": 48,
+        "max_residual_gev": 0.027001999999995974,
+        "nearest_table4_assignment_event_counts": {
+          "peak": 428113,
+          "peak-no-sical": 19731
+        },
+        "residual_p95_gev": 0.02500299999999811,
+        "year": 1994
+      },
+      {
+        "assigned_fraction": 1.0,
+        "entries_assigned_to_nearest_table4_point": 483649,
+        "file": "LEP1Data1994P3_recons_aftercut-MERGED.root",
+        "local_energy_max_gev": 91.428001,
+        "local_energy_min_gev": 91.143997,
+        "local_entries_with_energy": 483649,
+        "local_unique_energy_values": 68,
+        "max_residual_gev": 0.20900100000000066,
+        "nearest_table4_assignment_event_counts": {
+          "peak": 325149,
+          "peak-no-sical": 158500
+        },
+        "residual_p95_gev": 0.1759970000000095,
+        "year": 1994
+      },
+      {
+        "assigned_fraction": 1.0,
+        "entries_assigned_to_nearest_table4_point": 595095,
+        "file": "LEP1Data1995_recons_aftercut-MERGED.root",
+        "local_energy_max_gev": 92.985001,
+        "local_energy_min_gev": 89.417999,
+        "local_entries_with_energy": 595095,
+        "local_unique_energy_values": 124,
+        "max_residual_gev": 0.48999699999998825,
+        "nearest_table4_assignment_event_counts": {
+          "peak": 207100,
+          "peak+2": 103502,
+          "peak-2": 64016,
+          "peak-pre-scan": 220477
+        },
+        "residual_p95_gev": 0.02599999999999625,
+        "year": 1995
+      }
+    ],
+    "no_luminosity_fit_or_event_count_luminosity_derivation": true,
+    "source": "ALEPH CERN-EP-99-104 Table 4 mapped to local Phase 3 Energy metadata by year and nearest centre-of-mass energy."
+  },
+  "aleph_source_recovery": {
+    "remaining_limitations": [
+      "local files are merged and do not carry exact paper period labels",
+      "published hadronic background fractions with uncertainties are not activated",
+      "off-peak detector-level MC or a cited acceptance-versus-energy correction is absent",
+      "energy and luminosity covariance tables are not converted into a reviewed numerical fit covariance",
+      "leptonic local inputs remain blocked"
+    ],
+    "source_tables": {
+      "table21_cross_sections_local_years": "transcribed_for_external_reference_context_only",
+      "table2_energy_covariance": "transcribed_not_numerically_activated",
+      "table4_energies_luminosities": "transcribed_and_mapping_tested",
+      "table5_luminosity_systematics": "transcribed",
+      "table6_correlated_luminosity_systematics": "transcribed",
+      "table7_luminosity_correlation_coefficients": "transcribed"
+    },
+    "status": "published_pdf_inputs_transcribed_mapping_partial"
+  },
+  "anti_tautology_guard": "No luminosity is derived from local event counts and no local absolute cross-section is quoted.",
+  "created_utc": "2026-05-23T11:44:09+00:00",
+  "fit_quoted": false,
+  "phase3_efficiency_options": [
+    {
+      "denominator": 771597,
+      "denominator_definition": "all reconstructed MC `t` entries in the aftercut archive",
+      "efficiency": 0.9473935227845625,
+      "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+      "name": "archive_selection_retention_conditional_on_reconstructed_t",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.0002541496702368978
+    },
+    {
+      "denominator": 973769,
+      "denominator_definition": "all MC `tgenBefore` entries, interpreted only as a pre-reconstruction/pre-selection generated population candidate",
+      "efficiency": 0.7506975473649294,
+      "limitation": "`tgenBefore` has more entries than `t` and must be semantically validated before use as a nominal denominator",
+      "name": "generated_before_to_reconstructed_selected_efficiency_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.000438397230314974
+    },
+    {
+      "denominator": 771597,
+      "denominator_definition": "MC `tgen` entries; entry count matches reconstructed `t` in the local MC",
+      "efficiency": 0.9473935227845625,
+      "limitation": "not a generated-before-selection efficiency because `tgen` already has the reconstructed-entry count",
+      "name": "paired_tgen_to_reconstructed_selected_efficiency_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.0002541496702368978
+    },
+    {
+      "denominator": 771597,
+      "denominator_definition": "all reconstructed MC `t` entries in the aftercut archive",
+      "efficiency": 0.9473935227845625,
+      "limitation": "selection-level ISR flag accounting only; not a radiative-correction model",
+      "name": "isr_selected_reconstructed_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing both `passesAll` and `passesISR`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.0002541496702368978
+    }
+  ],
+  "phase3_hadronic_yield_summary": {
+    "provenance": "measured_from_archived_data",
+    "scan_groups": [
+      {
+        "local_scan_group": "high_scan",
+        "provenance": "measured_from_archived_data",
+        "selected_count": 190301,
+        "total_count": 201535,
+        "unselected_count": 11234
+      },
+      {
+        "local_scan_group": "low_scan",
+        "provenance": "measured_from_archived_data",
+        "selected_count": 123613,
+        "total_count": 130530,
+        "unselected_count": 6917
+      },
+      {
+        "local_scan_group": "near_peak_side",
+        "provenance": "measured_from_archived_data",
+        "selected_count": 131391,
+        "total_count": 138751,
+        "unselected_count": 7360
+      },
+      {
+        "local_scan_group": "peak",
+        "provenance": "measured_from_archived_data",
+        "selected_count": 2444238,
+        "total_count": 2579794,
+        "unselected_count": 135556
+      }
+    ],
+    "totals": {
+      "entries": 3050610,
+      "selected_count": 2889543,
+      "unselected_count": 161067
+    }
+  },
+  "physics_results": {
+    "Gamma_Z": null,
+    "M_Z": null,
+    "sigma0_had": null
+  },
+  "requirements": [
+    {
+      "evidence": "ALEPH Table 4 transcribed; exact local period assignment still preparation-only",
+      "item": "published luminosity",
+      "status": "partial"
+    },
+    {
+      "evidence": "ALEPH Tables 2 and 4 transcribed; covariance convention unresolved",
+      "item": "published beam energy",
+      "status": "partial"
+    },
+    {
+      "evidence": "ALEPH Tables 5-7 transcribed; active covariance not yet built",
+      "item": "luminosity covariance",
+      "status": "partial"
+    },
+    {
+      "evidence": "local files are merged and lack paper period labels",
+      "item": "exact local period mapping",
+      "status": "blocked"
+    },
+    {
+      "evidence": "no source-specific published/control uncertainties activated",
+      "item": "hadronic backgrounds",
+      "status": "blocked"
+    },
+    {
+      "evidence": "near-peak local MC conditional efficiency exists; off-peak acceptance absent",
+      "item": "hadronic efficiency and acceptance",
+      "status": "partial"
+    },
+    {
+      "evidence": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+      "item": "off-peak detector modelling",
+      "status": "blocked"
+    },
+    {
+      "evidence": "not implemented until non-circular corrected cross-section inputs exist",
+      "item": "ISR-convoluted fit model",
+      "status": "blocked"
+    },
+    {
+      "evidence": "Ref. 41 or equivalent covariance package not recovered and activated",
+      "item": "full fit covariance",
+      "status": "blocked"
+    }
+  ],
+  "scope": "hadronic lineshape preparation/readiness only"
+}

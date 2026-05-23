@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-05-23T08:54:22+00:00",
+  "created_utc": "2026-05-23T11:44:00+00:00",
   "efficiency_acceptance_options": [
     {
       "denominator": 771597,
@@ -92,7 +92,7 @@
       "strength": "useful for stability and off-peak inventory"
     },
     {
-      "limitation": "Published ALEPH luminosity and beam-energy inputs are recovered from the PDF and can be nearest-assigned by year/energy to the local Energy metadata, but the mapping is not yet a complete measurement input. Residuals in merged 1994 and 1995 files show that exact period labels are still needed, 1994 and 1995 include indicative luminosity rows, the Ref. 41 full covariance material was not recovered, lepton-channel inputs are still absent, and off-peak detector-level modelling remains blocked.",
+      "limitation": "Published ALEPH luminosity and beam-energy inputs are recovered and nearest-assigned for preparation only; exact period labels, covariance activation, background inputs, and off-peak detector corrections remain required before a fit.",
       "option": "nearest_published_ALEPH_table4_assignment",
       "source": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase4_inference/4a_expected/outputs/aleph_ep_99_104_mapping.json",
       "status": "available_for_preparation_only",

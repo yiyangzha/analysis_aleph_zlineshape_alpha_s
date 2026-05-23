@@ -1,0 +1,73 @@
+{
+  "created_utc": "2026-05-23T11:44:08+00:00",
+  "sources": [
+    {
+      "impact_density": [
+        0.03308558736719102,
+        0.05657932574290758,
+        0.04632654476890669,
+        0.039760412701604686,
+        0.033601014852323516,
+        0.027587461406913153,
+        0.01510086044822993,
+        0.012482546043820202,
+        0.004442050773656069,
+        0.0010146318590301023
+      ],
+      "name": "MC statistical uncertainty",
+      "status": "propagated",
+      "variation_size_source": "event-category bootstrap equivalent to event-level resampling for this binned correction chain"
+    },
+    {
+      "impact_density": [
+        -0.08792573207947196,
+        0.1385470289027282,
+        -0.0499093951609737,
+        0.021115634667279615,
+        0.034581093882306124,
+        -0.04558597546781362,
+        -0.0024853893599994237,
+        -0.005206802019508183,
+        0.0010780503309691936,
+        -8.285236399015877e-05
+      ],
+      "name": "Correction method",
+      "status": "propagated_as_outer_product",
+      "variation_size_source": "measured difference between bin-by-bin correction and NNLS response-matrix correction"
+    },
+    {
+      "impact_density": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "name": "Truth-tree semantics",
+      "status": "candidate_systematic_blocks_final_alpha_s_without_documentation",
+      "variation_size_source": "measured difference between matched tgen and tgenBefore truth densities"
+    },
+    {
+      "impact_density": [
+        0.023850513710028665,
+        0.014383833443085692,
+        0.006223551623534718,
+        0.019869474901916817,
+        0.02115608839850447,
+        0.043369483582075485,
+        0.02057368933089876,
+        0.019521436337339937,
+        0.001519203303726846,
+        0.001713416009006291
+      ],
+      "name": "Stress non-closure",
+      "status": "validation_only_not_added_to_total_covariance",
+      "variation_size_source": "graded shape-deformation closure residuals"
+    }
+  ]
+}

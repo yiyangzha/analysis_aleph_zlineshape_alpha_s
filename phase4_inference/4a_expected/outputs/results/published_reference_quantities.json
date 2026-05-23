@@ -1,0 +1,288 @@
+{
+  "N_nu": {
+    "local_independent_measurement": false,
+    "reason": "invisible-width inputs and their covariance are not activated; local leptonic widths are blocked",
+    "status": "not_computed_in_phase4a"
+  },
+  "R_l": {
+    "local_independent_measurement": false,
+    "rows": [
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.594594594594593,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 1.4923333333333335,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": false,
+        "sigma_had_nb": 30.734,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 91.276,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1992
+      },
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.4804992199688,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 1.4956666666666667,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": false,
+        "sigma_had_nb": 30.632,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 91.27,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1992
+      },
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.64099685675797,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 1.4846666666666668,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": false,
+        "sigma_had_nb": 30.645,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 91.303,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1993
+      },
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.207709071097792,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 0.48946666666666666,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": false,
+        "sigma_had_nb": 9.891,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 89.432,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1993
+      },
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.62364620938628,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 1.4773333333333334,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": false,
+        "sigma_had_nb": 30.468,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 91.187,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1993
+      },
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.293096799074434,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 0.6914666666666666,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": false,
+        "sigma_had_nb": 14.032,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 93.015,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1993
+      },
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.530786516853933,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 1.4833333333333334,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": true,
+        "sigma_had_nb": 30.454,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 91.219,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1994
+      },
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.479816699238494,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 1.4839,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": false,
+        "sigma_had_nb": 30.39,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 91.197,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1994
+      },
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.560223463687155,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 1.4916666666666665,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": true,
+        "sigma_had_nb": 30.669,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 91.293,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1995
+      },
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.2612697982943,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 0.49246666666666666,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": false,
+        "sigma_had_nb": 9.978,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 89.44,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1995
+      },
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.679611650485434,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 1.4763333333333335,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": false,
+        "sigma_had_nb": 30.53,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 91.282,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1995
+      },
+      {
+        "R_l_row_ratio_sigma_had_over_mean_leptonic_sigma": 20.314009661835755,
+        "independence_classification_D21": "external_published_reference_derived_from_published_cross_sections_not_local_measurement",
+        "mean_sigma_lepton_nb": 0.7037999999999999,
+        "provenance": "published_external_input",
+        "ratio_only_due_luminosity": false,
+        "sigma_had_nb": 14.297,
+        "source": "ALEPH CERN-EP-99-104 Table 21",
+        "sqrt_s_gev": 92.968,
+        "uncertainty_status": "not propagated here because full published covariance is not activated",
+        "year": 1995
+      }
+    ],
+    "status": "external_reference_rows_available_from_ALEPH_Table_21"
+  },
+  "R_l_based_alpha_s": {
+    "reason": "local R_l is blocked; published R_l references may not be relabelled as local alpha_s measurements",
+    "status": "blocked"
+  },
+  "blocked_local_branch_evidence": {
+    "allowed_later_use": "published-input-derived R_l/N_nu only with explicit provenance and D21 independence classification",
+    "blocked_quantities": [
+      "independent local e+e- selected yields",
+      "independent local mu+mu- selected yields",
+      "independent local tau+tau- selected yields",
+      "local event-count R_l",
+      "local Gamma_l",
+      "local invisible-width N_nu",
+      "local R_l-based alpha_s(M_Z)"
+    ],
+    "created_utc": "2026-05-23T11:44:00+00:00",
+    "evidence": {
+      "lepton_recoverability_gate": {
+        "data_seed_counts": {
+          "electron_pid_seed": 0,
+          "hadronic_seed": 2889543,
+          "low_multiplicity": 15,
+          "muon_pid_seed": 0,
+          "strict_two_charged": 0,
+          "tau_topology_seed": 10607
+        },
+        "has_truth_channel_labels": false,
+        "mc_process_counts": {
+          "-1": 771597
+        },
+        "mc_seed_counts": {
+          "electron_pid_seed": 0,
+          "hadronic_seed": 731006,
+          "low_multiplicity": 13,
+          "muon_pid_seed": 0,
+          "strict_two_charged": 19,
+          "tau_topology_seed": 1054
+        },
+        "reasons": [
+          "No data events have nChargedHadrons <= 2, the expected strict two-prong topology for e+e- or mu+mu- candidates.",
+          "No data events satisfy the low-multiplicity seed with at least two abs(pid)=11 particles.",
+          "No data events satisfy the low-multiplicity seed with at least two abs(pid)=13 particles.",
+          "The local MC exposes process and pid branches but no non-trivial channel label separating q qbar, e+e-, mu+mu-, and tau+tau-.",
+          "The pid branch is not mapped to a validated ALEPH lepton-ID schema in the local files; PID-based e and mu seeds are therefore diagnostic only.",
+          "Topology-only tau-like seeds exist, but they cannot satisfy the Phase 1 gate without an objective purity or contamination estimate from truth labels or sidebands."
+        ],
+        "status": "fail",
+        "strategy_revision_input": true,
+        "tgen_process_counts": {
+          "-1": 771597
+        }
+      },
+      "phase2_seed_counts": {
+        "data": {
+          "electron_pid_seed": 0,
+          "hadronic_seed": 2889543,
+          "low_multiplicity": 15,
+          "muon_pid_seed": 0,
+          "strict_two_charged": 0,
+          "tau_topology_seed": 10607
+        },
+        "mc": {
+          "electron_pid_seed": 0,
+          "hadronic_seed": 731006,
+          "low_multiplicity": 13,
+          "muon_pid_seed": 0,
+          "strict_two_charged": 19,
+          "tau_topology_seed": 1054
+        }
+      },
+      "phase3_recovery_checks": [
+        {
+          "evidence": [
+            "`process` is constant at -1 in reconstructed and generator trees.",
+            "No local branch provides validated q qbar, e+e-, mu+mu-, or tau+tau- labels.",
+            "Candidate branch/tree metadata found in 46 ROOT files, but these are generic names rather than validated channel labels."
+          ],
+          "name": "local_tree_and_branch_label_recovery",
+          "status": "blocked"
+        },
+        {
+          "evidence": [
+            "Local ROOT filenames suggesting leptonic samples: 0.",
+            "Phase 2 strict two-charged data seed count: 0.",
+            "Phase 2 low-multiplicity data seed count: 15."
+          ],
+          "name": "inclusive_or_leptonic_sample_availability",
+          "status": "blocked"
+        },
+        {
+          "evidence": [
+            "No local auxiliary PID mapping file was found.",
+            "Reconstructed `pid` does not provide validated electron or muon seeds in data.",
+            "Generator-level compact `pid` values are not an analysis-grade ALEPH lepton-ID schema."
+          ],
+          "name": "pid_or_lepton_id_mapping",
+          "status": "blocked"
+        },
+        {
+          "evidence": [
+            "Local non-ROOT luminosity/beam-energy candidates: 0.",
+            "The Phase 3 public-search record did not recover a machine-readable final ALEPH per-energy/period table.",
+            "Luminosity must not be derived from local event counts."
+          ],
+          "name": "independent_luminosity_and_beam_energy_table",
+          "status": "blocked"
+        },
+        {
+          "evidence": [
+            "Data energy range from local metadata: 89.37799835205078 to 93.04399871826172 GeV.",
+            "MC energy range from local metadata: 91.19999694824219 to 91.19999694824219 GeV.",
+            "MC unique reconstructed energy values: 1."
+          ],
+          "name": "off_peak_detector_level_mc",
+          "status": "blocked"
+        }
+      ],
+      "process_counts": {
+        "data": {
+          "-1": 3050610
+        },
+        "mc": {
+          "-1": 771597
+        }
+      }
+    },
+    "provenance": "measured_from_archived_data_and_MC_metadata",
+    "status": "blocked_independent_local_lepton_channels_preserved"
+  },
+  "created_utc": "2026-05-23T11:44:09+00:00",
+  "scope": "published-input-derived reference quantities only; not local Phase 4a expected results"
+}

@@ -18,9 +18,15 @@ log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "phase4_inference" / "4a_expected" / "outputs"
 ARTIFACT = OUT / "INFERENCE_EXPECTED.md"
-DIAGNOSTICS = OUT / "expected_diagnostics.json"
+RESULTS = OUT / "results"
+THRUST_RESULT = RESULTS / "thrust_expected_result.json"
+THRUST_VALIDATION = RESULTS / "thrust_validation.json"
+LINESHAPE_STATUS = RESULTS / "hadronic_lineshape_status.json"
+PUBLISHED_REFERENCES = RESULTS / "published_reference_quantities.json"
+PROVENANCE = RESULTS / "input_provenance.json"
 ALEPH_INPUTS = OUT / "aleph_ep_99_104_inputs.json"
 ALEPH_MAPPING = OUT / "aleph_ep_99_104_mapping.json"
+FIGURES = OUT / "figures"
 
 
 FORBIDDEN_RESULT_PATTERNS = [
@@ -37,23 +43,37 @@ FORBIDDEN_RESULT_PATTERNS = [
 def main() -> None:
     if not ARTIFACT.exists():
         raise FileNotFoundError(ARTIFACT)
-    if not DIAGNOSTICS.exists():
-        raise FileNotFoundError(DIAGNOSTICS)
-    if not ALEPH_INPUTS.exists():
-        raise FileNotFoundError(ALEPH_INPUTS)
-    if not ALEPH_MAPPING.exists():
-        raise FileNotFoundError(ALEPH_MAPPING)
+    for required in [
+        THRUST_RESULT,
+        THRUST_VALIDATION,
+        LINESHAPE_STATUS,
+        PUBLISHED_REFERENCES,
+        PROVENANCE,
+        ALEPH_INPUTS,
+        ALEPH_MAPPING,
+    ]:
+        if not required.exists():
+            raise FileNotFoundError(required)
 
-    diagnostics = json.loads(DIAGNOSTICS.read_text())
+    thrust = json.loads(THRUST_RESULT.read_text())
+    validation = json.loads(THRUST_VALIDATION.read_text())
+    lineshape = json.loads(LINESHAPE_STATUS.read_text())
+    references = json.loads(PUBLISHED_REFERENCES.read_text())
     aleph_inputs = json.loads(ALEPH_INPUTS.read_text())
     aleph_mapping = json.loads(ALEPH_MAPPING.read_text())
     non_null_results = {
         key: value
-        for key, value in diagnostics["physics_results"].items()
+        for key, value in lineshape["physics_results"].items()
         if value is not None
     }
     if non_null_results:
-        raise RuntimeError(f"Forbidden Phase 4a physics results are non-null: {non_null_results}")
+        raise RuntimeError(f"Forbidden hadronic lineshape results are non-null: {non_null_results}")
+    if references["N_nu"]["local_independent_measurement"]:
+        raise RuntimeError("N_nu is incorrectly labelled as a local independent measurement")
+    if references["R_l"]["local_independent_measurement"]:
+        raise RuntimeError("R_l is incorrectly labelled as a local independent measurement")
+    if thrust["alpha_s_status"]["quoted"]:
+        raise RuntimeError("Thrust alpha_s is quoted even though theory/hadronization inputs are blocked")
 
     artifact = ARTIFACT.read_text()
     hits = []
@@ -64,12 +84,12 @@ def main() -> None:
         raise RuntimeError(f"Artifact contains forbidden result-claim pattern(s): {hits}")
 
     required_phrases = [
-        "No luminosity is derived from local event counts",
-        "The full requested ALEPH Z-lineshape",
-        "blocker matrix",
-        "expected_diagnostics.json",
-        "published PDF inputs transcribed",
-        "aleph_ep_99_104_inputs.json",
+        "does not quote local e+e-",
+        "MC-only expected thrust correction",
+        "Hadronic Lineshape Readiness",
+        "input_provenance.json",
+        "published_reference_quantities.json",
+        "pixi run p4a",
     ]
     missing = [phrase for phrase in required_phrases if phrase not in artifact]
     if missing:
@@ -94,6 +114,30 @@ def main() -> None:
         raise RuntimeError(f"ALEPH source transcription is missing table(s): {missing_tables}")
     if not aleph_mapping["no_luminosity_fit_or_event_count_luminosity_derivation"]:
         raise RuntimeError("ALEPH mapping artifact does not assert the circular-luminosity guard")
+    required_figures = [
+        "thrust_response_matrix",
+        "thrust_correction_factors",
+        "thrust_expected_distribution",
+        "thrust_closure_pulls",
+        "thrust_stress_tests",
+        "thrust_covariance_correlation",
+        "thrust_systematic_impacts",
+        "hadronic_lineshape_readiness",
+    ]
+    missing_figures = [
+        name
+        for name in required_figures
+        for suffix in (".pdf", ".png")
+        if not (FIGURES / f"{name}{suffix}").exists()
+    ]
+    if missing_figures:
+        raise RuntimeError(f"Missing required Phase 4a figure outputs: {missing_figures}")
+    if validation["covariance_diagnostics"]["stat_density_covariance_reduced_drop_last_bin"][
+        "condition_number_positive_eigenvalues"
+    ] is None:
+        raise RuntimeError("Reduced covariance condition number is missing")
+    if not validation["covariance_diagnostics"]["stat_density_covariance"]["is_psd_with_tolerance"]:
+        raise RuntimeError("Statistical covariance failed PSD validation")
 
     log.info("Phase 4a forbidden-result consistency check passed")
 

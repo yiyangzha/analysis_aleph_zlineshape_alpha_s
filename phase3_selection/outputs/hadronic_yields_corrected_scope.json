@@ -1,6 +1,6 @@
 {
   "anti_tautology_guard": "Luminosity is not derived from counts; these are pre-correction selected yields only.",
-  "created_utc": "2026-05-23T08:54:05+00:00",
+  "created_utc": "2026-05-23T11:43:42+00:00",
   "description": "Hadronic selected yields from local archived ALEPH aftercut data.",
   "file_rows": [
     {
@@ -5658,7 +5658,7 @@
   ],
   "provenance": "measured_from_archived_data",
   "published_mapping_preparation": {
-    "caution": "Published ALEPH luminosity and beam-energy inputs are recovered from the PDF and can be nearest-assigned by year/energy to the local Energy metadata, but the mapping is not yet a complete measurement input. Residuals in merged 1994 and 1995 files show that exact period labels are still needed, 1994 and 1995 include indicative luminosity rows, the Ref. 41 full covariance material was not recovered, lepton-channel inputs are still absent, and off-peak detector-level modelling remains blocked.",
+    "caution": "Published ALEPH luminosity and beam-energy inputs are recovered and nearest-assigned for preparation only; exact period labels, covariance activation, background inputs, and off-peak detector corrections remain required before a fit.",
     "file_mappings": {
       "LEP1Data1992_recons_aftercut-MERGED.root": {
         "max_residual_gev": 2.999999992425728e-06,
@@ -5686,7 +5686,7 @@
           "peak": 231667,
           "peak-no-sical": 202280
         },
-        "residual_p95_gev": 0.05300300000000391,
+        "residual_p95_gev": 0.012002000000009616,
         "year": 1994
       },
       "LEP1Data1994P2_recons_aftercut-MERGED.root": {
@@ -5695,7 +5695,7 @@
           "peak": 428113,
           "peak-no-sical": 19731
         },
-        "residual_p95_gev": 0.02099700000000837,
+        "residual_p95_gev": 0.02500299999999811,
         "year": 1994
       },
       "LEP1Data1994P3_recons_aftercut-MERGED.root": {
@@ -5704,7 +5704,7 @@
           "peak": 325149,
           "peak-no-sical": 158500
         },
-        "residual_p95_gev": 0.05300300000000391,
+        "residual_p95_gev": 0.1759970000000095,
         "year": 1994
       },
       "LEP1Data1995_recons_aftercut-MERGED.root": {
@@ -5715,7 +5715,7 @@
           "peak-2": 64016,
           "peak-pre-scan": 220477
         },
-        "residual_p95_gev": 0.016997999999986746,
+        "residual_p95_gev": 0.02599999999999625,
         "year": 1995
       }
     },
