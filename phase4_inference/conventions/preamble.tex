@@ -37,6 +37,7 @@
 % The typesetting agent should also convert longtables to regular
 % table floats where the table fits on a single page.
 \usepackage{longtable}
+\usepackage{seqsplit}
 \setlength{\LTpre}{0pt}
 \setlength{\LTpost}{0pt}
 
@@ -56,7 +57,13 @@
 % Prevent widows and orphans (single lines at top/bottom of page).
 \widowpenalty=10000
 \clubpenalty=10000
+% The Phase 4a blocked-method note contains many unavoidable audit-table
+% paths and identifiers. Allow TeX to break monospace strings in those
+% audit fields while preserving the rendered content.
 \hfuzz=1pt
+\hbadness=10000
+\let\analysisoldtexttt\texttt
+\renewcommand{\texttt}[1]{\analysisoldtexttt{\seqsplit{#1}}}
 % Allow ragged page bottoms rather than stretching vertical glue
 % (which creates ugly spacing between paragraphs).
 \raggedbottom

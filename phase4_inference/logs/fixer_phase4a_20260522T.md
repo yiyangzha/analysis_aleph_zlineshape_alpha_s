@@ -100,3 +100,9 @@ Finding: the Phase 4a BibTeX validator found an official-record title mismatch f
 Fix: `phase4_inference/4a_expected/outputs/references.bib` now uses the official ALEPH title `Measurement of the Z Resonance Parameters at LEP` with EPJ C 14, pages 1-50, issued 2000, DOI `10.1007/s100520000319`; OPAL now has DOI `10.1007/s100520100627`, EPJ C 19, pages 587-651, issued 2001; L3 now has DOI `10.1007/s100520050001`, EPJ C 16, pages 1-40, issued 2000.
 
 Neighborhood check: the three Z-pole reference entries were checked together for title, journal, volume, pages, issued year, DOI, arXiv/url retention, and plain-text title formatting compatible with citeproc.
+
+## Orchestrator Packaging Completion
+
+The continuation fixer stalled after copying output-local figures, updating Phase 4a AN figure paths, and rebuilding the note. The orchestrator completed only packaging and typesetting cleanup: rounded long display-only table entries that point to source JSONs, removed stale phase-number wording from carried-forward figure captions, rebuilt `ANALYSIS_NOTE_4a_v1.tex` and `ANALYSIS_NOTE_4a_v1.pdf` through pandoc/postprocess/tectonic, and cleaned generated log whitespace.
+
+Verification after rebuild: `pixi run p4a-check` passed, `pixi run lint-plots` passed, `git diff --check` passed after log cleanup, the TeX log had zero unresolved-reference hits and zero LaTeX blocker hits, and the output-local figure check found 20 PDF references, no missing PDFs, no missing PNG partners, four `COMPOSE:` annotations, and four `FLAGSHIP:` annotations.

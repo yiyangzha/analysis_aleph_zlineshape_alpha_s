@@ -130,6 +130,7 @@
 % The typesetting agent should also convert longtables to regular
 % table floats where the table fits on a single page.
 \usepackage{longtable}
+\usepackage{seqsplit}
 \setlength{\LTpre}{0pt}
 \setlength{\LTpost}{0pt}
 
@@ -149,7 +150,13 @@
 % Prevent widows and orphans (single lines at top/bottom of page).
 \widowpenalty=10000
 \clubpenalty=10000
+% The Phase 4a blocked-method note contains many unavoidable audit-table
+% paths and identifiers. Allow TeX to break monospace strings in those
+% audit fields while preserving the rendered content.
 \hfuzz=1pt
+\hbadness=10000
+\let\analysisoldtexttt\texttt
+\renewcommand{\texttt}[1]{\analysisoldtexttt{\seqsplit{#1}}}
 % Allow ragged page bottoms rather than stretching vertical glue
 % (which creates ugly spacing between paragraphs).
 \raggedbottom
@@ -170,7 +177,14 @@ Blocked-Method Note}
 \begin{document}
 \maketitle
 
-\begin{abstract}
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\needspace{4\baselineskip}
+\subsection*{Abstract}\label{abstract}
+\addcontentsline{toc}{subsection}{Abstract}
+
 This Phase 4a analysis note documents the expected-results stage for the
 ALEPH Z-lineshape and \(R_\ell\)-based \(\alpha_s(M_Z)\) archive
 analysis. The original measurement is blocked: the local archive can
@@ -184,23 +198,28 @@ preserves the intended method, records every available diagnostic, names
 the exact missing inputs, and states why Phase 4b should not proceed as
 a 10\% unblinding until those inputs are recovered.
 
-\end{abstract}
-
-{
-\setcounter{tocdepth}{3}
-\tableofcontents
-}
 \needspace{4\baselineskip}
 \section*{Change Log}\label{change-log}
 \addcontentsline{toc}{section}{Change Log}
 
 \textbf{Phase 4a v1} - Initial AN version for the expected-results
 stage. - Documents the blocked-method status using
-\texttt{INFERENCE\_\allowbreak{}EXPECTED.md}, \texttt{blocker\_\allowbreak{}matrix.json},
-\texttt{commitment\_\allowbreak{}status.json}, and
-\texttt{expected\_\allowbreak{}diagnostics.json}. - Includes the Phase 2 and Phase 3
+\texttt{INFERENCE\_EXPECTED.md}, \texttt{blocker\_matrix.json},
+\texttt{commitment\_status.json}, and
+\texttt{expected\_diagnostics.json}. - Includes the Phase 2 and Phase 3
 diagnostic figures needed to understand recoverability, selection
 accounting, and why no local expected physics values are quoted.
+
+\textbf{Phase 4a v1 fixer update} - Adds ALEPH CERN-EP-99-104 Table 2,
+Table 4, Tables 5-7, and local-year Table 21 source recovery in
+machine-readable JSON. - Updates the luminosity/beam-energy blocker from
+``not recovered'' to partial published-PDF recovery with incomplete
+local period mapping and covariance. - Preserves the blocked-method
+conclusion: no lineshape fit, luminosity derivation, or absolute
+expected result is introduced. - Applies the Phase 3 sparse-bin display
+policy to Phase 2 ratio panels and moves all AN figure references to
+output-local \texttt{figures/...pdf} paths with carry-forward grouping
+annotations.
 
 \needspace{4\baselineskip}
 \FloatBarrier
@@ -212,7 +231,7 @@ pseudo-observables from archived ALEPH reconstructed data: \(M_Z\),
 \(\alpha_s(M_Z)\). The intended scientific path follows the LEP
 pseudo-observable convention used by the ALEPH Zedometry analysis and by
 the LEP electroweak combination (\citeproc{ref-ALEPHZedometry1999}{ALEPH
-Collaboration 1999}; \citeproc{ref-LEPEWWG2006}{ALEPH Collaboration and
+Collaboration 2000}; \citeproc{ref-LEPEWWG2006}{ALEPH Collaboration and
 DELPHI Collaboration and L3 Collaboration and OPAL Collaboration and SLD
 Collaboration and LEP Electroweak Working Group and SLD Electroweak
 Group and SLD Heavy Flavour Group 2006}). The target measurement is a
@@ -228,9 +247,9 @@ systematic variations, produce expected central values and
 uncertainties, and freeze the analysis note before 10\% data validation.
 That did not happen here because the inputs required to build the
 nominal model are absent. The blocking evidence is recorded in
-\texttt{phase4\_\allowbreak{}inference/\allowbreak{}4a\_\allowbreak{}expected/\allowbreak{}outputs/\allowbreak{}expected\_\allowbreak{}diagnostics.json}:
-both \texttt{can\_\allowbreak{}quote.M\_\allowbreak{}Z\_\allowbreak{}Gamma\_\allowbreak{}Z\_\allowbreak{}sigma0\_\allowbreak{}had} and
-\texttt{can\_\allowbreak{}quote.R\_\allowbreak{}l\_\allowbreak{}N\_\allowbreak{}nu\_\allowbreak{}alpha\_\allowbreak{}s} are \texttt{false}, and every
+\texttt{phase4\_inference/4a\_expected/outputs/expected\_diagnostics.json}:
+both \texttt{can\_quote.M\_Z\_Gamma\_Z\_sigma0\_had} and
+\texttt{can\_quote.R\_l\_N\_nu\_alpha\_s} are \texttt{false}, and every
 requested physics-result field is \texttt{null}.
 
 The note therefore has a deliberate shape. It is complete in structure,
@@ -251,24 +270,24 @@ systematic budget.
 
 The local inputs consist of archived ALEPH reconstructed data files and
 local detector-level MC files. The event-count and seed-count numbers in
-this section come from \texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}yields.json}
-and \texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}sample\_\allowbreak{}inventory.json}; the
+this section come from \texttt{phase2\_exploration/outputs/yields.json}
+and \texttt{phase2\_exploration/outputs/sample\_inventory.json}; the
 scan-coverage diagnostics come from
-\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}recovery\_\allowbreak{}status.json}. These are
+\texttt{phase3\_selection/outputs/recovery\_status.json}. These are
 local archive metadata and diagnostic counts only. They are not
 luminosity-normalized yields and they are not cross-section
 measurements.
 
 The generic analysis-note template requires an integrated-luminosity
-column. For this analysis the luminosity column is intentionally marked
-missing. Strategy decision D1 forbids deriving luminosity from the same
+column. The Phase 4a fix recovered published ALEPH Table 4 luminosities
+and luminosity-weighted energies from CERN-EP-99-104, but the local
+files are merged at coarser period granularity and do not carry the
+exact paper period labels needed for a reviewed luminosity assignment.
+Strategy decision D1 still forbids deriving luminosity from the same
 local event counts and a theoretical cross section, because that would
 make an absolute cross-section or lineshape fit algebraically circular.
-This is a deliberate deviation from the generic template and is enforced
-again in Phase 4a by the null expected-results artifact.
 
 \vspace{1em}
-\begin{landscape}
 \begin{table}[htbp]
 \centering
 \small
@@ -281,8 +300,11 @@ again in Phase 4a by the null expected-results artifact.
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1500}}@{}}
 \caption{Local data sample summary. The energy extrema are metadata from
 the local archive inventory, not independently calibrated beam-energy
-inputs. The missing luminosity entries are a hard guard against circular
-luminosity derivation.}\label{tbl:data-summary}\tabularnewline
+inputs, and the display is rounded to 1 MeV while the source JSON
+retains full precision. Published ALEPH Table 4 luminosities are now
+transcribed, but they are not assigned as active luminosities because
+exact local period mapping and covariance completeness remain
+unresolved.}\label{tbl:data-summary}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Data period/file
@@ -298,41 +320,163 @@ Integrated luminosity
 Provenance
 \end{minipage} \\
 \midrule\noalign{}
-\texttt{LEP1Data1992\_\allowbreak{}recons\_\allowbreak{}aftercut-\allowbreak{}MERGED.root} & 1992 & 551,474 &
-91.269997 to 91.276001 & missing; not derived & Phase 2 inventory and
-Phase 1 strategy \\
-\texttt{LEP1Data1993\_\allowbreak{}recons\_\allowbreak{}aftercut-\allowbreak{}MERGED.root} & 1993 & 538,601 &
-89.377998 to 93.043999 & missing; not derived & Phase 2 inventory and
-Phase 1 strategy \\
-\texttt{LEP1Data1994P1\_\allowbreak{}recons\_\allowbreak{}aftercut-\allowbreak{}MERGED.root} & 1994 & 433,947 &
-91.143997 to 91.233002 & missing; not derived & Phase 2 inventory and
-Phase 1 strategy \\
-\texttt{LEP1Data1994P2\_\allowbreak{}recons\_\allowbreak{}aftercut-\allowbreak{}MERGED.root} & 1994 & 447,844 &
-91.169998 to 91.217003 & missing; not derived & Phase 2 inventory and
-Phase 1 strategy \\
-\texttt{LEP1Data1994P3\_\allowbreak{}recons\_\allowbreak{}aftercut-\allowbreak{}MERGED.root} & 1994 & 483,649 &
-91.143997 to 91.428001 & missing; not derived & Phase 2 inventory and
-Phase 1 strategy \\
-\texttt{LEP1Data1995\_\allowbreak{}recons\_\allowbreak{}aftercut-\allowbreak{}MERGED.root} & 1995 & 595,095 &
-89.417999 to 92.985001 & missing; not derived & Phase 2 inventory and
-Phase 1 strategy \\
-Local data total & 1992-1995 & 3,050,610 & 89.37799835205078 to
-93.04399871826172 & missing; not derived & \texttt{yields.\allowbreak{}json};
-\texttt{recovery\_\allowbreak{}status.json} \\
+\texttt{LEP1Data1992\_recons\_aftercut-MERGED.root} & 1992 & 551,474 &
+91.269997 to 91.276001 & Table 4 lcal/sical rows recovered; file-level
+assignment incomplete & Phase 2 inventory;
+\texttt{aleph\_ep\_99\_104\_inputs.json} \\
+\texttt{LEP1Data1993\_recons\_aftercut-MERGED.root} & 1993 & 538,601 &
+89.377998 to 93.043999 & Table 4 scan rows recovered; merged-file
+assignment incomplete & Phase 2 inventory;
+\texttt{aleph\_ep\_99\_104\_inputs.json} \\
+\texttt{LEP1Data1994P1\_recons\_aftercut-MERGED.root} & 1994 & 433,947 &
+91.143997 to 91.233002 & Table 4 peak rows recovered; P-file mapping
+incomplete & Phase 2 inventory;
+\texttt{aleph\_ep\_99\_104\_inputs.json} \\
+\texttt{LEP1Data1994P2\_recons\_aftercut-MERGED.root} & 1994 & 447,844 &
+91.169998 to 91.217003 & Table 4 peak rows recovered; P-file mapping
+incomplete & Phase 2 inventory;
+\texttt{aleph\_ep\_99\_104\_inputs.json} \\
+\texttt{LEP1Data1994P3\_recons\_aftercut-MERGED.root} & 1994 & 483,649 &
+91.143997 to 91.428001 & Table 4 peak rows recovered; P-file mapping
+incomplete & Phase 2 inventory;
+\texttt{aleph\_ep\_99\_104\_inputs.json} \\
+\texttt{LEP1Data1995\_recons\_aftercut-MERGED.root} & 1995 & 595,095 &
+89.417999 to 92.985001 & Table 4 scan rows recovered; merged-file
+assignment incomplete & Phase 2 inventory;
+\texttt{aleph\_ep\_99\_104\_inputs.json} \\
+Local data total & 1992-1995 & 3,050,610 & 89.378 to 93.044 & not summed
+or used; mapping/covariance incomplete & \texttt{yields.json};
+\texttt{recovery\_status.json};
+\texttt{aleph\_ep\_99\_104\_mapping.json} \\
 \end{tabular}
 \end{table}
-\end{landscape}
 
 The data have nontrivial scan coverage, but that coverage does not by
 itself make a lineshape measurement possible. The Phase 3 recovery JSON
 reports 301 unique reconstructed-energy metadata values in data and an
 overall data energy range of 89.37799835205078 to 93.04399871826172 GeV.
-A lineshape fit would still need the independent luminosity and
-beam-energy table with uncertainties and correlations, which was not
-recovered.
+The Phase 4a source-recovery artifact nearest-assigns every local
+\texttt{Energy} value to a same-year Table 4 point and records
+residuals, but a lineshape fit still needs exact period assignment,
+complete covariance material, and off-peak detector modelling.
+
+\needspace{4\baselineskip}
+\subsection{Published Luminosity and Beam-Energy
+Recovery}\label{published-luminosity-and-beam-energy-recovery}
+
+The Phase 4a fix transcribed the relevant ALEPH CERN-EP-99-104 source
+material into \texttt{aleph\_ep\_99\_104\_inputs.json}. Table 4 gives
+the published luminosity-weighted centre-of-mass energies and integrated
+luminosities, Table 2 gives the scan-point energy covariance content for
+1993-1995, and Tables 5-7 give luminosity systematic and correlation
+information. Table 21 rows for the local 1992-1995 years were also
+transcribed for source-context checks only; they are not used to derive
+luminosity or fit a lineshape.
 
 \vspace{1em}
-\begin{landscape}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3077}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}@{}}
+\caption{Published ALEPH source material recovered in Phase 4a from
+CERN-EP-99-104 (\citeproc{ref-ALEPHZedometry1999}{ALEPH Collaboration
+2000}). The recovery narrows the luminosity/beam-energy blocker but does
+not by itself activate an absolute
+measurement.}\label{tbl:aleph-source-recovery}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source material
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+PDF page
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Recovered content
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phase 4a use
+\end{minipage} \\
+\midrule\noalign{}
+Table 2 & 17 & scan-point centre-of-mass-energy covariance content &
+transcribed; no active covariance algebra \\
+Table 4 & 19 & 1990-1995 energies, luminosities, and luminosity
+statistical errors & mapping test only \\
+Tables 5-7 & 25-27 & luminosity systematic uncertainties and
+correlations & source-recovery evidence only \\
+Table 21 & 75 & local-year hadronic and leptonic cross-section rows &
+source context only; not a consistency fit \\
+Ref. 41 pointer & 95 & complementary information and full covariance
+pointer & pursued but not recovered \\
+\end{tabular}
+\end{table}
+
+The local mapping test in \texttt{aleph\_ep\_99\_104\_mapping.json}
+compares each local file's \texttt{Energy} metadata to the same-year
+Table 4 scan points. It nearest-assigns each local energy value to a
+same-year Table 4 point and records residuals. It is intentionally a
+metadata-only test: no local event counts are divided by luminosity, no
+cross sections are computed, and no Table 21 values are used as fit
+targets.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}@{}}
+\caption{Metadata-only mapping between local \protect\texttt{Energy}
+values and ALEPH Table 4 scan points. The residuals show why the
+recovered source material still needs exact period mapping before it can
+be used as an active luminosity and beam-energy
+input.}\label{tbl:aleph-energy-mapping}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Local file
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Same-year Table 4 mapping status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Nearest-assigned entries
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Residual p95 {[}GeV{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Max residual {[}GeV{]}
+\end{minipage} \\
+\midrule\noalign{}
+\texttt{LEP1Data1992\_recons\_aftercut-MERGED.root} & lcal/sical rows
+match the two local energy values & 551,474 / 551,474 & 0.000003 &
+0.000003 \\
+\texttt{LEP1Data1993\_recons\_aftercut-MERGED.root} & peak-pre-scan,
+peak−2, peak, and peak+2 clusters match & 538,601 / 538,601 & 0.026996 &
+0.054002 \\
+\texttt{LEP1Data1994P1\_recons\_aftercut-MERGED.root} & peak and
+peak-no-SICAL rows overlap, but P-file period labels are incomplete &
+433,947 / 433,947 & 0.053003 & 0.053003 \\
+\texttt{LEP1Data1994P2\_recons\_aftercut-MERGED.root} & peak and
+peak-no-SICAL rows overlap, but P-file period labels are incomplete &
+447,844 / 447,844 & 0.020997 & 0.027002 \\
+\texttt{LEP1Data1994P3\_recons\_aftercut-MERGED.root} & mostly assigns
+to peak rows; high-energy tail has large residuals & 483,649 / 483,649 &
+0.053003 & 0.209001 \\
+\texttt{LEP1Data1995\_recons\_aftercut-MERGED.root} & peak-pre-scan,
+peak−2, peak, and peak+2 clusters mostly align & 595,095 / 595,095 &
+0.016998 & 0.489997 \\
+\end{tabular}
+\end{table}
+
+The paper's complementary covariance pointer, Ref. 41, was also pursued.
+The printed URL and URL-encoded variants either redirect to an
+unavailable \texttt{aleph.web.cern.ch} host, fail TLS host-name
+validation, or return HTTP 403. This is recorded in
+\texttt{retrieval\_log.md} and in the
+\texttt{complementary\_covariance\_pointer} block of
+\texttt{aleph\_ep\_99\_104\_inputs.json}.
+
+\vspace{1em}
 \begin{table}[htbp]
 \centering
 \small
@@ -361,21 +505,20 @@ Generator trees
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Energy coverage {[}GeV{]}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Generator/cross-section metadata
+Generator metadata
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Intended use
 \end{minipage} \\
 \midrule\noalign{}
-\texttt{LEP1MC1994\_\allowbreak{}recons\_\allowbreak{}aftercut-\allowbreak{}*.root} & 40 & 771,597 &
-\texttt{tgen}: 771,597; \texttt{tgenBefore}: 973,769 & 91.19999694824219
-to 91.19999694824219 & unavailable in current artifacts & Hadronic-Z
-diagnostics near one local energy; not scan-dependent corrections \\
+\texttt{LEP1MC1994\_recons\_aftercut-*.root} & 40 & 771,597 &
+\texttt{tgen}: 771,597; \texttt{tgenBefore}: 973,769 & 91.200 to 91.200
+& unavailable in current artifacts & Hadronic-Z diagnostics near one
+local energy; not scan-dependent corrections \\
 \end{tabular}
 \end{table}
-\end{landscape}
 
 The MC \texttt{process} label is not useful for channel classification.
-In \texttt{yields.\allowbreak{}json}, data have
+In \texttt{yields.json}, data have
 \texttt{process\_counts\ =\ \{"-1":\ 3050610\}} and MC have
 \texttt{process\_counts\ =\ \{"-1":\ 771597\}}. The same file records no
 data electron-PID seed, no data muon-PID seed, no strict two-charged
@@ -386,7 +529,7 @@ section.
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Energy coverage of the archived ALEPH reconstructed data and local 1994 MC. The data contain off-peak scan metadata while the MC is concentrated at one near-peak reconstructed energy, so the local MC cannot support scan-dependent detector corrections by itself. This figure is a recoverability diagnostic, not a lineshape result, and it motivates the missing off-peak MC or acceptance-correction blocker in tbl.~.}]{../../../phase2_exploration/outputs/figures/energy_coverage.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Energy coverage of the archived ALEPH reconstructed data and local 1994 MC. The data contain off-peak scan metadata while the MC is concentrated at one near-peak reconstructed energy, so the local MC cannot support scan-dependent detector corrections by itself. This figure is a recoverability diagnostic, not a lineshape result, and it motivates the missing off-peak MC or acceptance-correction blocker in tbl.~.}]{figures/energy_coverage.pdf}}
 \caption{Energy coverage of the archived ALEPH reconstructed data and
 local 1994 MC. The data contain off-peak scan metadata while the MC is
 concentrated at one near-peak reconstructed energy, so the local MC
@@ -410,14 +553,13 @@ can show and why the original selection cannot be activated.
 
 The lepton-channel recoverability gate fails in both the prose artifact
 and the machine-readable seed counts. Table~\ref{tbl:recoverability-seeds} uses
-\texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}yields.json}. The absence of strict
+\texttt{phase2\_exploration/outputs/yields.json}. The absence of strict
 two-charged data seeds and the absence of electron and muon PID seeds
 are not small inefficiencies to be corrected later; without labels,
 external channel counts, or an authoritative PID map, they prevent
 construction of a four-channel measurement.
 
 \vspace{1em}
-\begin{landscape}
 \begin{table}[htbp]
 \centering
 \small
@@ -427,7 +569,7 @@ construction of a four-channel measurement.
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}@{}}
 \caption{Lepton-channel recoverability seed counts from
-\protect\texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}yields.json}. The table is a
+\protect\texttt{phase2\_exploration/outputs/yields.json}. The table is a
 recoverability diagnostic, not a channel-yield
 measurement.}\label{tbl:recoverability-seeds}\tabularnewline
 \toprule\noalign{}
@@ -459,26 +601,31 @@ diagnostics only \\
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Charged hadron multiplicity in the reconstructed aftercut trees. The absence of a strict two-prong data population supports the conclusion that the local files are hadronic-preselected rather than inclusive lepton-pair samples. The exploratory normalized-shape chi2/ndf is 36.09199143718283 in variable\_survey.json, so this distribution is a diagnostic warning rather than a calibrated selection input.}]{../../../phase2_exploration/outputs/figures/charged_multiplicity.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Charged hadron multiplicity in the reconstructed aftercut trees. The absence of a strict two-prong data population supports the conclusion that the local files are hadronic-preselected rather than inclusive lepton-pair samples. The exploratory normalized-shape chi2/ndf is 36.09199143718283 in variable\_survey.json, so this distribution is a diagnostic warning rather than a calibrated selection input. The lower ratio panel applies the Phase 2 display-only sparse-bin mask; omitted bins remain included in the variable\_survey.json quantitative diagnostics.}]{figures/charged_multiplicity.pdf}}
 \caption{Charged hadron multiplicity in the reconstructed aftercut
 trees. The absence of a strict two-prong data population supports the
 conclusion that the local files are hadronic-preselected rather than
 inclusive lepton-pair samples. The exploratory normalized-shape chi2/ndf
-is 36.09199143718283 in \protect\texttt{variable\_\allowbreak{}survey.json}, so this
+is 36.09199143718283 in \protect\texttt{variable\_survey.json}, so this
 distribution is a diagnostic warning rather than a calibrated selection
-input.}\label{fig:phase2-charged-multiplicity}
+input. The lower ratio panel applies the Phase 2 display-only sparse-bin
+mask; omitted bins remain included in the
+\protect\texttt{variable\_survey.json} quantitative
+diagnostics.}\label{fig:phase2-charged-multiplicity}
 \end{figure}
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Total reconstructed particle multiplicity in the reconstructed aftercut trees. The low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements from the local files. The plot helps document why the original four-channel event-count path is blocked instead of merely low precision.}]{../../../phase2_exploration/outputs/figures/particle_multiplicity.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Total reconstructed particle multiplicity in the reconstructed aftercut trees. The low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements from the local files. The plot helps document why the original four-channel event-count path is blocked instead of merely low precision. The lower ratio panel applies the Phase 2 display-only sparse-bin mask; omitted bins remain included in the variable\_survey.json quantitative diagnostics.}]{figures/particle_multiplicity.pdf}}
 \caption{Total reconstructed particle multiplicity in the reconstructed
 aftercut trees. The low-multiplicity region is too sparse to support
 independent e+e-, mu+mu-, or tau+tau- event-count measurements from the
 local files. The plot helps document why the original four-channel
-event-count path is blocked instead of merely low
-precision.}\label{fig:phase2-particle-multiplicity}
+event-count path is blocked instead of merely low precision. The lower
+ratio panel applies the Phase 2 display-only sparse-bin mask; omitted
+bins remain included in the \protect\texttt{variable\_survey.json}
+quantitative diagnostics.}\label{fig:phase2-particle-multiplicity}
 \end{figure}
 
 After the lepton-channel gate failed, Phase 3 restricted itself to
@@ -503,10 +650,11 @@ are not measurement operating points.
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1154}}@{}}
 \caption{Diagnostic selection approach comparison from
-\protect\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}selection\_\allowbreak{}comparison.\allowbreak{}json}.
-The chi2/ndf values summarize normalized-shape diagnostic disagreement,
-not a measurement-model
-goodness-of-fit.}\label{tbl:selection-comparison}\tabularnewline
+\protect\texttt{phase3\_selection/outputs/selection\_comparison.json}.
+Floating-point entries are rounded for table layout, and the source JSON
+retains full precision. The chi2/ndf values summarize normalized-shape
+disagreement, not a model
+fit.}\label{tbl:selection-comparison}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Diagnostic approach
@@ -524,23 +672,19 @@ Median diagnostic chi2/ndf
 Decision
 \end{minipage} \\
 \midrule\noalign{}
-Stored \texttt{passesAll} archive selection & 2,889,543 &
-0.9472017071995437 & 731,006 & 0.9473935227845625 & 10.535683312893227 &
-final diagnostic \\
-Explicit loose hadronic diagnostic selection & 2,855,325 &
-0.9359849341607088 & 724,091 & 0.9384315905842039 & 7.976851400129097 &
-comparison only \\
-Explicit tight hadronic diagnostic selection & 2,179,204 &
-0.7143502447051573 & 557,772 & 0.7228799489889152 & 7.815253271486448 &
-comparison only \\
+Stored \texttt{passesAll} archive selection & 2,889,543 & 0.947202 &
+731,006 & 0.947394 & 10.536 & final diagnostic \\
+Explicit loose hadronic diagnostic selection & 2,855,325 & 0.935985 &
+724,091 & 0.938432 & 7.977 & comparison only \\
+Explicit tight hadronic diagnostic selection & 2,179,204 & 0.714350 &
+557,772 & 0.722880 & 7.815 & comparison only \\
 \end{tabular}
 \end{table}
-\end{landscape}
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Archive hadronic cutflow for the stored passesAll diagnostic mask. The sequence applies the component flags that remain cumulative with the stored final mask and ends at the exact final diagnostic count used elsewhere in Phase 3. The final row, 2,889,543 data events and 731,006 MC events, matches the selected counts in tbl.~ and closes the accounting issue found during Phase 3 review.}]{../../../phase3_selection/outputs/figures/archive_cutflow.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Archive hadronic cutflow for the stored passesAll diagnostic mask. The sequence applies the component flags that remain cumulative with the stored final mask and ends at the exact final diagnostic count used elsewhere in Phase 3. The final row, 2,889,543 data events and 731,006 MC events, matches the selected counts in tbl.~ and closes the accounting issue found during Phase 3 review.}]{figures/archive_cutflow.pdf}}
 \caption{Archive hadronic cutflow for the stored passesAll diagnostic
 mask. The sequence applies the component flags that remain cumulative
 with the stored final mask and ends at the exact final diagnostic count
@@ -553,7 +697,7 @@ found during Phase 3 review.}\label{fig:phase3-archive-cutflow}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Hadronic diagnostic approach comparison using the same event-level variables for each approach. The stored archive flag is retained as the final diagnostic selection because it reflects the ntuple production semantics, even though its median diagnostic chi2/ndf is not the smallest among the three approaches. The explicit selections remain useful for stress-testing diagnostic stability but are not promoted to measurement operating points.}]{../../../phase3_selection/outputs/figures/selection_approach_comparison.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Hadronic diagnostic approach comparison using the same event-level variables for each approach. The stored archive flag is retained as the final diagnostic selection because it reflects the ntuple production semantics, even though its median diagnostic chi2/ndf is not the smallest among the three approaches. The explicit selections remain useful for stress-testing diagnostic stability but are not promoted to measurement operating points.}]{figures/selection_approach_comparison.pdf}}
 \caption{Hadronic diagnostic approach comparison using the same
 event-level variables for each approach. The stored archive flag is
 retained as the final diagnostic selection because it reflects the
@@ -567,13 +711,12 @@ points.}\label{fig:phase3-selection-comparison}
 The loose diagnostic selection thresholds were derived from quantiles of
 data events passing the archived \texttt{passesAll} flag. These
 thresholds are documented in
-\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}hadronic\_\allowbreak{}cutflows.json} and are used
+\texttt{phase3\_selection/outputs/hadronic\_cutflows.json} and are used
 only to explain the diagnostic cross-check selection. They are not
 optimized to recover a physics result and are not used to tune MC
 agreement.
 
 \vspace{1em}
-\begin{landscape}
 \begin{table}[htbp]
 \centering
 \small
@@ -584,7 +727,7 @@ agreement.
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2353}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1765}}@{}}
 \caption{Diagnostic loose and tight threshold definitions from
-\protect\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}hadronic\_\allowbreak{}cutflows.json}.
+\protect\texttt{phase3\_selection/outputs/hadronic\_cutflows.json}.
 These cuts define cross-check selections
 only.}\label{tbl:diagnostic-thresholds}\tabularnewline
 \toprule\noalign{}
@@ -601,24 +744,23 @@ Source
 \end{minipage} \\
 \midrule\noalign{}
 Charged multiplicity minimum & 8 & Charged multiplicity minimum & 12 &
-\texttt{hadronic\_\allowbreak{}cutflows.\allowbreak{}json.\allowbreak{}thresholds} \\
+\texttt{hadronic\_cutflows.json.thresholds} \\
 Scalar visible momentum minimum {[}GeV{]} & 59.690422821044926 & Scalar
 visible momentum minimum {[}GeV{]} & 71.8389892578125 &
-\texttt{hadronic\_\allowbreak{}cutflows.\allowbreak{}json.\allowbreak{}thresholds} \\
+\texttt{hadronic\_cutflows.json.thresholds} \\
 Missing momentum maximum {[}GeV{]} & 18.48646060943604 & Missing
 momentum maximum {[}GeV{]} & 12.674668693542486 &
-\texttt{hadronic\_\allowbreak{}cutflows.\allowbreak{}json.\allowbreak{}thresholds} \\
+\texttt{hadronic\_cutflows.json.thresholds} \\
 Missing transverse momentum maximum {[}GeV{]} & 16.57017169952393 &
 Missing transverse momentum maximum {[}GeV{]} & 10.608801651000991 &
-\texttt{hadronic\_\allowbreak{}cutflows.\allowbreak{}json.\allowbreak{}thresholds} \\
+\texttt{hadronic\_cutflows.json.thresholds} \\
 \end{tabular}
 \end{table}
-\end{landscape}
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 charged-multiplicity distribution for the explicit loose diagnostic selection. All other loose diagnostic cuts are applied, and the threshold line marks the data-quantile-derived minimum used only for the cross-check selection. The plot demonstrates that the explicit selection is a diagnostic probe of the archive, not a tuned precision event selection.}]{../../../phase3_selection/outputs/figures/nminus1_charged_multiplicity.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 charged-multiplicity distribution for the explicit loose diagnostic selection. All other loose diagnostic cuts are applied, and the threshold line marks the data-quantile-derived minimum used only for the cross-check selection. The plot demonstrates that the explicit selection is a diagnostic probe of the archive, not a tuned precision event selection.}]{figures/nminus1_charged_multiplicity.pdf}}
 \caption{N-1 charged-multiplicity distribution for the explicit loose
 diagnostic selection. All other loose diagnostic cuts are applied, and
 the threshold line marks the data-quantile-derived minimum used only for
@@ -630,7 +772,7 @@ event selection.}\label{fig:phase3-nminus1-charged}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 scalar visible-momentum distribution for the explicit loose diagnostic selection. All other loose diagnostic cuts are applied, and the threshold line marks the data-quantile-derived minimum. The broad data/MC shape disagreement reinforces the Phase 3 decision that visible momentum is rejected as a precision input and retained only for diagnostics.}]{../../../phase3_selection/outputs/figures/nminus1_visible_momentum.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 scalar visible-momentum distribution for the explicit loose diagnostic selection. All other loose diagnostic cuts are applied, and the threshold line marks the data-quantile-derived minimum. The broad data/MC shape disagreement reinforces the Phase 3 decision that visible momentum is rejected as a precision input and retained only for diagnostics.}]{figures/nminus1_visible_momentum.pdf}}
 \caption{N-1 scalar visible-momentum distribution for the explicit loose
 diagnostic selection. All other loose diagnostic cuts are applied, and
 the threshold line marks the data-quantile-derived minimum. The broad
@@ -642,7 +784,7 @@ diagnostics.}\label{fig:phase3-nminus1-visible}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 missing-momentum distribution for the explicit loose diagnostic selection. All other loose diagnostic cuts are applied, and the threshold line marks the data-quantile-derived maximum. The figure is useful for understanding archive-selection behavior, but it cannot supply tau-pair purity or a missing-energy invisible-width result without labels or control regions.}]{../../../phase3_selection/outputs/figures/nminus1_missing_momentum.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 missing-momentum distribution for the explicit loose diagnostic selection. All other loose diagnostic cuts are applied, and the threshold line marks the data-quantile-derived maximum. The figure is useful for understanding archive-selection behavior, but it cannot supply tau-pair purity or a missing-energy invisible-width result without labels or control regions.}]{figures/nminus1_missing_momentum.pdf}}
 \caption{N-1 missing-momentum distribution for the explicit loose
 diagnostic selection. All other loose diagnostic cuts are applied, and
 the threshold line marks the data-quantile-derived maximum. The figure
@@ -654,7 +796,7 @@ without labels or control regions.}\label{fig:phase3-nminus1-missp}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 missing-transverse-momentum distribution for the explicit loose diagnostic selection. All other loose diagnostic cuts are applied, and the threshold line marks the data-quantile-derived maximum. The variable is comparatively useful as a diagnostic, but the current artifacts still do not provide the independent channel model required for a measurement.}]{../../../phase3_selection/outputs/figures/nminus1_missing_transverse_momentum.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={N-1 missing-transverse-momentum distribution for the explicit loose diagnostic selection. All other loose diagnostic cuts are applied, and the threshold line marks the data-quantile-derived maximum. The variable is comparatively useful as a diagnostic, but the current artifacts still do not provide the independent channel model required for a measurement.}]{figures/nminus1_missing_transverse_momentum.pdf}}
 \caption{N-1 missing-transverse-momentum distribution for the explicit
 loose diagnostic selection. All other loose diagnostic cuts are applied,
 and the threshold line marks the data-quantile-derived maximum. The
@@ -665,7 +807,7 @@ for a measurement.}\label{fig:phase3-nminus1-misspt}
 
 The final variable-quality decisions are shown in
 Table~\ref{tbl:variable-quality}. All entries come from
-\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}variable\_\allowbreak{}quality.json}. The table is
+\texttt{phase3\_selection/outputs/variable\_quality.json}. The table is
 intentionally conservative: variables with poor data/MC diagnostic
 agreement are not promoted to precision inputs, and variables with
 marginal diagnostic agreement remain diagnostic only.
@@ -682,7 +824,7 @@ marginal diagnostic agreement remain diagnostic only.
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}
   >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1429}}@{}}
 \caption{Final diagnostic variable-quality table from
-\protect\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}variable\_\allowbreak{}quality.json}. These
+\protect\texttt{phase3\_selection/outputs/variable\_quality.json}. These
 are normalized-shape diagnostics, not validation tests for a fitted
 model.}\label{tbl:variable-quality}\tabularnewline
 \toprule\noalign{}
@@ -731,7 +873,7 @@ No unfolding is part of the nominal analysis strategy. The intended
 method is a counting and extraction measurement with efficiency,
 background, luminosity, beam-energy, radiative-correction, and
 QCD-theory ingredients. In Phase 4a these contracts are inactive because
-the required inputs were not recovered. This section records the
+the full required input set was not recovered. This section records the
 intended formulas so that the unblocking requirements are explicit, but
 no correction factor or derived physics value is computed from them.
 
@@ -761,9 +903,10 @@ For absolute cross sections, the intended relation would be
 
 where \(\mathcal{L}_{k}\) is the independent integrated luminosity for
 the same period or energy bin. Equation~\ref{eq:cross-section} is
-inactive because the independent luminosity table was not recovered.
-This note does not set \(\mathcal{L}_{k}=N/\sigma\) from the same local
-event counts; doing so would violate D1 and D14.
+inactive because the newly transcribed luminosity table has not been
+converted into a reviewed local period/covariance model. This note does
+not set \(\mathcal{L}_{k}=N/\sigma\) from the same local event counts;
+doing so would violate D1 and D14.
 
 The hadronic pole cross section contract follows the LEP
 pseudo-observable convention cited in the strategy
@@ -780,10 +923,10 @@ Flavour Group 2006}):
 }\end{equation}
 
 Equation~\ref{eq:pole-cross-section} is a definition-level contract,
-not a Phase 4a result. The local analysis has no independently
-luminosity-normalized cross sections, no beam-energy covariance, and no
-active radiative-correction model, so it cannot fit or infer the
-quantities in this expression.
+not a Phase 4a result. The local analysis has no active
+luminosity-normalized cross sections, no reviewed beam-energy covariance
+model, and no active radiative-correction model, so it cannot fit or
+infer the quantities in this expression.
 
 The intended invisible-width chain is also inactive. If
 \(\sigma^0_{had}\) and \(R_\ell\) were available in the LEP convention,
@@ -915,7 +1058,7 @@ The Phase 4a systematic program cannot be evaluated numerically because
 the measurement model is not constructible. This does not mean the
 systematic program is optional. The required sources are carried forward
 from the extraction convention, the reference-analysis context, and
-\texttt{phase4\_\allowbreak{}inference/\allowbreak{}4a\_\allowbreak{}expected/\allowbreak{}outputs/\allowbreak{}commitment\_\allowbreak{}status.json}.
+\texttt{phase4\_inference/4a\_expected/outputs/commitment\_status.json}.
 Each subsection below follows the required structure adapted to a
 blocked source: physical origin, evaluation method that would be used,
 numerical impact status, and interpretation.
@@ -939,23 +1082,25 @@ counts.
 
 The intended evaluation method is to use a machine-readable ALEPH or LEP
 luminosity table with per-energy or per-period values, uncertainties,
-and correlation labels. Those values would enter
-Equation~\ref{eq:cross-section} and the covariance model in
-Equation~\ref{eq:cov-propagation}. The Phase 3 public-source audit did not
-recover such a table, and \texttt{blocker\_\allowbreak{}matrix.json} lists it as a
-missing input for absolute cross sections and lineshape parameters.
+and correlation labels. Phase 4a now provides a machine-readable
+transcription of ALEPH Table 4 and Tables 5-7, and the Table 4 rows have
+been mapped to local \texttt{Energy} metadata by year. Those values
+still do not enter Equation~\ref{eq:cross-section} because the exact local
+period mapping, the active covariance model, and the Ref. 41
+complementary covariance material are incomplete.
 
 The numerical impact is therefore not evaluated. The entry in
-\texttt{commitment\_\allowbreak{}status.json.reference\_\allowbreak{}systematics} says: ``Blocked:
-no independent machine-readable table recovered.'' This source is
-total-blocking for \(M_Z\), \(\Gamma_Z\), and \(\sigma^0_{had}\) because
-without independent luminosity the absolute scan cannot become a
-measurement.
+\texttt{commitment\_status.json.reference\_systematics} now says that
+luminosity is partially recovered but still blocked by period mapping
+and covariance completeness. This source is still total-blocking for
+\(M_Z\), \(\Gamma_Z\), and \(\sigma^0_{had}\) because the transcribed
+table has not become an active, reviewed luminosity model.
 
-The interpretation is straightforward: luminosity is the
-highest-priority unblocking input together with beam energy. Any future
-attempt to infer luminosity from local event counts would make the
-result circular and should be rejected before Phase 4b.
+The interpretation is straightforward: luminosity recovery has moved
+from ``find the published table'' to ``complete and review the period
+mapping and covariance package.'' Any future attempt to infer luminosity
+from local event counts would make the result circular and should be
+rejected before Phase 4b.
 
 \needspace{4\baselineskip}
 \subsection{Beam Energy}\label{beam-energy}
@@ -969,22 +1114,23 @@ substitute for the calibrated beam-energy table.
 
 The intended evaluation method is to use independent beam-energy
 assignments and uncertainties, including correlations, for each period
-or energy bin. Those values would be used in the lineshape model and
-would propagate to \(M_Z\) and \(\Gamma_Z\) through the fit covariance.
-Phase 3 did not recover the required table, and
-\texttt{blocker\_\allowbreak{}matrix.json} lists this as part of the independent
-luminosity and beam-energy blocker.
+or energy bin. Phase 4a now transcribes ALEPH Table 2 and Table 4 energy
+content, but Table 2 preserves the paper's printed covariance convention
+and has not been converted into an active numerical covariance. These
+values would be used in the lineshape model and would propagate to
+\(M_Z\) and \(\Gamma_Z\) through the fit covariance only after review.
 
 No numerical impact is assigned.
-\texttt{expected\_\allowbreak{}diagnostics.json.local\_\allowbreak{}diagnostics\_\allowbreak{}from\_\allowbreak{}prior\_\allowbreak{}phases}
+\texttt{expected\_diagnostics.json.local\_diagnostics\_from\_prior\_phases}
 records the local data energy range and the single local MC energy, but
 those numbers are feasibility diagnostics only. They do not quantify
 beam-energy uncertainty.
 
 The interpretation is that local energy metadata are sufficient to show
-the analysis has scan-like data, but insufficient to fit the scan.
-Recovering a calibrated beam-energy table is a mandatory precursor to
-any absolute lineshape result.
+the analysis has scan-like data and to support the Table 4 mapping test,
+but insufficient to fit the scan. Completing a calibrated beam-energy
+and covariance model remains a mandatory precursor to any absolute
+lineshape result.
 
 \needspace{4\baselineskip}
 \subsection{Selection Efficiency and
@@ -1006,7 +1152,7 @@ only hadronic-Z diagnostic selections at the current stage.
 
 The numerical impact is blocked. Phase 3 selected 2,889,543 data events
 and 731,006 MC events with the stored archive diagnostic selection, but
-these are diagnostic counts from \texttt{selection\_\allowbreak{}comparison.\allowbreak{}json},
+these are diagnostic counts from \texttt{selection\_comparison.json},
 not selection efficiencies. No efficiency correction or acceptance
 correction is derived from them.
 
@@ -1031,11 +1177,11 @@ migration matrix with independent validation of purity or contamination.
 The electron channel would require a cited or implemented Bhabha
 t-channel and s/t-interference correction with covariance before it
 could enter the nominal \(R_\ell\) average. The current local files have
-\texttt{process\ =\ -\allowbreak{}1} everywhere in the recovered label audit, no
+\texttt{process\ =\ -1} everywhere in the recovered label audit, no
 validated compact-PID mapping, no electron or muon PID seeds in data,
 and no inclusive/leptonic samples.
 
-The numerical impact is not evaluated. \texttt{yields.\allowbreak{}json} records 0
+The numerical impact is not evaluated. \texttt{yields.json} records 0
 data strict-two-charged seeds, 0 electron-PID seeds, and 0 muon-PID
 seeds. These numbers are recoverability diagnostics; they are not
 migration probabilities.
@@ -1083,7 +1229,7 @@ is that the measured event rate at a reconstructed energy is not the
 same object as the deconvoluted pole cross section or width ratio. The
 reference analyses treat this as part of the lineshape and
 pseudo-observable machinery (\citeproc{ref-ALEPHZedometry1999}{ALEPH
-Collaboration 1999}; \citeproc{ref-LEPEWWG2006}{ALEPH Collaboration and
+Collaboration 2000}; \citeproc{ref-LEPEWWG2006}{ALEPH Collaboration and
 DELPHI Collaboration and L3 Collaboration and OPAL Collaboration and SLD
 Collaboration and LEP Electroweak Working Group and SLD Electroweak
 Group and SLD Heavy Flavour Group 2006}).
@@ -1096,7 +1242,7 @@ analysis has neither absolute cross sections nor \(R_\ell\), there is no
 quantity to correct.
 
 No numerical impact is assigned.
-\texttt{commitment\_\allowbreak{}status.json.reference\_\allowbreak{}systematics} marks this
+\texttt{commitment\_status.json.reference\_systematics} marks this
 source as blocked because no corrected cross sections or \(R_\ell\)
 input exist. Any numerical value inserted here would be disconnected
 from a real likelihood.
@@ -1129,7 +1275,7 @@ QCD inversion cannot be activated.
 
 No numerical impact is assigned. The Phase 4a blocker matrix lists the
 exact \(R_\ell\) to \(\alpha_s(M_Z)\) theory contract as
-\texttt{blocked\_\allowbreak{}after\_\allowbreak{}R\_\allowbreak{}l}, which is the correct ordering. Retrieving
+\texttt{blocked\_after\_R\_l}, which is the correct ordering. Retrieving
 coefficients before recovering \(R_\ell\) would not unblock the
 measurement.
 
@@ -1144,7 +1290,7 @@ MC statistical uncertainty would arise from finite simulated samples
 used to estimate efficiencies, migrations, backgrounds, and acceptance
 corrections. The local reconstructed MC has 771,597 \texttt{t} entries
 and the hadronic diagnostic selection retains 731,006 of them according
-to \texttt{selection\_\allowbreak{}comparison.\allowbreak{}json}. Those counts are large enough
+to \texttt{selection\_comparison.json}. Those counts are large enough
 for some diagnostics, but they do not define the MC-statistical
 uncertainty of a measurement correction.
 
@@ -1192,9 +1338,9 @@ because neither \(\mathbf{d}\) nor \(V\) exists for the requested
 measurement.
 
 The numerical impact is not evaluated.
-\texttt{expected\_\allowbreak{}diagnostics.json} has an empty \texttt{closure\_\allowbreak{}tests}
-list and an empty \texttt{systematics\_\allowbreak{}propagated} list, and
-\texttt{INFERENCE\_\allowbreak{}EXPECTED.md} states that no covariance matrix,
+\texttt{expected\_diagnostics.json} has an empty \texttt{closure\_tests}
+list and an empty \texttt{systematics\_propagated} list, and
+\texttt{INFERENCE\_EXPECTED.md} states that no covariance matrix,
 nuisance-parameter fit, toy goodness-of-fit, closure pull, systematic
 impact table, or per-systematic impact figure is produced.
 
@@ -1203,7 +1349,7 @@ absence of a covariance matrix is a direct consequence of blocked
 upstream inputs, not a documentation omission.
 
 The systematic completeness summary from
-\texttt{commitment\_\allowbreak{}status.json.reference\_\allowbreak{}systematics} is reproduced in
+\texttt{commitment\_status.json.reference\_systematics} is reproduced in
 Table~\ref{tbl:systematic-completeness}.
 
 \vspace{1em}
@@ -1216,7 +1362,7 @@ Table~\ref{tbl:systematic-completeness}.
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
 \caption{Phase 4a systematic completeness table from
-\protect\texttt{phase4\_\allowbreak{}inference/\allowbreak{}4a\_\allowbreak{}expected/\allowbreak{}outputs/\allowbreak{}commitment\_\allowbreak{}status.json}.
+\protect\texttt{phase4\_inference/4a\_expected/outputs/commitment\_status.json}.
 The blocked entries are mandatory sources whose evaluation depends on
 recovered inputs.}\label{tbl:systematic-completeness}\tabularnewline
 \toprule\noalign{}
@@ -1230,10 +1376,14 @@ Reference-analysis role
 Phase 4a status
 \end{minipage} \\
 \midrule\noalign{}
-Luminosity & Required & ALEPH/LEP/OPAL/L3 method context & Blocked: no
-independent machine-readable table recovered \\
-Beam energy & Required & ALEPH/LEP/OPAL/L3 method context & Blocked: no
-beam-energy table with uncertainties/correlations recovered \\
+Luminosity & Required & ALEPH/LEP/OPAL/L3 method context & Partially
+recovered: ALEPH PDF luminosity rows and luminosity
+systematic/correlation tables are machine-readable locally, but period
+mapping and full covariance completeness remain incomplete \\
+Beam energy & Required & ALEPH/LEP/OPAL/L3 method context & Partially
+recovered: ALEPH PDF centre-of-mass energies and scan-point energy
+covariance content are machine-readable locally, but the full active
+covariance/mapping package remains incomplete \\
 Selection efficiency and acceptance & Required & ALEPH/LEP/OPAL/L3
 method context & Blocked for full measurement; only hadronic diagnostics
 exist \\
@@ -1277,8 +1427,8 @@ The result is a complete blocked status across the local tree/branch
 label search, inclusive or leptonic sample availability, PID/lepton-ID
 mapping, independent luminosity and beam energy, and off-peak
 detector-level MC. The check statuses in Table~\ref{tbl:recovery-checks}
-come from \texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}recovery\_\allowbreak{}status.json} and
-are repeated in \texttt{expected\_\allowbreak{}diagnostics.json}.
+come from \texttt{phase3\_selection/outputs/recovery\_status.json} and
+are repeated in \texttt{expected\_diagnostics.json}.
 
 \vspace{1em}
 \begin{table}[htbp]
@@ -1289,7 +1439,7 @@ are repeated in \texttt{expected\_\allowbreak{}diagnostics.json}.
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \caption{Local recovery checks from
-\protect\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}recovery\_\allowbreak{}status.json}. These
+\protect\texttt{phase3\_selection/outputs/recovery\_status.json}. These
 checks are the primary Phase 3 cross-checks for whether the original
 measurement can resume.}\label{tbl:recovery-checks}\tabularnewline
 \toprule\noalign{}
@@ -1308,9 +1458,10 @@ leptonic-sample filenames; 0 strict two-charged data seeds; 15
 low-multiplicity data seeds \\
 PID or lepton-ID mapping & blocked & no local auxiliary PID mapping; no
 validated electron or muon data seeds \\
-Independent luminosity and beam-energy table & blocked & 0 local
-non-ROOT luminosity/beam-energy candidates; public-source audit did not
-recover the table \\
+Independent luminosity and beam-energy table & partially recovered but
+blocked & ALEPH PDF tables transcribed and mapped by local Energy
+metadata; exact period mapping, Ref. 41 covariance, and active use
+contract incomplete \\
 Off-peak detector-level MC & blocked & data span 89.37799835205078 to
 93.04399871826172 GeV; MC has one reconstructed energy value \\
 \end{tabular}
@@ -1330,11 +1481,12 @@ rather than to produce a weak or circular result.
 The circular-luminosity guard is implemented by absence: no luminosity
 is derived, no absolute cross section is quoted, and no lineshape
 parameter is estimated.
-\texttt{commitment\_\allowbreak{}status.json.strategy\_\allowbreak{}decisions} marks D1 as
+\texttt{commitment\_status.json.strategy\_decisions} marks D1 as
 implemented with the Phase 4a disposition: ``Implemented as a hard
 guard: no luminosity is derived and no absolute result is quoted.'' The
-same file marks D14 as implemented because absolute expected results are
-not quoted without a machine-readable luminosity and beam-energy table.
+same file now marks D14 as blocked rather than fully implemented: the
+ALEPH PDF material is machine-readable locally, but it is not yet a
+reviewed period-mapped luminosity and beam-energy model.
 
 This cross-check matters because the local data event count is large
 enough to tempt a back-calculation. The guard prevents the analysis from
@@ -1357,7 +1509,7 @@ modelling and selection behavior.
 The selected diagnostic event-shape plots in Figures~\ref{fig:phase3-selected-thrust} and
 Figure~\ref{fig:phase3-selected-sphericity} show why the event-shape route
 would be inappropriate even as a pragmatic fallback. In
-\texttt{variable\_\allowbreak{}quality.json}, thrust has chi2/ndf 6.571503312047378
+\texttt{variable\_quality.json}, thrust has chi2/ndf 6.571503312047378
 and sphericity has chi2/ndf 4.621537967742781 after the stored archive
 selection. Those values are diagnostic shape-disagreement indicators,
 not a validated event-shape correction chain.
@@ -1365,10 +1517,10 @@ not a validated event-shape correction chain.
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust after the stored hadronic archive selection. The normalized-shape chi2/ndf is 6.571503312047378 in variable\_quality.json, so the variable is rejected as a precision input and retained only as a diagnostic. This figure documents the event-shape-substitution guard: event-shape diagnostics exist, but they are not the requested R\_\textbackslash ell-based \textbackslash alpha\_s(M\_Z) extraction.}]{../../../phase3_selection/outputs/figures/selected_thrust.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust after the stored hadronic archive selection. The normalized-shape chi2/ndf is 6.571503312047378 in variable\_quality.json, so the variable is rejected as a precision input and retained only as a diagnostic. This figure documents the event-shape-substitution guard: event-shape diagnostics exist, but they are not the requested R\_\textbackslash ell-based \textbackslash alpha\_s(M\_Z) extraction.}]{figures/selected_thrust.pdf}}
 \caption{Thrust after the stored hadronic archive selection. The
 normalized-shape chi2/ndf is 6.571503312047378 in
-\protect\texttt{variable\_\allowbreak{}quality.json}, so the variable is rejected as
+\protect\texttt{variable\_quality.json}, so the variable is rejected as
 a precision input and retained only as a diagnostic. This figure
 documents the event-shape-substitution guard: event-shape diagnostics
 exist, but they are not the requested \(R_\ell\)-based \(\alpha_s(M_Z)\)
@@ -1378,10 +1530,10 @@ extraction.}\label{fig:phase3-selected-thrust}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Sphericity after the stored hadronic archive selection. The normalized-shape chi2/ndf is 4.621537967742781 in variable\_quality.json, which is classified as marginal diagnostic modelling rather than precision validation. The plot supports the conservative decision to avoid using event-shape observables as a replacement measurement.}]{../../../phase3_selection/outputs/figures/selected_sphericity.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Sphericity after the stored hadronic archive selection. The normalized-shape chi2/ndf is 4.621537967742781 in variable\_quality.json, which is classified as marginal diagnostic modelling rather than precision validation. The plot supports the conservative decision to avoid using event-shape observables as a replacement measurement.}]{figures/selected_sphericity.pdf}}
 \caption{Sphericity after the stored hadronic archive selection. The
 normalized-shape chi2/ndf is 4.621537967742781 in
-\protect\texttt{variable\_\allowbreak{}quality.json}, which is classified as marginal
+\protect\texttt{variable\_quality.json}, which is classified as marginal
 diagnostic modelling rather than precision validation. The plot supports
 the conservative decision to avoid using event-shape observables as a
 replacement measurement.}\label{fig:phase3-selected-sphericity}
@@ -1407,10 +1559,10 @@ auditability over minor diagnostic chi2 differences.
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Charged hadron multiplicity after the stored hadronic archive selection. The normalized-shape chi2/ndf is 25.048639327435712 in variable\_quality.json, so the variable is rejected as a precision input. The figure remains useful because multiplicity is the strongest visual diagnostic of the local files' hadronic-preselected character.}]{../../../phase3_selection/outputs/figures/selected_charged_multiplicity.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Charged hadron multiplicity after the stored hadronic archive selection. The normalized-shape chi2/ndf is 25.048639327435712 in variable\_quality.json, so the variable is rejected as a precision input. The figure remains useful because multiplicity is the strongest visual diagnostic of the local files' hadronic-preselected character.}]{figures/selected_charged_multiplicity.pdf}}
 \caption{Charged hadron multiplicity after the stored hadronic archive
 selection. The normalized-shape chi2/ndf is 25.048639327435712 in
-\protect\texttt{variable\_\allowbreak{}quality.json}, so the variable is rejected as
+\protect\texttt{variable\_quality.json}, so the variable is rejected as
 a precision input. The figure remains useful because multiplicity is the
 strongest visual diagnostic of the local files' hadronic-preselected
 character.}\label{fig:phase3-selected-charged}
@@ -1419,10 +1571,10 @@ character.}\label{fig:phase3-selected-charged}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Missing momentum after the stored hadronic archive selection. The normalized-shape chi2/ndf is 6.616353620214821 in variable\_quality.json, which is too poor to validate a precision input. The plot is retained because missing momentum is relevant to tau-like and two-photon diagnostic sidebands, but it does not create an invisible-width result.}]{../../../phase3_selection/outputs/figures/selected_missing_momentum.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Missing momentum after the stored hadronic archive selection. The normalized-shape chi2/ndf is 6.616353620214821 in variable\_quality.json, which is too poor to validate a precision input. The plot is retained because missing momentum is relevant to tau-like and two-photon diagnostic sidebands, but it does not create an invisible-width result.}]{figures/selected_missing_momentum.pdf}}
 \caption{Missing momentum after the stored hadronic archive selection.
 The normalized-shape chi2/ndf is 6.616353620214821 in
-\protect\texttt{variable\_\allowbreak{}quality.json}, which is too poor to validate a
+\protect\texttt{variable\_quality.json}, which is too poor to validate a
 precision input. The plot is retained because missing momentum is
 relevant to tau-like and two-photon diagnostic sidebands, but it does
 not create an invisible-width result.}\label{fig:phase3-selected-missp}
@@ -1431,10 +1583,10 @@ not create an invisible-width result.}\label{fig:phase3-selected-missp}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Scalar visible momentum after the stored hadronic archive selection. The normalized-shape chi2/ndf is 78.81056998122956 in variable\_quality.json, the largest listed final diagnostic disagreement. The figure documents why visible momentum is plot-only in the blocked analysis and why no ad hoc scale correction is introduced.}]{../../../phase3_selection/outputs/figures/selected_visible_momentum.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Scalar visible momentum after the stored hadronic archive selection. The normalized-shape chi2/ndf is 78.81056998122956 in variable\_quality.json, the largest listed final diagnostic disagreement. The figure documents why visible momentum is plot-only in the blocked analysis and why no ad hoc scale correction is introduced.}]{figures/selected_visible_momentum.pdf}}
 \caption{Scalar visible momentum after the stored hadronic archive
 selection. The normalized-shape chi2/ndf is 78.81056998122956 in
-\protect\texttt{variable\_\allowbreak{}quality.json}, the largest listed final
+\protect\texttt{variable\_quality.json}, the largest listed final
 diagnostic disagreement. The figure documents why visible momentum is
 plot-only in the blocked analysis and why no ad hoc scale correction is
 introduced.}\label{fig:phase3-selected-visible}
@@ -1481,7 +1633,7 @@ goodness-of-fit toy distribution, no observed chi2, and no
 nuisance-parameter pulls.
 
 The null statistical outputs are explicit in
-\texttt{phase4\_\allowbreak{}inference/\allowbreak{}4a\_\allowbreak{}expected/\allowbreak{}outputs/\allowbreak{}expected\_\allowbreak{}diagnostics.json}:
+\texttt{phase4\_inference/4a\_expected/outputs/expected\_diagnostics.json}:
 
 \vspace{1em}
 \begin{table}[htbp]
@@ -1492,7 +1644,7 @@ The null statistical outputs are explicit in
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \caption{Null Phase 4a statistical diagnostics from
-\protect\texttt{expected\_\allowbreak{}diagnostics.json}. Empty lists are intentional
+\protect\texttt{expected\_diagnostics.json}. Empty lists are intentional
 blocked-status records, not missing
 documentation.}\label{tbl:null-stat-diagnostics}\tabularnewline
 \toprule\noalign{}
@@ -1504,15 +1656,15 @@ Phase 4a value
 Interpretation
 \end{minipage} \\
 \midrule\noalign{}
-\texttt{closure\_\allowbreak{}tests} & empty list & no closure test exists because
+\texttt{closure\_tests} & empty list & no closure test exists because
 the extraction model is blocked \\
-\texttt{systematics\_\allowbreak{}propagated} & empty list & no systematic variation
+\texttt{systematics\_propagated} & empty list & no systematic variation
 is propagated without an active model \\
-\texttt{figures\_\allowbreak{}produced} & empty list & no Phase 4a fit or systematic
+\texttt{figures\_produced} & empty list & no Phase 4a fit or systematic
 figures exist \\
-\texttt{can\_\allowbreak{}quote.M\_\allowbreak{}Z\_\allowbreak{}Gamma\_\allowbreak{}Z\_\allowbreak{}sigma0\_\allowbreak{}had} & false & no absolute
+\texttt{can\_quote.M\_Z\_Gamma\_Z\_sigma0\_had} & false & no absolute
 lineshape outputs can be quoted \\
-\texttt{can\_\allowbreak{}quote.R\_\allowbreak{}l\_\allowbreak{}N\_\allowbreak{}nu\_\allowbreak{}alpha\_\allowbreak{}s} & false & no channel-ratio or
+\texttt{can\_quote.R\_l\_N\_nu\_alpha\_s} & false & no channel-ratio or
 downstream QCD outputs can be quoted \\
 \end{tabular}
 \end{table}
@@ -1534,7 +1686,7 @@ expected or observed values are quoted for \(M_Z\), \(\Gamma_Z\),
 \(\sigma^0_{had}\), \(R_\ell\), \(N_\nu\), or \(\alpha_s(M_Z)\).
 
 The explicit null-result table from
-\texttt{expected\_\allowbreak{}diagnostics.json.physics\_\allowbreak{}results} is:
+\texttt{expected\_diagnostics.json.physics\_results} is:
 
 \vspace{1em}
 \begin{table}[htbp]
@@ -1545,7 +1697,7 @@ The explicit null-result table from
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \caption{Phase 4a null physics-result table from
-\protect\texttt{phase4\_\allowbreak{}inference/\allowbreak{}4a\_\allowbreak{}expected/\allowbreak{}outputs/\allowbreak{}expected\_\allowbreak{}diagnostics.json}.
+\protect\texttt{phase4\_inference/4a\_expected/outputs/expected\_diagnostics.json}.
 These are the only valid expected-result fields for the current blocked
 state.}\label{tbl:null-results}\tabularnewline
 \toprule\noalign{}
@@ -1574,7 +1726,7 @@ exact theory contract \\
 
 The blocker matrix in Table~\ref{tbl:blocker-matrix} is the central Phase
 4a output. It is reproduced from
-\texttt{phase4\_\allowbreak{}inference/\allowbreak{}4a\_\allowbreak{}expected/\allowbreak{}outputs/\allowbreak{}blocker\_\allowbreak{}matrix.json}.
+\texttt{phase4\_inference/4a\_expected/outputs/blocker\_matrix.json}.
 Each row names a missing input, the physics outputs it blocks, and the
 exact input required to unblock the original measurement.
 
@@ -1588,7 +1740,7 @@ exact input required to unblock the original measurement.
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
 \caption{Phase 4a blocker matrix from
-\protect\texttt{blocker\_\allowbreak{}matrix.json}. The final row is downstream of
+\protect\texttt{blocker\_matrix.json}. The final row is downstream of
 \(R_\ell\) recovery; the other rows block construction of the
 measurement model itself.}\label{tbl:blocker-matrix}\tabularnewline
 \toprule\noalign{}
@@ -1613,11 +1765,11 @@ Authoritative ALEPH archive documentation mapping compact PID values
 and/or event labels to q qbar, e+e-, mu+mu-, tau+tau-, plus validation
 of channel purity or contamination \\
 Independent luminosity and beam-energy table with
-uncertainties/correlations & missing & absolute cross sections and
-lineshape parameters & Machine-readable per-energy/per-period integrated
-luminosity and beam-energy values from a dedicated luminosity/energy
-source, including statistical, systematic, and correlation
-information \\
+uncertainties/correlations & published PDF inputs transcribed; mapping
+partial & absolute cross sections and lineshape parameters & Reviewed
+conversion of the transcribed ALEPH luminosity/energy/correlation
+material into exact local period bins, including full covariance
+material from Ref. 41 or an equivalent published source \\
 Off-peak detector-level MC or validated acceptance-versus-energy
 correction & missing & scan-dependent efficiency and acceptance across
 data energies & Detector-level MC at the scan energies, or a
@@ -1632,7 +1784,7 @@ uncertainties, and independent numerical validation \\
 
 Commitment traceability is shown in
 Table~\ref{tbl:strategy-traceability}. The status values are from
-\texttt{commitment\_\allowbreak{}status.json.strategy\_\allowbreak{}decisions}. ``Implemented'' in
+\texttt{commitment\_status.json.strategy\_decisions}. ``Implemented'' in
 this table means enforced in the blocked scope, not that a physics
 result was produced.
 
@@ -1642,7 +1794,7 @@ result was produced.
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \caption{Strategy decision traceability from
-\protect\texttt{commitment\_\allowbreak{}status.json}. The table is a review guard
+\protect\texttt{commitment\_status.json}. The table is a review guard
 against silently replacing Phase 1
 commitments.}\label{tbl:strategy-traceability}\tabularnewline
 \toprule\noalign{}
@@ -1681,8 +1833,9 @@ D6 & implemented & no MVA, migration matrix, or four-channel classifier
 is built \\
 D7 & blocked & \(R_\ell\) remains blocked until channel inputs are
 recovered \\
-D8 & blocked & lineshape fitting remains blocked until luminosity, beam
-energy, and off-peak modelling are recovered \\
+D8 & blocked & ALEPH luminosity and beam-energy source material is
+partially recovered, but lineshape fitting remains blocked until period
+mapping, covariance, and off-peak modelling are complete \\
 D9 & implemented & no direct missing-energy \(N_\nu\) path is
 substituted \\
 D10 & implemented & no event-shape \(\alpha_s(M_Z)\) substitute is
@@ -1692,8 +1845,9 @@ D12 & blocked & electron-channel Bhabha and interference treatment is
 blocked with the lepton extraction \\
 D13 & blocked & detector-level correction role is downscoped because no
 correction chain can be activated \\
-D14 & implemented & no absolute expected results are quoted without
-machine-readable luminosity and beam energy \\
+D14 & blocked & machine-readable source transcription exists, but no
+absolute expected results are quoted until the period-mapped
+luminosity/beam-energy model is reviewed \\
 D15 & implemented & the original goal is preserved rather than redefined
 around hadronic diagnostics \\
 \end{longtable}
@@ -1710,7 +1864,7 @@ independence guards are implemented.
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \caption{Extraction convention status from
-\protect\texttt{commitment\_\allowbreak{}status.json.extraction\_\allowbreak{}commitments}.}\label{tbl:extraction-status}\tabularnewline
+\protect\texttt{commitment\_status.json.extraction\_commitments}.}\label{tbl:extraction-status}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Extraction commitment
@@ -1737,8 +1891,9 @@ MC pseudo-data for Phase 4a & blocked & nominal four-channel/counting or
 lineshape model cannot be constructed \\
 Fixed random seed & not applicable & no pseudo-data generation or
 subsampling is performed \\
-Per-subperiod granularity & blocked & year and energy metadata exist,
-but no luminosity table supports extraction \\
+Per-subperiod granularity & blocked & year and energy metadata plus
+Table 4 rows exist, but local merged files do not yet support exact
+period assignment \\
 Counting vs likelihood extraction & blocked & nominal model cannot be
 constructed \\
 Uncertainty propagation & blocked & no result, covariance, or
@@ -1792,12 +1947,12 @@ Theory}\label{comparison-to-prior-results-and-theory}
 
 The prior ALEPH, LEP, OPAL, L3, PDG, and QCD sources define the
 validation and methodology context
-(\citeproc{ref-ALEPHZedometry1999}{ALEPH Collaboration 1999};
+(\citeproc{ref-ALEPHZedometry1999}{ALEPH Collaboration 2000};
 \citeproc{ref-LEPEWWG2006}{ALEPH Collaboration and DELPHI Collaboration
 and L3 Collaboration and OPAL Collaboration and SLD Collaboration and
 LEP Electroweak Working Group and SLD Electroweak Group and SLD Heavy
 Flavour Group 2006}; \citeproc{ref-OPALZedometry2000}{OPAL Collaboration
-2000}; \citeproc{ref-L3ZPole2000}{L3 Collaboration 2000};
+2001}; \citeproc{ref-L3ZPole2000}{L3 Collaboration 2000};
 \citeproc{ref-BaikovChetyrkinKuehn2010}{Baikov et al. 2010},
 \citeproc{ref-BaikovChetyrkinKuehnRittinger2012}{2012};
 \citeproc{ref-PDGQCD2025}{Particle Data Group 2025}). In an active Phase
@@ -1808,7 +1963,7 @@ physics output exists.
 
 The absence of a comparison metric is intentional. A pull requires a
 local central value and uncertainty for the same observable convention.
-\texttt{expected\_\allowbreak{}diagnostics.json.physics\_\allowbreak{}results} has null values for
+\texttt{expected\_diagnostics.json.physics\_results} has null values for
 all requested outputs, so any comparison to the reference values would
 either present reference values as if they were local results or
 fabricate local uncertainties. Both would be scientifically misleading.
@@ -1851,7 +2006,7 @@ input recovery, not partial unblinding.
 \FloatBarrier
 \section{Future Directions}\label{future-directions}
 
-The downscoping protocol in \texttt{methodology/\allowbreak{}12-\allowbreak{}downscoping.md} says
+The downscoping protocol in \texttt{methodology/12-downscoping.md} says
 that future directions are for genuinely infeasible improvements,
 missing external inputs, or methods that cannot be implemented in the
 current session. The items below satisfy that standard because they
@@ -1872,11 +2027,12 @@ identification. A future analysis needs authoritative archive
 documentation or externally validated labels plus a purity or
 contamination study.
 
-Priority 3 is to recover the independent luminosity and beam-energy
-table. This must be machine-readable at the per-energy or per-period
-granularity needed by the local data, with uncertainties and
-correlations. It must be independent of the local event counts. This
-input is mandatory for any absolute cross-section, \(M_Z\),
+Priority 3 is to complete the independent luminosity and beam-energy
+recovery. The ALEPH PDF table is now machine-readable locally, so the
+remaining work is exact local period mapping, recovery of the Ref. 41
+complementary covariance material or an equivalent published covariance
+source, and review of the active luminosity/energy use contract. This
+input is still mandatory for any absolute cross-section, \(M_Z\),
 \(\Gamma_Z\), or \(\sigma^0_{had}\) statement.
 
 Priority 4 is to recover off-peak detector-level MC or a validated
@@ -1909,18 +2065,18 @@ input. It was actively investigated in Phase 2 and Phase 3 by inspecting
 local schemas, process labels, seed counts, file names, and
 public-source recovery options. Its impact is total for \(R_\ell\),
 \(N_\nu\), and \(\alpha_s(M_Z)\): all three corresponding fields are
-null in \texttt{expected\_\allowbreak{}diagnostics.json}. The concrete fix is to
+null in \texttt{expected\_diagnostics.json}. The concrete fix is to
 recover inclusive/leptonic samples, published per-channel counts, or
 validated external channel labels.
 
-The second limitation is missing independent luminosity and beam-energy
-information. Phase 3 found 0 local non-ROOT luminosity or beam-energy
-candidates and did not recover a machine-readable final ALEPH table in
-the public-source audit. Its impact is total for absolute cross sections
-and lineshape parameters:
-\texttt{can\_\allowbreak{}quote.M\_\allowbreak{}Z\_\allowbreak{}Gamma\_\allowbreak{}Z\_\allowbreak{}sigma0\_\allowbreak{}had} is false. The concrete
-fix is to obtain the independent table with uncertainties and
-correlations.
+The second limitation is incomplete independent luminosity and
+beam-energy information. Phase 4a recovered and transcribed the
+published ALEPH PDF tables, but exact local period mapping and full
+covariance recovery remain incomplete. Its impact is still total for
+absolute cross sections and lineshape parameters:
+\texttt{can\_quote.M\_Z\_Gamma\_Z\_sigma0\_had} is false. The concrete
+fix is to complete the mapping/covariance package and review it before
+any fit.
 
 The third limitation is the single-energy local detector-level MC. The
 local MC energy range is 91.19999694824219 to 91.19999694824219 GeV,
@@ -1933,7 +2089,7 @@ correction with closure evidence.
 The fourth limitation is that diagnostic data/MC differences are large
 for several variables. After the stored archive selection, scalar
 visible momentum has chi2/ndf 78.81056998122956 and charged multiplicity
-has chi2/ndf 25.048639327435712 in \texttt{variable\_\allowbreak{}quality.json}. The
+has chi2/ndf 25.048639327435712 in \texttt{variable\_quality.json}. The
 impact is not a shifted final result, because no result exists; instead,
 it prevents those variables from being used as uncalibrated precision
 inputs. The concrete fix would be an independent calibration and closure
@@ -1990,43 +2146,49 @@ Role in this note
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}yields.json} & total event counts,
+\texttt{phase2\_exploration/outputs/yields.json} & total event counts,
 seed counts, year counts, process-count diagnostics \\
-\texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}variable\_\allowbreak{}survey.json} & Phase 2
+\texttt{phase2\_exploration/outputs/variable\_survey.json} & Phase 2
 exploratory variable quality metrics \\
-\texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}figure\_\allowbreak{}captions.json} & Phase 2
+\texttt{phase2\_exploration/outputs/figure\_captions.json} & Phase 2
 figure provenance and draft captions \\
-\texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}event\_\allowbreak{}summary.json} & lepton
+\texttt{phase2\_exploration/outputs/event\_summary.json} & lepton
 recoverability reasons and prototype runtime summary \\
-\texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}sample\_\allowbreak{}inventory.json} & local file
+\texttt{phase2\_exploration/outputs/sample\_inventory.json} & local file
 counts, tree-entry counts, schema inventory \\
-\texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}schema\_\allowbreak{}summary.json} & branch and
+\texttt{phase2\_exploration/outputs/schema\_summary.json} & branch and
 tree schema inventory \\
-\texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}weight\_\allowbreak{}flag\_\allowbreak{}audit.json} & weight,
+\texttt{phase2\_exploration/outputs/weight\_flag\_audit.json} & weight,
 flag, process, PID, and quality-field audit \\
-\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}strategy\_\allowbreak{}blockers.json} & top-level
+\texttt{phase3\_selection/outputs/strategy\_blockers.json} & top-level
 can-quote booleans and blocking inputs \\
-\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}recovery\_\allowbreak{}status.json} & recovery
+\texttt{phase3\_selection/outputs/recovery\_status.json} & recovery
 checks, energy coverage, local auxiliary search status \\
-\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}selection\_\allowbreak{}comparison.\allowbreak{}json} &
+\texttt{phase3\_selection/outputs/selection\_comparison.json} &
 diagnostic selection counts, retention, and median chi2/ndf \\
-\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}hadronic\_\allowbreak{}cutflows.json} & diagnostic
+\texttt{phase3\_selection/outputs/hadronic\_cutflows.json} & diagnostic
 cutflows and loose/tight thresholds \\
-\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}variable\_\allowbreak{}quality.json} & final
+\texttt{phase3\_selection/outputs/variable\_quality.json} & final
 diagnostic variable-quality decisions \\
-\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}figure\_\allowbreak{}captions.json} & Phase 3
+\texttt{phase3\_selection/outputs/figure\_captions.json} & Phase 3
 figure provenance and draft captions \\
-\texttt{phase4\_\allowbreak{}inference/\allowbreak{}4a\_\allowbreak{}expected/\allowbreak{}outputs/\allowbreak{}blocker\_\allowbreak{}matrix.json} &
+\texttt{phase4\_inference/4a\_expected/outputs/blocker\_matrix.json} &
 exact missing-input matrix and unblock requirements \\
-\texttt{phase4\_\allowbreak{}inference/\allowbreak{}4a\_\allowbreak{}expected/\allowbreak{}outputs/\allowbreak{}commitment\_\allowbreak{}status.json}
+\texttt{phase4\_inference/4a\_expected/outputs/commitment\_status.json}
 & strategy, extraction, and systematic traceability \\
-\texttt{phase4\_\allowbreak{}inference/\allowbreak{}4a\_\allowbreak{}expected/\allowbreak{}outputs/\allowbreak{}expected\_\allowbreak{}diagnostics.json}
+\texttt{phase4\_inference/4a\_expected/outputs/expected\_diagnostics.json}
 & null physics-result fields and Phase 4a status diagnostics \\
-\texttt{COMMITMENTS.\allowbreak{}md} & root-level commitment tracking created at
+\texttt{phase4\_inference/4a\_expected/outputs/aleph\_ep\_99\_104\_inputs.json}
+& transcribed ALEPH PDF luminosity, energy, systematic, correlation, and
+source-context cross-section inputs \\
+\texttt{phase4\_inference/4a\_expected/outputs/aleph\_ep\_99\_104\_mapping.json}
+& metadata-only mapping from local \texttt{Energy} values to ALEPH Table
+4 scan points \\
+\texttt{COMMITMENTS.md} & root-level commitment tracking created at
 Phase 4a \\
-\texttt{experiment\_\allowbreak{}log.md} & chronological record of recovery attempts,
+\texttt{experiment\_log.md} & chronological record of recovery attempts,
 decisions, and verification \\
-\texttt{retrieval\_\allowbreak{}log.md} & public-source retrieval fallback record \\
+\texttt{retrieval\_log.md} & public-source retrieval fallback record \\
 \end{longtable}
 
 \needspace{4\baselineskip}
@@ -2041,75 +2203,90 @@ figure-inventory standard and preserve the full diagnostic record.
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Aplanarity in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 14.925239766993613 in variable\_survey.json, so this distribution is classified as poorly modelled for precision selection inputs. It is retained as a Phase 2 event-shape diagnostic and as evidence that no event-shape shortcut is being used.}]{../../../phase2_exploration/outputs/figures/aplanarity.pdf}}
-\caption{Aplanarity in the reconstructed aftercut trees before the Phase
-3 stored archive selection. The exploratory normalized-shape chi2/ndf is
-14.925239766993613 in \protect\texttt{variable\_\allowbreak{}survey.json}, so this
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Aplanarity in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 14.925239766993613 in variable\_survey.json, so this distribution is classified as poorly modelled for precision selection inputs. It is retained as a Phase 2 event-shape diagnostic and as evidence that no event-shape shortcut is being used. The lower ratio panel applies the Phase 2 display-only sparse-bin mask; omitted bins remain included in the variable\_survey.json quantitative diagnostics.}]{figures/aplanarity.pdf}}
+\caption{Aplanarity in the reconstructed aftercut trees before the
+stored archive selection. The exploratory normalized-shape chi2/ndf is
+14.925239766993613 in \protect\texttt{variable\_survey.json}, so this
 distribution is classified as poorly modelled for precision selection
 inputs. It is retained as a Phase 2 event-shape diagnostic and as
-evidence that no event-shape shortcut is being
-used.}\label{fig:phase2-aplanarity}
+evidence that no event-shape shortcut is being used. The lower ratio
+panel applies the Phase 2 display-only sparse-bin mask; omitted bins
+remain included in the \protect\texttt{variable\_survey.json}
+quantitative diagnostics.}\label{fig:phase2-aplanarity}
 \end{figure}
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Missing momentum in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 2.352661226268447 in variable\_survey.json, which was acceptable for exploratory diagnostics. The variable still cannot define a tau-pair or invisible-width measurement without channel labels or sideband closure.}]{../../../phase2_exploration/outputs/figures/missing_momentum.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Missing momentum in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 2.352661226268447 in variable\_survey.json, which was acceptable for exploratory diagnostics. The variable still cannot define a tau-pair or invisible-width measurement without channel labels or sideband closure. The lower ratio panel applies the Phase 2 display-only sparse-bin mask; omitted bins remain included in the variable\_survey.json quantitative diagnostics.}]{figures/missing_momentum.pdf}}
 \caption{Missing momentum in the reconstructed aftercut trees before the
-Phase 3 stored archive selection. The exploratory normalized-shape
-chi2/ndf is 2.352661226268447 in \protect\texttt{variable\_\allowbreak{}survey.json},
-which was acceptable for exploratory diagnostics. The variable still
-cannot define a tau-pair or invisible-width measurement without channel
-labels or sideband closure.}\label{fig:phase2-missing-momentum}
+stored archive selection. The exploratory normalized-shape chi2/ndf is
+2.352661226268447 in \protect\texttt{variable\_survey.json}, which was
+acceptable for exploratory diagnostics. The variable still cannot define
+a tau-pair or invisible-width measurement without channel labels or
+sideband closure. The lower ratio panel applies the Phase 2 display-only
+sparse-bin mask; omitted bins remain included in the
+\protect\texttt{variable\_survey.json} quantitative
+diagnostics.}\label{fig:phase2-missing-momentum}
 \end{figure}
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Missing transverse momentum in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 2.395674501526959 in variable\_survey.json, making it one of the better-behaved diagnostic variables. The figure supports sideband exploration only and does not replace the invisible-width method.}]{../../../phase2_exploration/outputs/figures/missing_transverse_momentum.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Missing transverse momentum in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 2.395674501526959 in variable\_survey.json, making it one of the better-behaved diagnostic variables. The figure supports sideband exploration only and does not replace the invisible-width method. The lower ratio panel applies the Phase 2 display-only sparse-bin mask; omitted bins remain included in the variable\_survey.json quantitative diagnostics.}]{figures/missing_transverse_momentum.pdf}}
 \caption{Missing transverse momentum in the reconstructed aftercut trees
-before the stored archive selection. The exploratory
-normalized-shape chi2/ndf is 2.395674501526959 in
-\protect\texttt{variable\_\allowbreak{}survey.json}, making it one of the
-better-behaved diagnostic variables. The figure supports sideband
-exploration only and does not replace the invisible-width
-method.}\label{fig:phase2-missing-pt}
+before the stored archive selection. The exploratory normalized-shape
+chi2/ndf is 2.395674501526959 in \protect\texttt{variable\_survey.json},
+making it one of the better-behaved diagnostic variables. The figure
+supports sideband exploration only and does not replace the
+invisible-width method. The lower ratio panel applies the Phase 2
+display-only sparse-bin mask; omitted bins remain included in the
+\protect\texttt{variable\_survey.json} quantitative
+diagnostics.}\label{fig:phase2-missing-pt}
 \end{figure}
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Sphericity in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 5.842890616065115 in variable\_survey.json, so the distribution is a modelling warning. It remains useful for documenting event-shape behaviour in the local archive.}]{../../../phase2_exploration/outputs/figures/sphericity.pdf}}
-\caption{Sphericity in the reconstructed aftercut trees before the Phase
-3 stored archive selection. The exploratory normalized-shape chi2/ndf is
-5.842890616065115 in \protect\texttt{variable\_\allowbreak{}survey.json}, so the
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Sphericity in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 5.842890616065115 in variable\_survey.json, so the distribution is a modelling warning. It remains useful for documenting event-shape behaviour in the local archive. The lower ratio panel applies the Phase 2 display-only sparse-bin mask; omitted bins remain included in the variable\_survey.json quantitative diagnostics.}]{figures/sphericity.pdf}}
+\caption{Sphericity in the reconstructed aftercut trees before the
+stored archive selection. The exploratory normalized-shape chi2/ndf is
+5.842890616065115 in \protect\texttt{variable\_survey.json}, so the
 distribution is a modelling warning. It remains useful for documenting
-event-shape behaviour in the local
-archive.}\label{fig:phase2-sphericity}
+event-shape behaviour in the local archive. The lower ratio panel
+applies the Phase 2 display-only sparse-bin mask; omitted bins remain
+included in the \protect\texttt{variable\_survey.json} quantitative
+diagnostics.}\label{fig:phase2-sphericity}
 \end{figure}
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 7.795486827827384 in variable\_survey.json, which is too large for direct precision use without calibration. This is one of the diagnostics supporting D10, the guard against substituting event-shape \textbackslash alpha\_s(M\_Z).}]{../../../phase2_exploration/outputs/figures/thrust.pdf}}
-\caption{Thrust in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is
-7.795486827827384 in \protect\texttt{variable\_\allowbreak{}survey.json}, which is
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 7.795486827827384 in variable\_survey.json, which is too large for direct precision use without calibration. This is one of the diagnostics supporting D10, the guard against substituting event-shape \textbackslash alpha\_s(M\_Z). The lower ratio panel applies the Phase 2 display-only sparse-bin mask; omitted bins remain included in the variable\_survey.json quantitative diagnostics.}]{figures/thrust.pdf}}
+\caption{Thrust in the reconstructed aftercut trees before the stored
+archive selection. The exploratory normalized-shape chi2/ndf is
+7.795486827827384 in \protect\texttt{variable\_survey.json}, which is
 too large for direct precision use without calibration. This is one of
 the diagnostics supporting D10, the guard against substituting
-event-shape \(\alpha_s(M_Z)\).}\label{fig:phase2-thrust}
+event-shape \(\alpha_s(M_Z)\). The lower ratio panel applies the Phase 2
+display-only sparse-bin mask; omitted bins remain included in the
+\protect\texttt{variable\_survey.json} quantitative
+diagnostics.}\label{fig:phase2-thrust}
 \end{figure}
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Scalar visible momentum in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 55.23755886530927 in variable\_survey.json, indicating broad data/MC disagreement. The analysis therefore does not introduce an ad hoc scale factor or use this variable as a precision correction input.}]{../../../phase2_exploration/outputs/figures/visible_momentum.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Scalar visible momentum in the reconstructed aftercut trees before the stored archive selection. The exploratory normalized-shape chi2/ndf is 55.23755886530927 in variable\_survey.json, indicating broad data/MC disagreement. The analysis therefore does not introduce an ad hoc scale factor or use this variable as a precision correction input. The lower ratio panel applies the Phase 2 display-only sparse-bin mask; omitted bins remain included in the variable\_survey.json quantitative diagnostics.}]{figures/visible_momentum.pdf}}
 \caption{Scalar visible momentum in the reconstructed aftercut trees
-before the stored archive selection. The exploratory
-normalized-shape chi2/ndf is 55.23755886530927 in
-\protect\texttt{variable\_\allowbreak{}survey.json}, indicating broad data/MC
-disagreement. The analysis therefore does not introduce an ad hoc scale
-factor or use this variable as a precision correction
-input.}\label{fig:phase2-visible-momentum}
+before the stored archive selection. The exploratory normalized-shape
+chi2/ndf is 55.23755886530927 in \protect\texttt{variable\_survey.json},
+indicating broad data/MC disagreement. The analysis therefore does not
+introduce an ad hoc scale factor or use this variable as a precision
+correction input. The lower ratio panel applies the Phase 2 display-only
+sparse-bin mask; omitted bins remain included in the
+\protect\texttt{variable\_survey.json} quantitative
+diagnostics.}\label{fig:phase2-visible-momentum}
 \end{figure}
 
 \needspace{4\baselineskip}
@@ -2175,7 +2352,8 @@ samples \\
 D7 & Use \(R_\ell\) counting ratio only if channel inputs are recovered
 & blocked & recover channel counts and corrections \\
 D8 & Attempt lineshape fitting only after luminosity and beam energies
-are recovered & blocked & recover tables and off-peak modelling \\
+are recovered & blocked & complete Table 4 period mapping, covariance,
+and off-peak modelling \\
 D9 & Do not use direct missing-energy counting as nominal \(N_\nu\) path
 & enforced & recover invisible-width inputs \\
 D10 & Do not substitute event-shape \(\alpha_s(M_Z)\) & enforced &
@@ -2189,7 +2367,8 @@ D13 & Archived ALEPH MC as detector correction source; generators only
 comparison & blocked/downscoped & recover correction chain and off-peak
 modelling \\
 D14 & Require machine-readable luminosity and beam-energy table &
-enforced; no absolute result quoted & recover table \\
+partially recovered; no absolute result quoted & complete mapping and
+covariance review \\
 D15 & Preserve original goal; do not redefine success around hadronic
 diagnostics & enforced & revise strategy only after inputs recovered \\
 A1 & Lepton channels not recoverable from local aftercut ntuples alone &
@@ -2197,8 +2376,9 @@ total block for \(R_\ell\), \(N_\nu\), \(\alpha_s(M_Z)\) & recover
 inclusive/leptonic inputs or counts \\
 A2 & MC is 1994-only and single-energy & blocks scan-dependent detector
 corrections & recover off-peak MC or acceptance correction \\
-A3 & Published luminosity and beam-energy inputs missing & blocks
-absolute lineshape outputs & recover independent table \\
+A3 & Published luminosity and beam-energy inputs partially recovered &
+still blocks absolute lineshape outputs until mapping/covariance is
+complete & complete independent table use contract \\
 A4 & RAG tools unavailable; public retrieval used & auditability
 limitation & rerun retrieval with LEP corpus if available \\
 L1 & \(R_\ell\), \(N_\nu\), and \(\alpha_s(M_Z)\) not measurable from
@@ -2245,26 +2425,26 @@ Expected outputs
 \end{minipage} \\
 \midrule\noalign{}
 Environment & \texttt{pixi\ install} & project pixi environment \\
-Phase 2 inventory & \texttt{pixi\ run\ p2-\allowbreak{}inventory} & sample inventory,
+Phase 2 inventory & \texttt{pixi\ run\ p2-inventory} & sample inventory,
 schema summary, weight/flag audit \\
-Phase 2 exploration & \texttt{pixi\ run\ p2-\allowbreak{}explore} & event summary,
+Phase 2 exploration & \texttt{pixi\ run\ p2-explore} & event summary,
 yields, variable survey, histogram arrays \\
-Phase 2 plots & \texttt{pixi\ run\ p2-\allowbreak{}plots} & Phase 2 figure PDFs and
+Phase 2 plots & \texttt{pixi\ run\ p2-plots} & Phase 2 figure PDFs and
 PNGs \\
-Phase 2 artifact & \texttt{pixi\ run\ p2-\allowbreak{}artifact} &
-\texttt{phase2\_\allowbreak{}exploration/\allowbreak{}outputs/\allowbreak{}EXPLORATION.md} \\
-Phase 3 recovery & \texttt{pixi\ run\ p3-\allowbreak{}recovery} & recovery status and
+Phase 2 artifact & \texttt{pixi\ run\ p2-artifact} &
+\texttt{phase2\_exploration/outputs/EXPLORATION.md} \\
+Phase 3 recovery & \texttt{pixi\ run\ p3-recovery} & recovery status and
 strategy blockers \\
-Phase 3 diagnostics & \texttt{pixi\ run\ p3-\allowbreak{}diagnostics} & hadronic
+Phase 3 diagnostics & \texttt{pixi\ run\ p3-diagnostics} & hadronic
 cutflows, selection comparison, variable quality \\
-Phase 3 plots & \texttt{pixi\ run\ p3-\allowbreak{}plots} & Phase 3 figure PDFs and
+Phase 3 plots & \texttt{pixi\ run\ p3-plots} & Phase 3 figure PDFs and
 PNGs \\
-Phase 3 artifact & \texttt{pixi\ run\ p3-\allowbreak{}artifact} &
-\texttt{phase3\_\allowbreak{}selection/\allowbreak{}outputs/\allowbreak{}SELECTION.md} \\
-Phase 4a expected artifact & \texttt{pixi\ run\ p4a-\allowbreak{}expected} & blocker
-matrix, commitment status, expected diagnostics,
-\texttt{INFERENCE\_\allowbreak{}EXPECTED.md} \\
-Phase 4a guard & \texttt{pixi\ run\ p4a-\allowbreak{}check} & verifies forbidden
+Phase 3 artifact & \texttt{pixi\ run\ p3-artifact} &
+\texttt{phase3\_selection/outputs/SELECTION.md} \\
+Phase 4a expected artifact & \texttt{pixi\ run\ p4a-expected} & blocker
+matrix, commitment status, expected diagnostics, ALEPH source-recovery
+JSON, mapping JSON, \texttt{INFERENCE\_EXPECTED.md} \\
+Phase 4a guard & \texttt{pixi\ run\ p4a-check} & verifies forbidden
 expected-result fields remain null \\
 Full current chain & \texttt{pixi\ run\ all} & regenerates the
 implemented chain through blocked Phase 4a \\
@@ -2282,9 +2462,9 @@ Table~\ref{tbl:blocker-matrix}.
 \protect\phantomsection\label{refs}
 \begin{CSLReferences}{1}{1}
 \bibitem[\citeproctext]{ref-ALEPHZedometry1999}
-ALEPH Collaboration. 1999. \emph{Precise Determination of the z
-Resonance Parameters at LEP: Zedometry}. CERN-EP-99-104. CERN.
-\url{https://cds.cern.ch/record/396345/files/ep-99-104.pdf}.
+ALEPH Collaboration. 2000. {``Measurement of the z Resonance Parameters
+at LEP.''} \emph{European Physical Journal C} 14: 1--50.
+\url{https://doi.org/10.1007/s100520000319}.
 
 \bibitem[\citeproctext]{ref-LEPEWWG2006}
 ALEPH Collaboration and DELPHI Collaboration and L3 Collaboration and
@@ -2308,14 +2488,15 @@ Baikov, P. A., K. G. Chetyrkin, Johann H. Kuehn, and J. Rittinger. 2012.
 \url{https://doi.org/10.1103/PhysRevLett.108.222003}.
 
 \bibitem[\citeproctext]{ref-L3ZPole2000}
-L3 Collaboration. 2000. \emph{Measurements of Cross Sections and
+L3 Collaboration. 2000. {``Measurements of Cross Sections and
 Forward-Backward Asymmetries at the z Resonance and Determination of
-Electroweak Parameters}. \url{https://arxiv.org/abs/hep-ex/0002046}.
+Electroweak Parameters.''} \emph{European Physical Journal C} 16: 1--40.
+\url{https://doi.org/10.1007/s100520050001}.
 
 \bibitem[\citeproctext]{ref-OPALZedometry2000}
-OPAL Collaboration. 2000. \emph{Precise Determination of the z Resonance
-Parameters at LEP: Zedometry}.
-\url{https://arxiv.org/abs/hep-ex/0012018}.
+OPAL Collaboration. 2001. {``Precise Determination of the z Resonance
+Parameters at LEP: Zedometry.''} \emph{European Physical Journal C} 19:
+587--651. \url{https://doi.org/10.1007/s100520100627}.
 
 \bibitem[\citeproctext]{ref-PDGQCD2025}
 Particle Data Group. 2025. \emph{Quantum Chromodynamics}.
