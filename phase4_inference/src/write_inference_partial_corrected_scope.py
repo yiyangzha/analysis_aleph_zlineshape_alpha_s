@@ -130,7 +130,7 @@ def main() -> None:
 
 ## Executive Summary
 
-This Phase 4b artifact records the fixed-seed 10 percent archived-data validation for the corrected hadronic/thrust scope. The partial unblinding uses seed `{split["partial_data_seed"]}`, fraction `{split["partial_fraction"]}`, and hash method `{split["hash_method"]}`. It is a data-readiness diagnostic only: no Phase 4c observed result, full-data corrected thrust distribution, local lepton-channel measurement, local `R_l`, local `N_nu`, local `R_l`-based alpha_s, or count-derived luminosity is produced.
+This Phase 4b artifact records the fixed-seed 10 percent archived-data validation for the corrected hadronic/thrust scope. The partial unblinding uses seed `{split["partial_data_seed"]}`, fraction `{split["partial_fraction"]}`, and hash method `{split["hash_method"]}`. It is a data-readiness diagnostic only and not a final observed result: no Phase 4c observed result, full-data corrected thrust distribution, local lepton-channel measurement, local `R_l`, local `N_nu`, local `R_l`-based alpha_s, or count-derived luminosity is produced.
 
 The deterministic split scanned {fmt(totals["entries_scanned"])} entries and retained {fmt(totals["partial_entries"])} entries, giving a fraction of {fmt(totals["partial_entry_fraction"], 6)}. The 10 percent selected hadronic diagnostic contains {fmt(totals["partial_selected_count"])} selected events, with {fmt(totals["partial_selected_tau_in_bins"])} selected events inside the tau binning used by the Phase 4a correction. The selected-key digest is `{split["selected_key_digest_blake2b16"]}`, which is the reproducibility fingerprint for this partial-unblinding sample.
 
