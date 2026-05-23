@@ -28,8 +28,11 @@ downstream re-execution agents.
 - [A] D14: Require a reviewed machine-readable luminosity/beam-energy/covariance package before quoting absolute cross sections or lineshape parameters. -- Published ALEPH PDF inputs are partially transcribed, but activation is not complete.
 - [A] D15: Formally revised. Preserve the blocked independent four-channel objective if inputs are recovered, but define the active success scope as hadronic lineshape, thrust unfolding, thrust alpha_s, and published-input-derived N_nu/R_l quantities. -- The previous stale blocked-scope status is replaced.
 - [A] D16: Every planned input must carry provenance: measured from archived data, measured from MC, published external input, or theory input. -- Added by corrected strategy; downstream artifacts must implement this table.
-- [A] D17: Activate unfolding conventions for thrust and require particle-level definition, response, closure/stress tests, covariance, and reference-method parity before thrust alpha_s is quoted. -- Added by corrected strategy.
+- [A] D17: Activate unfolding conventions for thrust and require particle-level definition, response, closure/stress tests, covariance, and reference-method parity before thrust alpha_s is quoted. -- Phase 1 now fixes the particle-level thrust definition and method-parity references; downstream implementation remains active.
 - [A] D18: Published-input-derived R_l and N_nu are permitted only as labelled derived/reference quantities. -- Added by corrected strategy; must not be presented as independent local archived-data measurements.
+- [x] D19: Binding particle-level thrust definition. -- Phase 1 now fixes normalized tau = 1 - T, stable particles with c tau > 10 mm, neutrinos and photons included, full particle-level phase space, ISR selection matching, FSR inclusion, peak-only nominal alpha_s scope, and reconstructed `Thrust` branch mapping.
+- [A] D20: Thrust correction method parity. -- Primary method is OPAL-style bin-by-bin correction if validation passes; iterative/matrix unfolding or moment-level correction is the required alternative cross-check.
+- [x] D21: Published-input anti-tautology rule. -- Every R_l/N_nu/width/alpha_s comparison using published or mixed-provenance inputs must list inputs and classify itself as independent, partially correlated/mixed-provenance, or tautological/formula reproduction.
 
 ## Blocked Four-Channel Path
 
@@ -39,13 +42,13 @@ downstream re-execution agents.
 
 ## Active Hadronic/Thrust Path
 
-- [A] Hadronic scan yields from archived data. -- Downstream Phase 3 must build selected yields by reviewed energy/period mapping.
+- [A] Hadronic scan yields from archived data. -- Downstream Phase 3 must build selected yields by reviewed energy/period mapping and compare published-point grouping against local Energy-cluster grouping.
 - [A] Published luminosities and beam energies. -- Downstream phases must use cited ALEPH/LEP external inputs and must not derive luminosity from counts.
-- [A] Hadronic efficiency and acceptance from MC. -- Downstream phases must account for the single-energy MC limitation with measured/cited uncertainty or validated correction.
-- [A] Hadronic backgrounds. -- Background fractions must come from cited ALEPH/documented sources, MC/control measurements, or sideband fits with uncertainties.
-- [A] ISR-convoluted Breit-Wigner hadronic lineshape. -- Theory model, units, propagator convention, radiative corrections, and covariance assumptions must be cited before result quotation.
-- [A] Thrust unfolding and thrust-based alpha_s. -- Downstream phases must define particle-level thrust, response, covariance, theory inputs, nonperturbative corrections, and method-parity checks before quoting alpha_s.
-- [A] Published-input-derived R_l/N_nu. -- Allowed only with provenance labels and propagated published/theory uncertainties.
+- [A] Hadronic efficiency and acceptance from MC/cited/control inputs. -- Downstream phases must compare local MC efficiency, cited ALEPH detector correction or independent scale factor, and off-peak/reweighted options where feasible; published cross-section back-substitution is diagnostic only.
+- [A] Hadronic backgrounds. -- Background fractions must come from cited ALEPH/documented sources, MC/control measurements, or sideband fits with uncertainties; active priority is preselection/acceptance, two-photon/non-collision, tau/lepton leakage, and ISR/radiative-return acceptance.
+- [A] ISR-convoluted Breit-Wigner hadronic lineshape. -- Nominal path is corrected cross-section points followed by pseudo-observable fit; direct corrected-count fit with luminosity/efficiency/background nuisance terms is the cross-check when correlations are non-trivial.
+- [A] Thrust unfolding and thrust-based alpha_s. -- Particle-level definition and reference-method extraction are fixed in Phase 1; downstream phases must implement response, covariance, theory inputs, nonperturbative corrections, and method-parity checks before quoting alpha_s.
+- [A] Published-input-derived R_l/N_nu. -- Allowed only with provenance labels, propagated published/theory uncertainties, and [D21] independence classification.
 
 ## Extraction Convention Commitments
 
@@ -62,11 +65,11 @@ downstream re-execution agents.
 
 ## Unfolding Convention Commitments
 
-- [A] Precise particle-level thrust definition.
-- [A] Correction procedure with closure and stress-test validation.
+- [x] Precise particle-level thrust definition. -- Fixed in Phase 1 [D19]; downstream changes require formal strategy revision.
+- [A] Correction procedure with closure and stress-test validation. -- Primary bin-by-bin and alternative iterative/matrix or moment-level cross-check required by [D20].
 - [A] Statistical, systematic, and total covariance matrix with positive-semi-definite validation.
 - [A] Alternative correction method cross-check or reviewed infeasibility evidence.
-- [A] Literature extraction from at least two event-shape references before choosing the final thrust correction and alpha_s fit method.
+- [x] Literature extraction from at least two event-shape references before choosing the final thrust correction and alpha_s fit method. -- Phase 1 strategy now extracts ALEPH 2004, OPAL 2005, and OPAL 2011 at strategy depth.
 - [A] Prior/model dependence, covariance validation, full-covariance chi2, and data/MC input validation.
 
 ## Notes For Downstream Re-Execution

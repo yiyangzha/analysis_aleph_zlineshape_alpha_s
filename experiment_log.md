@@ -275,3 +275,42 @@
   rejecting hadronic-only success were removed.
 - No Phase 2/3/4 code, plots, inference artifacts, analysis-note files,
   `pixi.toml`, or review artifacts were modified in this pass.
+
+## 2026-05-23 UTC — Phase 1 fixer corrected-scope iteration 2
+
+- Fixer role continued from `/sandbox/work/jfc/src/agents/fixer.md` and the
+  arbiter verdict
+  `phase1_strategy/review/arbiter/phase1_arbiter_corrected_scope_20260523T.md`.
+- Compatibility limitation: repository instructions require subagents to run
+  as model `opus`, but this tool exposes no `opus` selector. The limitation is
+  also recorded in
+  `phase1_strategy/logs/fixer_corrected_scope_iter2_20260523T065753Z.md`.
+- Wrote the required plan before edits in
+  `phase1_strategy/logs/fixer_corrected_scope_iter2_20260523T065753Z.md`.
+- Addressed Category A thrust-scope gaps in `STRATEGY.md`: added binding
+  particle-level thrust definition [D19], including stable-particle threshold,
+  particle inclusion, neutrino/photon treatment, ISR/FSR convention, full
+  phase space, peak-only nominal scope, normalized `1 - Thrust` observable,
+  and reconstructed `Thrust` branch to MC truth mapping.
+- Addressed Category A event-shape reference extraction: replaced deferred
+  event-shape metadata with Phase 1-depth ALEPH/OPAL reference table covering
+  observable definitions, correction methods, response construction where
+  verified, validation/covariance/systematics, perturbative/hadronization
+  treatment, fit policy, and alpha_s or distribution targets. Added local
+  method-parity decision [D20].
+- Addressed Category B active-scope comparison gaps: added Phase 3 comparison
+  plan for hadronic scan grouping, hadronic efficiency/acceptance correction,
+  and thrust correction/unfolding, with closure, stress-test, covariance,
+  data/MC input quality, fit GoF, and stability metrics.
+- Addressed Category B circularity and tautology risks: rewrote `aftercut`
+  efficiency language so published cross-section back-substitution is only a
+  diagnostic or external-input-calibrated reproduction; added [D21]
+  anti-tautology classification for published-input-derived and
+  mixed-provenance `R_l`/`N_nu` comparisons.
+- Applied low-cost Category C edits: changed `R_l`/`N_nu` validation target
+  wording to conditional or mixed-provenance; added active hadronic-background
+  priorities and stated the nominal hadronic lineshape path as corrected
+  cross-section points followed by a pseudo-observable fit.
+- Updated `COMMITMENTS.md` for [D19]-[D21], active Phase 3 comparison
+  obligations, the nominal hadronic lineshape path, and completed Phase 1
+  unfolding literature/particle-definition commitments.
