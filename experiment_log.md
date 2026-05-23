@@ -231,3 +231,21 @@
   PID/process mapping, ALEPH Ref. 41 covariance/period mapping, off-peak
   detector correction model, and usable `R_l -> alpha_s(M_Z)` contract remain
   blocked or partial.
+
+## 2026-05-23 UTC — Corrected-scope reopening
+
+- User clarified that the prior broad blocked conclusion must be reopened:
+  fully independent four-channel ALEPH reproduction remains blocked by the
+  hadronic aftercut ntuples, but the analysis must continue on the feasible
+  hadronic-only path.
+- Updated `prompt.md` with the corrected continuation scope: archived-data
+  hadronic selected yields at scan points, published ALEPH luminosities,
+  published/documented background fractions, MC-derived hadronic efficiency,
+  ISR-convoluted Breit-Wigner hadronic lineshape fit, thrust unfolding,
+  thrust-based `alpha_s`, and published-input-derived `N_nu`/`R_l` quantities.
+- This is a phase-regression issue because Phase 1 decision [D10],
+  `COMMITMENTS.md`, and the Phase 4a artifact explicitly rejected event-shape
+  `alpha_s` and treated hadronic-only work as non-success. The origin strategy
+  and downstream artifacts must be revised non-destructively with explicit
+  provenance categories: archived data, MC, published external input, and
+  theory input.

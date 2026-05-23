@@ -14,3 +14,43 @@ data at multiple sqrt(s) points is available, fit the lineshape.
 
 Data: /sandbox/work/data
 MC:   /sandbox/work/mc
+
+## Corrected continuation scope, 2026-05-23
+
+The previous broad "blocked" conclusion is too strong. The current archived
+ALEPH files are aftercut hadronic ntuples, so they cannot support an
+independent e+e-, mu+mu-, tau+tau- channel measurement, independent R_l, or
+independent Gamma_l. This limitation is real and must remain explicit.
+
+This does not block the whole analysis. Continue under a hadronic-only
+archived-data scope:
+
+- Use archived data to measure hadronic selected yields at the available
+  energy scan points.
+- Use published ALEPH luminosities as external inputs.
+- Use documented/published background fractions and MC-derived hadronic
+  efficiency.
+- Fit hadronic cross sections with an ISR-convoluted Breit-Wigner to extract
+  M_Z, Gamma_Z, and sigma0_had where the required external inputs and
+  detector corrections are documented.
+- Perform thrust unfolding and thrust-based alpha_s using the available
+  hadronic data and hadronic MC.
+- Derive N_nu and alpha_s from R_l only as published-input-derived
+  quantities, not as independent measurements from the local archived files.
+
+Correct status statement:
+
+Fully independent four-channel ALEPH reproduction is blocked, but hadronic
+lineshape, thrust unfolding, thrust alpha_s, and published-input-derived
+N_nu/R_l quantities are still feasible.
+
+Input provenance must be explicit everywhere:
+
+1. measured from archived data,
+2. measured from MC,
+3. published external input,
+4. theory input.
+
+Do not fabricate leptonic measurements. Do not stop just because leptonic
+samples are unavailable; that only blocks independent leptonic/R_l/Gamma_l
+measurements, not the hadronic analysis.
