@@ -249,3 +249,29 @@
   and downstream artifacts must be revised non-destructively with explicit
   provenance categories: archived data, MC, published external input, and
   theory input.
+
+## 2026-05-23 UTC — Phase 1 fixer corrected-scope strategy regression
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` and executed
+  `phase1_strategy/REGRESSION_TICKET.md` within the requested ownership scope.
+- Compatibility limitation: repository instructions require subagents to run
+  as model `opus`, but this tool exposes no `opus` selector. The limitation is
+  recorded in `phase1_strategy/logs/fixer_corrected_scope_20260523T061427Z.md`.
+- Wrote the required plan-mode log before strategy edits:
+  `phase1_strategy/logs/fixer_corrected_scope_20260523T061427Z.md`.
+- Revised `phase1_strategy/outputs/STRATEGY.md` non-destructively for the
+  corrected scope. The strategy now preserves the evidence that independent
+  local e/mu/tau channels, local `R_l`, local `Gamma_l`, and fully independent
+  four-channel reproduction are blocked, while making hadronic lineshape,
+  thrust unfolding, thrust-based `alpha_s`, and published-input-derived
+  `N_nu`/`R_l` active feasible goals.
+- Formally revised [D10] and [D15], added provenance and unfolding decisions
+  [D16]-[D18], activated `conventions/unfolding.md` for thrust, and separated
+  systematic plans for hadronic lineshape and thrust alpha_s. No arbitrary
+  variations were introduced.
+- Updated `COMMITMENTS.md` so the blocked four-channel path and active
+  hadronic/thrust path are tracked separately. The stale statuses that treated
+  D10 as implemented by omitting event-shape alpha_s and D15 as implemented by
+  rejecting hadronic-only success were removed.
+- No Phase 2/3/4 code, plots, inference artifacts, analysis-note files,
+  `pixi.toml`, or review artifacts were modified in this pass.

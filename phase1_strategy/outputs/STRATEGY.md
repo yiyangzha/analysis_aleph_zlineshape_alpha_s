@@ -2,17 +2,19 @@
 
 ## Summary
 
-This strategy targets a measurement of the Z-pole observables requested in `prompt.md`: $M_Z$, $\Gamma_Z$, $\sigma^0_\mathrm{had}$, $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ using archived ALEPH reconstructed data in `/sandbox/work/data` and MC in `/sandbox/work/mc`. The nominal path is an extraction/counting measurement, not an unfolding measurement: event categories are counted after efficiency and background correction, and fitted to standard Z-pole parameter definitions used by the LEP Electroweak Working Group (LEP EWWG) [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008).
+This strategy targets the Z-pole observables requested in `prompt.md`: $M_Z$, $\Gamma_Z$, $\sigma^0_\mathrm{had}$, $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ using archived ALEPH reconstructed data in `/sandbox/work/data` and MC in `/sandbox/work/mc`. After the corrected continuation scope recorded on 2026-05-23, the active archive-supported program has two measurement branches: an extraction/fit branch for hadronic scan yields and hadronic lineshape parameters, and an unfolding/event-shape branch for thrust and thrust-based $\alpha_s(M_Z)$. Published-input-derived $R_\ell$ and $N_\nu$ quantities are in scope as clearly labelled derived/reference quantities, not as independent local four-channel measurements.
 
-The most important Phase 1 constraint is that an absolute cross-section and lineshape fit require independent luminosities by energy point and period. [D1] The analysis will not derive luminosity from the same event counts and a theoretical cross section; doing so would make the fit algebraically circular. Phase 2 has now found that the local data metadata contain recoverable center-of-mass-energy information, including off-peak scan ranges in 1993 and 1995, but the local detector-level MC is single-energy 1994 MC, the published luminosity/beam-energy table was not recovered in machine-readable form, and the archived `aftercut` ntuples do not contain recoverable e+e-, mu+mu-, or tau+tau- channels for the original event-count extraction.
+The most important Phase 1 constraint is that an absolute cross-section and lineshape fit require independent luminosities by energy point and period. [D1] The analysis will not derive luminosity from the same event counts and a theoretical cross section; doing so would make the fit algebraically circular. Phase 2 has now found that the local data metadata contain recoverable center-of-mass-energy information, including off-peak scan ranges in 1993 and 1995, and Phase 4a source recovery transcribed published ALEPH luminosity/beam-energy material for later review. The local detector-level MC is still single-energy 1994 MC, and the archived `aftercut` ntuples still do not contain recoverable e+e-, mu+mu-, or tau+tau- channels for the independent local event-count extraction.
 
 ## Revision after Phase 2
 
 This change log entry revises the Phase 1 strategy using the Phase 2 artifact, `phase2_exploration/outputs/EXPLORATION.md`, plus the Phase 2 self-review and plot-validation pass. Phase 2 processed all local reconstructed data and MC files and found that the operational lepton-channel recoverability gate fails for the provided local `aftercut` ntuples: no data events have `nChargedHadrons <= 2`, strict electron and muon seeds are absent, low-multiplicity seeds are effectively absent, the `process` branch is constant at `-1`, no validated channel labels separate q qbar, e+e-, mu+mu-, and tau+tau-, and the compact `pid` values are not mapped to an analysis-grade ALEPH lepton-ID schema.
 
-Consequently, the original requested archive-only event-count measurement of $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ cannot be quoted from the provided local event files alone. The original measurement objective and the validation targets below remain the desired analysis if the missing inputs are recovered, but success is not redefined around a smaller hadronic-only result.
+Consequently, the original requested archive-only event-count measurement of local $R_\ell$, local $\Gamma_{\ell\ell}$, $N_\nu$, and $R_\ell$-based $\alpha_s(M_Z)$ cannot be quoted from the provided local event files alone. That blocker is specific to independent local e+e-, mu+mu-, tau+tau-, $R_\ell$, and $\Gamma_{\ell\ell}$ reconstruction; it does not block all hadronic analysis.
 
-The local files can still support hadronic-Z data/MC diagnostics, event-shape and preselection studies, off-peak data inventory studies, and preparation of a measurement workflow. Resuming the original measurement requires additional inputs: inclusive or leptonic event samples, or published per-channel counts by energy and period; validated channel labels or an authoritative ALEPH lepton-ID/`pid` mapping; an independent machine-readable luminosity and beam-energy table with uncertainties and correlations; and either off-peak detector-level MC or a defensible acceptance-versus-energy correction with a measured or cited systematic uncertainty.
+The corrected continuation scope is hadronic-first, not hadronic-only-as-diagnostic. The local files can support archived-data hadronic selected yields, event-shape measurements including thrust, off-peak data inventory and scan grouping, and MC-derived hadronic detector corrections near the peak. With published ALEPH luminosities, beam energies, documented/published background fractions, MC-derived hadronic efficiency, and an ISR-convoluted Breit-Wigner model, the hadronic lineshape branch is an active feasible goal. With reconstructed thrust, MC truth/reco response, particle-level definitions, perturbative event-shape theory, and nonperturbative/hadronization corrections, thrust unfolding and thrust-based $\alpha_s(M_Z)$ are active feasible goals. Published-input-derived $R_\ell$ and $N_\nu$ quantities are allowed only when every input is labelled as published external input or theory input; they are not local independent measurements. [D15] The corrected success definition is: fully independent four-channel ALEPH reproduction is blocked unless new inputs are supplied, but hadronic lineshape, thrust unfolding, thrust alpha_s, and published-input-derived $N_\nu$/$R_\ell$ quantities are valid continuation goals.
+
+Resuming the fully independent four-channel measurement still requires additional inputs: inclusive or leptonic event samples, or published per-channel counts by energy and period; validated channel labels or an authoritative ALEPH lepton-ID/`pid` mapping; and detector-correction/covariance inputs for the lepton channels. These are recovery inputs for the blocked branch, not prerequisites for all hadronic work.
 
 The requested LEP RAG tools are not exposed in this executor session. Web retrieval was used as the Phase 1 fallback and logged in `retrieval_log.md`. All numerical reference values below are tied to cited sources.
 
@@ -29,9 +31,9 @@ The analysis uses the LEP pseudo-observable convention for Z-pole fits [LEP EWWG
 - $M_Z$: the mass parameter of the Z propagator in the LEP fit convention. Phase 4 must keep the fit convention consistent with the reference analysis and must not mix fixed-width and $s$-dependent-width definitions without an explicit conversion from the cited reference.
 - $\Gamma_Z$: the total Z width in the same convention as $M_Z$.
 - $\sigma^0_\mathrm{had}$: the deconvoluted hadronic pole cross section after the standard LEP treatment of photon exchange, gamma-Z interference, QED radiation, and the pole extrapolation. It is related to the partial widths by the standard pole expression $\sigma^0_\mathrm{had} = 12\pi\,\Gamma_{ee}\Gamma_\mathrm{had}/(M_Z^2\Gamma_Z^2)$, with unit conversion handled explicitly in Phase 4. This expression is the LEP pseudo-observable definition, not a raw event-count ratio [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008).
-- $R_\ell$: the ratio $\Gamma_\mathrm{had}/\Gamma_{\ell\ell}$ for $\ell=e,\mu,\tau$. The counting estimator starts from the identity `observed selected count = efficiency × signal count + background count`, giving $N^\mathrm{corr}_{c,k}=(N^\mathrm{obs}_{c,k}-N^\mathrm{bkg}_{c,k})/\epsilon_{c,k}$ for category $c$ and energy bin $k$. At matched energy/luminosity periods, the raw counting ratio $N^\mathrm{corr}_\mathrm{had}/N^\mathrm{corr}_{\ell\ell}$ cancels luminosity; Phase 4 then maps the corrected ratios into the LEP pseudo-observable $R_\ell$ using the cited radiative-correction framework.
-- $\Gamma_\mathrm{inv}$ and $N_\nu$: [D2] The nominal path is the LEP invisible-width extraction, not a direct missing-energy event search. The strategy is to derive $\Gamma_\mathrm{inv}/\Gamma_{\ell\ell}$ from $\sigma^0_\mathrm{had}$ and $R_\ell$, then compute $N_\nu=(\Gamma_\mathrm{inv}/\Gamma_{\ell\ell})/(\Gamma_{\nu\nu}/\Gamma_{\ell\ell})_\mathrm{SM}$. LEP EWWG quotes $(\Gamma_{\nu\nu}/\Gamma_{\ell\ell})_\mathrm{SM}=1.99125 ± 0.00083$ for this conversion [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008).
-- $\alpha_s(M_Z)$: [D3] The nominal extraction uses $R_\ell$ and the N4LO QCD correction to the hadronic Z width. The implementation must use cited coefficients through $O(\alpha_s^4)$ from the Adler-function and hadronic-Z-decay literature, including Baikov, Chetyrkin, Kuehn, and Rittinger [arXiv:1001.3606](https://arxiv.org/abs/1001.3606), [arXiv:1201.5804](https://arxiv.org/abs/1201.5804), with the PDG QCD review as the cross-check source [PDG QCD 2025](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf). Phase 4 must not hard-code QCD coefficients from memory.
+- $R_\ell$: the ratio $\Gamma_\mathrm{had}/\Gamma_{\ell\ell}$ for $\ell=e,\mu,\tau$. The independent local counting estimator starts from the identity `observed selected count = efficiency × signal count + background count`, giving $N^\mathrm{corr}_{c,k}=(N^\mathrm{obs}_{c,k}-N^\mathrm{bkg}_{c,k})/\epsilon_{c,k}$ for category $c$ and energy bin $k$. At matched energy/luminosity periods, the raw counting ratio $N^\mathrm{corr}_\mathrm{had}/N^\mathrm{corr}_{\ell\ell}$ cancels luminosity; Phase 4 then maps the corrected ratios into the LEP pseudo-observable $R_\ell$ using the cited radiative-correction framework. [D7] This local counting path remains blocked for the current `aftercut` archive unless the missing lepton-channel inputs are recovered. A published-input-derived $R_\ell$ may be tabulated only as an external-input-derived reference quantity with cited provenance.
+- $\Gamma_\mathrm{inv}$ and $N_\nu$: [D2] The nominal physics definition remains the LEP invisible-width extraction, not a direct missing-energy event search. For an independent measurement, the strategy is to derive $\Gamma_\mathrm{inv}/\Gamma_{\ell\ell}$ from $\sigma^0_\mathrm{had}$ and $R_\ell$, then compute $N_\nu=(\Gamma_\mathrm{inv}/\Gamma_{\ell\ell})/(\Gamma_{\nu\nu}/\Gamma_{\ell\ell})_\mathrm{SM}$. LEP EWWG quotes $(\Gamma_{\nu\nu}/\Gamma_{\ell\ell})_\mathrm{SM}=1.99125 ± 0.00083$ for this conversion [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008). With the current local files, $N_\nu$ is in scope only as a published-input-derived quantity until local or citable per-channel $R_\ell$ inputs are supplied.
+- $\alpha_s(M_Z)$: [D3] The $R_\ell$-based extraction uses N4LO QCD corrections to the hadronic Z width and remains conditional on a valid $R_\ell$ input. The implementation must use cited coefficients through $O(\alpha_s^4)$ from the Adler-function and hadronic-Z-decay literature, including Baikov, Chetyrkin, Kuehn, and Rittinger [arXiv:1001.3606](https://arxiv.org/abs/1001.3606), [arXiv:1201.5804](https://arxiv.org/abs/1201.5804), with the PDG QCD review as the cross-check source [PDG QCD 2025](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf). [D10] Thrust-based $\alpha_s(M_Z)$ is a distinct event-shape measurement now in scope; it must be extracted from an unfolded or detector-corrected thrust distribution with its own perturbative, nonperturbative, hadronization, detector-response, and covariance systematics, and must not be described as a substitute for the blocked local $R_\ell$ path.
 
 ## Data and MC Inventory
 
@@ -73,6 +75,14 @@ Representative reconstructed branches include `RunNo`, `EventNo`, `year`, `Energ
 |---|---|---|
 | OPAL final Zedometry [OPAL 2000](https://arxiv.org/abs/hep-ex/0012018) | Method context only in this Phase 1 artifact. | Cross-experiment method-parity source for lineshape fitting, luminosity treatment, beam energy, selection efficiency, backgrounds, lepton-pair treatment, QED/EW theory corrections, and correlated fit covariance. |
 | L3 final Z cross sections and asymmetries [L3 2000](https://arxiv.org/abs/hep-ex/0002046) | Method context only in this Phase 1 artifact. | Useful independent reference for lepton-channel selection and data subdivision. L3 treats 1993-1995 data in multiple samples and studies acceptance, background, and trigger efficiency per sample [L3 2000](https://arxiv.org/abs/hep-ex/0002046). |
+
+The corrected thrust branch also requires hadronic event-shape references. The sources below are strategy inputs for Phase 3/4 literature extraction; only source metadata verified from current artifacts or the supplied regression ticket is used here. Phase 4a must extract the detailed correction method, fit formula, binning, published numerical thrust results, and systematic program before quoting a thrust-based $\alpha_s(M_Z)$ result.
+
+| Event-shape reference | Verified source metadata | Binding use in Phase 4 |
+|---|---|---|
+| ALEPH high-energy QCD event-shape study | ALEPH, "Studies of QCD at e+e- centre-of-mass energies between 91-GeV and 209-GeV", Eur. Phys. J. C 35 (2004) 457-486, DOI 10.1140/epjc/s2004-01891-4, CDS 690637 / `ep-2003-084.pdf` from the regression ticket. | Method-parity source for ALEPH event-shape corrections, perturbative comparisons, hadronization/model systematics, and energy evolution. Detailed numbers and covariance must be extracted before use. |
+| ALEPH early event-shape alpha_s papers | Phys. Lett. B 255 (1991) 623-631, DOI 10.1016/0370-2693(91)90278-X; Phys. Lett. B 284 (1992) 163-172, DOI 10.1016/0370-2693(92)90463-E, from the regression ticket. | Historical ALEPH thrust/event-shape alpha_s method context. The strategy does not fabricate their numeric results; Phase 4 must verify observables, perturbative order, and quoted systematics from the papers. |
+| OPAL event-shape and moments reference | OPAL, arXiv:hep-ex/0503051, DOI 10.1140/epjc/s2005-02120-6, from the regression ticket. | Cross-experiment method-parity source for event-shape unfolding/corrections, covariance treatment, hadronization and perturbative uncertainties, and alpha_s fits. Detailed method extraction is required before any comparison plot or systematic table uses it. |
 
 If the local archived data do not permit an independent reproduction of a binding target, the later artifact must label that output as a limitation or self-consistency check, not as a full measurement. Phase 4 comparisons must use the cited central values and uncertainties above, not numbers typed from memory.
 
@@ -118,7 +128,7 @@ This source-by-source plan remains the systematic program for the desired four-c
 
 ## Candidate Selection Approaches for Phase 3
 
-[D5] If the missing inclusive/leptonic inputs are recovered, Phase 3 must test at least two qualitatively different event-classification approaches on the same variable set and compare them with common metrics: efficiency, purity, migration matrix, corrected $R_\ell$ stability, closure pull, and per-period consistency. After Phase 2, this comparison is not authorized for the provided local files alone. Phase 3's revised role is conservative: either execute a targeted data-availability recovery step for the missing external inputs, or build hadronic-only diagnostics clearly labelled as feasibility and archival validation, not as the requested full Z-lineshape, $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ measurement.
+[D5] If the missing inclusive/leptonic inputs are recovered, Phase 3 must test at least two qualitatively different four-channel event-classification approaches on the same variable set and compare them with common metrics: efficiency, purity, migration matrix, corrected $R_\ell$ stability, closure pull, and per-period consistency. After Phase 2, this four-channel comparison is not authorized for the provided local files alone. The corrected Phase 3 role is to implement the active hadronic/thrust path while preserving blocked-branch evidence: build hadronic selected yields by reviewed energy/period mapping, prepare MC-derived hadronic efficiency and acceptance corrections, construct thrust response/closure inputs, and continue targeted recovery only for the blocked independent local e/mu/tau path.
 
 ### Approach A: Published-Style Cut-Based Classification
 
@@ -154,17 +164,19 @@ If the full-measurement inputs are recovered, the actionable generator/model-com
 
 ## Technique Selection and Justification
 
-[D7] `R_l` remains the desired counting-ratio extraction if the missing channel inputs are recovered, because the prompt explicitly asks for a counting ratio and because luminosity cancellation is the main robustness advantage. The counting estimator is appropriate only after channel efficiencies, purities, and backgrounds are determined independently enough to avoid circularity.
+[D7] `R_l` remains the desired local counting-ratio extraction if the missing channel inputs are recovered, because the prompt explicitly asks for a counting ratio and because luminosity cancellation is the main robustness advantage. The counting estimator is appropriate only after channel efficiencies, purities, and backgrounds are determined independently enough to avoid circularity. Until then, $R_\ell$ can enter only as a published external input for labelled derived/reference quantities.
 
-[D8] A lineshape fit for $M_Z$, $\Gamma_Z$, and $\sigma^0_\mathrm{had}$ will be attempted only if a machine-readable independent published luminosity and beam-energy table is recovered. Phase 2 confirmed multiple local scan points in 1993 and 1995, but did not recover the required luminosity inputs. If no independent luminosity table is recovered, Phase 4 may show a self-consistency diagnostic but must not present fitted lineshape parameters as measurements.
+[D8] A hadronic lineshape fit for $M_Z$, $\Gamma_Z$, and $\sigma^0_\mathrm{had}$ will be attempted only if independent published luminosity and beam-energy inputs, hadronic background fractions, hadronic efficiency/acceptance corrections, and covariance assumptions are recovered and reviewed. Phase 2 confirmed multiple local scan points in 1993 and 1995, and Phase 4a source recovery transcribed published ALEPH luminosity/beam-energy material for later activation. If independent luminosity/covariance or efficiency inputs remain incomplete, Phase 4 may show a self-consistency diagnostic but must not present fitted lineshape parameters as measurements.
 
 [D9] `N_nu` will be extracted from the invisible width inferred from the fitted/corrected Z-pole observables. Direct missing-energy event counting is not the nominal path because invisible Z decays are not observed as ordinary selected final states in ALEPH Z-pole event samples, and LEP reference measurements use the width-based extraction [LEP EWWG 2006](https://arxiv.org/pdf/hep-ex/0509008).
 
-[D10] `alpha_s(M_Z)` will be extracted from $R_\ell$ using N4LO QCD corrections to the hadronic Z width only if the original $R_\ell$ measurement becomes viable. Event-shape alpha_s extraction is a different measurement with different dominant systematics and is not the requested nominal path. Because Phase 2 found that $R_\ell$ cannot be measured from the provided local archived event categories alone, no independent $\alpha_s(M_Z)$ result should be quoted from these local files alone.
+[D10] The strategy now has two explicitly separate $\alpha_s(M_Z)$ paths. The $R_\ell$-based path remains blocked for local event counts unless independent lepton-channel inputs or citable per-channel counts are recovered. The thrust-based event-shape path is active and may quote an $\alpha_s(M_Z)$ result only after thrust unfolding/correction, covariance construction, theory-input retrieval, nonperturbative correction treatment, and reference-method parity are reviewed. The thrust result must be labelled as thrust-based $\alpha_s(M_Z)$, not as a replacement for a local $R_\ell$ extraction.
+
+[D17] The thrust branch is an unfolding/correction measurement because a reconstructed detector-level thrust distribution must be corrected to a particle-level definition before comparison to perturbative event-shape theory. Phase 3 must define the reconstructed and particle-level thrust objects, response matrix, efficiency treatment, closure and stress tests, and covariance plan before Phase 4 extracts thrust-based $\alpha_s(M_Z)$.
 
 ## Luminosity and Beam-Energy Recovery Contract
 
-[D14] A machine-readable luminosity and beam-energy table is a hard prerequisite for Phase 4 absolute cross sections and lineshape fitting. Phase 2 did not recover this table. The required file must contain, at minimum, the data-taking period, year, run or run-range key if available, nominal $\sqrt{s}$, beam-energy uncertainty, integrated luminosity, luminosity uncertainty, source citation, and covariance/correlation labels. Phase 4 may not quote $M_Z$, $\Gamma_Z$, or $\sigma^0_\mathrm{had}$ as measurements until this table exists.
+[D14] A reviewed machine-readable luminosity and beam-energy package is a hard prerequisite for Phase 4 absolute cross sections and hadronic lineshape fitting. Phase 4a source recovery transcribed ALEPH CERN-EP-99-104 luminosity, beam-energy, and correlation tables, but that transcription still requires exact local period mapping, covariance review, and integration with hadronic efficiency/background corrections before result quotation. The required package must contain, at minimum, the data-taking period, year, run or run-range key if available, nominal $\sqrt{s}$, beam-energy uncertainty, integrated luminosity, luminosity uncertainty, source citation, and covariance/correlation labels. Phase 4 may not quote $M_Z$, $\Gamma_Z$, or $\sigma^0_\mathrm{had}$ as measurements until this package exists and is reviewed.
 
 Ordered recovery checklist for the Phase 3 targeted recovery path:
 
@@ -179,18 +191,48 @@ Ordered recovery checklist for the Phase 3 targeted recovery path:
 
 ## Correction and Fit Inputs Required
 
-Before the original measurement path can resume, the recovery step and any later Phase 3 selection must provide:
+The corrected strategy separates active hadronic/thrust inputs from blocked four-channel inputs. Before the active hadronic lineshape branch can quote a measurement, Phase 3/4 must provide:
 
-- Per-period and per-energy-bin event counts for each event category.
+- Hadronic selected yields by reviewed energy/period mapping from archived data.
+- Published ALEPH luminosity and beam-energy inputs with uncertainties, correlations, and local-period mapping.
+- Documented or published hadronic background fractions, or MC/control-region estimates with measured uncertainties.
+- MC-derived hadronic selection efficiency and preselection/acceptance correction, including the treatment of single-energy MC.
+- An ISR-convoluted Breit-Wigner or equivalent LEP-parity hadronic lineshape model with cited radiative-correction assumptions.
+- A covariance model for statistical, hadronic-efficiency, luminosity, beam-energy, background, and theory uncertainties.
+
+Before the active thrust branch can quote unfolded thrust or thrust-based $\alpha_s(M_Z)$, Phase 3/4 must provide:
+
+- Reconstructed thrust distributions from archived data with a fixed event and particle-object definition.
+- MC-derived response matrix, efficiency, and closure/stress-test samples or split samples.
+- A particle-level thrust definition, including particle inclusion, lifetime threshold, and ISR/FSR treatment.
+- Perturbative event-shape theory inputs, fit range, renormalization-scale treatment, and matching/resummation convention from cited sources.
+- Nonperturbative/hadronization correction or model-comparison inputs with measured/cited uncertainties.
+- Statistical, detector-response, model, theory, and hadronization covariance components in machine-readable form.
+
+Before the blocked independent four-channel path can resume, the recovery step and any later Phase 3 selection must additionally provide:
+
+- Per-period and per-energy-bin event counts for hadronic, e+e-, mu+mu-, and tau+tau- categories.
 - Inclusive/leptonic event samples, or published per-channel counts by energy and period.
 - Validated channel labels or an authoritative ALEPH lepton-ID/`pid` mapping.
-- Channel efficiency matrix and migration matrix from MC and control samples.
-- Background estimates for each category and energy bin.
-- Trigger, reconstruction, and preselection efficiency estimates.
-- Published or independently measured luminosity and beam energy per energy point for absolute cross sections.
-- Off-peak detector-level MC, or a defensible acceptance-versus-energy correction and systematic uncertainty.
-- Radiative-correction model choice, with cited version and parameters.
-- Covariance model for statistical, efficiency, luminosity, beam-energy, background, and theory uncertainties.
+- Four-channel efficiency and migration matrices from MC and control samples.
+- Lepton-channel background estimates for each category and energy bin.
+- Trigger, reconstruction, and preselection efficiency estimates for all four categories.
+
+[D16] Every planned input must carry one of four provenance labels: measured from archived data, measured from MC, published external input, or theory input. Mixed-source quantities must decompose into their component provenance labels before use.
+
+| Planned input | Provenance category | Active branch and use |
+|---|---|---|
+| Hadronic scan yields | Measured from archived data | Hadronic lineshape numerator by reviewed energy/period mapping. |
+| Published luminosities and beam energies | Published external input | Hadronic cross sections and lineshape fit. Must not be derived from local counts. |
+| Documented/published background fractions | Published external input, or measured from MC/control regions if a validated method exists | Hadronic lineshape background subtraction; no arbitrary background inflation. |
+| MC-derived hadronic efficiency | Measured from MC | Hadronic rate correction, with single-energy MC limitation propagated. |
+| ISR-convoluted Breit-Wigner theory model | Theory input, with published external inputs for conventions and radiative corrections | Hadronic lineshape fit model. |
+| Reconstructed thrust | Measured from archived data | Detector-level event-shape distribution. |
+| Thrust response matrix and efficiency | Measured from MC | Unfolding/correction and closure/stress tests. |
+| Perturbative event-shape theory | Theory input | Thrust-based $\alpha_s(M_Z)$ extraction. |
+| Nonperturbative correction and hadronization model | Measured from MC and/or theory/published external input, depending on implementation | Thrust alpha_s correction and model systematic. |
+| Published $R_\ell$ and $N_\nu$ inputs | Published external input, plus theory input for Standard Model width ratios | Published-input-derived reference quantities only. |
+| Local e+e-, mu+mu-, tau+tau- counts | Blocked; would be measured from archived data if recovered | Required only for independent local four-channel $R_\ell$, $\Gamma_{\ell\ell}$, $N_\nu$, and $R_\ell$-based alpha_s. |
 
 [A3] The local MC being single-energy means energy-dependent acceptance cannot be assumed away. Phase 2 quantified that the data include off-peak scan ranges while the local detector-level MC is at one near-peak energy; Phase 4 must assign or reduce an acceptance-versus-energy uncertainty using a cited or measured method before quoting scan-dependent measurements.
 
@@ -268,87 +310,111 @@ External inputs still to retrieve before Phase 4a:
 - The exact N4LO coefficients and their normalization convention.
 - The numerical root-finding tolerance and a second implementation that independently reproduces at least the ALEPH and PDG alpha_s reference values above.
 
-## Extraction Convention Enumeration
+### Thrust to $\alpha_s(M_Z)$ Contract
 
-`conventions/extraction.md` applies because the primary measurements are counting/ratio/width extractions. `conventions/unfolding.md` is not applicable to the nominal strategy because no detector-level distribution is unfolded to a particle-level spectrum. If later phases introduce unfolded differential distributions, the unfolding convention must be activated by regression or strategy update.
+The thrust branch must not reuse the $R_\ell$ formula above. Phase 4a must first define the particle-level thrust observable, unfold or otherwise detector-correct the reconstructed distribution, construct the covariance, and compare to a cited event-shape prediction. The alpha_s fit must state the perturbative order, matching/resummation convention if used, fit range, renormalization-scale treatment, nonperturbative correction or hadronization model, and covariance treatment. Published ALEPH/OPAL event-shape references above are method-parity requirements; if their detailed formulas or published numerical results have not yet been extracted, the thrust result remains a planned active measurement rather than a quoted result.
+
+## Convention Enumeration
+
+`conventions/extraction.md` applies to the hadronic cross-section/lineshape branch and to any published-input-derived $R_\ell$/$N_\nu$ quantities. `conventions/unfolding.md` applies to thrust because the corrected scope includes a detector-level to particle-level event-shape measurement. The blocked independent four-channel $R_\ell$ branch remains an extraction measurement if its inputs are recovered.
 
 | Extraction convention source/check | Status for this analysis |
 |---|---|
-| MC pseudo-data for Phase 4a | Will implement. Expected results must use MC pseudo-data or Asimov counts, not real data. |
-| Fixed random seed | Will implement for pseudo-data, MC splits, and 10% data selection. |
-| Per-subperiod granularity | Will implement by year, file period, and recovered energy scan bin. |
-| Counting vs likelihood extraction | Will implement. Counting is nominal for $R_\ell$; likelihood/chi2 fit is nominal for lineshape if luminosities exist. |
-| Uncertainty propagation | Will implement toy-based propagation for non-linear width and alpha_s transformations, cross-checked against analytical derivatives where simple. |
-| Efficiency binning | Will implement. Binning must have adequate MC/control statistics and be justified in Phase 3. |
-| Data-derived calibration/scale factors | Will implement where independent control samples exist. If infeasible, assign the measured data/MC difference as a systematic and document why calibration failed. |
+| MC pseudo-data for Phase 4a | Will implement for active expected models. Hadronic lineshape pseudo-data must not use real-data counts in Phase 4a; published-input-derived quantities use cited external values and are labelled as such. |
+| Fixed random seed | Will implement for pseudo-data, MC splits, unfolding closure/stress tests, and 10% data selection. |
+| Per-subperiod granularity | Will implement by year, file period, and recovered energy scan bin where the local-to-published mapping supports it. |
+| Counting vs likelihood extraction | Will implement. Likelihood/chi2 fit is nominal for hadronic lineshape; counting ratio is conditional for local $R_\ell$ only if lepton inputs are recovered. |
+| Uncertainty propagation | Will implement toy-based propagation for non-linear width, lineshape, published-input-derived, and alpha_s transformations, cross-checked against analytical derivatives where simple. |
+| Efficiency binning | Will implement for hadronic efficiency and any recovered four-channel efficiency. Binning must have adequate MC/control statistics and be justified in Phase 3. |
+| Data-derived calibration/scale factors | Will implement where independent control samples or published calibration constraints exist. If infeasible, use measured/cited uncertainty coverage and document why calibration failed. |
 | Calibration independence | Will implement. No calibration may assume the final target equals the reference value. |
-| Tag/selection efficiency | Will implement for every category and energy/period bin. |
-| Efficiency correlation | Will implement as category migration/correlation evaluation. Hemisphere-specific double-tag correlations are not the nominal topology, but event-category correlations and MVA-induced correlations are relevant. |
-| MC efficiency model | Will implement via detector-level ALEPH MC corrections plus independent generator/model comparisons defined in [D13]. Particle-level generator differences may constrain modelling systematics but cannot replace detector-level efficiency corrections. |
-| Non-signal contamination | Will implement from MC/control regions with measured uncertainties. |
+| Tag/selection efficiency | Will implement for the hadronic selection and for every recovered category/energy bin in the four-channel branch. |
+| Efficiency correlation | Will implement for hadronic selection/period correlations and, if recovered, category migration/correlation evaluation. |
+| MC efficiency model | Will implement via detector-level ALEPH MC corrections plus independent model comparisons defined in [D13]. Particle-level generator differences may constrain modelling systematics but cannot replace detector-level efficiency corrections. |
+| Non-signal contamination | Will implement from MC/control regions or published ALEPH estimates with measured/cited uncertainties. |
 | Background composition | Will implement by varying composition within measured or cited uncertainties. |
-| Hadronization model | Will implement for hadronic efficiency, acceptance, and $R_\ell$ corrections using PYTHIA/HERWIG particle-level comparisons or a documented infeasibility fallback. |
-| Physics parameters | Will implement using cited variations for Z-pole, heavy-flavour, tau, and QCD inputs; no arbitrary variations. |
-| Flavour composition | Will implement because hadronic selection and tau/hadron migration depend on flavour composition. |
+| Hadronization model | Will implement for hadronic efficiency and thrust alpha_s using generator/model comparisons or published correction uncertainties; no arbitrary envelope is allowed. |
+| Physics parameters | Will implement using cited variations for Z-pole, heavy-flavour, tau, and QCD/event-shape inputs; no arbitrary variations. |
+| Flavour composition | Will implement where hadronic selection efficiency, background, or event-shape response depends on flavour composition. |
 | Production fractions | Will implement if external production fractions enter efficiency or background estimates. |
 | Independent closure test | Will implement with an independent detector-level MC sample if found. If only the local ALEPH MC exists, use a fixed-seed derivation/validation split and label it split-sample closure, not independent model validation. Pulls must be non-tautological. |
-| Parameter sensitivity table | Will implement in Phase 4a for all MC-derived and external inputs. |
-| Operating point stability | Will implement for selection thresholds and MVA score working points with fit quality or equivalent GoF. |
-| Per-subperiod consistency | Will implement by year/period/energy bin. |
-| 10% diagnostic sensitivity | Will implement using intermediate tag rates, category fractions, and self-calibrated comparisons, not just final results. |
+| Parameter sensitivity table | Will implement in Phase 4a for all MC-derived, published external, and theory inputs. |
+| Operating point stability | Will implement for selection thresholds, scan grouping, unfolding binning/iteration or correction method, and fit quality or equivalent GoF. |
+| Per-subperiod consistency | Will implement by year/period/energy bin where mapping supports it. |
+| 10% diagnostic sensitivity | Will implement using intermediate hadronic rates, response/closure diagnostics, and self-calibrated comparisons, not just final results. |
+
+| Unfolding convention source/check | Status for thrust |
+|---|---|
+| Precise particle-level definition | Will implement before Phase 4a thrust results: particle inclusion, phase space, lifetime threshold, and ISR/FSR treatment must be fixed. |
+| Correction procedure that passes validation | Will implement. Candidate methods include bin-by-bin or iterative unfolding, chosen after reference-method extraction and closure/stress tests. |
+| Covariance matrix | Will implement statistical, detector, model, theory, hadronization, and total covariance in machine-readable form; positive semi-definite validation is required. |
+| Alternative method cross-check | Will implement at least one independent correction or fit cross-check, or document a reviewed infeasibility with attempted implementation evidence. |
+| Literature requirement | Will implement using at least two event-shape references from the table above before choosing the final thrust correction and alpha_s fit method. |
+| Closure test | Will implement. Split-sample closure is required if only one local MC sample is available. |
+| Stress test | Will implement graded reweighting stress tests; variation sizes must be motivated by measured/cited shape differences or used only as resolving-power probes clearly labelled as such. |
+| Prior/model dependence | Will implement from generator/model comparisons or published correction uncertainties. |
+| Covariance validation | Will implement eigenvalue, condition-number, correlation-matrix, and full-covariance chi2 checks. |
+| Data/MC input validation | Will implement for thrust and all variables entering event selection, response, or correction. Existing Phase 2/3 thrust data/MC discrepancies are a warning to calibrate or assign measured/cited systematics, not a reason to abandon thrust. |
 
 ## Systematic Uncertainty Plan
 
 Every systematic variation must be motivated by a measured uncertainty or cited reference. [D11] The analysis will not use arbitrary "conservative" variations such as a flat background inflation unless that inflation is the measured uncertainty.
 
-| Systematic group | Planned evaluation |
-|---|---|
-| Luminosity | Required for absolute cross sections and lineshape. Use published ALEPH/LEP luminosity values and uncertainties. If not found, do not quote absolute lineshape measurements. |
-| Beam energy | Use published beam-energy assignments and uncertainty/correlation model. This directly affects $M_Z$ and $\Gamma_Z$. |
-| Selection efficiency | Derive from MC and validate with data control samples. Vary within bin-by-bin measured uncertainties and propagate to all observables. |
-| Category migration | Build a four-channel efficiency/migration matrix only if the required inclusive/leptonic inputs and labels are recovered. With local files alone, restrict this to hadronic-Z diagnostic migrations and label it as feasibility work. |
-| Background normalization and shape | Estimate two-photon, four-fermion, cosmic/beam backgrounds, mis-ID, and Bhabha t-channel contributions with source-specific uncertainties from MC or references. |
-| ISR/FSR and radiative corrections | Use cited LEP/ZFITTER-style correction framework or a modern equivalent with documented parity to LEP references. Propagate theory uncertainties from the reference. |
-| Lepton identification | Evaluate e, mu, and tau selection efficiency and misidentification separately only after recovering a validated ALEPH lepton-ID/`pid` mapping or independent leptonic samples; otherwise this is a blocked input, not an uncertainty that can be guessed. |
-| Hadronic modelling | Compare available generators or generated alternatives; include hadronization and flavour-composition effects. |
-| MC statistics | Propagate finite MC counts in efficiency/migration/background estimates using toys or Barlow-Beeston-style terms where binned likelihoods are used. |
-| QCD correction for `alpha_s` | Propagate $R_\ell$ uncertainty, electroweak input uncertainty, quark-mass/singlet terms, missing higher-order estimate from cited QCD references, and numerical inversion uncertainty. |
-| Preselection/archival processing | Quantify `aftercut` efficiency by comparing observed counts to published luminosity × cross section where possible. Phase 2 indicates the local `aftercut` production removed or suppressed the lepton populations required for the original measurement, so this is now an active scope limitation until additional inputs are obtained. |
+| Systematic group | Hadronic lineshape plan | Thrust unfolding / thrust alpha_s plan |
+|---|---|---|
+| Luminosity | Use published ALEPH/LEP luminosity values, uncertainties, and correlations. If the reviewed package is incomplete, do not quote absolute lineshape measurements. | Not a normalization input to normalized thrust shapes unless an absolute distribution is used; otherwise not applicable because thrust alpha_s uses normalized event-shape distributions. |
+| Beam energy | Use published beam-energy assignments and uncertainty/correlation model; propagate to $M_Z$, $\Gamma_Z$, and cross-section points. | Use the event energy definition and uncertainty if thrust theory/corrections depend on $\sqrt{s}$; otherwise document not applicable for a fixed Z-pole thrust extraction. |
+| Hadronic selection efficiency and acceptance | Derive from MC, validate against data/published controls where possible, and vary only within bin-by-bin measured/cited uncertainties. | Propagate selection efficiency into detector-level thrust spectrum and response efficiency; evaluate using MC split samples and any data control constraints. |
+| Off-peak acceptance with single-energy MC | Required before scan-dependent measurements. Use off-peak detector MC if recovered, or a measured/cited acceptance-versus-energy correction/systematic. | Not applicable to a peak-only thrust result if the fit is restricted to peak data; if scan data are used, propagate energy-dependent response uncertainty. |
+| Background normalization and shape | Estimate hadronic backgrounds with source-specific uncertainties from MC/control regions or published ALEPH references. | Subtract or correct residual backgrounds in thrust bins with measured/cited normalization and shape uncertainties. |
+| ISR/FSR and radiative corrections | Use cited LEP/ZFITTER-style or equivalent correction framework and propagate the published theory uncertainty. | Define ISR/FSR treatment in the particle-level thrust observable and perturbative theory comparison; vary only using cited prescriptions. |
+| Detector response and unfolding method | Not applicable except through hadronic efficiency/acceptance corrections. | Propagate response matrix statistics, closure bias, stress-test residuals, binning/method choice, and covariance construction. |
+| Hadronization / nonperturbative model | Compare available generators or published corrections where they affect hadronic efficiency and acceptance. | Core systematic for thrust alpha_s. Use generator comparisons or published nonperturbative correction uncertainties with correlations, not arbitrary envelopes. |
+| Perturbative theory | Radiative correction uncertainty for lineshape model. | Renormalization scale, matching/resummation, fit range, quark-mass, and missing-higher-order uncertainties from cited event-shape theory references. |
+| MC statistics | Propagate finite MC counts in efficiency/background estimates using toys or likelihood nuisance terms where binned models are used. | Propagate response, efficiency, closure, and covariance statistical uncertainties from MC split samples or bootstrap/toy methods. |
+| Lepton identification and four-channel migration | Blocked input for independent local $R_\ell$ branch; no guessed uncertainty is allowed. | Not applicable to thrust because the active thrust branch uses hadronic selected events, not lepton-channel classification. |
+| Published-input-derived $R_\ell$ and $N_\nu$ | Propagate published central values, uncertainties, and correlations only from cited sources. | Not applicable to thrust alpha_s except as external comparison context. |
+| Preselection/archival processing | Quantify `aftercut` efficiency by comparing observed hadronic counts to published luminosity × cross section where possible; propagate measured/cited uncertainty. | Treat the archived hadronic preselection as part of the detector-level selection and propagate through response/efficiency. |
 
 ## Binding Decisions, Constraints, and Limitations
 
 ### Decisions
 
 - [D1] Never derive luminosity from the same event counts and a theoretical cross section for any quoted measurement.
-- [D2] Extract $N_\nu$ through the invisible-width method.
-- [D3] Extract $\alpha_s(M_Z)$ through N4LO QCD corrections to $R_\ell$.
+- [D2] Extract independently measured $N_\nu$ through the invisible-width method when valid $R_\ell$ and $\sigma^0_\mathrm{had}$ inputs exist; with current local files, allow only published-input-derived $N_\nu$ labelled by provenance.
+- [D3] Extract $R_\ell$-based $\alpha_s(M_Z)$ through N4LO QCD corrections to $R_\ell$ only if a valid $R_\ell$ input exists; extract thrust-based $\alpha_s(M_Z)$ through a separate event-shape theory and unfolding/correction path.
 - [D4] Use ALEPH 1999 and LEP EWWG 2006 as binding validation targets and method-parity references.
-- [D5] Phase 3 must not proceed as if four physics channels are selectable from the local `aftercut` files alone; it must either recover the missing inputs or perform hadronic-only feasibility diagnostics.
+- [D5] Phase 3 must not proceed as if four physics channels are selectable from the local `aftercut` files alone; it must implement the active hadronic/thrust path and keep the four-channel path blocked unless missing inputs are recovered.
 - [D6] Treat MVA-based four-channel classification as infeasible from the provided local files unless external labels or leptonic samples are recovered and validated.
-- [D7] Treat $R_\ell$ as the nominal counting-ratio extraction only if the missing channel inputs are recovered.
-- [D8] Attempt lineshape fitting only after multiple scan points and independent luminosities and beam energies are recovered.
+- [D7] Treat local $R_\ell$ as the nominal counting-ratio extraction only if the missing channel inputs are recovered; published $R_\ell$ may enter only as an external-input-derived reference quantity.
+- [D8] Attempt hadronic lineshape fitting only after multiple scan points, independent published luminosities and beam energies, hadronic background inputs, hadronic efficiency/acceptance corrections, and covariance assumptions are recovered and reviewed.
 - [D9] Do not use direct missing-energy counting as the nominal $N_\nu$ path.
-- [D10] Do not substitute event-shape $\alpha_s$ for the requested $R_\ell$-based extraction, and do not quote $\alpha_s(M_Z)$ from local files alone after the Phase 2 channel-recovery failure.
+- [D10] Formally revised: the local $R_\ell$-based alpha_s path remains blocked, but thrust-based $\alpha_s(M_Z)$ using hadronic data and MC is explicitly in scope as a distinct event-shape measurement.
 - [D11] Size systematic variations from measured/cited uncertainties, not arbitrary inflations.
 - [D12] Include the electron channel in the nominal $R_\ell$ average only if the Bhabha t-channel and s/t-interference correction and covariance are implemented; otherwise use it as a cross-check.
-- [D13] Use the archived ALEPH MC as the detector-level correction source and independent PYTHIA/HERWIG-style samples only for model comparison unless a detector-simulated alternative is found.
-- [D14] Require a machine-readable luminosity/beam-energy table before quoting absolute cross sections or lineshape parameters as measurements.
-- [D15] Preserve the original requested measurement and validation targets as the goal if inputs are recovered; do not redefine success around a smaller hadronic-only analysis.
+- [D13] Use the archived ALEPH MC as the detector-level correction source for hadronic efficiency and thrust response; use independent PYTHIA/HERWIG-style samples or published corrections for model/hadronization comparisons unless a detector-simulated alternative is found.
+- [D14] Require a reviewed machine-readable luminosity/beam-energy/covariance package before quoting absolute cross sections or lineshape parameters as measurements.
+- [D15] Formally revised: preserve the blocked independent four-channel objective if inputs are recovered, but define the active success scope as hadronic lineshape, thrust unfolding, thrust alpha_s, and published-input-derived $N_\nu$/$R_\ell$ quantities.
+- [D16] Every planned input must carry provenance: measured from archived data, measured from MC, published external input, or theory input.
+- [D17] Activate unfolding conventions for thrust and require particle-level definition, response, closure/stress tests, covariance, and reference-method parity before thrust alpha_s is quoted.
+- [D18] Published-input-derived $R_\ell$ and $N_\nu$ are permitted only as labelled derived/reference quantities; they must not be described as independent local archived-data measurements.
 
 ### Constraints
 
 - [A1] Phase 2 established that e+e-, mu+mu-, and tau+tau- channels are not recoverable from the provided local `aftercut` ntuples alone: strict two-prong data events are absent, electron/muon seeds are absent, and no validated channel labels or lepton-ID mapping were recovered.
 - [A2] MC is 1994-only at 91.199997 GeV and is not a full scan MC sample, while data include off-peak scan points.
-- [A3] Published luminosity and beam-energy inputs by energy/period are required before absolute cross-section and lineshape measurements can be quoted; Phase 2 did not recover the machine-readable table.
+- [A3] Published luminosity and beam-energy inputs by energy/period are required before absolute cross-section and lineshape measurements can be quoted; Phase 4a transcribed ALEPH PDF inputs, but local period mapping and covariance activation still require review.
 - [A4] RAG tools requested by the phase instructions are unavailable; web retrieval was used as the fallback.
+- [A5] Existing Phase 2/3 thrust data/MC comparisons show non-negligible modelling differences; thrust can proceed only with explicit detector-response correction, closure/stress tests, and measured/cited systematics.
 
 ### Limitations to Carry Forward
 
-- [L1] $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ cannot be independently measured from the provided local event counts alone unless additional data, published per-channel counts, or validated external labels are obtained.
+- [L1] Local independent $R_\ell$, local $\Gamma_{\ell\ell}$, local $N_\nu$, and local $R_\ell$-based $\alpha_s(M_Z)$ cannot be independently measured from the provided local event counts alone unless additional data, published per-channel counts, or validated external labels are obtained.
 - [L2] Single-energy MC may limit energy-dependent efficiency corrections across the scan unless the recovery path can demonstrate negligible acceptance dependence or derive a validated reweighting/systematic.
 - [L3] The local branch metadata show generic particle IDs and event-shape variables, but not a confirmed, validated lepton-ID schema. Phase 2 did not establish the meaning and quality of `pid`; an authoritative mapping is a required external input.
 - [L4] Web retrieval is less auditable than the requested LEP RAG corpus. The orchestrator should rerun retrieval with RAG tools if they become available.
 - [L5] Independent detector-level generator comparison may be infeasible if no alternative detector-simulated sample exists; particle-level comparisons are required before accepting this limitation.
+- [L6] Thrust alpha_s is a distinct event-shape result with different theory and hadronization systematics from the $R_\ell$ result; it cannot validate or replace the blocked local $R_\ell$ extraction.
 
 ### Downscope Evidence Requirements
 
@@ -363,36 +429,41 @@ Downscope is allowed only after concrete attempted improvements fail for documen
 
 ## Phase 2 and Phase 3 Handoff
 
-Phase 2 has answered the original decision gates for the local `aftercut` files. The revised Phase 3 task is not four-channel selection unless external recovery succeeds first.
+Phase 2 has answered the original lepton-channel decision gates for the local `aftercut` files. The corrected Phase 3 task is not four-channel selection unless external recovery succeeds first; it is the active hadronic lineshape and thrust-processing preparation, with blocked-branch evidence preserved.
 
-| Gate | Phase 2 status | Phase 3 action |
+| Gate | Current status | Phase 3 action |
 |---|---|---|
-| Lepton-channel recoverability | **Failed for local files.** No data events have `nChargedHadrons <= 2`; strict electron and muon seeds are absent; low-multiplicity seeds are effectively absent; topology-only tau-like seeds have no objective purity estimate. | Do not quote $R_\ell$, $N_\nu$, or $\alpha_s(M_Z)$ from local event counts alone. Recover inclusive/leptonic samples or published per-channel counts before attempting the original measurement. |
+| Lepton-channel recoverability | **Failed for local files.** No data events have `nChargedHadrons <= 2`; strict electron and muon seeds are absent; low-multiplicity seeds are effectively absent; topology-only tau-like seeds have no objective purity estimate. | Do not quote local $R_\ell$, local $\Gamma_{\ell\ell}$, local $N_\nu$, or local $R_\ell$-based $\alpha_s(M_Z)$ from local event counts alone. Continue recovery only as a blocked-branch task. |
 | Generator labels or control-sample purity | **Failed for local files.** `process` is constant at `-1`; no q qbar/e/mu/tau channel labels or validated control-label scheme were recovered. | Reject four-channel MVA training and four-channel migration correction unless validated labels or control samples are obtained. |
 | `pid` and lepton-ID schema | **Failed for local files.** The compact `pid` values are not mapped to an analysis-grade ALEPH lepton-ID schema. | Treat PID-based e/mu statements as diagnostic only until an authoritative mapping is recovered and validated. |
-| Luminosity/energy matching | **Blocked.** Phase 2 did not recover the required machine-readable published luminosity/beam-energy table. | Do not quote $M_Z$, $\Gamma_Z$, or $\sigma^0_\mathrm{had}$ as measurements. A targeted recovery step must obtain the table with uncertainties and correlation labels. |
-| Off-peak detector modelling | **Blocked for scan measurements.** Local detector-level MC is single-energy 1994 MC while data include off-peak scan points. | Obtain off-peak detector MC or derive a defensible acceptance-versus-energy correction/systematic before using off-peak data in quoted measurements. |
-| Hadronic-Z diagnostics | **Viable.** Hadronic seed counts, event shapes, preselection flags, weight audits, and data/MC diagnostic plots exist. | Phase 3 may build hadronic-only feasibility, archival-validation, preselection, and data/MC diagnostic studies. These outputs must not be labelled as the full requested measurement. |
+| Hadronic scan yields | **Viable in principle.** Local hadronic selected counts and energy metadata exist, but exact period mapping and correction inputs require review. | Build hadronic selected yields by available energy/period mapping and label them measured from archived data. |
+| Luminosity/energy matching | **Partially recovered but not yet active.** Phase 4a transcribed published ALEPH PDF inputs, but exact local period mapping and covariance activation remain incomplete. | Integrate the published inputs non-circularly only after review; do not derive luminosity from local event counts. |
+| Off-peak detector modelling | **Blocked for unqualified scan measurements.** Local detector-level MC is single-energy 1994 MC while data include off-peak scan points. | Obtain off-peak detector MC or derive a measured/cited acceptance-versus-energy correction/systematic before quoting scan-dependent measurements. |
+| Thrust response and unfolding | **In scope, not yet implemented.** Reconstructed thrust exists in data/MC and MC truth trees exist, but Phase 2/3 data/MC differences require explicit correction and validation. | Define particle-level thrust, build response/efficiency, run closure/stress tests, and activate unfolding convention checks. |
+| Published-input-derived $R_\ell$/$N_\nu$ | **In scope as derived/reference quantities.** These are not independent local measurements. | Use only cited published external inputs and theory inputs, with provenance labels and uncertainty/correlation propagation. |
 
-Concrete inputs required to resume the original measurement are: inclusive/leptonic event samples or published per-channel counts by energy and period; validated q qbar/e/mu/tau labels or an authoritative ALEPH lepton-ID/`pid` mapping; an independent luminosity and beam-energy table; and off-peak detector-level MC or a measured/cited acceptance-versus-energy correction. If Phase 3 recovers these inputs, the four-channel selection comparison and the $R_\ell \to N_\nu \to \alpha_s(M_Z)$ extraction plan above become active again and should receive the required strategy re-review before proceeding.
+Concrete inputs required to resume the independent four-channel measurement are: inclusive/leptonic event samples or published per-channel counts by energy and period; validated q qbar/e/mu/tau labels or an authoritative ALEPH lepton-ID/`pid` mapping; lepton-channel efficiencies/backgrounds/covariances; and detector-correction inputs for those channels. If Phase 3 recovers these inputs, the four-channel selection comparison and the local $R_\ell \to N_\nu \to \alpha_s(M_Z)$ extraction plan above become active again and should receive the required strategy re-review before proceeding.
 
 ## Flagship Figures Planned for Later Phases
 
-The original flagship figures remain the targets if the missing inputs are recovered. With local files alone, Phase 3 should produce only hadronic-Z feasibility and archival-validation figures.
+The active flagship figures now cover the corrected hadronic/thrust scope while keeping the blocked four-channel figures conditional.
 
-1. Data energy-scan inventory: event counts versus `Energy` by year/period with published scan-point grouping overlaid if the independent table is recovered; otherwise label as local event inventory only.
-2. Hadronic-Z preselection and data/MC diagnostic comparisons for charged multiplicity, visible momentum/energy proxy, missing momentum, thrust, sphericity, and aplanarity.
-3. Conditional on recovered labels: cut-based versus MVA classification performance, efficiency, purity, migration matrix, and ROC or one-vs-rest curves.
-4. Conditional on recovered luminosity/beam-energy inputs: corrected hadronic and leptonic cross sections versus $\sqrt{s}$ with the lineshape fit and ALEPH/LEP reference overlays.
-5. Conditional on restored full measurement viability: systematic impact breakdown for $M_Z$, $\Gamma_Z$, $\sigma^0_\mathrm{had}$, $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$.
-6. Conditional on restored full measurement viability: final comparison panel for this analysis's $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ against ALEPH, LEP EWWG, and PDG/reference values with pulls.
+1. Data energy-scan inventory: hadronic selected event counts versus `Energy` by year/period with published scan-point grouping overlaid once the independent table is reviewed; otherwise label as local event inventory only.
+2. Corrected hadronic cross sections versus $\sqrt{s}$ with the ISR-convoluted Breit-Wigner lineshape fit and ALEPH/LEP reference overlays, only after non-circular luminosity, efficiency, background, and covariance inputs are active.
+3. Hadronic-Z preselection and data/MC comparisons for charged multiplicity, visible momentum/energy proxy, missing momentum, thrust, sphericity, and aplanarity, interpreted as correction/validation inputs rather than final results.
+4. Thrust detector-level, particle-level, and unfolded distributions with data/MC or theory overlays and full covariance diagnostics.
+5. Thrust response matrix and response/covariance validation figures, including closure and stress-test summaries.
+6. Systematic impact breakdowns separated into hadronic lineshape and thrust alpha_s groups, with every variation tied to measured/cited uncertainty.
+7. Conditional on recovered labels: cut-based versus MVA four-channel classification performance, efficiency, purity, migration matrix, and ROC or one-vs-rest curves.
+8. Conditional on recovered local $R_\ell$: final comparison panel for local $R_\ell$, local $N_\nu$, and local $R_\ell$-based $\alpha_s(M_Z)$ against ALEPH, LEP EWWG, and PDG/reference values with pulls.
 
 ## Methodology Diagrams Planned for the Analysis Note
 
-- Local-file feasibility diagram: archived `aftercut` inputs to hadronic-Z diagnostics, with blocked inputs for lepton channels, luminosity, beam energy, and off-peak MC.
-- Conditional event-category flow diagram: raw inclusive archived events to hadronic/e/mu/tau categories, with efficiency/migration corrections, only if missing inputs are recovered.
-- Conditional lineshape fit input diagram: energy bins, luminosity inputs, corrected cross sections, and fit outputs.
-- Conditional width-extraction chain: $\sigma^0_\mathrm{had}$ and $R_\ell$ to $\Gamma_\mathrm{inv}$, $N_\nu$, and $\alpha_s(M_Z)$.
+- Provenance diagram: archived data, MC, published external inputs, and theory inputs feeding the active hadronic lineshape, thrust, and published-input-derived branches.
+- Hadronic lineshape fit input diagram: hadronic selected yields, luminosity, beam energy, efficiency/background corrections, covariance, corrected cross sections, and fit outputs.
+- Thrust unfolding chain diagram: reconstructed thrust, MC response/efficiency, closure/stress tests, unfolded particle-level thrust, theory comparison, and thrust-based $\alpha_s(M_Z)$.
+- Blocked independent four-channel flow diagram: raw inclusive archived events to hadronic/e/mu/tau categories, with efficiency/migration corrections, shown only as conditional on missing inputs being recovered.
+- Conditional width-extraction chain: $\sigma^0_\mathrm{had}$ and $R_\ell$ to $\Gamma_\mathrm{inv}$, $N_\nu$, and $R_\ell$-based $\alpha_s(M_Z)$, with published-input-derived and independent-local variants visibly separated.
 
 ## Code and Pixi References
 
@@ -401,7 +472,8 @@ No persistent Phase 1 analysis code was written. Inventory used one-off pixi com
 ## Open Issues
 
 - [A1] Lepton-channel recoverability has failed for the provided local `aftercut` files. Phase 3 must not proceed as though e+e-, mu+mu-, and tau+tau- categories can be selected from those files alone.
-- [A3] Independent luminosity and beam-energy lookup remains a highest-priority external recovery input. Do not let later phases back-calculate it from event counts.
+- [A3] Independent luminosity and beam-energy/covariance activation remains a highest-priority input for hadronic lineshape. Do not let later phases back-calculate luminosity from event counts.
 - [A2] Single-energy MC must be handled explicitly before fitting the off-peak scan.
-- Required recovery inputs are inclusive/leptonic ntuples or published per-channel counts, validated channel labels or lepton-ID mapping, independent luminosity and beam-energy tables, and off-peak detector MC or an acceptance-versus-energy correction/systematic.
+- [A5] Thrust data/MC discrepancies must be addressed by response correction, closure/stress tests, and measured/cited systematics before thrust alpha_s is quoted.
+- Required recovery inputs for the blocked independent four-channel branch are inclusive/leptonic ntuples or published per-channel counts, validated channel labels or lepton-ID mapping, and lepton-channel efficiencies/backgrounds/covariances.
 - [L4] RAG retrieval should be repeated by the orchestrator or a reviewer if the LEP corpus tools become available.

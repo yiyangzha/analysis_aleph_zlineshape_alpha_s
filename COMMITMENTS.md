@@ -1,48 +1,76 @@
 # Commitments Tracking
 
-Created at Phase 4a because the root `COMMITMENTS.md` file was absent at Phase 4a start.
+Created at Phase 4a because the root `COMMITMENTS.md` file was absent at
+Phase 4a start. Revised on 2026-05-23 for the corrected hadronic/thrust
+continuation scope in `prompt.md` and `phase1_strategy/REGRESSION_TICKET.md`.
 
-Status codes: `[x]` means resolved or enforced in the current blocked scope; `[D]` means formally downscoped or blocked with documented evidence. These entries must be revisited if the missing inputs are recovered.
+Status codes: `[x]` means enforced as a guard or already satisfied in the
+current strategy; `[A]` means active/planned for the corrected scope but not
+implemented by this Phase 1 fixer pass; `[D]` means formally downscoped or
+blocked with documented evidence. These entries must be revisited by the
+downstream re-execution agents.
 
 ## Strategy Decisions
 
-- [x] D1: Do not derive luminosity from the same event counts and theory cross sections. -- Implemented as a hard guard: no luminosity is derived and no absolute result is quoted. Evidence: STRATEGY.md [D1]; strategy_blockers.json blocks absolute measurements without independent luminosity and beam energy.
-- [D] D2: Extract N_nu through the invisible-width method. -- Blocked because sigma0_had and R_l inputs cannot be measured from available files. Evidence: strategy_blockers.json has can_quote_M_Z_Gamma_Z_sigma0_had=false and can_quote_R_l_N_nu_alpha_s=false.
-- [D] D3: Extract alpha_s(M_Z) through N4LO QCD corrections to R_l. -- Blocked because R_l is not recoverable and exact QCD/EW inputs remain downstream retrieval requirements. Evidence: STRATEGY.md [D3], [D10]; strategy_blockers.json blocks R_l, N_nu, alpha_s(M_Z).
-- [x] D4: Use ALEPH 1999 and LEP EWWG 2006 as binding validation targets. -- Implemented by preserving those references as validation targets, without quoting local expected results. Evidence: STRATEGY.md reference table; retrieval_log.md Phase 1 source checks.
-- [x] D5: Do not proceed as if four physics channels are selectable from local aftercut files alone. -- Implemented as a hard guard: four-channel extraction is not attempted. Evidence: EXPLORATION.md lepton-channel recoverability failure; SELECTION.md original-measurement decision.
-- [x] D6: Treat MVA-based four-channel classification as infeasible unless external labels or samples are recovered. -- Implemented: no MVA, migration matrix, or four-channel classifier is built. Evidence: SELECTION.md targeted recovery checks and method-health assessment.
-- [D] D7: Treat R_l as the nominal counting-ratio extraction only if missing channel inputs are recovered. -- Blocked because inclusive/leptonic samples or published per-channel counts remain missing. Evidence: strategy_blockers.json first blocking input; recovery_status.json inclusive_or_leptonic_sample_availability.
-- [D] D8: Attempt lineshape fitting only after multiple scan points and independent luminosities and beam energies are recovered. -- Partially recovered: ALEPH CERN-EP-99-104 Tables 2, 4, 5-7, and local-year Table 21 rows are transcribed and mapping-tested, but the mapping/covariance package is not measurement-ready and off-peak detector modelling remains absent. Evidence: aleph_ep_99_104_inputs.json; aleph_ep_99_104_mapping.json; strategy_blockers.json fourth blocking input.
-- [x] D9: Do not use direct missing-energy counting as the nominal N_nu path. -- Implemented: no missing-energy N_nu result or proxy is quoted. Evidence: STRATEGY.md [D9]; Phase 4a expected diagnostics contain no N_nu result.
-- [x] D10: Do not substitute event-shape alpha_s for the requested R_l-based extraction. -- Implemented: no event-shape alpha_s calculation or result is produced. Evidence: STRATEGY.md [D10]; Phase 4a expected diagnostics contain no alpha_s result.
-- [x] D11: Size systematic variations from measured or cited uncertainties, not arbitrary inflations. -- Implemented as a guard: no systematic variation is invented while the measurement model is blocked. Evidence: AGENTS.md and methodology/03-phases.md systematic variation sizing rule.
-- [D] D12: Use the electron channel in nominal R_l only if Bhabha and s/t-interference correction and covariance are implemented. -- Blocked with the rest of the lepton-channel extraction. Evidence: STRATEGY.md [D12]; strategy_blockers.json missing lepton samples and labels.
-- [D] D13: Use archived ALEPH MC as detector-level correction source and independent generators only for model comparison. -- Downscoped for Phase 4a because no detector-level correction chain or corrected observable can be activated. Evidence: SELECTION.md says correction factors are not built; strategy_blockers.json blocks off-peak detector modelling.
-- [D] D14: Require a machine-readable luminosity and beam-energy table before quoting absolute cross sections or lineshape parameters. -- Partially satisfied by the new machine-readable PDF transcription, but still blocked for quoting absolute results because mapping, covariance completeness, channel inputs, and off-peak detector modelling are incomplete. Evidence: aleph_ep_99_104_inputs.json; aleph_ep_99_104_mapping.json; expected_diagnostics.json can_quote.M_Z_Gamma_Z_sigma0_had=false.
-- [x] D15: Preserve the original measurement goal if inputs are recovered; do not redefine success around hadronic-only diagnostics. -- Implemented: Phase 4a labels the original measurement blocked instead of replacing it. Evidence: SELECTION.md summary and open issues; this INFERENCE_EXPECTED.md blocker matrix.
+- [x] D1: Do not derive luminosity from the same event counts and theory cross sections. -- Guard remains binding for hadronic lineshape and any future four-channel extraction.
+- [A] D2: Extract independently measured N_nu through the invisible-width method only when valid sigma0_had and R_l inputs exist; published-input-derived N_nu is allowed as a labelled derived/reference quantity. -- Corrected scope separates local independent measurement from published-input derivation.
+- [A] D3: Maintain the R_l-based N4LO alpha_s path only for valid R_l inputs, and add the active thrust-based alpha_s path as a distinct event-shape measurement. -- R_l path remains blocked locally; thrust path now requires downstream implementation.
+- [x] D4: Use ALEPH 1999 and LEP EWWG 2006 as binding lineshape validation targets and method-parity references. -- Event-shape references have been added to the strategy as additional method-parity sources.
+- [x] D5: Do not proceed as if four physics channels are selectable from local aftercut files alone. -- Guard remains binding; active Phase 3 scope changes to hadronic selected yields and thrust response preparation.
+- [x] D6: Treat MVA-based four-channel classification as infeasible unless external labels or samples are recovered. -- Guard remains binding for the blocked branch.
+- [D] D7: Treat local R_l as the nominal counting-ratio extraction only if missing channel inputs are recovered. -- Blocked for local event counts by Phase 2/3 evidence; published R_l may enter only as a cited external input.
+- [A] D8: Attempt hadronic lineshape fitting only after scan points, independent published luminosities/beam energies, hadronic background inputs, hadronic efficiency/acceptance corrections, and covariance assumptions are recovered and reviewed. -- Phase 4a transcribed source inputs, but exact local mapping/covariance and corrections remain downstream work.
+- [x] D9: Do not use direct missing-energy counting as the nominal N_nu path. -- Guard remains binding.
+- [A] D10: Formally revised. R_l-based alpha_s from local event counts remains blocked, but thrust-based alpha_s using hadronic data and MC is explicitly in scope as a distinct measurement. -- The previous stale blocked-scope status is replaced.
+- [x] D11: Size systematic variations from measured or cited uncertainties, not arbitrary inflations. -- Guard remains binding for hadronic lineshape and thrust.
+- [D] D12: Use the electron channel in nominal R_l only if Bhabha and s/t-interference correction and covariance are implemented. -- Blocked with the independent local lepton-channel branch.
+- [A] D13: Use archived ALEPH MC as detector-level correction source for hadronic efficiency and thrust response; use independent generators or published corrections for model/hadronization comparisons unless detector-simulated alternatives are found. -- Downstream implementation required.
+- [A] D14: Require a reviewed machine-readable luminosity/beam-energy/covariance package before quoting absolute cross sections or lineshape parameters. -- Published ALEPH PDF inputs are partially transcribed, but activation is not complete.
+- [A] D15: Formally revised. Preserve the blocked independent four-channel objective if inputs are recovered, but define the active success scope as hadronic lineshape, thrust unfolding, thrust alpha_s, and published-input-derived N_nu/R_l quantities. -- The previous stale blocked-scope status is replaced.
+- [A] D16: Every planned input must carry provenance: measured from archived data, measured from MC, published external input, or theory input. -- Added by corrected strategy; downstream artifacts must implement this table.
+- [A] D17: Activate unfolding conventions for thrust and require particle-level definition, response, closure/stress tests, covariance, and reference-method parity before thrust alpha_s is quoted. -- Added by corrected strategy.
+- [A] D18: Published-input-derived R_l and N_nu are permitted only as labelled derived/reference quantities. -- Added by corrected strategy; must not be presented as independent local archived-data measurements.
 
-## Extraction Convention and Strategy Will-Implement Items
+## Blocked Four-Channel Path
 
-- [D] Extraction: MC pseudo-data for Phase 4a -- Blocked because the nominal four-channel/counting or lineshape model cannot be constructed from current inputs. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [x] Extraction: Fixed random seed -- Not used in Phase 4a because no pseudo-data generation or subsampling is performed. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Per-subperiod granularity -- Published ALEPH period/scan-point luminosity and energy rows are now transcribed, but local merged files do not carry enough period labels for a complete per-period extraction. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Counting vs likelihood extraction -- Blocked because the nominal four-channel/counting or lineshape model cannot be constructed from current inputs. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Uncertainty propagation -- No result, covariance, or transformed quantity exists to propagate. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Efficiency binning -- No four-channel efficiency or acceptance model can be defined. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Data-derived calibration or scale factors -- No independent control sample or PID mapping exists for the missing lepton channels. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [x] Extraction: Calibration independence -- Implemented as a guard: no back-substitution or circular calibration is used. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Tag/selection efficiency -- Blocked because the nominal four-channel/counting or lineshape model cannot be constructed from current inputs. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Efficiency correlation -- Blocked because the nominal four-channel/counting or lineshape model cannot be constructed from current inputs. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: MC efficiency model -- Single-energy local MC cannot support scan-dependent detector corrections. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Non-signal contamination -- No signal-region category model or background-control model can be built. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Background composition -- No category background mixture exists without lepton samples and labels. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Hadronization model -- No corrected hadronic or R_l observable exists for generator comparison. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Physics parameters -- External parameter variations are not meaningful without an active extraction formula. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Flavour composition -- No hadronic/leptonic migration model exists. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Production fractions -- No external production fractions enter an active model. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Independent closure test -- A closure test would be tautological or impossible without labels and independent inputs. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Parameter sensitivity table -- No model parameters enter an active extraction. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [x] Extraction: Operating point stability -- Phase 3 operating points were diagnostic only; Phase 4a has no measurement operating point. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: Per-subperiod consistency -- No extracted result exists to compare across periods. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
-- [D] Extraction: 10% diagnostic sensitivity -- Deferred until a valid expected model exists; Phase 4b cannot proceed while Phase 4a is blocked. Evidence: STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.
+- [D] Independent local e+e-, mu+mu-, and tau+tau- counts remain blocked. -- Evidence: Phase 2 found no strict two-prong data events, absent e/mu seeds, constant `process=-1`, and no validated compact-PID mapping.
+- [D] Independent local R_l, Gamma_l, local N_nu, and local R_l-based alpha_s remain blocked. -- These require the lepton-channel counts, efficiencies, backgrounds, and covariances above.
+- [x] No fabricated leptonic measurements. -- Downstream agents must preserve the local absence evidence rather than inventing channels.
+
+## Active Hadronic/Thrust Path
+
+- [A] Hadronic scan yields from archived data. -- Downstream Phase 3 must build selected yields by reviewed energy/period mapping.
+- [A] Published luminosities and beam energies. -- Downstream phases must use cited ALEPH/LEP external inputs and must not derive luminosity from counts.
+- [A] Hadronic efficiency and acceptance from MC. -- Downstream phases must account for the single-energy MC limitation with measured/cited uncertainty or validated correction.
+- [A] Hadronic backgrounds. -- Background fractions must come from cited ALEPH/documented sources, MC/control measurements, or sideband fits with uncertainties.
+- [A] ISR-convoluted Breit-Wigner hadronic lineshape. -- Theory model, units, propagator convention, radiative corrections, and covariance assumptions must be cited before result quotation.
+- [A] Thrust unfolding and thrust-based alpha_s. -- Downstream phases must define particle-level thrust, response, covariance, theory inputs, nonperturbative corrections, and method-parity checks before quoting alpha_s.
+- [A] Published-input-derived R_l/N_nu. -- Allowed only with provenance labels and propagated published/theory uncertainties.
+
+## Extraction Convention Commitments
+
+- [A] MC pseudo-data for Phase 4a -- Required for active expected models; real data must not be used for Phase 4a expected results.
+- [A] Fixed random seed -- Required for pseudo-data, MC splits, unfolding validation, and 10% data selection.
+- [A] Per-subperiod granularity -- Required where local-to-published period/energy mapping supports it.
+- [A] Counting vs likelihood extraction -- Hadronic lineshape uses likelihood/chi2 fit; local R_l counting remains conditional on recovered lepton inputs.
+- [A] Uncertainty propagation -- Required for hadronic lineshape, published-input-derived quantities, and alpha_s transformations.
+- [A] Efficiency binning and MC efficiency model -- Required for hadronic efficiency and any future four-channel branch.
+- [A] Calibration independence -- No correction may assume the final target value.
+- [A] Non-signal contamination and background composition -- Required with measured/cited uncertainties.
+- [A] Hadronization model and physics parameters -- Required where they affect hadronic efficiency or thrust alpha_s.
+- [A] Independent closure, parameter sensitivity, operating point stability, per-subperiod consistency, and 10% diagnostic sensitivity -- Required downstream; no closure or stability result is claimed in this Phase 1 fixer pass.
+
+## Unfolding Convention Commitments
+
+- [A] Precise particle-level thrust definition.
+- [A] Correction procedure with closure and stress-test validation.
+- [A] Statistical, systematic, and total covariance matrix with positive-semi-definite validation.
+- [A] Alternative correction method cross-check or reviewed infeasibility evidence.
+- [A] Literature extraction from at least two event-shape references before choosing the final thrust correction and alpha_s fit method.
+- [A] Prior/model dependence, covariance validation, full-covariance chi2, and data/MC input validation.
+
+## Notes For Downstream Re-Execution
+
+This file is a Phase 1 strategy tracker only. It does not claim Phase 3/4
+implementation of the corrected scope. Phase 3 and Phase 4a must be
+re-executed or extended non-destructively before any 4b validation can resume.
