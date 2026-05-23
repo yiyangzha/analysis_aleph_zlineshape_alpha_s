@@ -628,3 +628,11 @@ Residual warnings are the previously accepted small overfull hboxes at
   compared with Phase 4a expected truth has full-covariance chi2/ndf =
   34.8006/9 = 3.8667 with p = 6.46e-05. This exceeds the predeclared chi2
   alarm and was not tuned away.
+
+## 2026-05-23 UTC - Phase 4b regression fix delegation
+
+- Committed the Phase 4b regression investigation outputs in
+  `94a74f8` (`review(phase4b): add regression ticket`).
+- Process limitation: the available subagent spawn tool does not expose the
+  required `opus` model override. The fixer will be spawned with the inherited
+  model, and this deviation is recorded here for audit.
