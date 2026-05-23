@@ -24,3 +24,28 @@ additions if needed; extend/re-run Phase 3 for hadronic scan yields,
 efficiency/provenance, and thrust-unfolding planning; rebuild Phase 4a expected
 inference and AN/PDF under the corrected scope; do not advance Phase 4b until
 the revised 4a passes review.
+
+## 2026-05-23 UTC - Phase 4b regression investigation
+
+Investigator: `investigator_phase4b_regression_20260523T`.
+
+Trigger: Phase 4b 10 percent corrected-thrust validation failed with chi2 =
+34.800622 for 9 dof, chi2/ndf = 3.866736, p = 6.460568e-05, max pull =
+2.959619, and status `review_required_chi2_alarm`. The arbiter classified this
+as a section 6.7 regression trigger and blocked the human gate.
+
+Diagnosis: the first fix phase is Phase 4b sample definition/application. The
+current implementation aggregates all fixed-seed selected data across scan
+groups and applies frozen Phase 4a near-peak correction factors and covariance.
+This conflicts with the D19 peak-response commitment unless partition
+diagnostics show the scan-inclusive comparison is only a labelled cross-check.
+The investigation cannot yet assign the underlying physics origin uniquely;
+the ticket defines a stop-point diagnostic sequence that escalates to Phase 4a
+or Phase 3 only if peak-matched diagnostics still fail or point upstream.
+
+Ticket: `phase4_inference/4b_partial/review/regression/REGRESSION_TICKET.md`.
+
+Required cascade: add fixed-seed partition thrust diagnostics and no-tuning
+metadata in Phase 4b, fix the pull-plot legend overlap, regenerate Phase 4b
+artifact/AN/PDF, and re-run fresh Phase 4b 4-bot+bib review before human gate.
+Phase 4c remains blocked.
