@@ -314,3 +314,17 @@
 - Updated `COMMITMENTS.md` for [D19]-[D21], active Phase 3 comparison
   obligations, the nominal hadronic lineshape path, and completed Phase 1
   unfolding literature/particle-definition commitments.
+
+## 2026-05-23 UTC — Phase 1 fixer corrected-scope stable-particle citation
+
+- Fixer role used `/sandbox/work/jfc/src/agents/fixer.md` to address the
+  remaining Category A finding in
+  `phase1_strategy/review/critical/phase1_critical_corrected_scope_rereview_20260523T.md`.
+- Compatibility limitation: repository instructions require subagents to run
+  as model `opus`, but this tool exposes no `opus` selector. The limitation is
+  recorded in
+  `phase1_strategy/logs/fixer_corrected_scope_citation_20260523T074026Z.md`.
+- Added a direct public Rivet reference for the [D19] stable-particle
+  threshold `c tau > 10 mm` in `STRATEGY.md` and propagated the traceability
+  to `COMMITMENTS.md`. No hadronic/thrust scope, method choices, or downstream
+  implementation status were changed.
