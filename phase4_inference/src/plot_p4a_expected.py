@@ -48,10 +48,10 @@ def label(ax: plt.Axes, kind: str = "Open Simulation") -> None:
     mh.label.exp_label(
         exp="ALEPH",
         text="",
-        loc=0,
+        loc=2,
         data=True,
         llabel=kind,
-        rlabel=r"Phase 4a, $\sqrt{s} \approx 91.2$ GeV",
+        rlabel="Phase 4a",
         ax=ax,
     )
 
@@ -127,14 +127,15 @@ def plot_stress(validation: dict[str, Any]) -> None:
     tests = validation["stress_tests"]
     amplitudes = np.asarray([100.0 * float(test["amplitude"]) for test in tests], dtype=np.float64)
     max_pulls = np.asarray([float(test["max_abs_pull"]) for test in tests], dtype=np.float64)
-    p_values = np.asarray([float(test["diagonal_chi2"]["p_value"]) for test in tests], dtype=np.float64)
+    p_values = np.asarray([float(test["full_covariance_chi2"]["p_value"]) for test in tests], dtype=np.float64)
     fig, ax = plt.subplots(figsize=(10, 10))
     ax.plot(amplitudes, max_pulls, marker="o", label="Maximum absolute pull")
-    ax.plot(amplitudes, -np.log10(np.clip(p_values, 1.0e-12, 1.0)), marker="s", label=r"$-\log_{10}(p)$")
+    ax.plot(amplitudes, -np.log10(np.clip(p_values, 1.0e-12, 1.0)), marker="s", label=r"Full-cov. $-\log_{10}(p)$")
     ax.axhline(5.0, color="tab:gray", linestyle="--", linewidth=1)
     ax.set_xlabel("Truth-shape deformation [%]")
     ax.set_ylabel("Stress-test diagnostic")
-    ax.legend(fontsize="x-small", loc="upper right")
+    ax.set_ylim(bottom=0.0)
+    ax.legend(fontsize="x-small", loc="center right")
     mh.mpl_magic(ax)
     label(ax)
     save(fig, "thrust_stress_tests")
@@ -159,11 +160,14 @@ def plot_systematics(result: dict[str, Any], systematics: dict[str, Any]) -> Non
     centers = array(result, "bin_centers_tau")
     fig, ax = plt.subplots(figsize=(10, 10))
     for source in systematics["sources"]:
+        name = source["name"]
+        if name == "Truth-tree semantics":
+            name = "Truth-tree semantics (zero shift; unresolved)"
         if source["name"] == "MC statistical uncertainty":
             values = np.asarray(source["impact_density"], dtype=np.float64)
         else:
             values = np.abs(np.asarray(source["impact_density"], dtype=np.float64))
-        ax.plot(centers, values, marker="o", label=source["name"])
+        ax.plot(centers, values, marker="o", label=name)
     ax.set_xlabel(r"$\tau = 1 - T$")
     ax.set_ylabel(r"Absolute density impact")
     ax.set_xlim(float(np.min(array(result, "bin_edges_tau"))), float(np.max(array(result, "bin_edges_tau"))))
@@ -210,9 +214,9 @@ def main() -> None:
         "thrust_correction_factors": "Thrust correction factors. The bin-by-bin factors use the derivation half of the MC sample and are shown with finite-MC uncertainties propagated from detector and particle counts. These factors are applied only to MC pseudo-data in Phase 4a.",
         "thrust_expected_distribution": "Corrected expected thrust distribution. The corrected validation-half MC pseudo-data are compared with the statistically independent validation truth distribution using the total preparation covariance. Agreement here is a closure diagnostic, not an observed ALEPH data result.",
         "thrust_closure_pulls": "Split-sample thrust closure pulls. Pulls compare the corrected validation-half pseudo-data with validation truth using the normalized-density statistical covariance. The final bin is omitted from the full-covariance chi2 because the normalized covariance has a unit-area constraint.",
-        "thrust_stress_tests": "Thrust stress-test diagnostics. The points summarize graded 5%, 10%, 20%, and 50% truth-shape deformations applied to the validation half before correction. The test checks whether the nominal correction can recover shapes that differ from the derivation prior.",
+        "thrust_stress_tests": "Thrust stress-test diagnostics. The points summarize graded 5%, 10%, 20%, and 50% truth-shape deformations applied to the validation half before correction, using the reduced full-covariance p-value as the primary statistic. The test checks whether the nominal correction can recover shapes that differ from the derivation prior and exposes the limited resolving power when all validation uncertainties are included.",
         "thrust_covariance_correlation": "Thrust total covariance correlation. The matrix visualizes the normalized-density covariance after adding measured correction-method and truth-semantics outer-product components. The normalization constraint produces strong bin-to-bin correlations that are handled by the reduced-covariance chi2.",
-        "thrust_systematic_impacts": "Thrust systematic impact summary. The curves show measured per-bin impacts from MC statistics, correction-method comparison, truth-tree semantics, and stress non-closure diagnostics. No flat or arbitrary systematic variation is introduced.",
+        "thrust_systematic_impacts": "Thrust systematic impact summary. The curves show measured per-bin impacts from MC statistics, correction-method comparison, truth-tree semantics, and stress non-closure diagnostics. The truth-tree semantic curve is exactly zero for the current binned matched comparison, but it remains an unresolved semantic blocker for final thrust alpha-s rather than evidence that the archive truth definition is fully documented.",
         "hadronic_lineshape_readiness": "Hadronic lineshape readiness. Each point marks whether a required input is blocked, partial, or ready for a non-circular hadronic lineshape fit. The branch remains preparation-only because exact period mapping, background inputs, off-peak acceptance, and active covariance are not complete.",
     }
     write_path = OUT / "figure_captions.json"
