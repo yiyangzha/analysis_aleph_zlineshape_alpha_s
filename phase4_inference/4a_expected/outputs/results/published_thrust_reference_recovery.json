@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-05-23T16:50:34+00:00",
+  "failure_mode": "The session can verify that relevant published ALEPH event-shape data exist, but it did not recover a machine-readable binned thrust table with uncertainties suitable for a chi2 overlay.",
+  "phase4a_resolution": "Documented failed recovery attempt accepted as the Phase 4a fallback; a published thrust overlay remains a carry-forward requirement before a final thrust alpha_s or observed-data result.",
+  "required_comparison": "Numerical published/reference thrust overlay with chi2, if recoverable.",
+  "same_mc_truth_not_independent": "The current Phase 4a corrected MC pseudo-data are compared to validation-half MC truth from the same local MC production. That is a closure test of the correction chain, not an independent published physics comparison.",
+  "sources_searched": [
+    {
+      "outcome": "Confirmed ALEPH 2004 event-shape HEPData/Rivet record exists and states the 91.2 GeV data were reprocessed and corrected to include neutrinos.",
+      "search_or_path": "ALEPH_2004_S5765862 entry, HepData link, analysis reference link",
+      "source": "Rivet LEP plots index",
+      "url": "https://ippp.dur.ac.uk/~dreichelt/lep/"
+    },
+    {
+      "outcome": "Fetch failed in this environment with a certificate hostname mismatch for hepdata.cedar.ac.uk.",
+      "search_or_path": "Link target from Rivet LEP plots index",
+      "source": "HEPData legacy record",
+      "url": "https://hepdata.cedar.ac.uk/view/irn5765862"
+    },
+    {
+      "outcome": "Search snippets showed relevant ALEPH event-shape records, but no machine-readable table was recovered through the available tool path.",
+      "search_or_path": "Queries: ALEPH thrust 91.2 GeV, ALEPH_2004_S5765862 thrust, 1-T event shapes",
+      "source": "HEPData public search",
+      "url": "https://www.hepdata.net/search/"
+    },
+    {
+      "outcome": "Recovered references and metadata, not a usable binned table with covariance or bin uncertainties.",
+      "search_or_path": "Queries: HEPData ALEPH thrust distribution 91.2 GeV 1-T; Rivet ALEPH 2004 thrust 91.2 GeV HEPData",
+      "source": "arXiv and public web search",
+      "url": "https://arxiv.org/"
+    }
+  ],
+  "status": "published_binned_values_not_recovered_in_this_environment"
+}

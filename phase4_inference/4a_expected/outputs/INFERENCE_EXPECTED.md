@@ -59,13 +59,22 @@ The response diagonal fraction is 0.589. The normalized-density covariance is si
 | --- | --- | --- | --- | --- |
 | Split closure full covariance | 7.183 | 9 | 0.618 | True |
 | Split closure diagonal | 5.84 | 9 | 0.756 | diagnostic |
-| Alternative NNLS cross-check | 0.9352 | 9 | 1 | True |
-| Stress 5% | 3.172 | 9 | 0.957 | True |
-| Stress 10% | 3.2 | 9 | 0.956 | True |
-| Stress 20% | 3.259 | 9 | 0.953 | True |
-| Stress 50% | 3.406 | 9 | 0.946 | True |
+| Alternative NNLS cross-check (stat cov.) | 14.44 | 9 | 0.108 | True |
+| Stress 5% | 3.279 | 9 | 0.952 | True |
+| Stress 10% | 3.339 | 9 | 0.949 | True |
+| Stress 20% | 3.465 | 9 | 0.943 | True |
+| Stress 50% | 3.847 | 9 | 0.921 | True |
 
-The split closure is the primary Phase 4a validation because it uses statistically independent MC halves. The stress tests apply graded truth-shape deformations of 5%, 10%, 20%, and 50% to the validation half, while the alternative-method cross-check uses non-negative least-squares inversion of the response matrix. The truth-tree semantic variation compares matched `tgen` and `tgenBefore` distributions and remains a blocker for any final thrust-based $\alpha_s(M_Z)$ quote until the archive particle-level semantics are documented.
+The split closure is the primary Phase 4a validation because it uses statistically independent MC halves. The stress tests apply graded truth-shape deformations of 5%, 10%, 20%, and 50% to the validation half; their pass/fail metric is the reduced full-covariance chi2, and diagonal chi2 is retained only as a diagnostic. The alternative-method cross-check uses non-negative least-squares inversion of the response matrix and is tested against the reduced statistical covariance, independent of the correction-method outer-product uncertainty. The truth-tree semantic variation compares matched `tgen` and `tgenBefore` distributions and remains a blocker for any final thrust-based $\alpha_s(M_Z)$ quote until the archive particle-level semantics are documented.
+
+| Stress | Pull RMS | Max |pull| | Diag. chi2 | Diag. p | Dominant variance |
+| --- | --- | --- | --- | --- | --- |
+| 5% | 0.594 | 1.16 | 3.172 | 0.957 | correction_factor_uncertainty |
+| 10% | 0.596 | 1.14 | 3.2 | 0.956 | correction_factor_uncertainty |
+| 20% | 0.602 | 1.11 | 3.259 | 0.953 | correction_factor_uncertainty |
+| 50% | 0.615 | 1.03 | 3.406 | 0.946 | correction_factor_uncertainty |
+
+The stress-test pull RMS values below 0.7 indicate overcoverage for these smooth deformations. The serialized coverage diagnostics identify the combined validation-target statistics, corrected-reco statistics, and correction-factor uncertainty as limiting the resolving power; Phase 4a can establish correction-chain readiness but cannot claim sensitivity to small smooth truth-shape tilts at the quoted uncertainty level.
 
 ## Systematics
 
@@ -92,9 +101,9 @@ Every systematic or validation variation is measured from MC or published inputs
 
 ![Thrust response matrix. The matrix is derived from the MC-only Phase 4a split using reconstructed detector-level thrust and matched `tgen` particle-level thrust, and each particle-level column is normalized to unit probability. The broad off-diagonal structure motivates keeping the response-matrix cross-check and covariance diagnostics active before any data result.](figures/thrust_response_matrix.pdf){#fig:thrust_response_matrix}
 
-![Thrust stress-test diagnostics. The points summarize graded 5%, 10%, 20%, and 50% truth-shape deformations applied to the validation half before correction. The test checks whether the nominal correction can recover shapes that differ from the derivation prior.](figures/thrust_stress_tests.pdf){#fig:thrust_stress_tests}
+![Thrust stress-test diagnostics. The points summarize graded 5%, 10%, 20%, and 50% truth-shape deformations applied to the validation half before correction, using the reduced full-covariance p-value as the primary statistic. The test checks whether the nominal correction can recover shapes that differ from the derivation prior and exposes the limited resolving power when all validation uncertainties are included.](figures/thrust_stress_tests.pdf){#fig:thrust_stress_tests}
 
-![Thrust systematic impact summary. The curves show measured per-bin impacts from MC statistics, correction-method comparison, truth-tree semantics, and stress non-closure diagnostics. No flat or arbitrary systematic variation is introduced.](figures/thrust_systematic_impacts.pdf){#fig:thrust_systematic_impacts}
+![Thrust systematic impact summary. The curves show measured per-bin impacts from MC statistics, correction-method comparison, truth-tree semantics, and stress non-closure diagnostics. The truth-tree semantic curve is exactly zero for the current binned matched comparison, but it remains an unresolved semantic blocker for final thrust alpha-s rather than evidence that the archive truth definition is fully documented.](figures/thrust_systematic_impacts.pdf){#fig:thrust_systematic_impacts}
 
 ## Published-Input Reference Quantities
 
@@ -111,21 +120,35 @@ Published-input-derived quantities are allowed only as external references with 
 
 `published_reference_quantities.json` keeps local independent $N_\nu$ and $R_l$-based $\alpha_s(M_Z)$ blocked. The reference rows are context for future note prose, not Phase 4a expected results.
 
+## Published Thrust Reference Recovery
+
+The Phase 4a expected thrust distribution still lacks a numerical published-data overlay. `phase4_inference/4a_expected/outputs/results/published_thrust_reference_recovery.json` documents the recovery attempt: status `published_binned_values_not_recovered_in_this_environment`. The failure mode is: The session can verify that relevant published ALEPH event-shape data exist, but it did not recover a machine-readable binned thrust table with uncertainties suitable for a chi2 overlay. Same-MC validation truth is not an independent published comparison because it tests only the correction-chain closure on the local MC validation half.
+
 ## Commitment Status
 
-| Commitment | Phase 4a status |
-| --- | --- |
-| D1 | resolved_guard_no_count_derived_luminosity |
-| D10 | addressed_thrust_correction_expected_result_produced_alpha_s_not_quoted |
-| D13 | partially_resolved_thrust_MC_correction_active_lineshape_acceptance_partial |
-| D14 | downscoped_machine_readable_inputs_partial_fit_covariance_not_active |
-| D16 | resolved_input_provenance_table_written |
-| D17 | partially_resolved_thrust_correction_validation_written_alpha_s_blocked |
-| D18 | resolved_published_reference_quantities_labelled_external |
-| D2 | downscoped_independent_N_nu_blocked_published_reference_only |
-| D20 | resolved_bin_by_bin_primary_and_NNLS_alternative_cross_check_written |
-| D3 | downscoped_R_l_alpha_s_blocked_thrust_alpha_s_readiness_only |
-| D8 | downscoped_lineshape_fit_blocked_preparation_active |
+| Commitment | Class | Status | Evidence |
+| --- | --- | --- | --- |
+| D1 | resolved | resolved_guard_no_count_derived_luminosity | phase4_inference/4a_expected/outputs/results/input_provenance.json |
+| D2 | blocked | local_independent_N_nu_blocked_published_reference_only | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
+| D3 | carry_forward | R_l_alpha_s_blocked_thrust_alpha_s_readiness_only | phase4_inference/4a_expected/outputs/results/thrust_expected_result.json |
+| D4 | resolved | validation_targets_loaded_as_references | phase4_inference/4a_expected/outputs/references.bib |
+| D5 | resolved | four_channel_path_not_used_on_aftercut_files | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
+| D6 | not_applicable | four_channel_mva_infeasible_without_labels | phase3_selection/outputs/blocked_lepton_evidence_corrected_scope.json |
+| D7 | blocked | local_R_l_blocked_external_R_l_labelled | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
+| D8 | blocked | lineshape_fit_blocked_preparation_active | phase4_inference/4a_expected/outputs/results/hadronic_lineshape_status.json |
+| D9 | resolved | direct_missing_energy_N_nu_not_used | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
+| D10 | carry_forward | thrust_correction_expected_result_alpha_s_not_quoted | phase4_inference/4a_expected/outputs/results/thrust_expected_result.json |
+| D11 | resolved | no_arbitrary_systematic_variations | phase4_inference/4a_expected/outputs/results/thrust_systematics.json |
+| D12 | not_applicable | electron_channel_nominal_R_l_not_used | phase3_selection/outputs/blocked_lepton_evidence_corrected_scope.json |
+| D13 | carry_forward | archived_MC_used_for_thrust_response_model_comparison_carried | phase4_inference/4a_expected/outputs/results/thrust_expected_result.json |
+| D14 | blocked | machine_readable_inputs_partial_fit_covariance_not_active | phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json |
+| D15 | resolved | corrected_scope_active_without_four_channel_claim | phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED.md |
+| D16 | resolved | input_provenance_table_written | phase4_inference/4a_expected/outputs/results/input_provenance.json |
+| D17 | resolved | unfolding_conventions_active_for_thrust | phase4_inference/4a_expected/outputs/results/thrust_validation.json |
+| D18 | resolved | published_R_l_N_nu_context_external_only | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
+| D19 | carry_forward | particle_level_thrust_definition_used | phase4_inference/4a_expected/outputs/results/thrust_expected_result.json |
+| D20 | resolved | bin_by_bin_primary_NNLS_alternative_non_circular_check | phase4_inference/4a_expected/outputs/results/thrust_validation.json |
+| D21 | resolved | published_input_anti_tautology_classification_present | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
 
 ## Machine-Readable Outputs
 

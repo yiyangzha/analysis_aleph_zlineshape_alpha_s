@@ -136,6 +136,174 @@ def derive_published_cross_section_ratios() -> list[dict[str, Any]]:
     return rows
 
 
+def commitment_status_entries() -> dict[str, Any]:
+    return {
+        "D1": {
+            "status_label": "resolved_guard_no_count_derived_luminosity",
+            "resolution_class": "resolved",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/input_provenance.json",
+            "summary": "Published luminosity inputs are preparation-only; no luminosity is derived from local event counts.",
+        },
+        "D2": {
+            "status_label": "local_independent_N_nu_blocked_published_reference_only",
+            "resolution_class": "blocked",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+            "summary": "Independent invisible-width extraction is blocked by missing local lepton-channel inputs.",
+        },
+        "D3": {
+            "status_label": "R_l_alpha_s_blocked_thrust_alpha_s_readiness_only",
+            "resolution_class": "carry_forward",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
+            "summary": "The local R_l path remains blocked; thrust alpha_s remains unquoted pending theory, hadronization, fit range, and semantics.",
+        },
+        "D4": {
+            "status_label": "validation_targets_loaded_as_references",
+            "resolution_class": "resolved",
+            "evidence_path": "phase4_inference/4a_expected/outputs/references.bib",
+            "summary": "ALEPH, LEP EWWG, and event-shape method references are cited for context and targets where applicable.",
+        },
+        "D5": {
+            "status_label": "four_channel_path_not_used_on_aftercut_files",
+            "resolution_class": "resolved",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+            "summary": "Phase 4a preserves the blocked e, mu, and tau branch evidence and does not train or quote four-channel yields.",
+        },
+        "D6": {
+            "status_label": "four_channel_mva_infeasible_without_labels",
+            "resolution_class": "not_applicable",
+            "evidence_path": "phase3_selection/outputs/blocked_lepton_evidence_corrected_scope.json",
+            "summary": "No validated channel labels are available, so Phase 4a does not use an MVA classifier.",
+        },
+        "D7": {
+            "status_label": "local_R_l_blocked_external_R_l_labelled",
+            "resolution_class": "blocked",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+            "summary": "R_l rows are external published-reference quantities and not local archived-data measurements.",
+        },
+        "D8": {
+            "status_label": "lineshape_fit_blocked_preparation_active",
+            "resolution_class": "blocked",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/hadronic_lineshape_status.json",
+            "summary": "The hadronic lineshape branch lacks exact period mapping, backgrounds, off-peak acceptance, ISR fit model, and active covariance.",
+        },
+        "D9": {
+            "status_label": "direct_missing_energy_N_nu_not_used",
+            "resolution_class": "resolved",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+            "summary": "No direct missing-energy N_nu path is attempted.",
+        },
+        "D10": {
+            "status_label": "thrust_correction_expected_result_alpha_s_not_quoted",
+            "resolution_class": "carry_forward",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
+            "summary": "MC-only thrust correction and validation are active; no thrust alpha_s value is quoted.",
+        },
+        "D11": {
+            "status_label": "no_arbitrary_systematic_variations",
+            "resolution_class": "resolved",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_systematics.json",
+            "summary": "All active thrust variations are measured from MC split, method comparison, truth-branch comparison, or stress-test residuals.",
+        },
+        "D12": {
+            "status_label": "electron_channel_nominal_R_l_not_used",
+            "resolution_class": "not_applicable",
+            "evidence_path": "phase3_selection/outputs/blocked_lepton_evidence_corrected_scope.json",
+            "summary": "The independent lepton-channel branch is blocked, so no electron-channel R_l average is formed.",
+        },
+        "D13": {
+            "status_label": "archived_MC_used_for_thrust_response_model_comparison_carried",
+            "resolution_class": "carry_forward",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
+            "summary": "Archived MC provides the detector response; independent model and hadronization comparisons remain required before alpha_s.",
+        },
+        "D14": {
+            "status_label": "machine_readable_inputs_partial_fit_covariance_not_active",
+            "resolution_class": "blocked",
+            "evidence_path": "phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json",
+            "summary": "ALEPH inputs are machine-readable, but the reviewed active fit covariance is not complete.",
+        },
+        "D15": {
+            "status_label": "corrected_scope_active_without_four_channel_claim",
+            "resolution_class": "resolved",
+            "evidence_path": "phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED.md",
+            "summary": "Phase 4a implements active hadronic/thrust readiness while preserving blocked four-channel status.",
+        },
+        "D16": {
+            "status_label": "input_provenance_table_written",
+            "resolution_class": "resolved",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/input_provenance.json",
+            "summary": "Every active input class carries a provenance label.",
+        },
+        "D17": {
+            "status_label": "unfolding_conventions_active_for_thrust",
+            "resolution_class": "resolved",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_validation.json",
+            "summary": "The thrust branch has particle-level definition, response, closure, stress tests, covariance, and alternative-method validation at Phase 4a depth.",
+        },
+        "D18": {
+            "status_label": "published_R_l_N_nu_context_external_only",
+            "resolution_class": "resolved",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+            "summary": "Published-input-derived R_l context is labelled external and local independent N_nu is not computed.",
+        },
+        "D19": {
+            "status_label": "particle_level_thrust_definition_used",
+            "resolution_class": "carry_forward",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
+            "summary": "The tau = 1 - T response uses t to tgen mapping; final alpha_s remains blocked until truth semantics are externally documented.",
+        },
+        "D20": {
+            "status_label": "bin_by_bin_primary_NNLS_alternative_non_circular_check",
+            "resolution_class": "resolved",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_validation.json",
+            "summary": "Bin-by-bin correction is primary and NNLS is tested with statistical covariance independent of the method-shift outer product.",
+        },
+        "D21": {
+            "status_label": "published_input_anti_tautology_classification_present",
+            "resolution_class": "resolved",
+            "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+            "summary": "Published R_l rows carry D21 external-reference classification and are not interpreted as local validation.",
+        },
+    }
+
+
+def thrust_reference_recovery_record() -> dict[str, Any]:
+    return {
+        "created_utc": created_utc(),
+        "status": "published_binned_values_not_recovered_in_this_environment",
+        "required_comparison": "Numerical published/reference thrust overlay with chi2, if recoverable.",
+        "sources_searched": [
+            {
+                "source": "Rivet LEP plots index",
+                "url": "https://ippp.dur.ac.uk/~dreichelt/lep/",
+                "search_or_path": "ALEPH_2004_S5765862 entry, HepData link, analysis reference link",
+                "outcome": "Confirmed ALEPH 2004 event-shape HEPData/Rivet record exists and states the 91.2 GeV data were reprocessed and corrected to include neutrinos.",
+            },
+            {
+                "source": "HEPData legacy record",
+                "url": "https://hepdata.cedar.ac.uk/view/irn5765862",
+                "search_or_path": "Link target from Rivet LEP plots index",
+                "outcome": "Fetch failed in this environment with a certificate hostname mismatch for hepdata.cedar.ac.uk.",
+            },
+            {
+                "source": "HEPData public search",
+                "url": "https://www.hepdata.net/search/",
+                "search_or_path": "Queries: ALEPH thrust 91.2 GeV, ALEPH_2004_S5765862 thrust, 1-T event shapes",
+                "outcome": "Search snippets showed relevant ALEPH event-shape records, but no machine-readable table was recovered through the available tool path.",
+            },
+            {
+                "source": "arXiv and public web search",
+                "url": "https://arxiv.org/",
+                "search_or_path": "Queries: HEPData ALEPH thrust distribution 91.2 GeV 1-T; Rivet ALEPH 2004 thrust 91.2 GeV HEPData",
+                "outcome": "Recovered references and metadata, not a usable binned table with covariance or bin uncertainties.",
+            },
+        ],
+        "failure_mode": "The session can verify that relevant published ALEPH event-shape data exist, but it did not recover a machine-readable binned thrust table with uncertainties suitable for a chi2 overlay.",
+        "same_mc_truth_not_independent": "The current Phase 4a corrected MC pseudo-data are compared to validation-half MC truth from the same local MC production. That is a closure test of the correction chain, not an independent published physics comparison.",
+        "phase4a_resolution": "Documented failed recovery attempt accepted as the Phase 4a fallback; a published thrust overlay remains a carry-forward requirement before a final thrust alpha_s or observed-data result.",
+    }
+
+
 def main() -> None:
     RESULTS.mkdir(parents=True, exist_ok=True)
     hadronic_yields = read_json(PHASE3_OUT / "hadronic_yields_corrected_scope.json")
@@ -225,20 +393,7 @@ def main() -> None:
         ],
     }
 
-    commitment_status = {
-        "created_utc": created_utc(),
-        "D1": "resolved_guard_no_count_derived_luminosity",
-        "D2": "downscoped_independent_N_nu_blocked_published_reference_only",
-        "D3": "downscoped_R_l_alpha_s_blocked_thrust_alpha_s_readiness_only",
-        "D8": "downscoped_lineshape_fit_blocked_preparation_active",
-        "D10": "addressed_thrust_correction_expected_result_produced_alpha_s_not_quoted",
-        "D13": "partially_resolved_thrust_MC_correction_active_lineshape_acceptance_partial",
-        "D14": "downscoped_machine_readable_inputs_partial_fit_covariance_not_active",
-        "D16": "resolved_input_provenance_table_written",
-        "D17": "partially_resolved_thrust_correction_validation_written_alpha_s_blocked",
-        "D18": "resolved_published_reference_quantities_labelled_external",
-        "D20": "resolved_bin_by_bin_primary_and_NNLS_alternative_cross_check_written",
-    }
+    commitment_status = {"created_utc": created_utc(), **commitment_status_entries()}
 
     write_json(OUT / "aleph_ep_99_104_inputs.json", ALEPH_EP_99_104_INPUTS)
     write_json(OUT / "aleph_ep_99_104_mapping.json", aleph_mapping)
@@ -246,6 +401,7 @@ def main() -> None:
     write_json(RESULTS / "published_reference_quantities.json", published_reference)
     write_json(RESULTS / "input_provenance.json", provenance)
     write_json(RESULTS / "commitment_status_phase4a.json", commitment_status)
+    write_json(RESULTS / "published_thrust_reference_recovery.json", thrust_reference_recovery_record())
 
 
 if __name__ == "__main__":

@@ -1,14 +1,129 @@
 {
-  "D1": "resolved_guard_no_count_derived_luminosity",
-  "D10": "addressed_thrust_correction_expected_result_produced_alpha_s_not_quoted",
-  "D13": "partially_resolved_thrust_MC_correction_active_lineshape_acceptance_partial",
-  "D14": "downscoped_machine_readable_inputs_partial_fit_covariance_not_active",
-  "D16": "resolved_input_provenance_table_written",
-  "D17": "partially_resolved_thrust_correction_validation_written_alpha_s_blocked",
-  "D18": "resolved_published_reference_quantities_labelled_external",
-  "D2": "downscoped_independent_N_nu_blocked_published_reference_only",
-  "D20": "resolved_bin_by_bin_primary_and_NNLS_alternative_cross_check_written",
-  "D3": "downscoped_R_l_alpha_s_blocked_thrust_alpha_s_readiness_only",
-  "D8": "downscoped_lineshape_fit_blocked_preparation_active",
-  "created_utc": "2026-05-23T11:44:09+00:00"
+  "D1": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/input_provenance.json",
+    "resolution_class": "resolved",
+    "status_label": "resolved_guard_no_count_derived_luminosity",
+    "summary": "Published luminosity inputs are preparation-only; no luminosity is derived from local event counts."
+  },
+  "D10": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
+    "resolution_class": "carry_forward",
+    "status_label": "thrust_correction_expected_result_alpha_s_not_quoted",
+    "summary": "MC-only thrust correction and validation are active; no thrust alpha_s value is quoted."
+  },
+  "D11": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_systematics.json",
+    "resolution_class": "resolved",
+    "status_label": "no_arbitrary_systematic_variations",
+    "summary": "All active thrust variations are measured from MC split, method comparison, truth-branch comparison, or stress-test residuals."
+  },
+  "D12": {
+    "evidence_path": "phase3_selection/outputs/blocked_lepton_evidence_corrected_scope.json",
+    "resolution_class": "not_applicable",
+    "status_label": "electron_channel_nominal_R_l_not_used",
+    "summary": "The independent lepton-channel branch is blocked, so no electron-channel R_l average is formed."
+  },
+  "D13": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
+    "resolution_class": "carry_forward",
+    "status_label": "archived_MC_used_for_thrust_response_model_comparison_carried",
+    "summary": "Archived MC provides the detector response; independent model and hadronization comparisons remain required before alpha_s."
+  },
+  "D14": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json",
+    "resolution_class": "blocked",
+    "status_label": "machine_readable_inputs_partial_fit_covariance_not_active",
+    "summary": "ALEPH inputs are machine-readable, but the reviewed active fit covariance is not complete."
+  },
+  "D15": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED.md",
+    "resolution_class": "resolved",
+    "status_label": "corrected_scope_active_without_four_channel_claim",
+    "summary": "Phase 4a implements active hadronic/thrust readiness while preserving blocked four-channel status."
+  },
+  "D16": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/input_provenance.json",
+    "resolution_class": "resolved",
+    "status_label": "input_provenance_table_written",
+    "summary": "Every active input class carries a provenance label."
+  },
+  "D17": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_validation.json",
+    "resolution_class": "resolved",
+    "status_label": "unfolding_conventions_active_for_thrust",
+    "summary": "The thrust branch has particle-level definition, response, closure, stress tests, covariance, and alternative-method validation at Phase 4a depth."
+  },
+  "D18": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+    "resolution_class": "resolved",
+    "status_label": "published_R_l_N_nu_context_external_only",
+    "summary": "Published-input-derived R_l context is labelled external and local independent N_nu is not computed."
+  },
+  "D19": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
+    "resolution_class": "carry_forward",
+    "status_label": "particle_level_thrust_definition_used",
+    "summary": "The tau = 1 - T response uses t to tgen mapping; final alpha_s remains blocked until truth semantics are externally documented."
+  },
+  "D2": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+    "resolution_class": "blocked",
+    "status_label": "local_independent_N_nu_blocked_published_reference_only",
+    "summary": "Independent invisible-width extraction is blocked by missing local lepton-channel inputs."
+  },
+  "D20": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_validation.json",
+    "resolution_class": "resolved",
+    "status_label": "bin_by_bin_primary_NNLS_alternative_non_circular_check",
+    "summary": "Bin-by-bin correction is primary and NNLS is tested with statistical covariance independent of the method-shift outer product."
+  },
+  "D21": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+    "resolution_class": "resolved",
+    "status_label": "published_input_anti_tautology_classification_present",
+    "summary": "Published R_l rows carry D21 external-reference classification and are not interpreted as local validation."
+  },
+  "D3": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
+    "resolution_class": "carry_forward",
+    "status_label": "R_l_alpha_s_blocked_thrust_alpha_s_readiness_only",
+    "summary": "The local R_l path remains blocked; thrust alpha_s remains unquoted pending theory, hadronization, fit range, and semantics."
+  },
+  "D4": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/references.bib",
+    "resolution_class": "resolved",
+    "status_label": "validation_targets_loaded_as_references",
+    "summary": "ALEPH, LEP EWWG, and event-shape method references are cited for context and targets where applicable."
+  },
+  "D5": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+    "resolution_class": "resolved",
+    "status_label": "four_channel_path_not_used_on_aftercut_files",
+    "summary": "Phase 4a preserves the blocked e, mu, and tau branch evidence and does not train or quote four-channel yields."
+  },
+  "D6": {
+    "evidence_path": "phase3_selection/outputs/blocked_lepton_evidence_corrected_scope.json",
+    "resolution_class": "not_applicable",
+    "status_label": "four_channel_mva_infeasible_without_labels",
+    "summary": "No validated channel labels are available, so Phase 4a does not use an MVA classifier."
+  },
+  "D7": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+    "resolution_class": "blocked",
+    "status_label": "local_R_l_blocked_external_R_l_labelled",
+    "summary": "R_l rows are external published-reference quantities and not local archived-data measurements."
+  },
+  "D8": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/hadronic_lineshape_status.json",
+    "resolution_class": "blocked",
+    "status_label": "lineshape_fit_blocked_preparation_active",
+    "summary": "The hadronic lineshape branch lacks exact period mapping, backgrounds, off-peak acceptance, ISR fit model, and active covariance."
+  },
+  "D9": {
+    "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+    "resolution_class": "resolved",
+    "status_label": "direct_missing_energy_N_nu_not_used",
+    "summary": "No direct missing-energy N_nu path is attempted."
+  },
+  "created_utc": "2026-05-23T16:50:34+00:00"
 }

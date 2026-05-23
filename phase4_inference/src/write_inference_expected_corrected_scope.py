@@ -61,6 +61,7 @@ def main() -> None:
     references = read_json(RESULTS / "published_reference_quantities.json")
     provenance = read_json(RESULTS / "input_provenance.json")
     commitments = read_json(RESULTS / "commitment_status_phase4a.json")
+    thrust_recovery = read_json(RESULTS / "published_thrust_reference_recovery.json")
     captions = read_json(OUT / "figure_captions.json")
 
     bins = np.asarray(thrust["bin_edges_tau"], dtype=np.float64)
@@ -85,18 +86,29 @@ def main() -> None:
     validation_rows = [
         ["Split closure full covariance", fmt(validation["split_closure"]["full_covariance_chi2"]["chi2"], 4), str(validation["split_closure"]["full_covariance_chi2"]["ndf"]), fmt(validation["split_closure"]["full_covariance_chi2"]["p_value"], 3), str(validation["split_closure"]["passes"])],
         ["Split closure diagonal", fmt(validation["split_closure"]["diagonal_chi2"]["chi2"], 4), str(validation["split_closure"]["diagonal_chi2"]["ndf"]), fmt(validation["split_closure"]["diagonal_chi2"]["p_value"], 3), "diagnostic"],
-        ["Alternative NNLS cross-check", fmt(validation["alternative_method_cross_check"]["full_covariance_chi2"]["chi2"], 4), str(validation["alternative_method_cross_check"]["full_covariance_chi2"]["ndf"]), fmt(validation["alternative_method_cross_check"]["full_covariance_chi2"]["p_value"], 3), str(validation["alternative_method_cross_check"]["passes"])],
+        ["Alternative NNLS cross-check (stat cov.)", fmt(validation["alternative_method_cross_check"]["primary_chi2"]["chi2"], 4), str(validation["alternative_method_cross_check"]["primary_chi2"]["ndf"]), fmt(validation["alternative_method_cross_check"]["primary_chi2"]["p_value"], 3), str(validation["alternative_method_cross_check"]["passes"])],
     ]
     for test in validation["stress_tests"]:
         validation_rows.append(
             [
                 f"Stress {100 * float(test['amplitude']):.0f}%",
-                fmt(test["diagonal_chi2"]["chi2"], 4),
-                str(test["diagonal_chi2"]["ndf"]),
-                fmt(test["diagonal_chi2"]["p_value"], 3),
+                fmt(test["full_covariance_chi2"]["chi2"], 4),
+                str(test["full_covariance_chi2"]["ndf"]),
+                fmt(test["full_covariance_chi2"]["p_value"], 3),
                 str(test["passes"]),
             ]
         )
+    stress_detail_rows = [
+        [
+            f"{100 * float(test['amplitude']):.0f}%",
+            fmt(test["pull_rms_reduced"], 3),
+            fmt(test["max_abs_pull"], 3),
+            fmt(test["diagonal_chi2"]["chi2"], 4),
+            fmt(test["diagonal_chi2"]["p_value"], 3),
+            test["coverage_diagnostics"]["dominant_variance_component_reduced"],
+        ]
+        for test in validation["stress_tests"]
+    ]
 
     systematic_rows = [
         [
@@ -115,7 +127,20 @@ def main() -> None:
         [item["name"], item["provenance"], item["path"]]
         for item in provenance["inputs"]
     ]
-    commitment_rows = [[key, value] for key, value in commitments.items() if key != "created_utc"]
+    commitment_rows = []
+    for key in sorted(
+        [name for name in commitments if name.startswith("D")],
+        key=lambda name: int(name[1:]),
+    ):
+        entry = commitments[key]
+        commitment_rows.append(
+            [
+                key,
+                entry["resolution_class"],
+                entry["status_label"],
+                entry["evidence_path"],
+            ]
+        )
 
     figure_block = "\n\n".join(
         [
@@ -167,7 +192,11 @@ The response diagonal fraction is {fmt(thrust["response_diagonal_fraction"], 4)}
 
 {md_table(["Test", "Chi2", "NDF", "p-value", "Verdict"], validation_rows)}
 
-The split closure is the primary Phase 4a validation because it uses statistically independent MC halves. The stress tests apply graded truth-shape deformations of 5%, 10%, 20%, and 50% to the validation half, while the alternative-method cross-check uses non-negative least-squares inversion of the response matrix. The truth-tree semantic variation compares matched `tgen` and `tgenBefore` distributions and remains a blocker for any final thrust-based $\\alpha_s(M_Z)$ quote until the archive particle-level semantics are documented.
+The split closure is the primary Phase 4a validation because it uses statistically independent MC halves. The stress tests apply graded truth-shape deformations of 5%, 10%, 20%, and 50% to the validation half; their pass/fail metric is the reduced full-covariance chi2, and diagonal chi2 is retained only as a diagnostic. The alternative-method cross-check uses non-negative least-squares inversion of the response matrix and is tested against the reduced statistical covariance, independent of the correction-method outer-product uncertainty. The truth-tree semantic variation compares matched `tgen` and `tgenBefore` distributions and remains a blocker for any final thrust-based $\\alpha_s(M_Z)$ quote until the archive particle-level semantics are documented.
+
+{md_table(["Stress", "Pull RMS", "Max |pull|", "Diag. chi2", "Diag. p", "Dominant variance"], stress_detail_rows)}
+
+The stress-test pull RMS values below 0.7 indicate overcoverage for these smooth deformations. The serialized coverage diagnostics identify the combined validation-target statistics, corrected-reco statistics, and correction-factor uncertainty as limiting the resolving power; Phase 4a can establish correction-chain readiness but cannot claim sensitivity to small smooth truth-shape tilts at the quoted uncertainty level.
 
 ## Systematics
 
@@ -187,9 +216,13 @@ Published-input-derived quantities are allowed only as external references with 
 
 `published_reference_quantities.json` keeps local independent $N_\\nu$ and $R_l$-based $\\alpha_s(M_Z)$ blocked. The reference rows are context for future note prose, not Phase 4a expected results.
 
+## Published Thrust Reference Recovery
+
+The Phase 4a expected thrust distribution still lacks a numerical published-data overlay. `{list_file(RESULTS / "published_thrust_reference_recovery.json")}` documents the recovery attempt: status `{thrust_recovery["status"]}`. The failure mode is: {thrust_recovery["failure_mode"]} Same-MC validation truth is not an independent published comparison because it tests only the correction-chain closure on the local MC validation half.
+
 ## Commitment Status
 
-{md_table(["Commitment", "Phase 4a status"], commitment_rows)}
+{md_table(["Commitment", "Class", "Status", "Evidence"], commitment_rows)}
 
 ## Machine-Readable Outputs
 
