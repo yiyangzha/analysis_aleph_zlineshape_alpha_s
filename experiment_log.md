@@ -533,3 +533,18 @@
   The first `p2-plots` attempt failed because an overlong diagnostic legend
   title could not be auto-fit by `mplhep`; the legend title was shortened and
   quarantine wording was kept in captions and AN-facing text.
+
+## 2026-05-23 Phase 4a corrected-scope AN v3 typesetting checkpoint
+
+Diagnosed the failed `ANALYSIS_NOTE_4a_v3` build as a path/pipeline issue:
+the initial compile did not consistently follow the v2 Phase 4a typesetter
+sequence from the output directory, leaving a partial 5-page TeX result with
+undefined citation warnings and no acceptable PDF. Rebuilt v3 from
+`phase4_inference/4a_expected/outputs` with pandoc, `pandoc-crossref`,
+`--citeproc`, the Phase 4a preamble, the existing TeX postprocessor, the
+table-caption repair, and Tectonic. The rebuilt log reports 35 pages and
+the PDF is present at
+`phase4_inference/4a_expected/outputs/ANALYSIS_NOTE_4a_v3.pdf`.
+
+Verification for the AN v3 checkpoint passed with `pixi run p4a-check`,
+`pixi run lint-plots`, and `git diff --check`.

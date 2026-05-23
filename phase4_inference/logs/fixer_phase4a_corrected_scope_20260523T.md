@@ -479,3 +479,40 @@ what has actually changed so far.
   `p2-plots` because the longer diagnostic legend title caused
   `mplhep` legend fitting to raise a runtime error; I shortened the title and
   kept the quarantine wording in captions and downstream AN text.
+
+## Typesetting checkpoint diagnosis and AN v3 rebuild
+
+The checkpoint failure was a build-path problem, not a substantive-note
+content problem. The first v3 compile was launched outside the existing
+Phase 4a typesetter pattern, so the postprocessing and later mechanical
+TeX repair steps were applied from an inconsistent working directory. That
+left a partial TeX state in which Tectonic reported a 5-page output with
+undefined citation warnings and no acceptable `ANALYSIS_NOTE_4a_v3.pdf` in
+the Phase 4a output directory.
+
+The corrected rebuild followed the existing v2/typesetter pattern:
+
+- Ran pandoc from `phase4_inference/4a_expected/outputs` on
+  `ANALYSIS_NOTE_4a_v3.md`, with `pandoc-crossref`, `--citeproc`, the Phase
+  4a preamble, numbering, and table of contents.
+- Ran `phase4_inference/conventions/postprocess_tex.py` through
+  `pixi run py` with an absolute input path.
+- Applied the same table-caption repair required after postprocessing, again
+  through `pixi run py` and an absolute `ANALYSIS_NOTE_4a_v3.tex` path so
+  `pixi` working-directory behavior could not redirect the edit.
+- Ran `pixi run tectonic --keep-logs ANALYSIS_NOTE_4a_v3.tex` from the
+  output directory.
+
+The rebuilt log records `Output written on ANALYSIS_NOTE_4a_v3.xdv (35
+pages, 661928 bytes)`, and `ANALYSIS_NOTE_4a_v3.pdf` is present in
+`phase4_inference/4a_expected/outputs`. A citation/cross-reference warning
+search found no undefined citation or undefined reference diagnostics after
+the rebuild. Remaining TeX diagnostics are overfull table boxes from wide
+audit tables; they do not change the page-count or citation-resolution
+status of the v3 fix.
+
+Post-rebuild checks:
+
+- `pixi run p4a-check` passed.
+- `pixi run lint-plots` passed with no plotting violations in 19 files.
+- `git diff --check` passed.
