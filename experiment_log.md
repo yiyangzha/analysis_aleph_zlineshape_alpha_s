@@ -607,3 +607,24 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Initial verification before running data passed: `pixi run py -m py_compile`
   on the new scripts, a no-bare-`print(` check on the new scripts, and
   `git diff --check`.
+
+## 2026-05-23 UTC - Phase 4b executor outputs and verification
+
+- Ran `pixi run p4b-partial`; the fixed-seed split selected 305,413 of
+  3,050,610 entries and 289,131 selected hadronic events. The selected-key
+  digest is `835d24b1caca6aa95fc5ad0ad5caa19c`.
+- Produced Phase 4b result JSONs, `partial_thrust_arrays.npz`, seven PDF/PNG
+  figure pairs, `figure_captions.json`, `references.bib`, and
+  `phase4_inference/4b_partial/outputs/INFERENCE_PARTIAL.md`.
+- Ran `pixi run p4b` successfully after a wording-only checker fix requiring
+  the exact phrase "not a final observed result" in the artifact.
+- Verification passed: `pixi run p4b-check`, `pixi run p4b`,
+  `pixi run lint-plots`, `pixi run p4a-check`, and `git diff --check`.
+- `pixi run all` was not run because it regenerates reviewed upstream Phase
+  2/3/4a artifacts and would create timestamp churn. The scoped p4b chain plus
+  p4a check verifies the current deliverable without changing reviewed
+  upstream outputs.
+- Validation finding carried to review: the corrected 10 percent thrust shape
+  compared with Phase 4a expected truth has full-covariance chi2/ndf =
+  34.8006/9 = 3.8667 with p = 6.46e-05. This exceeds the predeclared chi2
+  alarm and was not tuned away.

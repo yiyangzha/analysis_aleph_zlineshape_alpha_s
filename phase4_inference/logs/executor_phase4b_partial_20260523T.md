@@ -23,3 +23,15 @@
 - Updated `pixi.toml` with `p4b-partial`, `p4b-plots`, `p4b-artifact`, `p4b-check`, and `p4b`, and added the p4b chain to `all` without adding any Phase 4c/full-data task.
 - The fixed 10 percent split is deterministic: BLAKE2b over seed, file name, entry index, `RunNo`, and `EventNo`; outputs include a selected-key digest rather than a selected-event table.
 - Initial code checks passed: `pixi run py -m py_compile ...`, no bare `print(` in new scripts, and `git diff --check`.
+
+## 2026-05-23 UTC - Outputs and verification
+
+- Ran `pixi run p4b-partial`; it scanned the six usable data ROOT files, selected 305,413 of 3,050,610 entries, and wrote the Phase 4b result JSONs and `partial_thrust_arrays.npz`.
+- Deterministic split fingerprint: `835d24b1caca6aa95fc5ad0ad5caa19c`.
+- Ran `pixi run p4b-plots`, producing seven Phase 4b PDF/PNG figure pairs and `figure_captions.json`.
+- Ran `pixi run p4b-artifact`, producing `phase4_inference/4b_partial/outputs/INFERENCE_PARTIAL.md`.
+- First `pixi run p4b-check` failed only because the artifact used equivalent wording but not the checker-required phrase "not a final observed result"; updated the artifact writer wording and reran successfully.
+- Ran `pixi run p4b`; the full Phase 4b chain reproduced the outputs and passed `p4b-check`.
+- Additional checks passed: `pixi run lint-plots`, `pixi run p4a-check`, and `git diff --check`.
+- Did not run `pixi run all`: the task now includes p4b, but it also regenerates reviewed Phase 2/3/4a artifacts with timestamp churn. The scoped p4b chain plus p4a check verifies the Phase 4b deliverable without rewriting upstream reviewed outputs.
+- Open validation issue for review: the 10 percent corrected-thrust comparison to the Phase 4a expected truth reference gives full-covariance chi2/ndf = 34.8006/9 = 3.8667, p = 6.46e-05. This crosses the predeclared chi2 alarm and is preserved without retuning.
