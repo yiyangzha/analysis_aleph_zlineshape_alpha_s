@@ -73,3 +73,14 @@ Implementation result:
 - `pixi run p4a-check` passed with the expanded source-recovery checks.
 - Mapping summary: all 3,050,610 local entries receive a nearest same-year Table 4 assignment; the residual summaries show incomplete period mapping, with the largest residual 0.48999699999998825 GeV in the merged 1995 file and 0.20900100000000066 GeV in the merged 1994P3 file.
 - Neighborhood check: D8, D14, the luminosity/beam-energy blocker row, extraction per-subperiod granularity, luminosity/beam-energy systematic completeness rows, `COMMITMENTS.md`, `retrieval_log.md`, and `experiment_log.md` were updated together to avoid stale "not recovered" language in generated Phase 4a artifacts.
+
+## Continuation After ALEPH Source-Recovery Commit
+
+Resume point: commit `5f51f70 fix(phase4a): recover ALEPH luminosity inputs` is clean and verified. The ALEPH source-recovery chunk will not be redone unless a later verification check exposes a concrete issue.
+
+Remaining targeted fixes:
+
+1. Apply the Phase 3 display-only sparse-bin ratio policy to Phase 2 ratio panels, regenerate Phase 2 plots, and update captions/metadata to state that masked display bins remain included in quantitative diagnostics.
+2. Repair BibTeX metadata for ALEPH, OPAL, and L3 Z-pole references using the verified official titles, DOI, journal, volume, page, and issued-year metadata requested by the arbiter.
+3. Copy all AN-used Phase 2/3 figure PDFs and PNGs into the Phase 4a output-local `figures/` directory, update AN figure references to `figures/...pdf`, and add the required `COMPOSE:`/`FLAGSHIP` comments.
+4. Rebuild the Phase 4a AN/PDF and run the requested verification checks: `pixi run p2-plots`, `pixi run p4a-check`, `pixi run lint-plots`, figure-reference and PNG-pair checks, BibTeX/citation coverage sanity check, PDF/log fixed-string checks, and `git diff --check`.
