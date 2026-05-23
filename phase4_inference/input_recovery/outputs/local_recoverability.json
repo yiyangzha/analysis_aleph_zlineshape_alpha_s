@@ -1,0 +1,4111 @@
+{
+  "aggregate_evidence": {
+    "data_energy_max": 93.04399871826172,
+    "data_energy_min": 89.37799835205078,
+    "data_energy_unique": 301,
+    "data_exactly_two_nonzero_charge_net_zero_total": 0,
+    "data_nChargedHadrons_le_2_total": 0,
+    "data_pid_top_values": {
+      "999": 89787475
+    },
+    "data_t_entries": 3050610,
+    "mc_energy_max": 91.19999694824219,
+    "mc_energy_min": 91.19999694824219,
+    "mc_energy_unique": 1,
+    "mc_nChargedHadrons_le_2_total": 19,
+    "mc_pid_top_values": {
+      "1": 35371881,
+      "10": 1775708,
+      "11": 1780658,
+      "12": 1783680,
+      "13": 868257,
+      "14": 918229,
+      "15": 918884,
+      "16": 37137,
+      "18": 13129,
+      "19": 5362,
+      "2": 2088441,
+      "21": 8892,
+      "22": 1264,
+      "23": 4905,
+      "24": 59,
+      "25": 865633,
+      "26": 14625,
+      "27": 5772,
+      "29": 8767,
+      "3": 2152553,
+      "30": 1256,
+      "31": 5097,
+      "32": 53,
+      "4": 393933,
+      "5": 312751,
+      "58": 118687,
+      "59": 119056,
+      "6": 310473,
+      "60": 118696,
+      "61": 118535,
+      "62": 39649,
+      "63": 39649,
+      "7": 134934,
+      "8": 14756938,
+      "9": 14755148,
+      "999": 22874205
+    },
+    "mc_t_entries": 771597,
+    "non_tree_objects": [
+      {
+        "classname": "TH1F",
+        "file": "Something.root",
+        "key": "H;1"
+      }
+    ],
+    "process_top_values": {
+      "-1": 5567573
+    },
+    "root_files": {
+      "data": 7,
+      "errors": 0,
+      "mc": 40,
+      "ok": 47
+    },
+    "tree_presence_counts": {
+      "BoostedWTAR8Evt": 46,
+      "BoostedWTAktN2Evt": 46,
+      "akR4ESchemeGenJetBeforeTree": 40,
+      "akR4ESchemeGenJetTree": 40,
+      "akR4ESchemeJetTree": 46,
+      "akR4WTAmodpSchemeGenJetBeforeTree": 40,
+      "akR4WTAmodpSchemeGenJetTree": 40,
+      "akR4WTAmodpSchemeJetTree": 46,
+      "akR8ESchemeGenJetBeforeTree": 40,
+      "akR8ESchemeGenJetTree": 40,
+      "akR8ESchemeJetTree": 46,
+      "akR8WTAmodpSchemeGenJetBeforeTree": 40,
+      "akR8WTAmodpSchemeGenJetTree": 40,
+      "akR8WTAmodpSchemeJetTree": 46,
+      "genBoostedWTAR8BeforeEvt": 40,
+      "genBoostedWTAR8Evt": 40,
+      "genBoostedWTAktN2BeforeEvt": 40,
+      "genBoostedWTAktN2Evt": 40,
+      "ktN2ESchemeGenJetBeforeTree": 40,
+      "ktN2ESchemeGenJetTree": 40,
+      "ktN2ESchemeJetTree": 46,
+      "ktN2WTAmodpSchemeGenJetBeforeTree": 40,
+      "ktN2WTAmodpSchemeGenJetTree": 40,
+      "ktN2WTAmodpSchemeJetTree": 46,
+      "ktN3ESchemeGenJetBeforeTree": 40,
+      "ktN3ESchemeGenJetTree": 40,
+      "ktN3ESchemeJetTree": 46,
+      "ktN3WTAmodpSchemeGenJetBeforeTree": 40,
+      "ktN3WTAmodpSchemeGenJetTree": 40,
+      "ktN3WTAmodpSchemeJetTree": 46,
+      "t": 46,
+      "tgen": 40,
+      "tgenBefore": 40
+    }
+  },
+  "auxiliary_document_search": {
+    "analysis_repo_candidates_count": 114,
+    "archive_side_candidate_count": 0,
+    "archive_side_candidates": [],
+    "candidate_count": 167,
+    "external_candidate_count": 53,
+    "external_candidates": [
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/README.md",
+        "size_bytes": 8748,
+        "snippets": [
+          "Furnish Context (JFC) JFC is a proof-of-concept framework for autonomous high energy physics analysis. It integrates autonomous analysis agents with literature-base",
+          "see our paper: > *AI Agents Can Already Autonomously Perform Experimental High Energy Physics* > E. A. Moreno, S. Bright-Thonney, A. Novak, D. Garcia, P. Harris #",
+          "S. Bright-Thonney, A. Novak, D. Garcia, P. Harris ## Quick start ```bash pixi run scaffold analyses/my_analysis --type measurement cd analyses/my_analysis # Edit"
+        ],
+        "text_matches": [
+          "energy",
+          "run",
+          "process",
+          "class"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/analyses/my_analysis/AGENTS.md",
+        "size_bytes": 26016,
+        "snippets": [
+          "PDF). The review panel reads the compiled PDF \u2014 a review without a PDF is a process failure. PDF compilation mandatory before review. - **4b:** 10% data validation",
+          "-writing subagent reads the inference artifact from disk. **Anti-patterns:** - Running straight from Phase 1 to Phase 5 with no intermediate artifacts - The orche",
+          "ommit before spawning each subagent. Check progress every ~5 minutes for long-running subagents. Respawn stalled agents from the last commit (if no commit in >"
+        ],
+        "text_matches": [
+          "process",
+          "run",
+          "tau",
+          "label",
+          "lumi",
+          "schema",
+          "class",
+          "channel"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/analyses/my_analysis/CLAUDE.md",
+        "size_bytes": 26016,
+        "snippets": [
+          "PDF). The review panel reads the compiled PDF \u2014 a review without a PDF is a process failure. PDF compilation mandatory before review. - **4b:** 10% data validation",
+          "-writing subagent reads the inference artifact from disk. **Anti-patterns:** - Running straight from Phase 1 to Phase 5 with no intermediate artifacts - The orche",
+          "ommit before spawning each subagent. Check progress every ~5 minutes for long-running subagents. Respawn stalled agents from the last commit (if no commit in >"
+        ],
+        "text_matches": [
+          "process",
+          "run",
+          "tau",
+          "label",
+          "lumi",
+          "schema",
+          "class",
+          "channel"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/analyses/my_analysis/phase1_strategy/CLAUDE.md",
+        "size_bytes": 5886,
+        "snippets": [
+          "reference analyses. Cite all retrieved sources. - **Enumerate backgrounds.** Classify each as irreducible, reducible, or instrumental. Estimate relative importa",
+          "s MVA infeasible \u2014 in which case the constraint must be documented with a [D] label and validated at review. Phase 3 treats cut-based selection as a downscope fr",
+          "the primary validation target in Phase 4. - Identify theory predictions or MC generators for comparison. - **Flagship figures.** Identify ~6 figures that would represe"
+        ],
+        "text_matches": [
+          "class",
+          "label",
+          "generator"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/analyses/my_analysis/phase2_exploration/CLAUDE.md",
+        "size_bytes": 5819,
+        "snippets": [
+          "the experiment corpus for: 1. Standard object definitions for this experiment (lepton ID, jet clustering, etc.) 2. Known data quality issues or detector effects rele",
+          "rces in the artifact. ## Data discovery Expect to discover the data format at runtime. See `methodology/03-phases.md` \u2192 Phase 2 \"Data discovery\" for the protocol",
+          "e protocol (metadata first \u2192 small slice \u2192 identify jagged structure \u2192 document schema). ## PDF build test (independent \u2014 can run in parallel) Verify the PDF toolch"
+        ],
+        "text_matches": [
+          "lepton",
+          "run",
+          "schema",
+          "lumi",
+          "process",
+          "generator",
+          "beam",
+          "energy",
+          "truth",
+          "label"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/analyses/my_analysis/phase3_selection/CLAUDE.md",
+        "size_bytes": 7131,
+        "snippets": [
+          "# Phase 3: Processing > Read `methodology/03-phases.md` \u2192 \"Phase 3\" for full requirements. > Read",
+          "- [ ] Sub-delegate MVA training to a sub-agent (see \u00a73a.5) - [ ] Train primary classifier (BDT or NN) - [ ] Train >=1 alternative architecture (NN if BDT, vice vers",
+          "- [ ] Train >=1 alternative architecture (NN if BDT, vice versa) - [ ] Try multiclass if >2 physics classes (e.g., b/c/light) - [ ] Produce validation plots: ROC, sc"
+        ],
+        "text_matches": [
+          "process",
+          "class",
+          "tau"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/analyses/my_analysis/phase4_inference/CLAUDE.md",
+        "size_bytes": 13715,
+        "snippets": [
+          "uce a plan: what systematics you will evaluate, what validation checks you will run, what the artifact structure will be. Execute after the plan is set. ## Output",
+          "for the full prompt). The typesetter handles the entire pipeline: pandoc \u2192 postprocess_tex.py \u2192 read composition annotations \u2192 figure combining \u2192 compile \u2192 verify. Pr",
+          "pare_measurements` for cross-experiment results) 3. Theory predictions or MC generator comparisons for the observable Cite sources in the artifact. ## Applicable co"
+        ],
+        "text_matches": [
+          "run",
+          "process",
+          "generator",
+          "period",
+          "label"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/analyses/my_analysis/phase5_documentation/CLAUDE.md",
+        "size_bytes": 18120,
+        "snippets": [
+          "figures. **Figure path verification (mandatory).** After aggregating figures, run: ```bash # Verify every figure reference in the AN resolves to a file grep -oP",
+          "filesystem paths, or machine-specific locations (e.g., `/n/holystore01/LABS/.../ALEPH/`). These are meaningless to a reader and expose infrastructure details. Replac",
+          "der and expose infrastructure details. Replace with a generic description (\"the ALEPH open data archive\") or omit entirely. The data path belongs in the experiment l"
+        ],
+        "text_matches": [
+          "run",
+          "aleph",
+          "period",
+          "lumi",
+          "label",
+          "energy",
+          "process"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/analyses/my_analysis/prompt.md",
+        "size_bytes": 669,
+        "snippets": [
+          "es N_nu from the invisible width, and extract alpha_s(M_Z) from the hadronic-to-leptonic width ratio R_l, using archived ALEPH data at sqrt(s) ~ 91.2 GeV. Classify e",
+          "ract alpha_s(M_Z) from the hadronic-to-leptonic width ratio R_l, using archived ALEPH data at sqrt(s) ~ 91.2 GeV. Classify events as hadronic, e+e-, mu+mu-, or tau+",
+          "-to-leptonic width ratio R_l, using archived ALEPH data at sqrt(s) ~ 91.2 GeV. Classify events as hadronic, e+e-, mu+mu-, or tau+tau-. R_l is a counting ratio (lumi"
+        ],
+        "text_matches": [
+          "lepton",
+          "aleph",
+          "class",
+          "tau",
+          "lumi"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/README.md",
+        "size_bytes": 4522,
+        "snippets": [
+          "t for PDF production | ## Phase activation ### Execution pipeline Each phase runs execution agents in sequence. Later agents depend on earlier outputs. | Phase",
+          "eviewer | | | | | | | x | | Arbiter | x | | | x | x | | x | **Plot validator** runs at every phase that produces figures (Phases 2-5). At Phase 2 (self-review), i",
+          "at every phase that produces figures (Phases 2-5). At Phase 2 (self-review), it runs alongside the executor's self-check. At Phase 1, it is skipped (strategy phase"
+        ],
+        "text_matches": [
+          "run",
+          "label"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/arbiter.md",
+        "size_bytes": 6871,
+        "snippets": [
+          "6.5.1): You may NOT dismiss a finding as \"out of scope\" or \"requires upstream reprocessing\" if the fix would take less than ~1 hour of agent time. Re-running a script",
+          "pstream reprocessing\" if the fix would take less than ~1 hour of agent time. Re-running a script with different parameters is NOT out of scope. When multiple findi",
+          "otal uncertainty? - Any GoF toy inconsistency? - Any > 50% bin exclusion? - Any tautological comparison presented as validation? If ANY trigger is met and was not"
+        ],
+        "text_matches": [
+          "process",
+          "run",
+          "tau"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/bibtex_validator.md",
+        "size_bytes": 4302,
+        "snippets": [
+          "g arXiv IDs, or nonexistent INSPIRE-HEP records \u2014 this agent catches those. It runs during review at phases that produce an analysis note with citations (Phase 4b",
+          "nts to the correct PDG review edition (year must match) - [ ] For each MC generator cited, verify the version-specific paper is referenced (not just the orig",
+          "riginal release paper if a newer version was used) For each issue found, classify as: - (A) Must resolve \u2014 DOI/arXiv doesn't exist, title mismatch (likely"
+        ],
+        "text_matches": [
+          "run",
+          "generator",
+          "class"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/constructive_reviewer.md",
+        "size_bytes": 3108,
+        "snippets": [
+          "help frame the wrong answer more palatably. Ask: \"Is this analysis telling the truth about what it measured and how well it measured it?\" If the framing obscures a",
+          "to Category A if you find: genuine physics errors, missing required validation, tautological comparisons presented as evidence, method failures accepted without re"
+        ],
+        "text_matches": [
+          "truth",
+          "tau"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/critical_reviewer.md",
+        "size_bytes": 10883,
+        "snippets": [
+          "ation test (closure, stress, flat-prior, alternative method): - Was it actually run? (Not just planned \u2014 show the result.) - Did it pass or fail? State the verdict",
+          "plotting rules? Check: sharex on ratio plots, no off-page content, no orphaned labels, tight axis limits, described uncertainty bands. For EVERY 2D plot (pcolormesh",
+          "cally non-increasing - [ ] No NaN or Inf values in any histogram bin - [ ] Same process has consistent yields across different plots - [ ] Pre-fit and post-fit yields"
+        ],
+        "text_matches": [
+          "run",
+          "label",
+          "process",
+          "tau",
+          "lumi",
+          "class"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/executor.md",
+        "size_bytes": 7784,
+        "snippets": [
+          ": append a short entry at each milestone (plan produced, code written, test run, figure generated, decision made, error encountered). This is your crash-resi",
+          "\"Will implement\" commitment from the strategy is addressed - [ ] Every decision label [D1]-[DN] from the strategy is implemented AS STATED \u2014 not replaced with",
+          "an approximation or alternative approach. If a committed input (published luminosity, external measurement, cited coefficient) cannot be found via RAG,"
+        ],
+        "text_matches": [
+          "run",
+          "label",
+          "lumi",
+          "tau"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/fixer.md",
+        "size_bytes": 5771,
+        "snippets": [
+          "fix. The fixer executes the ticket, then the orchestrator re-reviews and re-runs downstream phases. ## Reads - Arbiter verdict (`{NAME}_ARBITER.md`) OR `REGR",
+          "ult. 5. PROPAGATE \u2014 if the fix changed any numerical result (code change \u2192 rerun \u2192 new JSON/artifact values), grep ALL downstream documents (the phase artifa",
+          "N CHECK \u2014 verify the fix did not break anything that was previously working. Run affected pixi tasks. Check that other validation tests still pass. 7. NEIGH"
+        ],
+        "text_matches": [
+          "run",
+          "label"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/investigator.md",
+        "size_bytes": 2240,
+        "snippets": [
+          "hase M < N, produces a scoped regression ticket, and determines what must be re-run. The investigator does not fix the issue \u2014 it produces the diagnosis and scope",
+          "cts and results are affected? For each affected phase, state what must be re-run and what can be skipped. 3. **Scope.** Concrete description of the fix requ",
+          "quired \u2014 what code changes, what parameters to adjust, what validation to re-run. Estimate agent-hours. 4. **Downstream cascade.** Which phases must be re-r"
+        ],
+        "text_matches": [
+          "run",
+          "tau"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/note_writer.md",
+        "size_bytes": 11940,
+        "snippets": [
+          "CE_OBSERVED.md`) - **`results/` directory (JSON files)** \u2014 the single source of truth for all numerical values. Read numbers from JSON, never transcribe from pro",
+          "FIGURE INVENTORY (mandatory before writing any text): Before planning sections, run `find */outputs/figures/ -name \"*.pdf\" | sort` to list ALL figures produced acr",
+          "/figures/ -name \"*.pdf\" | sort` to list ALL figures produced across phases 2-4. Classify each as: - **Required** \u2014 must appear in the AN (main text or appendix): -"
+        ],
+        "text_matches": [
+          "truth",
+          "run",
+          "class",
+          "generator",
+          "period",
+          "lumi",
+          "process"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/physics_reviewer.md",
+        "size_bytes": 6691,
+        "snippets": [
+          "tween models, or does it merely reproduce the MC prior? - Are any comparisons tautological? (E.g., comparing to the same MC used to derive the correction \u2014 thi",
+          "s agent that may unconsciously rationalize problems. Be skeptical of: - Results labeled \"consistent\" when the central value is far from the known answer (check: is",
+          "cover any discrepancy - Parameters tuned to match the reference (fabrication) - Tautological comparison (comparing to the same MC used for corrections) - Self-cons"
+        ],
+        "text_matches": [
+          "tau",
+          "label",
+          "generator",
+          "process",
+          "class"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/plot_validator.md",
+        "size_bytes": 7725,
+        "snippets": [
+          ". Subjective but critical checks that code linting cannot catch. Both modes run during every review cycle at figure-producing phases (Phases 2-5). The code lin",
+          "t_title()` calls (titles go in AN captions, not on figures) - [ ] All axes have labels with units where applicable - [ ] No hardcoded font sizes (use stylesheet or r",
+          "saved - [ ] `plt.close()` called after saving (prevents memory leaks) - [ ] `mh.label.exp_label(...)` called on every figure (experiment label mandatory) - [ ] No `p"
+        ],
+        "text_matches": [
+          "run",
+          "label",
+          "class",
+          "aleph",
+          "energy"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/rendering_reviewer.md",
+        "size_bytes": 6215,
+        "snippets": [
+          "-citeproc # Step 2: deterministic structural fixes python ../../conventions/postprocess_tex.py ANALYSIS_NOTE_5_v1.tex # Step 3: compile to PDF tectonic ANALYSIS_NOTE_5",
+          "tonic ANALYSIS_NOTE_5_v1.tex ``` Or equivalently, from the analysis root: `pixi run build-pdf` If compilation fails, document the errors and classify as Category",
+          "lysis root: `pixi run build-pdf` If compilation fails, document the errors and classify as Category A. Then read the compiled PDF and inspect across these dimensio"
+        ],
+        "text_matches": [
+          "process",
+          "run",
+          "class",
+          "label"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/agents/typesetter.md",
+        "size_bytes": 11273,
+        "snippets": [
+          "uality PDF. It does NOT modify physics content \u2014 only layout and formatting. It runs after the AN writing subagent at any phase that produces a PDF (4a, 4b, 4c, 5)",
+          "content \u2014 only layout and formatting. Read ANALYSIS_NOTE.tex. Improve it: 0. RUN PANDOC. Convert markdown to .tex (not directly to PDF): ```bash pandoc AN",
+          "ckages cause rendering problems, document them in TYPESETTING_ISSUES.md. 1. RUN POSTPROCESS. Apply all deterministic structural fixes: ```bash python ../"
+        ],
+        "text_matches": [
+          "run",
+          "process",
+          "label",
+          "truth"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/conventions/README.md",
+        "size_bytes": 2606,
+        "snippets": [
+          "s. These are **not** part of the methodology specification \u2014 the spec describes process (phases, reviews, gates), while conventions encode what experienced analysts kn"
+        ],
+        "text_matches": [
+          "process"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/conventions/extraction.md",
+        "size_bytes": 16194,
+        "snippets": [
+          "MC-generated pseudo-data counts, not on real data. Generate counts from MC truth parameters using the extraction formula (e.g., for R_b: N_t = 2 * N_had * [ep",
+          "ubsample selection use documented fixed seeds for reproducibility. - **Per-subperiod granularity.** When multiple data-taking periods exist, track the result per",
+          "for reproducibility. - **Per-subperiod granularity.** When multiple data-taking periods exist, track the result per period as a standard cross-check. - **Counting v"
+        ],
+        "text_matches": [
+          "truth",
+          "period",
+          "class",
+          "generator",
+          "run",
+          "lumi",
+          "energy",
+          "channel",
+          "aleph"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/conventions/search.md",
+        "size_bytes": 9599,
+        "snippets": [
+          "tting Analyses Conventions for analyses that test for the presence of a signal process against a background-only hypothesis, producing either an exclusion limit or a",
+          "low are organized for e+e- collider searches. For pp collider searches, replace beam-related sources (ISR, beam energy) with the pp-specific equivalents (PDF, pileu",
+          "collider searches. For pp collider searches, replace beam-related sources (ISR, beam energy) with the pp-specific equivalents (PDF, pileup) and add luminosity as a"
+        ],
+        "text_matches": [
+          "process",
+          "beam",
+          "energy",
+          "lumi",
+          "generator",
+          "bhabha",
+          "run"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/conventions/unfolding.md",
+        "size_bytes": 7182,
+        "snippets": [
+          "**Closure test.** The correction procedure applied to MC must recover the MC truth within statistical precision (chi2 p-value > 0.05). For bin-by-bin correctio",
+          "y to the other). 2. **Stress test.** The correction applied to a reweighted MC truth (different shape from nominal) must recover the reweighted truth. Use gra",
+          "weighted MC truth (different shape from nominal) must recover the reweighted truth. Use graded magnitudes (5%, 10%, 20%, 50%) to characterize the method's r"
+        ],
+        "text_matches": [
+          "truth",
+          "energy",
+          "run"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/01-principles.md",
+        "size_bytes": 1721,
+        "snippets": [
+          "rst attempting the stronger method (or documenting why it is infeasible) is a process failure, not pragmatism. See \u00a712."
+        ],
+        "text_matches": [
+          "process"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/02-inputs.md",
+        "size_bytes": 4865,
+        "snippets": [
+          "n of the physics goal. States the target and constraints (dataset, final state, energy range). Need not specify methodology. ### 2.2 Experiment Context (When Availab",
+          "nowledge\" and flag for human review. **Retrieve, then verify.** Data is ground truth; the corpus provides starting points. Discrepancies \u2192 trust data, document the",
+          "e masses, widths, coupling constants, SM predictions, published cross-sections, luminosity values, beam energies, QCD coefficients, radiative correction formulae, a"
+        ],
+        "text_matches": [
+          "energy",
+          "truth",
+          "lumi",
+          "beam",
+          "lepton"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/03-phases.md",
+        "size_bytes": 67163,
+        "snippets": [
+          "d templates (from `templates/`) are the operational entry points agents read at runtime. --- ### Analysis Types - **Search:** Signal/background, SR/CR structure",
+          "cept limitations.** When you encounter a limitation (poor tagger purity, single generator, uncalibrated variable, missing published data, dominant systematic), your firs",
+          "ry alternative tagging approaches: different variables, different thresholds, PID-based truth labels, contamination matrix correction. An AUC of 0.76 is workab"
+        ],
+        "text_matches": [
+          "run",
+          "generator",
+          "pid",
+          "truth",
+          "label",
+          "aleph",
+          "period",
+          "process",
+          "class",
+          "lumi",
+          "energy",
+          "schema",
+          "lepton",
+          "channel",
+          "beam",
+          "tau"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/03a-orchestration.md",
+        "size_bytes": 5991,
+        "snippets": [
+          "human gates, anti-patterns) lives in `templates/root_claude.md` (auto-loaded at runtime). This section provides architectural rationale; the template provides oper",
+          "orchestrator is the last line of defense. When a commitment is deferred (e.g., generator comparison moved from Phase 4a to 4b), the deferral must be explicitly document",
+          "r agent progress.** If an agent produces no output or commits for a sustained period, check logs before respawning. - **Context splitting** for Phase 4b/5: separate"
+        ],
+        "text_matches": [
+          "run",
+          "generator",
+          "period",
+          "channel"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/04-blinding.md",
+        "size_bytes": 1784,
+        "snippets": [
+          "nblinding (Phase 4b):** Select 10% of data with fixed seed. Normalize MC to 10% luminosity. Run full analysis chain. Compare to Phase 4a expected results \u2014 should b",
+          "hase 4b):** Select 10% of data with fixed seed. Normalize MC to 10% luminosity. Run full analysis chain. Compare to Phase 4a expected results \u2014 should be compatibl"
+        ],
+        "text_matches": [
+          "lumi",
+          "run"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/05-artifacts.md",
+        "size_bytes": 5687,
+        "snippets": [
+          "ues** \u2014 what subsequent phases should be aware of 6. **Code reference** \u2014 `pixi run <task>` commands that produced results **Figure captions must be self-containe",
+          "give the key conclusion. **Do not restate what is already in the legend or axis labels** \u2014 the caption adds information the plot alone cannot convey. Anything under",
+          "he experiment log suffices. The threshold: if the approach involved writing and running code, its failure deserves a figure. **Numerical self-consistency.** Every"
+        ],
+        "text_matches": [
+          "run",
+          "label",
+          "truth"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/06-review.md",
+        "size_bytes": 45668,
+        "snippets": [
+          "Review Protocol Review is mandatory at every phase gate. Skipping review is a process failure. ### 6.1 Classification - **(A) Must resolve** \u2014 blocks advancement.",
+          "s mandatory at every phase gate. Skipping review is a process failure. ### 6.1 Classification - **(A) Must resolve** \u2014 blocks advancement. - **(B) Should address**",
+          "review + plot validator | Mechanical; figures validated programmatically | | 3: Processing | 1-bot | External eye on closure/modeling | | 4a: Expected | 4-bot+bib | Ga"
+        ],
+        "text_matches": [
+          "process",
+          "class",
+          "generator",
+          "period",
+          "label",
+          "run",
+          "aleph",
+          "energy",
+          "schema",
+          "tau",
+          "truth"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/07-tools.md",
+        "size_bytes": 5482,
+        "snippets": [
+          "nsufficient. | | MVA | xgboost, scikit-learn | BDTs via xgboost. sklearn for preprocessing, metrics. | | Plotting | matplotlib, mplhep | See `appendix-plotting.md` for",
+          "ng.md` for all figure standards. | | Columnar model | coffea | `NanoEvents` for schema-driven access, `PackedSelection` for cutflows. Optional. | | Jet clustering | f",
+          "e LLM for conversion. | | Dependencies | pixi | `pixi.toml` is single source of truth for environment. | | Experiment knowledge | RAG (SciTreeRAG) | See \u00a72.2. | **T"
+        ],
+        "text_matches": [
+          "process",
+          "schema",
+          "truth",
+          "run",
+          "lumi",
+          "beam",
+          "energy"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [
+          "channel"
+        ],
+        "path": "/sandbox/work/jfc/src/methodology/09-multichannel.md",
+        "size_bytes": 3980,
+        "snippets": [
+          "## 9. Multi-Channel Analyses Many HEP analyses involve multiple channels with different final stat",
+          "## 9. Multi-Channel Analyses Many HEP analyses involve multiple channels with different final states (e.g., ttH with 0-lepton, 1-lepton, 2-lepton chann",
+          "nalyses involve multiple channels with different final states (e.g., ttH with 0-lepton, 1-lepton, 2-lepton channels, or Zh with vv+bb, ll+bb, qq+bb channels). The met"
+        ],
+        "text_matches": [
+          "channel",
+          "lepton",
+          "energy",
+          "lumi",
+          "run"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/11-coding.md",
+        "size_bytes": 6305,
+        "snippets": [
+          "UT = HERE.parent / \"outputs\" FIG = OUT / \"figures\" ``` This ensures `pixi run py path/to/script.py` produces the same output regardless of the shell's CWD.",
+          "d cut) \u2014 not unit test coverage. These are catastrophic because they require re-running everything and produce plausible-looking wrong numbers. **Always:** Smoke",
+          "iations \u2192 expected direction. **Parallel outputs not identical.** If a parallel processing step produces N independent results (e.g., per-file histograms, per-year den"
+        ],
+        "text_matches": [
+          "run",
+          "process"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/12-downscoping.md",
+        "size_bytes": 5976,
+        "snippets": [
+          "back along complexity ladder (GNN \u2192 BDT \u2192 cut-based) or reduce scope. **Label the status change.** When a method's role changes (e.g., \"co-primary\" \u2192 \"cro",
+          "ding\" \u2192 \"abandoned\"), record the transition in the experiment log with a [D] label: `[D] SVD unfolding: co-primary \u2192 cross-check (diagonal fraction 24.7%, b",
+          "below 30% threshold)`. The Phase 3/4 artifact must use the updated status label. Silent status changes \u2014 where a method quietly disappears or is relabeled w"
+        ],
+        "text_matches": [
+          "label",
+          "process",
+          "generator",
+          "run",
+          "truth"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/README.md",
+        "size_bytes": 2124,
+        "snippets": [
+          "deliverables, gates) - `04-blinding.md` \u2014 Staged unblinding protocol - `09-multichannel.md` \u2014 Multi-channel analysis guidance ### Tier 2: Process and scaffolding \u2014 \"h",
+          "- `04-blinding.md` \u2014 Staged unblinding protocol - `09-multichannel.md` \u2014 Multi-channel analysis guidance ### Tier 2: Process and scaffolding \u2014 \"how to manage it\" - `",
+          "protocol - `09-multichannel.md` \u2014 Multi-channel analysis guidance ### Tier 2: Process and scaffolding \u2014 \"how to manage it\" - `01-principles.md` \u2014 Scope and design pr"
+        ],
+        "text_matches": [
+          "channel",
+          "process",
+          "class",
+          "label"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/analysis-note.md",
+        "size_bytes": 34155,
+        "snippets": [
+          "\"PASS\" is not enough \u2014 show the comparison) - Missing MVA diagnostics when a classifier is used (ROC, score distributions, feature importance \u2014 these are produc",
+          "stematic needs an impact figure, every cross-check needs a comparison plot. A 5-energy-point lineshape fit should have ~30+ figures minimum (data/MC for each variable",
+          "ed. The change log is a navigation aid for what changed between versions, not a process diary \u2014 internal phase labels, Finding numbers, and agent debug details do not"
+        ],
+        "text_matches": [
+          "class",
+          "energy",
+          "process",
+          "label",
+          "lumi",
+          "generator",
+          "period",
+          "run",
+          "schema",
+          "aleph"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/appendix-automation.md",
+        "size_bytes": 16307,
+        "snippets": [
+          "tomation > See `appendix-prompts.md` for the literal prompt templates used in `run_agent` calls. > See `appendix-sessions.md` for the directory layout this script",
+          "ale. The following pseudocode illustrates the orchestration logic. It is not a runnable script \u2014 helper functions like `find_latest_artifact`, `extract_decision`,",
+          "names. The orchestrator picks randomly without # replacement within an analysis run. See \"Agent Session Identity\" above. pick_session_name() { # Returns an unuse"
+        ],
+        "text_matches": [
+          "run",
+          "channel"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/appendix-checklist.md",
+        "size_bytes": 3382,
+        "snippets": [
+          "ity assessment, variable ranking, preselection cutflow, data/MC comparisons | | Processing | `SELECTION.md` | Selection definition, region definitions, background esti",
+          "ndividual cut distributions and efficiencies - [ ] MVA diagnostics in AN when a classifier is used (ROC, score distributions, feature importance, data/MC on classi",
+          "classifier is used (ROC, score distributions, feature importance, data/MC on classifier output) - [ ] Data/MC comparison for every selection variable (grouped in"
+        ],
+        "text_matches": [
+          "process",
+          "class"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/appendix-dependencies.md",
+        "size_bytes": 2710,
+        "snippets": [
+          "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510 \u2502 \u2502 \u2502 (per channel) \u2502 \u2502 \u2502 \u25bc \u25bc",
+          "Phase 3a Phase 3b ... \u2502 \u2502 Channel A Channel B \u2502 \u2502 \u2502",
+          "3a Phase 3b ... \u2502 \u2502 Channel A Channel B \u2502 \u2502 \u2502 \u2502"
+        ],
+        "text_matches": [
+          "channel"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/appendix-heuristics.md",
+        "size_bytes": 3074,
+        "snippets": [
+          "ates to this appendix happen after the analysis completes, following the same process as `conventions/` updates. - Keep entries concise \u2014 heuristics and gotchas, not",
+          "his sets fonts, tick sizes, and figure aesthetics. It does NOT add experiment labels. - Experiment labels are added via `mplhep.label.exp_label(...)` \u2014 the generic",
+          "k sizes, and figure aesthetics. It does NOT add experiment labels. - Experiment labels are added via `mplhep.label.exp_label(...)` \u2014 the generic function that work"
+        ],
+        "text_matches": [
+          "process",
+          "label",
+          "lumi",
+          "aleph"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/appendix-integration.md",
+        "size_bytes": 3215,
+        "snippets": [
+          "ost queries - Use `compare_measurements` when the analysis needs to cross-check ALEPH vs DELPHI results on the same observable - Use `get_paper` to drill into a sp",
+          "\"lep-corpus\": { \"type\": \"stdio\", \"command\": \"pixi\", \"args\": [\"run\", \"--manifest-path\", \"/path/to/slopcorpus/pixi.toml\", \"python\",",
+          "(query, top_k, experiment, mode)` | Hybrid (dense + BM25) retrieval over ~2,400 ALEPH/DELPHI papers; returns ranked passages with metadata | | `get_paper(paper_id)`"
+        ],
+        "text_matches": [
+          "aleph",
+          "run"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/appendix-plotting.md",
+        "size_bytes": 37319,
+        "snippets": [
+          "exist because past analyses produced figures with broken aspect ratios, mangled labels, clipped content, and inconsistent styling. Following them exactly prevents th",
+          ") # For data/MC comparisons: use mh.histplot on subaxes with ratio panel # --- Labels (required on EVERY independent axes, NOT on ratio panels) --- # For open/archi",
+          "data (this project), use \"Open Data\" / \"Open Simulation\": # Data plots: exp=\"ALEPH\", data=True, llabel=\"Open Data\" # MC plots: exp=\"ALEPH\", data=True, llab"
+        ],
+        "text_matches": [
+          "label",
+          "aleph",
+          "lumi",
+          "energy",
+          "process",
+          "tau",
+          "run",
+          "generator",
+          "period",
+          "schema"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/appendix-prompts.md",
+        "size_bytes": 3411,
+        "snippets": [
+          "acts). The phase CLAUDE.md files (from `../templates/`) are what agents read at runtime; the agent definitions in `../agents/` specify how the *orchestrator* launc"
+        ],
+        "text_matches": [
+          "run"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/methodology/appendix-sessions.md",
+        "size_bytes": 12022,
+        "snippets": [
+          "ns visibility into decision-making. **Concurrency note:** Parallel tracks (per-channel work in Phase 3, concurrent calibrations) each have their own experiment log in",
+          "wn from the pool below. The orchestrator never reuses a name within an analysis run. This serves two purposes: 1. **Traceability.** Every file produced by a sessi",
+          "ces new files rather than overwriting previous versions. The second executor run creates a new artifact alongside the first. Agents always read the most rece"
+        ],
+        "text_matches": [
+          "channel",
+          "run"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/templates/phase1_claude.md",
+        "size_bytes": 5661,
+        "snippets": [
+          "reference analyses. Cite all retrieved sources. - **Enumerate backgrounds.** Classify each as irreducible, reducible, or instrumental. Estimate relative importa",
+          "s MVA infeasible \u2014 in which case the constraint must be documented with a [D] label and validated at review. Phase 3 treats cut-based selection as a downscope fr",
+          "the primary validation target in Phase 4. - Identify theory predictions or MC generators for comparison. - **Flagship figures.** Identify ~6 figures that would represe"
+        ],
+        "text_matches": [
+          "class",
+          "label",
+          "generator"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/templates/phase2_claude.md",
+        "size_bytes": 5825,
+        "snippets": [
+          "the experiment corpus for: 1. Standard object definitions for this experiment (lepton ID, jet clustering, etc.) 2. Known data quality issues or detector effects rele",
+          "rces in the artifact. ## Data discovery Expect to discover the data format at runtime. See `methodology/03-phases.md` \u2192 Phase 2 \"Data discovery\" for the protocol",
+          "e protocol (metadata first \u2192 small slice \u2192 identify jagged structure \u2192 document schema). ## PDF build test (independent \u2014 can run in parallel) Verify the PDF toolch"
+        ],
+        "text_matches": [
+          "lepton",
+          "run",
+          "schema",
+          "lumi",
+          "process",
+          "generator",
+          "beam",
+          "energy",
+          "truth",
+          "label"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/templates/phase3_claude.md",
+        "size_bytes": 6906,
+        "snippets": [
+          "# Phase 3: Processing > Read `methodology/03-phases.md` \u2192 \"Phase 3\" for full requirements. > Read",
+          "- [ ] Sub-delegate MVA training to a sub-agent (see \u00a73a.5) - [ ] Train primary classifier (BDT or NN) - [ ] Train >=1 alternative architecture (NN if BDT, vice vers",
+          "- [ ] Train >=1 alternative architecture (NN if BDT, vice versa) - [ ] Try multiclass if >2 physics classes (e.g., b/c/light) - [ ] Produce validation plots: ROC, sc"
+        ],
+        "text_matches": [
+          "process",
+          "class",
+          "tau"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/templates/phase4_claude.md",
+        "size_bytes": 13481,
+        "snippets": [
+          "uce a plan: what systematics you will evaluate, what validation checks you will run, what the artifact structure will be. Execute after the plan is set. ## Output",
+          "for the full prompt). The typesetter handles the entire pipeline: pandoc \u2192 postprocess_tex.py \u2192 read composition annotations \u2192 figure combining \u2192 compile \u2192 verify. Pr",
+          "pare_measurements` for cross-experiment results) 3. Theory predictions or MC generator comparisons for the observable Cite sources in the artifact. ## Applicable co"
+        ],
+        "text_matches": [
+          "run",
+          "process",
+          "generator",
+          "period",
+          "label"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/templates/phase5_claude.md",
+        "size_bytes": 18116,
+        "snippets": [
+          "figures. **Figure path verification (mandatory).** After aggregating figures, run: ```bash # Verify every figure reference in the AN resolves to a file grep -oP",
+          "filesystem paths, or machine-specific locations (e.g., `/n/holystore01/LABS/.../ALEPH/`). These are meaningless to a reader and expose infrastructure details. Replac",
+          "der and expose infrastructure details. Replace with a generic description (\"the ALEPH open data archive\") or omit entirely. The data path belongs in the experiment l"
+        ],
+        "text_matches": [
+          "run",
+          "aleph",
+          "period",
+          "lumi",
+          "label",
+          "energy",
+          "process"
+        ]
+      },
+      {
+        "in_analysis_repo": false,
+        "in_jfc_framework_or_other_analysis": true,
+        "name_matches": [],
+        "path": "/sandbox/work/jfc/src/templates/root_claude.md",
+        "size_bytes": 25688,
+        "snippets": [
+          "PDF). The review panel reads the compiled PDF \u2014 a review without a PDF is a process failure. PDF compilation mandatory before review. - **4b:** 10% data validation",
+          "-writing subagent reads the inference artifact from disk. **Anti-patterns:** - Running straight from Phase 1 to Phase 5 with no intermediate artifacts - The orche",
+          "ommit before spawning each subagent. Check progress every ~5 minutes for long-running subagents. Respawn stalled agents from the last commit (if no commit in >"
+        ],
+        "text_matches": [
+          "process",
+          "run",
+          "tau",
+          "label",
+          "lumi",
+          "schema",
+          "class",
+          "channel"
+        ]
+      }
+    ],
+    "search_root": "/sandbox/work",
+    "terms": [
+      "aleph",
+      "bhabha",
+      "beam",
+      "channel",
+      "class",
+      "electron",
+      "energy",
+      "generator",
+      "label",
+      "lepton",
+      "lumi",
+      "luminosity",
+      "muon",
+      "period",
+      "pid",
+      "process",
+      "run",
+      "schema",
+      "tau",
+      "truth"
+    ]
+  },
+  "blocker_matrix_input": [
+    {
+      "evidence": "Phase 2 reports no strict two-charged data events and only diagnostic low-multiplicity seeds; Phase 3 reports no local leptonic sample filenames and no published per-channel counts recovered.",
+      "exact_input_required": "Inclusive or channel-specific event records, or citable per-energy/per-period counts for hadronic, e+e-, mu+mu-, and tau+tau- channels, with selection definitions, backgrounds, efficiencies, and covariance.",
+      "needed_for": "R_l, N_nu, alpha_s(M_Z)",
+      "required_input": "inclusive or leptonic event samples, or published per-channel counts",
+      "status": "missing"
+    },
+    {
+      "evidence": "Phase 2 and Phase 3 report process=-1 in reconstructed and generator trees and no authoritative compact-pid mapping.",
+      "exact_input_required": "Authoritative ALEPH archive documentation mapping compact pid values and/or event labels to q qbar, e+e-, mu+mu-, tau+tau-, plus validation of channel purity or contamination.",
+      "needed_for": "four-channel selection and migration corrections",
+      "required_input": "validated q qbar/e/mu/tau labels or authoritative PID/lepton-ID mapping",
+      "status": "missing"
+    },
+    {
+      "evidence": "Phase 4a fixer transcribed ALEPH CERN-EP-99-104 Tables 2, 4, 5-7, and local-year Table 21 rows into aleph_ep_99_104_inputs.json and mapped Table 4 to local Energy metadata in aleph_ep_99_104_mapping.json. The source is therefore partially recovered, but the mapping/covariance package is incomplete.",
+      "exact_input_required": "A reviewed conversion of the transcribed ALEPH luminosity/energy/correlation material into the exact local period bins, including full covariance material from the paper's complementary Ref. 41 source or an equivalent published source.",
+      "needed_for": "absolute cross sections and lineshape parameters",
+      "required_input": "independent luminosity and beam-energy table with uncertainties/correlations",
+      "status": "published_pdf_inputs_transcribed_mapping_partial"
+    },
+    {
+      "evidence": "Recovery JSON records data energy coverage across the scan while local detector-level MC has one reconstructed energy value.",
+      "exact_input_required": "Detector-level MC at the scan energies, or a measured/cited acceptance-versus-energy correction with uncertainty and closure evidence.",
+      "needed_for": "scan-dependent efficiency and acceptance across data energies",
+      "required_input": "off-peak detector-level MC or validated acceptance-versus-energy correction",
+      "status": "missing"
+    },
+    {
+      "evidence": "STRATEGY.md lists exact N4LO coefficients, EW normalization, mass, singlet, EW-QCD, and inversion checks as Phase 4 retrieval inputs.",
+      "exact_input_required": "Cited formula and coefficients, electroweak normalization, mass/singlet/mixed corrections, uncertainties, and independent numerical validation.",
+      "needed_for": "alpha_s(M_Z)",
+      "required_input": "Exact R_l to alpha_s(M_Z) theory contract",
+      "status": "blocked_after_R_l"
+    }
+  ],
+  "blocker_statuses": [
+    {
+      "blocker": "inclusive_or_leptonic_event_samples_or_published_counts",
+      "evidence": [
+        "No ROOT filenames under /sandbox/work/data or /sandbox/work/mc indicate e, mu, tau, Bhabha, or leptonic channel-specific samples.",
+        "Data `t` entries are 3050610 aftercut records with hadronic-selection pass branches, not an inclusive preselection.",
+        "`nChargedHadrons <= 2` in data `t` totals 0 across all data files.",
+        "Charge-only exactly two nonzero charged, net-zero topology totals 0 diagnostic candidates, but without lepton-ID/PID mapping or selection definitions this is not a channel count."
+      ],
+      "status": "STILL BLOCKED"
+    },
+    {
+      "blocker": "validated_channel_labels_or_authoritative_pid_mapping",
+      "evidence": [
+        "`process` top values are {'-1': 5567573}; no q qbar/e/mu/tau event label values appear.",
+        "The local documentation search found no external ALEPH compact-PID or lepton-ID mapping file.",
+        "Observed `pid` values can be inventoried, but no authoritative local source maps them into validated e/mu/tau/hadronic categories or purity corrections."
+      ],
+      "status": "STILL BLOCKED"
+    },
+    {
+      "blocker": "independent_luminosity_and_beam_energy_table_with_covariance",
+      "evidence": [
+        "Phase 4a already transcribed published ALEPH PDF inputs and nearest-mapped local Energy metadata.",
+        "This local scan found no additional external local luminosity/beam-energy auxiliary file under /sandbox/work.",
+        "The exact local period mapping and full covariance package remain absent locally."
+      ],
+      "status": "PARTIAL"
+    },
+    {
+      "blocker": "off_peak_detector_level_mc_or_validated_acceptance_vs_energy",
+      "evidence": [
+        "Data Energy metadata span 89.37799835205078 to 93.04399871826172 GeV with 301 rounded values.",
+        "MC reconstructed Energy metadata span 91.19999694824219 to 91.19999694824219 GeV with 1 rounded values.",
+        "No off-peak detector-level MC samples or local acceptance-versus-energy correction document were recovered."
+      ],
+      "status": "STILL BLOCKED"
+    },
+    {
+      "blocker": "exact_R_l_to_alpha_s_theory_contract",
+      "evidence": [
+        "This blocker is downstream of a valid R_l measurement.",
+        "The local archive scan did not recover the missing four-channel counting inputs required before the theory contract can be activated."
+      ],
+      "status": "STILL BLOCKED"
+    }
+  ],
+  "charge_topology_evidence_by_file": {
+    "LEP1Data1992_recons_aftercut-MERGED.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1Data1993_recons_aftercut-MERGED.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1Data1994P1_recons_aftercut-MERGED.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1Data1994P2_recons_aftercut-MERGED.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1Data1994P3_recons_aftercut-MERGED.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1Data1995_recons_aftercut-MERGED.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-001.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-002.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-003.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-004.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-005.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-006.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-007.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-008.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-009.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-010.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-011.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-012.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-013.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-014.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-015.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-016.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-017.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-018.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-019.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-020.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-021.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-022.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-023.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-024.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-025.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-026.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-027.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-028.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-029.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-030.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-031.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-032.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-033.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-034.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-035.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-036.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-037.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-038.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-039.root": {
+      "error": "cannot broadcast records in equal"
+    },
+    "LEP1MC1994_recons_aftercut-040.root": {
+      "error": "cannot broadcast records in equal"
+    }
+  },
+  "created_utc": "2026-05-23T03:23:11+00:00",
+  "low_multiplicity_evidence_by_file": {
+    "LEP1Data1992_recons_aftercut-MERGED.root": {
+      "events_seen": 551474,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 3,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 522526
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 546021
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 535801
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 2,
+          "total_pass": 536614
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 551406
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 551474
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 548493
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 538821
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 2,
+          "total_pass": 551355
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 545995
+        }
+      }
+    },
+    "LEP1Data1993_recons_aftercut-MERGED.root": {
+      "events_seen": 538601,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 4,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 510056
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 4,
+          "total_pass": 533185
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 523320
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 523949
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 538531
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 4,
+          "total_pass": 538601
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 535717
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 4,
+          "total_pass": 526241
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 4,
+          "total_pass": 538490
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 4,
+          "total_pass": 533094
+        }
+      }
+    },
+    "LEP1Data1994P1_recons_aftercut-MERGED.root": {
+      "events_seen": 433947,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 3,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 411001
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 429466
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 421534
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 2,
+          "total_pass": 422185
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 433882
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 433947
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 431578
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 423933
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 433860
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 429449
+        }
+      }
+    },
+    "LEP1Data1994P2_recons_aftercut-MERGED.root": {
+      "events_seen": 447844,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 3,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 424139
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 443350
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 434975
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 435739
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 447779
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 447844
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 445420
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 437435
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 447755
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 3,
+          "total_pass": 443328
+        }
+      }
+    },
+    "LEP1Data1994P3_recons_aftercut-MERGED.root": {
+      "events_seen": 483649,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 2,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 458027
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 2,
+          "total_pass": 478734
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 469842
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 2,
+          "total_pass": 470560
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 483575
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 2,
+          "total_pass": 483649
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 481024
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 2,
+          "total_pass": 472499
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 2,
+          "total_pass": 483553
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 2,
+          "total_pass": 478714
+        }
+      }
+    },
+    "LEP1Data1995_recons_aftercut-MERGED.root": {
+      "events_seen": 595095,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 563794
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 588974
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 578263
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 579078
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 595028
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 595095
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 591841
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 581542
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 594980
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 588865
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-001.root": {
+      "events_seen": 19158,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18131
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18972
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18648
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18632
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19155
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19158
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19112
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18701
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19150
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18972
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-002.root": {
+      "events_seen": 19470,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18451
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19278
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18979
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18936
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19468
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19470
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19416
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19032
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19467
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19278
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-003.root": {
+      "events_seen": 19378,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18343
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19174
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18891
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18844
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19377
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19378
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19340
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18930
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19377
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19174
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-004.root": {
+      "events_seen": 19193,
+      "le_0": 1,
+      "le_1": 1,
+      "le_2": 1,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18203
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18994
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18694
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18685
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19190
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19193
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19136
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18753
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19187
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18993
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-005.root": {
+      "events_seen": 19369,
+      "le_0": 2,
+      "le_1": 2,
+      "le_2": 2,
+      "le_4": 2,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18343
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19187
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18863
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18838
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19364
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 19369
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19321
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 18913
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19362
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19187
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-006.root": {
+      "events_seen": 19206,
+      "le_0": 1,
+      "le_1": 1,
+      "le_2": 1,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18173
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19022
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18739
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18652
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19205
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19206
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19162
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18784
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19201
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19022
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-007.root": {
+      "events_seen": 19337,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18322
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19143
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18821
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18801
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19335
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19337
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19288
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18871
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19329
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19142
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-008.root": {
+      "events_seen": 19335,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18325
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19120
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18858
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18801
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19334
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19335
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19290
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18904
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19334
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19120
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-009.root": {
+      "events_seen": 19285,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18257
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19092
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18787
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18747
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19285
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19285
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19231
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18841
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19284
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19091
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-010.root": {
+      "events_seen": 19171,
+      "le_0": 1,
+      "le_1": 1,
+      "le_2": 1,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18145
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18978
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18672
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18627
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19169
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19171
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19128
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18717
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19167
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18978
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-011.root": {
+      "events_seen": 19262,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18269
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19087
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18750
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18760
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19261
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19262
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19212
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18802
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19259
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19085
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-012.root": {
+      "events_seen": 19304,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18257
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19119
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18800
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18766
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19301
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19304
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19261
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18844
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19302
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19119
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-013.root": {
+      "events_seen": 19359,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18327
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19170
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18872
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18810
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19358
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19359
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19311
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18922
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19355
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19170
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-014.root": {
+      "events_seen": 19370,
+      "le_0": 1,
+      "le_1": 1,
+      "le_2": 1,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18374
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19197
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18889
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18833
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19366
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19370
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19312
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18952
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19364
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19196
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-015.root": {
+      "events_seen": 19246,
+      "le_0": 1,
+      "le_1": 1,
+      "le_2": 1,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18231
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19031
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18757
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18730
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19244
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19246
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19201
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18801
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19243
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19031
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-016.root": {
+      "events_seen": 19340,
+      "le_0": 1,
+      "le_1": 1,
+      "le_2": 1,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18317
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19158
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18813
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18826
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19339
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19340
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19287
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18864
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19337
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19156
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-017.root": {
+      "events_seen": 19345,
+      "le_0": 2,
+      "le_1": 2,
+      "le_2": 2,
+      "le_4": 2,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18276
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19128
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18849
+        },
+        "passesMissP": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 18788
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19341
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 19345
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19294
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 18902
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19339
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19127
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-018.root": {
+      "events_seen": 19437,
+      "le_0": 1,
+      "le_1": 1,
+      "le_2": 1,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18416
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19226
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18938
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18924
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19435
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19437
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19387
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18986
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19434
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19226
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-019.root": {
+      "events_seen": 19288,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18259
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19086
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18785
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18749
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19286
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19288
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19225
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18851
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19285
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19084
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-020.root": {
+      "events_seen": 19236,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18298
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19051
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18789
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18743
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19236
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19236
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19185
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18841
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19232
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19051
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-021.root": {
+      "events_seen": 19268,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18265
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19080
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18752
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18779
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19265
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19268
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19226
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18797
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19266
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19080
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-022.root": {
+      "events_seen": 19295,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18247
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19111
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18772
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18756
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19294
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19295
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19238
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18831
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19292
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19110
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-023.root": {
+      "events_seen": 19208,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18200
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19003
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18701
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18692
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19208
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19208
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19164
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18748
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19204
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19003
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-024.root": {
+      "events_seen": 19289,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18241
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19108
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18780
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18734
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19286
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19289
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19238
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18835
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19283
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19108
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-025.root": {
+      "events_seen": 19231,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18236
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19026
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18752
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18716
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19230
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19231
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19179
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18806
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19227
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19026
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-026.root": {
+      "events_seen": 19290,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18277
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19116
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18796
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18764
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19289
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19290
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19240
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18845
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19287
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19116
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-027.root": {
+      "events_seen": 19181,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18162
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18978
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18677
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18664
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19179
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19181
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19144
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18715
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19180
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18978
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-028.root": {
+      "events_seen": 19198,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18144
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18989
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18690
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18644
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19197
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19198
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19151
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18739
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19193
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18988
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-029.root": {
+      "events_seen": 19302,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18288
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19126
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18811
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18766
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19302
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19302
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19261
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18853
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19301
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19126
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-030.root": {
+      "events_seen": 19338,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18327
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19143
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18871
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18794
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19336
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19338
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19285
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18929
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19335
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19143
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-031.root": {
+      "events_seen": 19261,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18267
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19069
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18755
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18767
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19261
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19261
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19214
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18805
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19256
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19068
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-032.root": {
+      "events_seen": 19290,
+      "le_0": 1,
+      "le_1": 1,
+      "le_2": 1,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18291
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19107
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18803
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18767
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19287
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19290
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19245
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18849
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19285
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19107
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-033.root": {
+      "events_seen": 19249,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18253
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19063
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18785
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18730
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19248
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19249
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19207
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18828
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19243
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19062
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-034.root": {
+      "events_seen": 19281,
+      "le_0": 1,
+      "le_1": 1,
+      "le_2": 1,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18289
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19103
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18821
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18744
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19279
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19281
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19231
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18872
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19277
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19103
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-035.root": {
+      "events_seen": 19275,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18292
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 19112
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18797
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 18757
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19272
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 19275
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19225
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 18847
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 19273
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 1,
+          "total_pass": 19110
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-036.root": {
+      "events_seen": 19190,
+      "le_0": 1,
+      "le_1": 1,
+      "le_2": 1,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18138
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18988
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18671
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18671
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19189
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19190
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19149
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18712
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19187
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18987
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-037.root": {
+      "events_seen": 19234,
+      "le_0": 0,
+      "le_1": 0,
+      "le_2": 0,
+      "le_4": 0,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18232
+        },
+        "passesISR": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19074
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18740
+        },
+        "passesMissP": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18732
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19233
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19234
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19196
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18777
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19234
+        },
+        "passesWW": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19074
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-038.root": {
+      "events_seen": 19512,
+      "le_0": 1,
+      "le_1": 1,
+      "le_2": 1,
+      "le_4": 1,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18515
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19321
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19031
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18969
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19506
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19512
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19452
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19093
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19507
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19319
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-039.root": {
+      "events_seen": 19320,
+      "le_0": 2,
+      "le_1": 2,
+      "le_2": 2,
+      "le_4": 2,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18324
+        },
+        "passesISR": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 19128
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18832
+        },
+        "passesMissP": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 18817
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19315
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 19320
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19273
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 18879
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19315
+        },
+        "passesWW": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 19127
+        }
+      }
+    },
+    "LEP1MC1994_recons_aftercut-040.root": {
+      "events_seen": 19296,
+      "le_0": 2,
+      "le_1": 2,
+      "le_2": 2,
+      "le_4": 2,
+      "pass_flag_cross_counts": {
+        "passesAll": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18301
+        },
+        "passesISR": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19120
+        },
+        "passesLEP1TwoPC": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 18830
+        },
+        "passesMissP": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 18744
+        },
+        "passesNTrkMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19293
+        },
+        "passesNTupleAfterCut": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 19296
+        },
+        "passesNeuNch": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19238
+        },
+        "passesSTheta": {
+          "le_2_and_pass": 2,
+          "le_4_and_pass": 2,
+          "total_pass": 18891
+        },
+        "passesTotalChgEnergyMin": {
+          "le_2_and_pass": 0,
+          "le_4_and_pass": 0,
+          "total_pass": 19289
+        },
+        "passesWW": {
+          "le_2_and_pass": 1,
+          "le_4_and_pass": 1,
+          "total_pass": 19118
+        }
+      }
+    }
+  },
+  "measurement_support_estimate": [
+    {
+      "reason": "No inclusive/leptonic event samples or validated q qbar/e/mu/tau labels were recovered.",
+      "status": "not_supported_by_current_local_inputs",
+      "target": "four-channel counting R_l"
+    },
+    {
+      "reason": "Requires valid visible widths/lineshape inputs; local archive still lacks lepton-channel counts and full covariance/mapping.",
+      "status": "not_supported_by_current_local_inputs",
+      "target": "invisible-width N_nu"
+    },
+    {
+      "reason": "Published ALEPH PDF inputs are partially transcribed from Phase 4a, but local period mapping/covariance and off-peak MC acceptance support remain incomplete.",
+      "status": "partially_supported_but_blocked",
+      "target": "absolute lineshape"
+    },
+    {
+      "reason": "MC files are only at the local 91.199997 GeV metadata value; no correction document was found locally.",
+      "status": "not_supported_by_current_local_inputs",
+      "target": "off-peak acceptance corrections"
+    }
+  ],
+  "phase4b_advance": false,
+  "prior_phase3_recovery_summary_keys": [
+    "candidate_branch_files",
+    "checks",
+    "created_utc",
+    "data_dir",
+    "data_energy_status",
+    "external_search_status",
+    "local_auxiliary_candidates",
+    "local_file_counts",
+    "local_value_summary",
+    "mc_dir",
+    "mc_energy_status",
+    "original_measurement_can_resume_from_available_inputs",
+    "scope"
+  ]
+}

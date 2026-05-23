@@ -169,3 +169,27 @@
   `phase4_inference/input_recovery/outputs/source_recovery.json`. All blocker
   statuses are PARTIAL; no physics result was produced and Phase 4b was not
   advanced.
+
+## 2026-05-23 UTC — Phase 4a local archive input recovery pass
+
+- Started targeted EXECUTOR-style local archive recovery from
+  `agents/executor.md` and the requested Phase 4a recovery context. The
+  repository requires `model: "opus"`, but this execution tool exposes no opus
+  selector; this compatibility limitation is recorded in
+  `phase4_inference/logs/executor_input_recovery_local_20260523T.md`.
+- Wrote `phase4_inference/input_recovery/local_archive_plan.md` before code or
+  scanning, then added reproducible task `p4-input-recovery`.
+- Ran `pixi run p4-input-recovery` across all ROOT files under
+  `/sandbox/work/data` and `/sandbox/work/mc`. The final scan opened 47 ROOT
+  files successfully, including `Something.root` as a non-event `TH1F` file.
+- Final evidence: data `t` entries = 3,050,610; MC `t` entries = 771,597;
+  data Energy metadata span 89.37799835205078 to 93.04399871826172 GeV; MC
+  Energy metadata are fixed at 91.19999694824219 GeV; data
+  `nChargedHadrons <= 2` total is 0; reconstructed data `pid` is the
+  placeholder/compact value 999; `process` remains -1.
+- No archive-side auxiliary documentation outside `/sandbox/work/jfc` supplied
+  compact PID, channel labels, luminosity/energy period mapping, or MC
+  composition details. Wrote
+  `phase4_inference/input_recovery/outputs/local_archive_inventory.json` and
+  `phase4_inference/input_recovery/outputs/local_recoverability.md`.
+- Phase 4b remains blocked. No physics result was produced.
