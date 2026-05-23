@@ -592,3 +592,18 @@ markdown/prose and figure include path did not change. The rebuilt log records
 passed: `pixi run p4a-check`, `pixi run lint-plots`, and `git diff --check`.
 Residual warnings are the previously accepted small overfull hboxes at
 14.13042 pt and 7.75351 pt.
+
+## 2026-05-23 UTC - Phase 4b executor implementation start
+
+- Approved Phase 4b plan-first output and began implementation of the corrected
+  hadronic/thrust 10 percent validation scope.
+- Added the p4b partial-data, plotting, artifact-writing, and checking scripts
+  plus pixi tasks. The split is deterministic BLAKE2b hashing over fixed seed,
+  file, entry index, `RunNo`, and `EventNo`; no non-deterministic fallback is
+  used.
+- Blinding guards in the implementation exclude full-data corrected thrust,
+  Phase 4c observed results, local lepton/R_l/N_nu/alpha_s fabrication, and
+  count-derived luminosity.
+- Initial verification before running data passed: `pixi run py -m py_compile`
+  on the new scripts, a no-bare-`print(` check on the new scripts, and
+  `git diff --check`.

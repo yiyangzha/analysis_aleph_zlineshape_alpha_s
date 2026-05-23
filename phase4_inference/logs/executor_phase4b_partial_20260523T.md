@@ -12,3 +12,14 @@
 - Wrote the plan to `phase4_inference/4b_partial/plan.md`.
 - No analysis code, result JSON, figure, or analysis-note file was edited or produced in this invocation.
 - Stop condition: wait for orchestrator approval before implementing the Phase 4b scripts, pixi tasks, outputs, or checks.
+
+## 2026-05-23 UTC - Implementation start after approval
+
+- Added the Phase 4b code chain in plan order:
+  - `phase4_inference/src/p4b_partial_data.py`
+  - `phase4_inference/src/plot_p4b_partial.py`
+  - `phase4_inference/src/write_inference_partial_corrected_scope.py`
+  - `phase4_inference/src/check_partial_artifact.py`
+- Updated `pixi.toml` with `p4b-partial`, `p4b-plots`, `p4b-artifact`, `p4b-check`, and `p4b`, and added the p4b chain to `all` without adding any Phase 4c/full-data task.
+- The fixed 10 percent split is deterministic: BLAKE2b over seed, file name, entry index, `RunNo`, and `EventNo`; outputs include a selected-key digest rather than a selected-event table.
+- Initial code checks passed: `pixi run py -m py_compile ...`, no bare `print(` in new scripts, and `git diff --check`.
