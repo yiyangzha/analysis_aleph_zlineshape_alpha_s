@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-05-23T18:31:05+00:00",
+  "fixed_seed_10_percent_only": true,
+  "forbidden_outputs_absent": [
+    "Phase 4c observed result",
+    "full-data corrected thrust distribution",
+    "local lepton-channel yields",
+    "local R_l",
+    "local N_nu",
+    "local R_l-based alpha_s",
+    "count-derived luminosity"
+  ],
+  "full_unblinding_performed": false,
+  "partial_data_seed": 2026052304,
+  "partial_fraction": 0.1,
+  "phase4c_approval_required": true,
+  "produced_outputs": [
+    "partial_split_manifest.json",
+    "partial_hadronic_yields.json",
+    "partial_thrust_data_result.json",
+    "partial_validation_comparisons.json",
+    "partial_covariance_diagnostics.json",
+    "partial_input_provenance.json",
+    "partial_commitment_status.json",
+    "blinding_guard.json",
+    "partial_thrust_arrays.npz"
+  ]
+}

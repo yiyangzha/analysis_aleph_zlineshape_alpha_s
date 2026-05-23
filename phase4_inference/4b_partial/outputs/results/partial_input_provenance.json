@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-05-23T18:31:05+00:00",
+  "inputs": [
+    {
+      "name": "10 percent archived ALEPH hadronic data",
+      "path": "/sandbox/work/data",
+      "provenance": "measured_from_fixed_seed_archived_data",
+      "role": "Phase 4b validation diagnostics only"
+    },
+    {
+      "name": "Phase 4a thrust correction factors and covariance",
+      "path": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
+      "provenance": "measured_from_MC",
+      "role": "Detector correction and expected comparison reference"
+    },
+    {
+      "name": "Phase 3 corrected-scope hadronic yields",
+      "path": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+      "provenance": "measured_from_archived_data",
+      "role": "Split-fraction expectation only, not luminosity"
+    },
+    {
+      "name": "Published R_l and N_nu context",
+      "path": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
+      "provenance": "published_external_reference",
+      "role": "Context only; not a local measurement"
+    }
+  ]
+}

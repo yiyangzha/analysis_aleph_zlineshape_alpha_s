@@ -1,0 +1,79 @@
+{
+  "corrected_minus_phase4a_corrected_expected_density": [
+    -0.049406436821493926,
+    0.22394567278881183,
+    0.13227917703249048,
+    0.0007820326110197229,
+    0.020414254471967652,
+    -0.0415120606089614,
+    -0.03581198062777857,
+    -0.06444653429410407,
+    -0.0174304860128221,
+    0.00011668204340332944
+  ],
+  "corrected_minus_phase4a_truth_density": [
+    -0.06265983885610282,
+    0.22650992424477145,
+    0.1376466852708127,
+    0.011343946523013848,
+    -0.001652303662202037,
+    -0.08535909854177115,
+    -0.02088256274916378,
+    -0.048935616008497496,
+    -0.01592509476236692,
+    -0.0006567483651361283
+  ],
+  "created_utc": "2026-05-23T18:31:05+00:00",
+  "diagnostic_thresholds": {
+    "chi2_ndf_high_alarm": 3.0,
+    "chi2_ndf_low_alarm": 0.1,
+    "pull_blocker_abs": 5.0,
+    "pull_warning_abs": 3.0,
+    "result_interpretation": "Threshold crossings are validation findings, not reasons to tune the correction."
+  },
+  "diagonal_chi2_role": "diagnostic_only",
+  "full_covariance_chi2_vs_phase4a_corrected_expected": {
+    "chi2": 43.046025901844025,
+    "chi2_ndf": 4.7828917668715585,
+    "ndf": 9,
+    "p_value": 2.114077989172257e-06,
+    "status": "computed"
+  },
+  "full_covariance_chi2_vs_phase4a_truth": {
+    "chi2": 34.80062217311449,
+    "chi2_ndf": 3.866735797012721,
+    "ndf": 9,
+    "p_value": 6.460567728202473e-05,
+    "status": "computed"
+  },
+  "max_abs_pull_vs_phase4a_truth": 2.9596185730944256,
+  "phase4a_split_closure_reference": {
+    "chi2": 7.182718948116555,
+    "chi2_ndf": 0.7980798831240618,
+    "ndf": 9,
+    "p_value": 0.6181022130861527,
+    "status": "computed"
+  },
+  "phase4a_systematic_sources_carried": [
+    "MC statistical uncertainty",
+    "Correction method",
+    "Truth-tree semantics",
+    "Stress non-closure"
+  ],
+  "primary_reference": "phase4a_validation_truth_density",
+  "pulls_vs_phase4a_truth": [
+    -0.6437721901617252,
+    1.4501120364100741,
+    1.7771917928026042,
+    0.20967077179713642,
+    -0.030354120957557223,
+    -1.4867915912992917,
+    -1.0655304737590003,
+    -2.9596185730944256,
+    -2.5889163649941316,
+    -0.4814920859129706
+  ],
+  "scope": "10 percent data diagnostics compared to Phase 4a expected references",
+  "secondary_reference": "phase4a_corrected_expected_density",
+  "status": "review_required_chi2_alarm"
+}
