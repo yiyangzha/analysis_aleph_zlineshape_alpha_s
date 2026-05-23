@@ -88,3 +88,22 @@
   Rittinger, https://arxiv.org/abs/1201.5804, and PDG QCD 2025
   https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf. Classified the theory
   source as partial and not yet usable because `R_l` remains unavailable.
+
+## 2026-05-23 UTC — Phase 4a unblocking request source status
+
+- Compiled the formal unblocking request from existing local/source recovery
+  artifacts; no new physics result was produced and Phase 4b was not advanced.
+- Recorded the fresh access limitation that `/cvmfs`, `/eos`,
+  `/eos/experiment`, and `/eos/experiment/aleph` are absent in this
+  environment.
+- Recorded that the current source state remains unchanged after the fresh
+  orchestrator web search: ALEPH 99-086 / PHYSIC 99-033 / Ref. 41
+  complementary cross-section/asymmetry covariance material remains
+  unrecovered beyond public references already documented.
+- Explicit external requests are now centralized in
+  `phase4_inference/input_recovery/outputs/UNBLOCKING_REQUEST.md`: inclusive
+  ALEPH Mini-DST/DST or EDM4hep including leptonic channels, ALPHA/CVMFS
+  compact PID/process mapping, ALEPH Ref. 41 covariance package, off-peak
+  detector-level MC or matched acceptance-vs-energy corrections, and
+  per-period/channel counts/efficiencies/backgrounds/covariances if
+  event-level data cannot be provided.

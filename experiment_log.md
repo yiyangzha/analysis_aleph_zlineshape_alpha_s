@@ -213,3 +213,21 @@
   `pixi run lint-plots`, and `git diff --check` passed.
 - Scientific status remains unchanged. Phase 4b was not advanced and no
   physics result was produced.
+
+## 2026-05-23 UTC — Phase 4a unblocking request and feasibility status
+
+- Produced targeted executor-style documentation artifacts
+  `phase4_inference/input_recovery/outputs/UNBLOCKING_REQUEST.md` and
+  `phase4_inference/input_recovery/outputs/unblocking_request.json`.
+- Compatibility limitation: repository instructions require `model: "opus"`,
+  but this execution tool exposes no opus selector; recorded in
+  `phase4_inference/logs/executor_unblocking_request_20260523T.md`.
+- Preserved the original scope: `M_Z`, `Gamma_Z`, `sigma0_had`, `R_l`,
+  `N_nu`, `alpha_s(M_Z)`, four-channel classification, and scan lineshape if
+  possible. No physics result was produced and Phase 4b was not advanced.
+- No-proceed criterion recorded: Phase 4b remains invalid until at least the
+  four-channel event/count input and an active expected model exist.
+- Status unchanged: no blocker became RECOVERED; four-channel inputs, compact
+  PID/process mapping, ALEPH Ref. 41 covariance/period mapping, off-peak
+  detector correction model, and usable `R_l -> alpha_s(M_Z)` contract remain
+  blocked or partial.
