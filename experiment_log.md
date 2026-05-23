@@ -490,3 +490,46 @@
   did not expose `mpl_magic` in this environment, so plotting now uses
   `mh.mpl_magic`; the artifact checker required an explicit
   `input_provenance.json` handoff reference, which was added.
+
+## 2026-05-23 UTC — Phase 4a corrected-scope fixer checkpoint
+
+- Fixer role used `/sandbox/work/jfc/src/agents/fixer.md` for the corrected-scope
+  Phase 4a arbiter findings. Repository instructions require `model: "opus"`,
+  but this tool exposes no opus selector; the limitation is recorded in
+  `phase4_inference/logs/fixer_phase4a_corrected_scope_20260523T.md`.
+- Corrected thrust validation serialization: stress tests now report reduced
+  full-covariance chi2 as the primary statistic, diagonal chi2 is labelled as
+  diagnostic-only, stress pull RMS and overcoverage diagnostics are serialized,
+  and the NNLS alternative-method pass/fail uses reduced statistical covariance
+  independent of the correction-method outer product. Verification:
+  `pixi run p4a-thrust` passed; NNLS primary p-value is 0.1075.
+- Refreshed Phase 4a thrust validation figures and captions so top-label
+  collisions are removed, stress-test p-values use the full-covariance metric,
+  and the zero truth-tree semantic curve is labelled as unresolved rather than
+  exculpatory. Verification: `pixi run p4a-plots` and `pixi run lint-plots`
+  passed.
+- Added D1-D21 structured Phase 4a commitment traceability and a documented
+  published-thrust-reference recovery failure record. Verification:
+  `pixi run p4a-status`, `pixi run p4a-artifact`, and `pixi run p4a-check`
+  passed.
+
+## 2026-05-23 UTC — Phase 4a fixer: Phase 2/3 diagnostic plot fixes
+
+- Addressed the remaining Phase 2/3-sourced plot findings named by the Phase
+  4a arbiter. `phase2_exploration/src/plot_exploration.py` now quarantines
+  the poor `aplanarity` and `charged_multiplicity` data/MC agreement in
+  captions, and displays the `particle_multiplicity` ratio in a central range
+  so sparse low-multiplicity outliers do not hide the evaluable bulk.
+- `phase3_selection/src/plot_hadronic_diagnostics.py` now replaces visible
+  `passesAll` cutflow wording with publication-quality archive-selection text,
+  shortens affected charged-multiplicity ratio labels to `Data/MC`, and
+  shortens N-1 threshold lines so the visible-momentum threshold no longer runs
+  through the experiment-label area.
+- `phase4_inference/src/plot_p4a_expected.py` now copies the seven refreshed
+  upstream diagnostic PDF/PNG pairs into the Phase 4a output figure directory
+  during `p4a-plots`, making the Phase 4a reviewed figure set reproducible.
+- Verification: `pixi run p2-plots`, `pixi run p3-plots`,
+  `pixi run p4a-plots`, `pixi run lint-plots`, and `git diff --check` passed.
+  The first `p2-plots` attempt failed because an overlong diagnostic legend
+  title could not be auto-fit by `mplhep`; the legend title was shortened and
+  quarantine wording was kept in captions and AN-facing text.

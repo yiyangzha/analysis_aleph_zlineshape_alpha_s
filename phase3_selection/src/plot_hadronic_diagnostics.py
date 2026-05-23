@@ -237,7 +237,7 @@ def plot_ratio_distribution(
         ax.vlines(
             threshold,
             0.0,
-            0.92 * main_ymax,
+            0.62 * main_ymax,
             color="#d62728",
             linestyle="--",
             linewidth=1.5,
@@ -261,7 +261,7 @@ def plot_ratio_distribution(
         color="black",
     )
     rax.axhline(1.0, color="#1f77b4", linestyle="--", linewidth=1.5)
-    rax.set_ylabel("Data / MC")
+    rax.set_ylabel("Data/MC", labelpad=12)
     rax.set_xlabel(xlabel)
     rax.set_xlim(edges[0], edges[-1])
     rax.set_ylim(*ratio_ylim(ratio_values, ratio_err, display_mask))
@@ -282,7 +282,11 @@ def plot_cutflow(cutflows: dict[str, Any]) -> dict[str, Any]:
     approach = "archive_passes_all"
     data_rows = cutflow_rows(cutflows, approach, "data")
     mc_rows = cutflow_rows(cutflows, approach, "mc")
-    labels = [row["label"] for row in data_rows]
+    label_map = {
+        "stored passesAll + finite diagnostics": "Stored archive flag + finite diagnostics",
+        "passesAll": "Stored archive flag",
+    }
+    labels = [label_map.get(row["label"], row["label"].replace("passesAll", "stored archive flag")) for row in data_rows]
     x = np.arange(len(labels), dtype=np.float64)
     data_counts = np.asarray([row["count"] for row in data_rows], dtype=np.float64)
     mc_counts = np.asarray([row["count"] for row in mc_rows], dtype=np.float64)

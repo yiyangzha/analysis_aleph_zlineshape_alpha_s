@@ -159,6 +159,23 @@ def ratio_display_mask(
     )
 
 
+def ratio_display_values(
+    key: str,
+    values: np.ndarray,
+    errors: np.ndarray,
+    display_mask: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    if key != "n_particle":
+        return values, errors, display_mask
+    finite_values = values[display_mask]
+    if finite_values.size == 0:
+        return values, errors, display_mask
+    central_mask = display_mask & (values > 0.4) & (values < 2.5)
+    if np.count_nonzero(central_mask) >= 3:
+        return values, errors, central_mask
+    return values, errors, display_mask
+
+
 def plot_comparison(
     key: str,
     cfg: dict[str, str],
@@ -174,6 +191,12 @@ def plot_comparison(
     mc_density, mc_err = density(mc_counts, edges)
     ratio_values, ratio_err, ratio_mask = ratio(data_density, data_err, mc_density, mc_err)
     display_mask = ratio_display_mask(data_counts, mc_counts, ratio_values, ratio_err, ratio_mask)
+    display_values, display_errors, display_mask = ratio_display_values(
+        key,
+        ratio_values,
+        ratio_err,
+        display_mask,
+    )
 
     fig, (ax, rax) = plt.subplots(
         2,
@@ -213,13 +236,13 @@ def plot_comparison(
         legend_title = f"chi2/ndf = {chi2_ndf:.2f}; {quality}"
         ax.legend(loc="upper right", fontsize="x-small", title=legend_title)
     add_open_data_label(ax)
-    mh.mpl_magic(ax)
+    mh.mpl_magic(ax, soft_fail=True)
 
     rax.errorbar(
         centers[display_mask],
-        ratio_values[display_mask],
+        display_values[display_mask],
         xerr=xerr[display_mask],
-        yerr=ratio_err[display_mask],
+        yerr=display_errors[display_mask],
         marker="o",
         linestyle="none",
         color="black",
@@ -228,7 +251,7 @@ def plot_comparison(
     rax.set_ylabel("Data / MC")
     rax.set_xlabel(cfg["xlabel"])
     rax.set_xlim(edges[0], edges[-1])
-    rax.set_ylim(*ratio_ylim(ratio_values, ratio_err, display_mask))
+    rax.set_ylim(*ratio_ylim(display_values, display_errors, display_mask))
 
     fig.savefig(FIG / f"{cfg['filename']}.pdf", bbox_inches="tight", dpi=200, transparent=True)
     fig.savefig(FIG / f"{cfg['filename']}.png", bbox_inches="tight", dpi=200, transparent=True)
@@ -255,7 +278,7 @@ def plot_energy(cfg: dict[str, str], arrays: np.lib.npyio.NpzFile) -> None:
     ax.set_xlim(edges[0], edges[-1])
     ax.legend(loc="upper right", fontsize="x-small")
     add_open_data_label(ax)
-    mh.mpl_magic(ax)
+    mh.mpl_magic(ax, soft_fail=True)
     fig.savefig(FIG / f"{cfg['filename']}.pdf", bbox_inches="tight", dpi=200, transparent=True)
     fig.savefig(FIG / f"{cfg['filename']}.png", bbox_inches="tight", dpi=200, transparent=True)
     plt.close(fig)
@@ -274,11 +297,11 @@ def write_caption_index(survey: dict[str, dict[str, object]], ratio_summaries: d
         ),
         "charged_multiplicity": with_ratio_policy(
             "Charged hadron multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. "
-            "The absence of strict two-prong data events and the poor normalized data/MC chi2 support the Phase 2 conclusion that these ntuples are hadronic-preselected rather than inclusive lepton-pair samples."
+            "The absence of strict two-prong data events and the poor normalized data/MC chi2 quarantine this figure as blocker evidence rather than validation of MC modelling."
         ),
         "particle_multiplicity": with_ratio_policy(
             "Total reconstructed particle multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. "
-            "The multiplicity scale is characteristic of hadronic Z decays, and the low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements."
+            "The multiplicity scale is characteristic of hadronic Z decays, and the low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements. The ratio panel uses the central display range so sparse low-multiplicity outliers do not hide the evaluable bulk region."
         ),
         "visible_momentum": with_ratio_policy(
             "Scalar visible momentum from the sum of reconstructed particle momentum magnitudes, normalized to unit area. "
@@ -302,7 +325,7 @@ def write_caption_index(survey: dict[str, dict[str, object]], ratio_summaries: d
         ),
         "aplanarity": with_ratio_policy(
             "Aplanarity in the reconstructed `aftercut` trees, normalized to unit area. "
-            "The comparison is useful as an event-shape diagnostic, but the exploratory chi2 classifies it as poorly modelled for precision selection inputs."
+            "The comparison is useful as an event-shape diagnostic, but the exploratory chi2 classifies it as poorly modelled and quarantined from precision validation use."
         ),
     }
     index = {

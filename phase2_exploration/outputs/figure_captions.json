@@ -1,6 +1,6 @@
 {
   "aplanarity": {
-    "caption": "Aplanarity in the reconstructed `aftercut` trees, normalized to unit area. The comparison is useful as an event-shape diagnostic, but the exploratory chi2 classifies it as poorly modelled for precision selection inputs. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
+    "caption": "Aplanarity in the reconstructed `aftercut` trees, normalized to unit area. The comparison is useful as an event-shape diagnostic, but the exploratory chi2 classifies it as poorly modelled and quarantined from precision validation use. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
     "pdf": "figures/aplanarity.pdf",
     "png": "figures/aplanarity.png",
     "ratio_display": {
@@ -80,7 +80,7 @@
     }
   },
   "n_charged": {
-    "caption": "Charged hadron multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The absence of strict two-prong data events and the poor normalized data/MC chi2 support the Phase 2 conclusion that these ntuples are hadronic-preselected rather than inclusive lepton-pair samples. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
+    "caption": "Charged hadron multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The absence of strict two-prong data events and the poor normalized data/MC chi2 quarantine this figure as blocker evidence rather than validation of MC modelling. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
     "pdf": "figures/charged_multiplicity.pdf",
     "png": "figures/charged_multiplicity.png",
     "ratio_display": {
@@ -101,12 +101,12 @@
     }
   },
   "n_particle": {
-    "caption": "Total reconstructed particle multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The multiplicity scale is characteristic of hadronic Z decays, and the low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
+    "caption": "Total reconstructed particle multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The multiplicity scale is characteristic of hadronic Z decays, and the low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements. The ratio panel uses the central display range so sparse low-multiplicity outliers do not hide the evaluable bulk region. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
     "pdf": "figures/particle_multiplicity.pdf",
     "png": "figures/particle_multiplicity.png",
     "ratio_display": {
-      "displayed_ratio_bins": 54,
-      "masked_ratio_bins": 9,
+      "displayed_ratio_bins": 51,
+      "masked_ratio_bins": 12,
       "valid_ratio_bins": 63
     },
     "survey": {

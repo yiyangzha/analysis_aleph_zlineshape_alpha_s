@@ -448,3 +448,34 @@ what has actually changed so far.
   checkpoint; only the Phase 4a thrust/readiness plot script and figures were
   regenerated.
 - AN v3/typesetting/page-count work remains not started, per redirect.
+
+## Execution Progress: Phase 2/3-Sourced Plot Fixes
+
+- Modified `phase2_exploration/src/plot_exploration.py`.
+  - Added a central-display ratio policy for `particle_multiplicity` so sparse
+    low-multiplicity outliers do not dominate the ratio-panel range.
+  - Updated captions for `aplanarity`, `charged_multiplicity`, and
+    `particle_multiplicity` to quarantine poor data/MC agreement as diagnostic
+    or blocker evidence rather than MC validation.
+  - Used `mh.mpl_magic(..., soft_fail=True)` consistently, matching the Phase 3
+    plotting pattern and avoiding hard failures from tight legends.
+
+- Modified `phase3_selection/src/plot_hadronic_diagnostics.py`.
+  - Replaced visible `passesAll` wording in archive-cutflow tick labels with
+    publication-quality archive-selection wording.
+  - Shortened ratio-panel label text to `Data/MC` with additional label padding
+    for the affected charged-multiplicity ratio panels.
+  - Shortened the N-1 threshold line so it no longer runs through the top
+    experiment-label region.
+
+- Modified `phase4_inference/src/plot_p4a_expected.py`.
+  - Added a deterministic copy step for the seven Phase 2/3 diagnostic figures
+    reviewed under the Phase 4a output directory. This ensures `pixi run
+    p4a-plots` refreshes the Phase 4a copies after upstream plot tasks run.
+
+- Ran:
+  `pixi run p2-plots && pixi run p3-plots && pixi run p4a-plots && pixi run lint-plots && git diff --check`.
+- Result: all commands passed. The first attempt at this group failed in
+  `p2-plots` because the longer diagnostic legend title caused
+  `mplhep` legend fitting to raise a runtime error; I shortened the title and
+  kept the quarantine wording in captions and downstream AN text.

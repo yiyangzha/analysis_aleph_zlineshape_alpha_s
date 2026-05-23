@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import math
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -23,9 +24,23 @@ np.random.seed(42)
 
 HERE = Path(__file__).resolve().parent
 PHASE4 = HERE.parent
+ROOT = PHASE4.parent
 OUT = PHASE4 / "4a_expected" / "outputs"
 RESULTS = OUT / "results"
 FIG = OUT / "figures"
+UPSTREAM_DIAGNOSTIC_FIGURES = {
+    ROOT / "phase2_exploration" / "outputs" / "figures": [
+        "aplanarity",
+        "charged_multiplicity",
+        "particle_multiplicity",
+    ],
+    ROOT / "phase3_selection" / "outputs" / "figures": [
+        "archive_cutflow",
+        "nminus1_charged_multiplicity",
+        "nminus1_visible_momentum",
+        "selected_charged_multiplicity",
+    ],
+}
 
 
 def read_json(path: Path) -> dict[str, Any]:
@@ -42,6 +57,18 @@ def save(fig: plt.Figure, name: str) -> None:
     fig.savefig(FIG / f"{name}.png", bbox_inches="tight", dpi=200, transparent=True)
     plt.close(fig)
     log.info("Wrote %s", FIG / f"{name}.pdf")
+
+
+def copy_upstream_diagnostic_figures() -> None:
+    for source_dir, names in UPSTREAM_DIAGNOSTIC_FIGURES.items():
+        for name in names:
+            for suffix in ("pdf", "png"):
+                source = source_dir / f"{name}.{suffix}"
+                destination = FIG / f"{name}.{suffix}"
+                if not source.exists():
+                    raise FileNotFoundError(source)
+                shutil.copy2(source, destination)
+                log.info("Copied %s", destination)
 
 
 def label(ax: plt.Axes, kind: str = "Open Simulation") -> None:
@@ -209,6 +236,7 @@ def main() -> None:
     plot_correlation(result)
     plot_systematics(result, systematics)
     plot_lineshape_readiness(status)
+    copy_upstream_diagnostic_figures()
     captions = {
         "thrust_response_matrix": "Thrust response matrix. The matrix is derived from the MC-only Phase 4a split using reconstructed detector-level thrust and matched `tgen` particle-level thrust, and each particle-level column is normalized to unit probability. The broad off-diagonal structure motivates keeping the response-matrix cross-check and covariance diagnostics active before any data result.",
         "thrust_correction_factors": "Thrust correction factors. The bin-by-bin factors use the derivation half of the MC sample and are shown with finite-MC uncertainties propagated from detector and particle counts. These factors are applied only to MC pseudo-data in Phase 4a.",
