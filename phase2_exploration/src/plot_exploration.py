@@ -21,6 +21,13 @@ HERE = Path(__file__).resolve().parent
 PHASE = HERE.parent
 OUT = PHASE / "outputs"
 FIG = OUT / "figures"
+RATIO_MIN_RAW_BIN_COUNT = 25.0
+RATIO_MAX_RELATIVE_UNCERTAINTY = 1.0
+RATIO_POLICY_SENTENCE = (
+    "The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, "
+    "or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics "
+    "remain included in `variable_survey.json`."
+)
 
 FIGURES = {
     "energy": {
@@ -134,7 +141,30 @@ def ratio_ylim(values: np.ndarray, errors: np.ndarray, mask: np.ndarray) -> tupl
     return low - margin, high + margin
 
 
-def plot_comparison(key: str, cfg: dict[str, str], survey: dict[str, object], arrays: np.lib.npyio.NpzFile) -> None:
+def ratio_display_mask(
+    data_counts: np.ndarray,
+    mc_counts: np.ndarray,
+    values: np.ndarray,
+    errors: np.ndarray,
+    valid: np.ndarray,
+) -> np.ndarray:
+    finite = valid & np.isfinite(values) & np.isfinite(errors) & (values > 0.0)
+    relative_uncertainty = np.full_like(values, np.inf, dtype=np.float64)
+    relative_uncertainty[finite] = errors[finite] / values[finite]
+    return (
+        finite
+        & (data_counts >= RATIO_MIN_RAW_BIN_COUNT)
+        & (mc_counts >= RATIO_MIN_RAW_BIN_COUNT)
+        & (relative_uncertainty <= RATIO_MAX_RELATIVE_UNCERTAINTY)
+    )
+
+
+def plot_comparison(
+    key: str,
+    cfg: dict[str, str],
+    survey: dict[str, object],
+    arrays: np.lib.npyio.NpzFile,
+) -> dict[str, int]:
     edges = arrays[f"{key}_edges"]
     data_counts = arrays[f"{key}_data"]
     mc_counts = arrays[f"{key}_mc"]
@@ -143,6 +173,7 @@ def plot_comparison(key: str, cfg: dict[str, str], survey: dict[str, object], ar
     data_density, data_err = density(data_counts, edges)
     mc_density, mc_err = density(mc_counts, edges)
     ratio_values, ratio_err, ratio_mask = ratio(data_density, data_err, mc_density, mc_err)
+    display_mask = ratio_display_mask(data_counts, mc_counts, ratio_values, ratio_err, ratio_mask)
 
     fig, (ax, rax) = plt.subplots(
         2,
@@ -185,10 +216,10 @@ def plot_comparison(key: str, cfg: dict[str, str], survey: dict[str, object], ar
     mh.mpl_magic(ax)
 
     rax.errorbar(
-        centers[ratio_mask],
-        ratio_values[ratio_mask],
-        xerr=xerr[ratio_mask],
-        yerr=ratio_err[ratio_mask],
+        centers[display_mask],
+        ratio_values[display_mask],
+        xerr=xerr[display_mask],
+        yerr=ratio_err[display_mask],
         marker="o",
         linestyle="none",
         color="black",
@@ -197,12 +228,17 @@ def plot_comparison(key: str, cfg: dict[str, str], survey: dict[str, object], ar
     rax.set_ylabel("Data / MC")
     rax.set_xlabel(cfg["xlabel"])
     rax.set_xlim(edges[0], edges[-1])
-    rax.set_ylim(*ratio_ylim(ratio_values, ratio_err, ratio_mask))
+    rax.set_ylim(*ratio_ylim(ratio_values, ratio_err, display_mask))
 
     fig.savefig(FIG / f"{cfg['filename']}.pdf", bbox_inches="tight", dpi=200, transparent=True)
     fig.savefig(FIG / f"{cfg['filename']}.png", bbox_inches="tight", dpi=200, transparent=True)
     plt.close(fig)
     log.info("Wrote %s", cfg["filename"])
+    return {
+        "displayed_ratio_bins": int(np.count_nonzero(display_mask)),
+        "masked_ratio_bins": int(np.count_nonzero(ratio_mask & ~display_mask)),
+        "valid_ratio_bins": int(np.count_nonzero(ratio_mask)),
+    }
 
 
 def plot_energy(cfg: dict[str, str], arrays: np.lib.npyio.NpzFile) -> None:
@@ -226,41 +262,45 @@ def plot_energy(cfg: dict[str, str], arrays: np.lib.npyio.NpzFile) -> None:
     log.info("Wrote %s", cfg["filename"])
 
 
-def write_caption_index(survey: dict[str, dict[str, object]]) -> None:
+def with_ratio_policy(text: str) -> str:
+    return f"{text} {RATIO_POLICY_SENTENCE}"
+
+
+def write_caption_index(survey: dict[str, dict[str, object]], ratio_summaries: dict[str, dict[str, int]]) -> None:
     captions = {
         "energy_coverage": (
             "Energy coverage of the archived ALEPH reconstructed data and 1994 MC, shown as raw event counts. "
             "The plot shows that the data contain off-peak scan points while the local MC is concentrated at one near-peak energy, so Phase 3 and Phase 4 cannot assume full scan MC coverage."
         ),
-        "charged_multiplicity": (
+        "charged_multiplicity": with_ratio_policy(
             "Charged hadron multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. "
             "The absence of strict two-prong data events and the poor normalized data/MC chi2 support the Phase 2 conclusion that these ntuples are hadronic-preselected rather than inclusive lepton-pair samples."
         ),
-        "particle_multiplicity": (
+        "particle_multiplicity": with_ratio_policy(
             "Total reconstructed particle multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. "
             "The multiplicity scale is characteristic of hadronic Z decays, and the low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements."
         ),
-        "visible_momentum": (
+        "visible_momentum": with_ratio_policy(
             "Scalar visible momentum from the sum of reconstructed particle momentum magnitudes, normalized to unit area. "
             "The broad data/MC difference is a Phase 3 input-variable warning and should not be corrected by an ad hoc scale factor without an independent calibration."
         ),
-        "missing_momentum": (
+        "missing_momentum": with_ratio_policy(
             "Missing momentum in the reconstructed `aftercut` trees, normalized to unit area. "
             "This variable has acceptable normalized data/MC agreement in the exploratory chi2 test, but it cannot by itself provide tau-pair purity without a channel label or sideband closure."
         ),
-        "missing_transverse_momentum": (
+        "missing_transverse_momentum": with_ratio_policy(
             "Missing transverse momentum in the reconstructed `aftercut` trees, normalized to unit area. "
             "The modelling quality is acceptable for exploratory use, making it a plausible Phase 3 diagnostic variable for two-photon and tau-like sidebands."
         ),
-        "thrust": (
+        "thrust": with_ratio_policy(
             "Thrust in the reconstructed `aftercut` trees, normalized to unit area. "
             "The observed shape difference is too large for direct MVA input use without calibration or rejection under the Phase 3 data/MC agreement gate."
         ),
-        "sphericity": (
+        "sphericity": with_ratio_policy(
             "Sphericity in the reconstructed `aftercut` trees, normalized to unit area. "
             "The data/MC discrepancy is a modelling warning for event-shape based selections and must be revisited if this variable enters a Phase 3 classifier."
         ),
-        "aplanarity": (
+        "aplanarity": with_ratio_policy(
             "Aplanarity in the reconstructed `aftercut` trees, normalized to unit area. "
             "The comparison is useful as an event-shape diagnostic, but the exploratory chi2 classifies it as poorly modelled for precision selection inputs."
         ),
@@ -271,6 +311,7 @@ def write_caption_index(survey: dict[str, dict[str, object]]) -> None:
             "png": f"figures/{FIGURES[key]['filename']}.png",
             "caption": captions[FIGURES[key]["caption_key"]],
             "survey": survey.get(key, {}),
+            "ratio_display": ratio_summaries.get(key),
         }
         for key in FIGURES
     }
@@ -282,12 +323,13 @@ def main() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
     arrays = np.load(OUT / "histograms.npz")
     survey = json.loads((OUT / "variable_survey.json").read_text())
+    ratio_summaries: dict[str, dict[str, int]] = {}
     for key, cfg in FIGURES.items():
         if key == "energy":
             plot_energy(cfg, arrays)
         else:
-            plot_comparison(key, cfg, survey.get(key, {}), arrays)
-    write_caption_index(survey)
+            ratio_summaries[key] = plot_comparison(key, cfg, survey.get(key, {}), arrays)
+    write_caption_index(survey, ratio_summaries)
     log.info("Wrote figure caption index")
 
 

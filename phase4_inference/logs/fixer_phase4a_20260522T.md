@@ -84,3 +84,11 @@ Remaining targeted fixes:
 2. Repair BibTeX metadata for ALEPH, OPAL, and L3 Z-pole references using the verified official titles, DOI, journal, volume, page, and issued-year metadata requested by the arbiter.
 3. Copy all AN-used Phase 2/3 figure PDFs and PNGs into the Phase 4a output-local `figures/` directory, update AN figure references to `figures/...pdf`, and add the required `COMPOSE:`/`FLAGSHIP` comments.
 4. Rebuild the Phase 4a AN/PDF and run the requested verification checks: `pixi run p2-plots`, `pixi run p4a-check`, `pixi run lint-plots`, figure-reference and PNG-pair checks, BibTeX/citation coverage sanity check, PDF/log fixed-string checks, and `git diff --check`.
+
+## Phase 2 Sparse-Ratio Display Fix
+
+Finding: Phase 2 ratio panels carried sparse high-uncertainty tail bins into the visible ratio axis, compressing the readable data/MC comparison in Phase 4a AN figures.
+
+Fix: `phase2_exploration/src/plot_exploration.py` now uses the same display-only ratio mask as Phase 3: finite positive data/MC ratio, at least 25 raw data and MC events in the bin, and relative ratio uncertainty no more than 100%. The mask is applied only to the ratio-panel points and y-axis range; the normalized spectra and Phase 2 `variable_survey.json` chi2/ndf diagnostics are unchanged.
+
+Verification: `pixi run p2-plots` passed and regenerated Phase 2 figures and `figure_captions.json`. The caption metadata now reports displayed, masked, and valid ratio-bin counts for every Phase 2 ratio figure. Neighborhood check: all Phase 2 ratio comparison figures, not only the three named by the arbiter, now carry the display policy and the quantitative-diagnostics preservation statement; the energy-coverage raw-count plot is explicitly left without ratio-display metadata.

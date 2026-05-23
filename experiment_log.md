@@ -134,3 +134,10 @@
 - Change: added `phase4_inference/4a_expected/outputs/aleph_ep_99_104_mapping.json`, which nearest-assigns each local `Energy` metadata value to a same-year Table 4 centre-of-mass energy and records residuals. All 3,050,610 local entries receive a nearest same-year assignment; the maximum residual is 0.48999699999998825 GeV in the merged 1995 file.
 - Remaining blocker: exact period mapping and full covariance are incomplete. Ref. 41 complementary material was attempted but not recovered; local files remain merged at coarser period granularity; lepton-channel inputs and off-peak detector modelling remain blocked.
 - Verification: `pixi run p4a-expected` and `pixi run p4a-check` passed after the source-recovery update.
+
+## 2026-05-23 UTC — Phase 4a fixer: Phase 2 sparse-ratio display policy
+
+- Finding: Phase 2 ratio-panel figures used in the Phase 4a AN still displayed sparse, high-uncertainty tail bins that compressed readable data/MC comparisons.
+- Change: `phase2_exploration/src/plot_exploration.py` now applies the Phase 3 display-only ratio mask to Phase 2 ratio panels: bins must have finite positive ratios, at least 25 raw data and MC events, and relative ratio uncertainty no more than 100%.
+- Display-policy semantics: the mask only controls ratio-panel rendering and y-axis scaling. The normalized spectra and all bins used in Phase 2 quantitative diagnostics remain included in `phase2_exploration/outputs/variable_survey.json`.
+- Verification: `pixi run p2-plots` passed and regenerated the Phase 2 figure PDFs/PNGs and `figure_captions.json`, which now records the display policy and ratio-bin accounting for all Phase 2 ratio figures.

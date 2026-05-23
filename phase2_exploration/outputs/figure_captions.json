@@ -1,8 +1,13 @@
 {
   "aplanarity": {
-    "caption": "Aplanarity in the reconstructed `aftercut` trees, normalized to unit area. The comparison is useful as an event-shape diagnostic, but the exploratory chi2 classifies it as poorly modelled for precision selection inputs.",
+    "caption": "Aplanarity in the reconstructed `aftercut` trees, normalized to unit area. The comparison is useful as an event-shape diagnostic, but the exploratory chi2 classifies it as poorly modelled for precision selection inputs. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
     "pdf": "figures/aplanarity.pdf",
     "png": "figures/aplanarity.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 26,
+      "masked_ratio_bins": 14,
+      "valid_ratio_bins": 40
+    },
     "survey": {
       "chi2": 701.4862690486998,
       "chi2_ndf": 14.925239766993613,
@@ -19,6 +24,7 @@
     "caption": "Energy coverage of the archived ALEPH reconstructed data and 1994 MC, shown as raw event counts. The plot shows that the data contain off-peak scan points while the local MC is concentrated at one near-peak energy, so Phase 3 and Phase 4 cannot assume full scan MC coverage.",
     "pdf": "figures/energy_coverage.pdf",
     "png": "figures/energy_coverage.png",
+    "ratio_display": null,
     "survey": {
       "chi2": 2586356.9968114123,
       "chi2_ndf": 172423.79978742747,
@@ -32,9 +38,14 @@
     }
   },
   "miss_p": {
-    "caption": "Missing momentum in the reconstructed `aftercut` trees, normalized to unit area. This variable has acceptable normalized data/MC agreement in the exploratory chi2 test, but it cannot by itself provide tau-pair purity without a channel label or sideband closure.",
+    "caption": "Missing momentum in the reconstructed `aftercut` trees, normalized to unit area. This variable has acceptable normalized data/MC agreement in the exploratory chi2 test, but it cannot by itself provide tau-pair purity without a channel label or sideband closure. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
     "pdf": "figures/missing_momentum.pdf",
     "png": "figures/missing_momentum.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 42,
+      "masked_ratio_bins": 35,
+      "valid_ratio_bins": 77
+    },
     "survey": {
       "chi2": 209.38684913789177,
       "chi2_ndf": 2.352661226268447,
@@ -48,9 +59,14 @@
     }
   },
   "miss_pt": {
-    "caption": "Missing transverse momentum in the reconstructed `aftercut` trees, normalized to unit area. The modelling quality is acceptable for exploratory use, making it a plausible Phase 3 diagnostic variable for two-photon and tau-like sidebands.",
+    "caption": "Missing transverse momentum in the reconstructed `aftercut` trees, normalized to unit area. The modelling quality is acceptable for exploratory use, making it a plausible Phase 3 diagnostic variable for two-photon and tau-like sidebands. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
     "pdf": "figures/missing_transverse_momentum.pdf",
     "png": "figures/missing_transverse_momentum.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 39,
+      "masked_ratio_bins": 27,
+      "valid_ratio_bins": 66
+    },
     "survey": {
       "chi2": 208.42368163284544,
       "chi2_ndf": 2.395674501526959,
@@ -64,9 +80,14 @@
     }
   },
   "n_charged": {
-    "caption": "Charged hadron multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The absence of strict two-prong data events and the poor normalized data/MC chi2 support the Phase 2 conclusion that these ntuples are hadronic-preselected rather than inclusive lepton-pair samples.",
+    "caption": "Charged hadron multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The absence of strict two-prong data events and the poor normalized data/MC chi2 support the Phase 2 conclusion that these ntuples are hadronic-preselected rather than inclusive lepton-pair samples. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
     "pdf": "figures/charged_multiplicity.pdf",
     "png": "figures/charged_multiplicity.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 40,
+      "masked_ratio_bins": 8,
+      "valid_ratio_bins": 48
+    },
     "survey": {
       "chi2": 1912.8755461706899,
       "chi2_ndf": 36.09199143718283,
@@ -80,9 +101,14 @@
     }
   },
   "n_particle": {
-    "caption": "Total reconstructed particle multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The multiplicity scale is characteristic of hadronic Z decays, and the low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements.",
+    "caption": "Total reconstructed particle multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The multiplicity scale is characteristic of hadronic Z decays, and the low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
     "pdf": "figures/particle_multiplicity.pdf",
     "png": "figures/particle_multiplicity.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 54,
+      "masked_ratio_bins": 9,
+      "valid_ratio_bins": 63
+    },
     "survey": {
       "chi2": 6005.016035033171,
       "chi2_ndf": 90.98509143989652,
@@ -96,9 +122,14 @@
     }
   },
   "sphericity": {
-    "caption": "Sphericity in the reconstructed `aftercut` trees, normalized to unit area. The data/MC discrepancy is a modelling warning for event-shape based selections and must be revisited if this variable enters a Phase 3 classifier.",
+    "caption": "Sphericity in the reconstructed `aftercut` trees, normalized to unit area. The data/MC discrepancy is a modelling warning for event-shape based selections and must be revisited if this variable enters a Phase 3 classifier. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
     "pdf": "figures/sphericity.pdf",
     "png": "figures/sphericity.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 41,
+      "masked_ratio_bins": 5,
+      "valid_ratio_bins": 46
+    },
     "survey": {
       "chi2": 280.4587495711255,
       "chi2_ndf": 5.842890616065115,
@@ -112,9 +143,14 @@
     }
   },
   "thrust": {
-    "caption": "Thrust in the reconstructed `aftercut` trees, normalized to unit area. The observed shape difference is too large for direct MVA input use without calibration or rejection under the Phase 3 data/MC agreement gate.",
+    "caption": "Thrust in the reconstructed `aftercut` trees, normalized to unit area. The observed shape difference is too large for direct MVA input use without calibration or rejection under the Phase 3 data/MC agreement gate. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
     "pdf": "figures/thrust.pdf",
     "png": "figures/thrust.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 39,
+      "masked_ratio_bins": 5,
+      "valid_ratio_bins": 44
+    },
     "survey": {
       "chi2": 358.59239408005965,
       "chi2_ndf": 7.795486827827384,
@@ -128,9 +164,14 @@
     }
   },
   "visible_p": {
-    "caption": "Scalar visible momentum from the sum of reconstructed particle momentum magnitudes, normalized to unit area. The broad data/MC difference is a Phase 3 input-variable warning and should not be corrected by an ad hoc scale factor without an independent calibration.",
+    "caption": "Scalar visible momentum from the sum of reconstructed particle momentum magnitudes, normalized to unit area. The broad data/MC difference is a Phase 3 input-variable warning and should not be corrected by an ad hoc scale factor without an independent calibration. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.",
     "pdf": "figures/visible_momentum.pdf",
     "png": "figures/visible_momentum.png",
+    "ratio_display": {
+      "displayed_ratio_bins": 44,
+      "masked_ratio_bins": 17,
+      "valid_ratio_bins": 61
+    },
     "survey": {
       "chi2": 4087.5793560328857,
       "chi2_ndf": 55.23755886530927,
