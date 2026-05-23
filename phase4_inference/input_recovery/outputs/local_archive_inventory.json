@@ -105,10 +105,10 @@
     }
   },
   "auxiliary_document_search": {
-    "analysis_repo_candidates_count": 114,
+    "analysis_repo_candidates_count": 115,
     "archive_side_candidate_count": 0,
     "archive_side_candidates": [],
-    "candidate_count": 167,
+    "candidate_count": 168,
     "external_candidate_count": 53,
     "external_candidates": [
       {
@@ -1129,7 +1129,7 @@
       "truth"
     ]
   },
-  "created_utc": "2026-05-23T03:23:11+00:00",
+  "created_utc": "2026-05-23T03:42:06+00:00",
   "data_dir": "/sandbox/work/data",
   "event_level_summaries": {
     "LEP1Data1992_recons_aftercut-MERGED.root": {
