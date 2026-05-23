@@ -567,3 +567,28 @@ shortening/reflowing the affected table status strings. The rebuilt log records
 the reviewer-flagged rows. Two small unrelated overfulls remain, 14.13042 pt
 and 7.75351 pt. Verification passed with `pixi run p4a-check`,
 `pixi run lint-plots`, and `git diff --check`.
+
+## 2026-05-23 Phase 4a v3 second narrow layout fixer
+
+Started the second targeted layout fix for
+`thrust_systematic_impacts.png`. The required `opus` subagent model is not
+selectable in this tool environment, so this fixer proceeds with the inherited
+model and records that limitation. Scope is limited to the remaining
+experiment-label/data collision: the orange correction-method peak still
+occupied the upper-left experiment-label region after the previous legend fix.
+The code change is figure-specific and moves the experiment label above the
+axes for `thrust_systematic_impacts` using the existing `mplhep` label API; no
+physics values or AN prose are changed.
+
+Completed the second narrow layout fix. `pixi run p4a-plots` regenerated the
+figure through the existing task. Visual inspection of
+`thrust_systematic_impacts.png` shows the `ALEPH Open Simulation` label above
+the axes, the legend in the upper-right whitespace, and the plotted curves
+separated from both text blocks. `ANALYSIS_NOTE_4a_v3.pdf` and
+`ANALYSIS_NOTE_4a_v3.log` were rebuilt from the existing v3 TeX so the PDF
+embeds the updated figure; the TeX source was unchanged because the
+markdown/prose and figure include path did not change. The rebuilt log records
+35 pages and no undefined citation/reference diagnostics. Required checks
+passed: `pixi run p4a-check`, `pixi run lint-plots`, and `git diff --check`.
+Residual warnings are the previously accepted small overfull hboxes at
+14.13042 pt and 7.75351 pt.

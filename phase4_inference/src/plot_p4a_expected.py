@@ -71,11 +71,11 @@ def copy_upstream_diagnostic_figures() -> None:
                 log.info("Copied %s", destination)
 
 
-def label(ax: plt.Axes, kind: str = "Open Simulation") -> None:
+def label(ax: plt.Axes, kind: str = "Open Simulation", loc: int = 2) -> None:
     mh.label.exp_label(
         exp="ALEPH",
         text="",
-        loc=2,
+        loc=loc,
         data=True,
         llabel=kind,
         rlabel="Phase 4a",
@@ -198,7 +198,7 @@ def plot_systematics(result: dict[str, Any], systematics: dict[str, Any]) -> Non
     ax.set_xlim(float(np.min(array(result, "bin_edges_tau"))), float(np.max(array(result, "bin_edges_tau"))))
     ax.legend(fontsize="x-small", loc="upper right", frameon=True)
     mh.mpl_magic(ax)
-    label(ax)
+    label(ax, loc=0)
     save(fig, "thrust_systematic_impacts")
 
 

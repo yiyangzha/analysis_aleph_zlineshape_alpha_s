@@ -580,3 +580,50 @@ Neighborhood check:
   blocker language, so shortening the visible legend did not change the
   physics interpretation.
 - No physics numbers changed, so numeric propagation was not applicable.
+
+## Second narrow v3 layout fix: experiment-label/data collision
+
+Compatibility limitation: the analysis instructions require subagents to use
+`model: "opus"`, but this tool environment exposes no `opus` model selector.
+This second narrow fixer is proceeding with the inherited available model and
+records the limitation here before execution.
+
+Finding under repair:
+
+- Category A: in `thrust_systematic_impacts.png`, the orange
+  correction-method peak and curve still occupy the same top-left region as
+  the `ALEPH Open Simulation` experiment label. The legend placement is not the
+  remaining issue; fixed should mean the regenerated image has clear separation
+  among the experiment label, legend, and plotted curves.
+
+Minimum change made:
+
+- Updated only `phase4_inference/src/plot_p4a_expected.py`. The shared
+  experiment-label helper now accepts the existing `mplhep` location code as an
+  optional argument, and `plot_systematics` places the label above the axes
+  with `loc=0` for this figure only. The legend wording, plotted values, and
+  figure semantics are unchanged.
+
+Verification results:
+
+- Ran `pixi run p4a-plots`; it regenerated the figure set through the existing
+  plot task. Visual inspection of the regenerated
+  `thrust_systematic_impacts.png` shows `ALEPH Open Simulation` above the axes,
+  the legend in the upper-right whitespace, and the plotted curves inside the
+  axes with clear separation among label, legend, and data.
+- Rebuilt `ANALYSIS_NOTE_4a_v3.pdf` and `ANALYSIS_NOTE_4a_v3.log` from the
+  existing v3 TeX with Tectonic so the PDF embeds the updated figure PDF. The
+  TeX source was unchanged because the markdown/prose and figure include path
+  did not change.
+- Page count remains above gate: `ANALYSIS_NOTE_4a_v3.log` records
+  `Output written on ANALYSIS_NOTE_4a_v3.xdv (35 pages, 661736 bytes)`.
+- Citation/reference check: no undefined citation or undefined-reference
+  diagnostics were found in the rebuilt log. The only residual TeX warnings are
+  the previously accepted small overfull hboxes, 14.13042 pt and 7.75351 pt.
+- Required checks passed: `pixi run p4a-check`, `pixi run lint-plots`, and
+  `git diff --check`.
+
+Neighborhood check:
+
+- Confirmed no legend wording, plotted systematic values, captions, or AN
+  physics prose were changed. No numerical propagation was applicable.
