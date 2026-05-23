@@ -1,48 +1,46 @@
 # Phase 4b v2 Physics Review
 
-Reviewer: physics reviewer  
-Session: `phase4b_physics_review_v2_20260523T`  
-Date: 2026-05-23  
-Process note: the analysis instructions require subagents to use `model: "opus"`, but this invocation exposes no model override. I proceeded under the available model and record that limitation here.
+Role: physics reviewer
+Session: `phase4b_physics_review_v2_20260523T`
+Date: 2026-05-23
 
 ## Inputs Reviewed
 
-- `prompt.md`
-- `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v2.pdf`
-- `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v2.md`
+- `/sandbox/work/jfc/src/agents/physics_reviewer.md`
 - `phase4_inference/4b_partial/outputs/INFERENCE_PARTIAL.md`
 - `phase4_inference/4b_partial/outputs/results/partial_validation_comparisons.json`
 - `phase4_inference/4b_partial/outputs/results/partial_thrust_partition_diagnostics.json`
-- `phase4_inference/4b_partial/review/regression/REGRESSION_TICKET.md`
-- Key thrust figures in `phase4_inference/4b_partial/outputs/figures/`
-
-The compiled PDF exists. Text-extraction tools were not available in this environment, so I used the compiled PDF as the rendered artifact target where possible, the v2 markdown for searchable text, and direct image inspection of the key PNG figures.
+- Key peak and all-scan thrust figures requested in the review prompt
+- Existing v2 critical and constructive reviews for context
+- Spot check of Phase 1 D19/D20 thrust commitments and `conventions/unfolding.md`
 
 ## Verdict
 
 **REGRESS. Do not approve Phase 4b v2 for human-gate clearance.**
 
-I independently agree with the critical and constructive review outcome. The v2 update fixes the first Phase 4b scope issue: `peak` is now the D19-aligned primary validation partition, and `all_scan` is explicitly cross-check only. However, the primary peak-matched validation still fails: full-covariance chi2/ndf = 35.54895677015289/9 = 3.9498840855725437, p = 4.7657858758371144e-05, max |pull| = 3.0181394759920512, pull RMS = 1.6181714745188653, status `review_required_chi2_alarm`.
+The v2 update fixes the original scope problem: `peak` is now the D19-aligned primary thrust validation partition, and `all_scan` is explicitly cross-check only. The remaining problem is physics, not presentation. The primary peak comparison still fails with full-covariance chi2/ndf = 35.54895677015289/9 = 3.9498840855725437, p = 4.7657858758371144e-05, max |pull| = 3.0181394759920512, pull RMS = 1.6181714745188653, and status `review_required_chi2_alarm`.
 
-That is a real physics validation failure, not a presentation issue. Because the response-matched `1994_near_peak` subset also fails with chi2/ndf = 38.14345019943581/9 = 4.238161133270646 and p = 1.642807796952022e-05, the original all-scan aggregation explanation has been tested and is not sufficient. The next regression target should be **Phase 4a response/covariance modeling first**, with a cascade to **Phase 3 selection/input modeling** if the detector-level peak disagreement cannot be explained by the Phase 4a correction/covariance audit.
+This is a **Category A regression** to **Phase 4a response/covariance modeling**, with cascade to Phase 3 selection/input modeling if the Phase 4a audit shows the discrepancy is already a detector-level branch, selection, or sample-composition problem.
 
 ## Category A Findings
 
-### A1. Primary peak corrected-thrust validation fails the 10% data gate
+### A1. Primary peak 10 percent thrust validation fails
 
-The primary v2 comparison is correctly aligned to the Phase 1 D19 peak-only thrust scope, but it fails decisively. `INFERENCE_PARTIAL.md` reports chi2/ndf = 35.549/9 = 3.95, p = 4.766e-05, max |pull| = 3.018, pull RMS = 1.618, and status `review_required_chi2_alarm`. `partial_validation_comparisons.json` gives the same source-of-truth numbers at full precision. The AN repeats the finding in the abstract, validation table, results table, human-gate checklist, and conclusion.
+`INFERENCE_PARTIAL.md` reports the failing primary result in the executive summary and partition table: chi2/ndf = 35.549/9, p = 4.766e-05, max |pull| = 3.018, pull RMS = 1.618, two bins with |pull| > 2, one bin with |pull| > 3, and status `review_required_chi2_alarm` (`INFERENCE_PARTIAL.md:9`, `:112-115`). The JSON source agrees at full precision (`partial_validation_comparisons.json:453-460`, `:2146-2168`; `partial_thrust_partition_diagnostics.json:7186-7215`).
 
-The visual evidence is consistent with the numbers. In `partial_detector_thrust_data_mc_ratio.png`, the detector-level peak data/MC ratio is not a bulk normalization catastrophe, but it has a coherent tail deficit, reaching about 0.934 in the 0.16-0.20 bin. In `partial_corrected_thrust_vs_expected.png` and `partial_corrected_thrust_pulls.png`, that shape tension remains after applying the frozen Phase 4a correction, with pulls of -3.018 in 0.16-0.20 and -2.559 in 0.20-0.30. This is exactly the kind of partial-unblinding validation alarm that should stop full-data unblinding.
+The inspected plots are consistent with the numbers. The peak detector-level data/MC ratio is not a gross normalization failure, but it shows a coherent tail deficit, especially around 0.16 < tau < 0.30. After applying the frozen Phase 4a correction, the pull plot retains the same shape tension: the 0.16-0.20 bin is -3.018 and the 0.20-0.30 bin is -2.559 (`INFERENCE_PARTIAL.md:99-100`).
 
-Required action: Phase 4b cannot PASS. Do not present v2 as an approval-ready human-gate package. Continue the non-destructive regression until the peak validation failure is understood and a regenerated Phase 4b artifact is re-reviewed.
+Required action: Phase 4b cannot PASS and should not be sent to the human gate as an approval-ready package. Full-data Phase 4c must remain blocked until the failing validation is understood and a regenerated artifact is reviewed.
 
-### A2. Partition diagnostics rule out an all-scan-only Phase 4b scope explanation
+### A2. Partition diagnostics point upstream, not to an all-scan-only Phase 4b issue
 
-The v2 partitioning was the right diagnostic, but its outcome points upstream. `peak` is primary and fails. `1994_near_peak`, the subset most closely matched to the available local 1994 near-peak detector-response MC, also fails: chi2/ndf = 38.143/9, p = 1.643e-05. `all_scan` remains a failing cross-check with chi2/ndf = 34.801/9, p = 6.461e-05. `high_scan` also has a p-value alarm, while some off-peak partitions pass, so the pattern is not a simple single-bin or scan-aggregation artifact.
+The v2 partition metadata implements the D19 scope correctly: `peak` is primary and `all_scan` is cross-check only (`INFERENCE_PARTIAL.md:68-78`; `partial_thrust_partition_diagnostics.json:20-40`). The no-tuning metadata records no post-10 percent changes to binning, correction factors, covariance, or systematic sizes (`INFERENCE_PARTIAL.md:82-88`; `partial_thrust_partition_diagnostics.json:4-9`).
 
-The covariance diagnostics strengthen this conclusion. For the primary peak residual, data-stat-only and Phase 4a-model-only covariances both under-cover the residual, and the total covariance still gives p = 4.77e-05. The leading whitened residual in `partial_whitened_residuals_peak.png` is about -3.245, with additional large eigenmode contributions, so the failure is a correlated shape discrepancy under the reduced full covariance.
+That diagnostic does not clear the alarm. The response-matched `1994_near_peak` subset also fails with chi2/ndf = 38.14345019943581/9, p = 1.642807796952022e-05, pull RMS = 1.6752754796388962, and status `review_required_chi2_alarm` (`INFERENCE_PARTIAL.md:114-115`; `partial_thrust_partition_diagnostics.json:323-351`). The `all_scan` cross-check also fails with p = 6.460567728202473e-05, and `high_scan` has a p-value alarm.
 
-Required action: regress to Phase 4a first. Audit response semantics (`tgen`/`tgenBefore` and particle-level definition), correction-method/model covariance, stress-test coverage, normalization-constraint handling, and whether the Phase 4a covariance legitimately covers observed peak data/MC differences without data-tuned inflation. If the detector-level peak mismatch remains unexplained after that audit, cascade to Phase 3 for selection/input modeling and reconstructed-thrust branch semantics.
+The covariance diagnostics show this is not a diagonal-only statistical artifact. For the primary peak residual, data-stat-only gives chi2/ndf = 84.37/9, Phase 4a-model-only gives 78.53/9, and the combined full covariance still gives 35.55/9 with p = 4.766e-05 (`INFERENCE_PARTIAL.md:152-156`; `partial_thrust_partition_diagnostics.json:7028-7095`). The leading whitened mode contributes about 10.53 to chi2 with residual -3.245 (`INFERENCE_PARTIAL.md:160-166`; `partial_thrust_partition_diagnostics.json:7111-7117`).
+
+Required action: regress first to Phase 4a. Audit response semantics (`tgen`/`tgenBefore` and particle-level definition), bin-by-bin correction adequacy, stress-test coverage, model/correction covariance, normalization-constraint handling, and whether the carried Phase 4a covariance honestly covers the observed peak data/MC shape difference without data-tuned inflation. If that audit shows the mismatch is already present before correction and is not explained by response/covariance choices, cascade to Phase 3.
 
 ## Category B Findings
 
@@ -50,20 +48,18 @@ None.
 
 ## Category C Findings
 
-### C1. Improve whitened-residual figure readability in the next regenerated PDF
-
-The peak and all-scan whitened-residual plots show the needed information, but their legend/title text visually collides near the top of the plot. This is not the physics blocker, but the next regenerated Phase 4b/4a PDF should clean it up because these plots are central to the regression narrative.
+None.
 
 ## Checks
 
-- D19 scope: passed in v2. `peak` is primary; `all_scan` is cross-check only.
-- No-tuning contract: passed. The metadata records no post-10% changes to correction factors, covariance, systematic sizes, binning, or fit range.
-- Blinding: passed. I found no full-data result, local lepton result, local `R_l`, local `N_nu`, local `R_l`-based alpha-s, or count-derived luminosity.
-- Full-covariance chi2: passed procedurally but fails physically. The validation uses the reduced full covariance rather than diagonal-only chi2.
-- Human-gate readiness: failed. The primary 10% validation alarm is unresolved.
+- D19 scope: passed in v2.
+- No-tuning contract: passed.
+- Blinding guard: no full-data result, local lepton result, local `R_l`, local `N_nu`, local `R_l`-based alpha_s, or count-derived luminosity found in the reviewed artifact.
+- Full-covariance chi2: procedurally present, physically failing.
+- Human-gate readiness: failed.
 
 ## Finding Counts
 
 - Category A: 2
 - Category B: 0
-- Category C: 1
+- Category C: 0
