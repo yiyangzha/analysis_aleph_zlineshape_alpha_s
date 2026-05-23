@@ -428,3 +428,26 @@
   `boundary_tick_count=0`, `sharex=True`, and `hspace=0`; visual inspection of
   the regenerated affected PNGs found the boundary tick-label collision gone.
   `pixi run lint-plots` and `git diff --check` passed.
+
+## 2026-05-23 UTC — Phase 3 corrected-scope review closure
+
+- Critical review PASS:
+  `phase3_selection/review/critical/phase3_critical_corrected_scope_review_20260523T.md`
+  found no Category A or B issues and recorded only Category C carry-forward
+  suggestions for Phase 4 response-key serialization and `tgenBefore` cross-checks.
+- Initial plot validation ITERATE:
+  `phase3_selection/review/validation/phase3_plot_validation_corrected_scope_20260523T.md`
+  found Category A boundary tick-label overlap in the nine ratio diagnostics.
+- Fix committed as `59b8f0e fix(phase3): suppress ratio boundary tick labels`.
+- Fresh plot re-review PASS:
+  `phase3_selection/review/validation/phase3_plot_validation_corrected_scope_rereview2_20260523T.md`
+  verified the boundary tick collision is gone in all affected PNGs, `sharex=True`
+  and `hspace=0` remain intact, `pixi run lint-plots` passed, and no Category A
+  or B plot issues remain.
+- Orchestrator regression checklist after Phase 3 review: no unresolved
+  validation failure; no systematic breakdown exists yet; no GoF toy or
+  flat-prior gate exists yet; no tautological validation or visually identical
+  independent distributions were accepted; no final result or fit chi2 is quoted;
+  D10/D15/D16-D21 are either fulfilled at Phase 3 preparation depth or explicitly
+  handed to Phase 4 with provenance and anti-tautology guards. No regression
+  trigger is raised.
