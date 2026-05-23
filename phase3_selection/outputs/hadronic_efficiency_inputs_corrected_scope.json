@@ -1,0 +1,1495 @@
+{
+  "created_utc": "2026-05-23T08:54:12+00:00",
+  "efficiency_options": [
+    {
+      "denominator": 771597,
+      "denominator_definition": "all reconstructed MC `t` entries in the aftercut archive",
+      "efficiency": 0.9473935227845625,
+      "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+      "name": "archive_selection_retention_conditional_on_reconstructed_t",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.0002541496702368978
+    },
+    {
+      "denominator": 973769,
+      "denominator_definition": "all MC `tgenBefore` entries, interpreted only as a pre-reconstruction/pre-selection generated population candidate",
+      "efficiency": 0.7506975473649294,
+      "limitation": "`tgenBefore` has more entries than `t` and must be semantically validated before use as a nominal denominator",
+      "name": "generated_before_to_reconstructed_selected_efficiency_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.000438397230314974
+    },
+    {
+      "denominator": 771597,
+      "denominator_definition": "MC `tgen` entries; entry count matches reconstructed `t` in the local MC",
+      "efficiency": 0.9473935227845625,
+      "limitation": "not a generated-before-selection efficiency because `tgen` already has the reconstructed-entry count",
+      "name": "paired_tgen_to_reconstructed_selected_efficiency_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.0002541496702368978
+    },
+    {
+      "denominator": 771597,
+      "denominator_definition": "all reconstructed MC `t` entries in the aftercut archive",
+      "efficiency": 0.9473935227845625,
+      "limitation": "selection-level ISR flag accounting only; not a radiative-correction model",
+      "name": "isr_selected_reconstructed_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing both `passesAll` and `passesISR`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.0002541496702368978
+    }
+  ],
+  "mc_energy_coverage": "local MC reconstructed `Energy` is 91.199997 GeV only",
+  "no_cross_section_back_substitution": true,
+  "provenance": "measured_from_MC",
+  "recommended_phase4a_use": "Use local MC options only as near-peak detector/selection inputs. Do not extrapolate off peak without published/cited acceptance-versus-energy handling or additional MC.",
+  "tree_summaries": [
+    {
+      "file": "LEP1MC1994_recons_aftercut-001.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19158
+        },
+        "entries": 19158,
+        "finite_thrust_entries": 19158,
+        "flag_counts": {
+          "passesAll": 18131,
+          "passesISR": 18972
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19158
+        },
+        "entries": 19158,
+        "finite_thrust_entries": 19158,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19158
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24360
+        },
+        "entries": 24360,
+        "finite_thrust_entries": 24360,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24360
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-002.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19470
+        },
+        "entries": 19470,
+        "finite_thrust_entries": 19470,
+        "flag_counts": {
+          "passesAll": 18451,
+          "passesISR": 19278
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19470
+        },
+        "entries": 19470,
+        "finite_thrust_entries": 19470,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19470
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24333
+        },
+        "entries": 24333,
+        "finite_thrust_entries": 24333,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24333
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-003.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19378
+        },
+        "entries": 19378,
+        "finite_thrust_entries": 19378,
+        "flag_counts": {
+          "passesAll": 18343,
+          "passesISR": 19174
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19378
+        },
+        "entries": 19378,
+        "finite_thrust_entries": 19378,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19378
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24326
+        },
+        "entries": 24326,
+        "finite_thrust_entries": 24326,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24326
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-004.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19193
+        },
+        "entries": 19193,
+        "finite_thrust_entries": 19193,
+        "flag_counts": {
+          "passesAll": 18203,
+          "passesISR": 18994
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19193
+        },
+        "entries": 19193,
+        "finite_thrust_entries": 19193,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19193
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24317
+        },
+        "entries": 24317,
+        "finite_thrust_entries": 24317,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24317
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-005.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19369
+        },
+        "entries": 19369,
+        "finite_thrust_entries": 19369,
+        "flag_counts": {
+          "passesAll": 18343,
+          "passesISR": 19187
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19369
+        },
+        "entries": 19369,
+        "finite_thrust_entries": 19369,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19369
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24326
+        },
+        "entries": 24326,
+        "finite_thrust_entries": 24326,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24326
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-006.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19206
+        },
+        "entries": 19206,
+        "finite_thrust_entries": 19206,
+        "flag_counts": {
+          "passesAll": 18173,
+          "passesISR": 19022
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19206
+        },
+        "entries": 19206,
+        "finite_thrust_entries": 19206,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19206
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24356
+        },
+        "entries": 24356,
+        "finite_thrust_entries": 24356,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24356
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-007.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19337
+        },
+        "entries": 19337,
+        "finite_thrust_entries": 19337,
+        "flag_counts": {
+          "passesAll": 18322,
+          "passesISR": 19143
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19337
+        },
+        "entries": 19337,
+        "finite_thrust_entries": 19337,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19337
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24366
+        },
+        "entries": 24366,
+        "finite_thrust_entries": 24366,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24366
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-008.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19335
+        },
+        "entries": 19335,
+        "finite_thrust_entries": 19335,
+        "flag_counts": {
+          "passesAll": 18325,
+          "passesISR": 19120
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19335
+        },
+        "entries": 19335,
+        "finite_thrust_entries": 19335,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19335
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24370
+        },
+        "entries": 24370,
+        "finite_thrust_entries": 24370,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24370
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-009.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19285
+        },
+        "entries": 19285,
+        "finite_thrust_entries": 19285,
+        "flag_counts": {
+          "passesAll": 18257,
+          "passesISR": 19092
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19285
+        },
+        "entries": 19285,
+        "finite_thrust_entries": 19285,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19285
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24328
+        },
+        "entries": 24328,
+        "finite_thrust_entries": 24328,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24328
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-010.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19171
+        },
+        "entries": 19171,
+        "finite_thrust_entries": 19171,
+        "flag_counts": {
+          "passesAll": 18145,
+          "passesISR": 18978
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19171
+        },
+        "entries": 19171,
+        "finite_thrust_entries": 19171,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19171
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24295
+        },
+        "entries": 24295,
+        "finite_thrust_entries": 24295,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24295
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-011.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19262
+        },
+        "entries": 19262,
+        "finite_thrust_entries": 19262,
+        "flag_counts": {
+          "passesAll": 18269,
+          "passesISR": 19087
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19262
+        },
+        "entries": 19262,
+        "finite_thrust_entries": 19262,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19262
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24338
+        },
+        "entries": 24338,
+        "finite_thrust_entries": 24338,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24338
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-012.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19304
+        },
+        "entries": 19304,
+        "finite_thrust_entries": 19304,
+        "flag_counts": {
+          "passesAll": 18257,
+          "passesISR": 19119
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19304
+        },
+        "entries": 19304,
+        "finite_thrust_entries": 19304,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19304
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24357
+        },
+        "entries": 24357,
+        "finite_thrust_entries": 24357,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24357
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-013.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19359
+        },
+        "entries": 19359,
+        "finite_thrust_entries": 19359,
+        "flag_counts": {
+          "passesAll": 18327,
+          "passesISR": 19170
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19359
+        },
+        "entries": 19359,
+        "finite_thrust_entries": 19359,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19359
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24385
+        },
+        "entries": 24385,
+        "finite_thrust_entries": 24385,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24385
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-014.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19370
+        },
+        "entries": 19370,
+        "finite_thrust_entries": 19370,
+        "flag_counts": {
+          "passesAll": 18374,
+          "passesISR": 19197
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19370
+        },
+        "entries": 19370,
+        "finite_thrust_entries": 19370,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19370
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24371
+        },
+        "entries": 24371,
+        "finite_thrust_entries": 24371,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24371
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-015.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19246
+        },
+        "entries": 19246,
+        "finite_thrust_entries": 19246,
+        "flag_counts": {
+          "passesAll": 18231,
+          "passesISR": 19031
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19246
+        },
+        "entries": 19246,
+        "finite_thrust_entries": 19246,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19246
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24356
+        },
+        "entries": 24356,
+        "finite_thrust_entries": 24356,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24356
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-016.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19340
+        },
+        "entries": 19340,
+        "finite_thrust_entries": 19340,
+        "flag_counts": {
+          "passesAll": 18317,
+          "passesISR": 19158
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19340
+        },
+        "entries": 19340,
+        "finite_thrust_entries": 19340,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19340
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24342
+        },
+        "entries": 24342,
+        "finite_thrust_entries": 24342,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24342
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-017.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19345
+        },
+        "entries": 19345,
+        "finite_thrust_entries": 19345,
+        "flag_counts": {
+          "passesAll": 18276,
+          "passesISR": 19128
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19345
+        },
+        "entries": 19345,
+        "finite_thrust_entries": 19345,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19345
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24343
+        },
+        "entries": 24343,
+        "finite_thrust_entries": 24343,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24343
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-018.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19437
+        },
+        "entries": 19437,
+        "finite_thrust_entries": 19437,
+        "flag_counts": {
+          "passesAll": 18416,
+          "passesISR": 19226
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19437
+        },
+        "entries": 19437,
+        "finite_thrust_entries": 19437,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19437
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24339
+        },
+        "entries": 24339,
+        "finite_thrust_entries": 24339,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24339
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-019.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19288
+        },
+        "entries": 19288,
+        "finite_thrust_entries": 19288,
+        "flag_counts": {
+          "passesAll": 18259,
+          "passesISR": 19086
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19288
+        },
+        "entries": 19288,
+        "finite_thrust_entries": 19288,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19288
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24356
+        },
+        "entries": 24356,
+        "finite_thrust_entries": 24356,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24356
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-020.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19236
+        },
+        "entries": 19236,
+        "finite_thrust_entries": 19236,
+        "flag_counts": {
+          "passesAll": 18298,
+          "passesISR": 19051
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19236
+        },
+        "entries": 19236,
+        "finite_thrust_entries": 19236,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19236
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24328
+        },
+        "entries": 24328,
+        "finite_thrust_entries": 24328,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24328
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-021.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19268
+        },
+        "entries": 19268,
+        "finite_thrust_entries": 19268,
+        "flag_counts": {
+          "passesAll": 18265,
+          "passesISR": 19080
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19268
+        },
+        "entries": 19268,
+        "finite_thrust_entries": 19268,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19268
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24320
+        },
+        "entries": 24320,
+        "finite_thrust_entries": 24320,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24320
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-022.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19295
+        },
+        "entries": 19295,
+        "finite_thrust_entries": 19295,
+        "flag_counts": {
+          "passesAll": 18247,
+          "passesISR": 19111
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19295
+        },
+        "entries": 19295,
+        "finite_thrust_entries": 19295,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19295
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24340
+        },
+        "entries": 24340,
+        "finite_thrust_entries": 24340,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24340
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-023.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19208
+        },
+        "entries": 19208,
+        "finite_thrust_entries": 19208,
+        "flag_counts": {
+          "passesAll": 18200,
+          "passesISR": 19003
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19208
+        },
+        "entries": 19208,
+        "finite_thrust_entries": 19208,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19208
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24341
+        },
+        "entries": 24341,
+        "finite_thrust_entries": 24341,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24341
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-024.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19289
+        },
+        "entries": 19289,
+        "finite_thrust_entries": 19289,
+        "flag_counts": {
+          "passesAll": 18241,
+          "passesISR": 19108
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19289
+        },
+        "entries": 19289,
+        "finite_thrust_entries": 19289,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19289
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24323
+        },
+        "entries": 24323,
+        "finite_thrust_entries": 24323,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24323
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-025.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19231
+        },
+        "entries": 19231,
+        "finite_thrust_entries": 19231,
+        "flag_counts": {
+          "passesAll": 18236,
+          "passesISR": 19026
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19231
+        },
+        "entries": 19231,
+        "finite_thrust_entries": 19231,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19231
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24389
+        },
+        "entries": 24389,
+        "finite_thrust_entries": 24389,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24389
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-026.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19290
+        },
+        "entries": 19290,
+        "finite_thrust_entries": 19290,
+        "flag_counts": {
+          "passesAll": 18277,
+          "passesISR": 19116
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19290
+        },
+        "entries": 19290,
+        "finite_thrust_entries": 19290,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19290
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24346
+        },
+        "entries": 24346,
+        "finite_thrust_entries": 24346,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24346
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-027.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19181
+        },
+        "entries": 19181,
+        "finite_thrust_entries": 19181,
+        "flag_counts": {
+          "passesAll": 18162,
+          "passesISR": 18978
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19181
+        },
+        "entries": 19181,
+        "finite_thrust_entries": 19181,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19181
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24330
+        },
+        "entries": 24330,
+        "finite_thrust_entries": 24330,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24330
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-028.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19198
+        },
+        "entries": 19198,
+        "finite_thrust_entries": 19198,
+        "flag_counts": {
+          "passesAll": 18144,
+          "passesISR": 18989
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19198
+        },
+        "entries": 19198,
+        "finite_thrust_entries": 19198,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19198
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24338
+        },
+        "entries": 24338,
+        "finite_thrust_entries": 24338,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24338
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-029.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19302
+        },
+        "entries": 19302,
+        "finite_thrust_entries": 19302,
+        "flag_counts": {
+          "passesAll": 18288,
+          "passesISR": 19126
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19302
+        },
+        "entries": 19302,
+        "finite_thrust_entries": 19302,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19302
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24317
+        },
+        "entries": 24317,
+        "finite_thrust_entries": 24317,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24317
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-030.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19338
+        },
+        "entries": 19338,
+        "finite_thrust_entries": 19338,
+        "flag_counts": {
+          "passesAll": 18327,
+          "passesISR": 19143
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19338
+        },
+        "entries": 19338,
+        "finite_thrust_entries": 19338,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19338
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24367
+        },
+        "entries": 24367,
+        "finite_thrust_entries": 24367,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24367
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-031.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19261
+        },
+        "entries": 19261,
+        "finite_thrust_entries": 19261,
+        "flag_counts": {
+          "passesAll": 18267,
+          "passesISR": 19069
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19261
+        },
+        "entries": 19261,
+        "finite_thrust_entries": 19261,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19261
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24365
+        },
+        "entries": 24365,
+        "finite_thrust_entries": 24365,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24365
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-032.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19290
+        },
+        "entries": 19290,
+        "finite_thrust_entries": 19290,
+        "flag_counts": {
+          "passesAll": 18291,
+          "passesISR": 19107
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19290
+        },
+        "entries": 19290,
+        "finite_thrust_entries": 19290,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19290
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24356
+        },
+        "entries": 24356,
+        "finite_thrust_entries": 24356,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24356
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-033.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19249
+        },
+        "entries": 19249,
+        "finite_thrust_entries": 19249,
+        "flag_counts": {
+          "passesAll": 18253,
+          "passesISR": 19063
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19249
+        },
+        "entries": 19249,
+        "finite_thrust_entries": 19249,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19249
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24364
+        },
+        "entries": 24364,
+        "finite_thrust_entries": 24364,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24364
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-034.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19281
+        },
+        "entries": 19281,
+        "finite_thrust_entries": 19281,
+        "flag_counts": {
+          "passesAll": 18289,
+          "passesISR": 19103
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19281
+        },
+        "entries": 19281,
+        "finite_thrust_entries": 19281,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19281
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24330
+        },
+        "entries": 24330,
+        "finite_thrust_entries": 24330,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24330
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-035.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19275
+        },
+        "entries": 19275,
+        "finite_thrust_entries": 19275,
+        "flag_counts": {
+          "passesAll": 18292,
+          "passesISR": 19112
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19275
+        },
+        "entries": 19275,
+        "finite_thrust_entries": 19275,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19275
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24347
+        },
+        "entries": 24347,
+        "finite_thrust_entries": 24347,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24347
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-036.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19190
+        },
+        "entries": 19190,
+        "finite_thrust_entries": 19190,
+        "flag_counts": {
+          "passesAll": 18138,
+          "passesISR": 18988
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19190
+        },
+        "entries": 19190,
+        "finite_thrust_entries": 19190,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19190
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24349
+        },
+        "entries": 24349,
+        "finite_thrust_entries": 24349,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24349
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-037.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19234
+        },
+        "entries": 19234,
+        "finite_thrust_entries": 19234,
+        "flag_counts": {
+          "passesAll": 18232,
+          "passesISR": 19074
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19234
+        },
+        "entries": 19234,
+        "finite_thrust_entries": 19234,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19234
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24325
+        },
+        "entries": 24325,
+        "finite_thrust_entries": 24325,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24325
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-038.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19512
+        },
+        "entries": 19512,
+        "finite_thrust_entries": 19512,
+        "flag_counts": {
+          "passesAll": 18515,
+          "passesISR": 19321
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19512
+        },
+        "entries": 19512,
+        "finite_thrust_entries": 19512,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19512
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24348
+        },
+        "entries": 24348,
+        "finite_thrust_entries": 24348,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24348
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-039.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19320
+        },
+        "entries": 19320,
+        "finite_thrust_entries": 19320,
+        "flag_counts": {
+          "passesAll": 18324,
+          "passesISR": 19128
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19320
+        },
+        "entries": 19320,
+        "finite_thrust_entries": 19320,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19320
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24340
+        },
+        "entries": 24340,
+        "finite_thrust_entries": 24340,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24340
+        }
+      }
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-040.root",
+      "t": {
+        "energy_counts": {
+          "91.199997": 19296
+        },
+        "entries": 19296,
+        "finite_thrust_entries": 19296,
+        "flag_counts": {
+          "passesAll": 18301,
+          "passesISR": 19120
+        }
+      },
+      "tgen": {
+        "energy_counts": {
+          "91.199997": 19296
+        },
+        "entries": 19296,
+        "finite_thrust_entries": 19296,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 19296
+        }
+      },
+      "tgenBefore": {
+        "energy_counts": {
+          "91.199997": 24342
+        },
+        "entries": 24342,
+        "finite_thrust_entries": 24342,
+        "flag_counts": {
+          "passesAll": 0,
+          "passesISR": 24342
+        }
+      }
+    }
+  ]
+}

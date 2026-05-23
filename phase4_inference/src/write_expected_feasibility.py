@@ -451,6 +451,9 @@ def build_expected_diagnostics(strategy_blockers: dict, recovery: dict, aleph_re
 
 
 def write_commitments_file(decisions: list[dict[str, str]], conventions: list[dict[str, str]]) -> None:
+    if COMMITMENTS.exists():
+        log.info("Preserving existing %s", COMMITMENTS)
+        return
     lines = [
         "# Commitments Tracking",
         "",

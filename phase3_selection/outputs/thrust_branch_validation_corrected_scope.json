@@ -1,0 +1,608 @@
+{
+  "branch_map": {
+    "reconstructed_t_data": [
+      "Thrust",
+      "ThrustCorr",
+      "ThrustCorrInverse",
+      "ThrustWithMissP",
+      "Thrust_charged",
+      "Thrust_neutral",
+      "nChargedHadrons_GT0p4Thrust"
+    ],
+    "reconstructed_t_mc": [
+      "Thrust",
+      "ThrustCorr",
+      "ThrustCorrInverse",
+      "ThrustWithMissP",
+      "Thrust_charged",
+      "Thrust_neutral",
+      "nChargedHadrons_GT0p4Thrust"
+    ],
+    "truth_tgenBefore_mc": [
+      "Thrust",
+      "ThrustCorr",
+      "ThrustCorrInverse",
+      "ThrustWithMissP",
+      "Thrust_charged",
+      "Thrust_neutral",
+      "nChargedHadrons_GT0p4Thrust"
+    ],
+    "truth_tgen_mc": [
+      "Thrust",
+      "ThrustCorr",
+      "ThrustCorrInverse",
+      "ThrustWithGenIneff",
+      "ThrustWithGenIneffFake",
+      "ThrustWithMissP",
+      "ThrustWithReco",
+      "ThrustWithRecoAndMissP",
+      "ThrustWithRecoCorr",
+      "ThrustWithRecoCorrInverse",
+      "Thrust_charged",
+      "Thrust_neutral",
+      "nChargedHadrons_GT0p4Thrust"
+    ]
+  },
+  "created_utc": "2026-05-23T08:54:22+00:00",
+  "d19_semantics_warning": "Branch presence and numerical recomputation do not by themselves prove neutrino, FSR, ISR, or stable-particle semantics. Phase 4 must use cited/published semantics or validated archive documentation before final unfolding.",
+  "observable": "tau = 1 - Thrust",
+  "provenance": {
+    "detector_level": "archived_data_and_MC",
+    "truth_level": "measured_from_MC"
+  },
+  "recompute_slice": {
+    "feasibility_decision": "slice_recompute_completed; full recomputation deferred because Phase 3 only validates branch semantics and prepares response inputs",
+    "requested_events_per_sample": 1000,
+    "results": [
+      {
+        "algorithm": "iterative multi-start maximization of sum |p dot n| / sum |p| using reconstructed px/py/pz",
+        "archive_branch": "t/Thrust",
+        "elapsed_seconds": 0.8560544629581273,
+        "entries_processed": 1000,
+        "entries_requested": 1000,
+        "file": "LEP1Data1992_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_2": 1.0,
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "max_abs_delta": 0.00010822297596868591,
+        "mean_delta_recomputed_minus_branch": 7.783147406784493e-06,
+        "median_abs_delta": 1.0335703296671106e-05,
+        "rms_delta": 1.9348657191381852e-05,
+        "sample_type": "data",
+        "selected_valid_entries_compared": 952,
+        "validation_status": "pass_slice"
+      },
+      {
+        "algorithm": "iterative multi-start maximization of sum |p dot n| / sum |p| using reconstructed px/py/pz",
+        "archive_branch": "t/Thrust",
+        "elapsed_seconds": 0.8699501779628918,
+        "entries_processed": 1000,
+        "entries_requested": 1000,
+        "file": "LEP1MC1994_recons_aftercut-001.root",
+        "fraction_abs_delta_lt_1e_minus_2": 1.0,
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "max_abs_delta": 0.0005713499288974022,
+        "mean_delta_recomputed_minus_branch": 7.0474530169448954e-06,
+        "median_abs_delta": 1.0759544365135376e-05,
+        "rms_delta": 2.7679296496454572e-05,
+        "sample_type": "mc",
+        "selected_valid_entries_compared": 954,
+        "validation_status": "pass_slice"
+      }
+    ]
+  },
+  "response_feasibility": {
+    "t_to_tgen": {
+      "diagonal_count": 430534,
+      "diagonal_fraction": 0.5889609661206611,
+      "migration_counts_reco_rows_truth_columns": [
+        [
+          85542,
+          74160,
+          2117,
+          173,
+          29,
+          9,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          10299,
+          142474,
+          52325,
+          3991,
+          430,
+          81,
+          38,
+          2,
+          1,
+          0
+        ],
+        [
+          251,
+          10818,
+          62756,
+          32594,
+          4319,
+          535,
+          165,
+          15,
+          0,
+          0
+        ],
+        [
+          12,
+          441,
+          6889,
+          33857,
+          21722,
+          3912,
+          746,
+          68,
+          8,
+          0
+        ],
+        [
+          1,
+          30,
+          429,
+          5100,
+          20951,
+          15174,
+          3948,
+          205,
+          23,
+          0
+        ],
+        [
+          0,
+          11,
+          37,
+          424,
+          4051,
+          14149,
+          13382,
+          733,
+          80,
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          45,
+          465,
+          3505,
+          27335,
+          10430,
+          842,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          15,
+          69,
+          2925,
+          15697,
+          7116,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          80,
+          2227,
+          24387,
+          2096
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          4,
+          856,
+          3386
+        ]
+      ],
+      "pair_counts": {
+        "t_tgen_equal_entries_files": 40
+      },
+      "pairing_basis": "same file and entry order; checked entry counts match for local MC",
+      "preparation_status": "usable_for_phase4_closure_tests",
+      "response_entries_in_bins": 731006,
+      "selected_finite_reco_truth_pairs": 731006,
+      "selected_reco_events": 731006,
+      "tau_bins": [
+        0.0,
+        0.02,
+        0.04,
+        0.06,
+        0.08,
+        0.1,
+        0.12,
+        0.16,
+        0.2,
+        0.3,
+        0.5
+      ]
+    },
+    "t_to_tgenBefore": {
+      "event_key_match_summaries": [
+        {
+          "file": "LEP1MC1994_recons_aftercut-001.root",
+          "t_entries": 19158,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19158,
+          "tgenBefore_entries": 24360,
+          "unique_t_keys": 19158,
+          "unique_tgenBefore_keys": 24360
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-002.root",
+          "t_entries": 19470,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19470,
+          "tgenBefore_entries": 24333,
+          "unique_t_keys": 19470,
+          "unique_tgenBefore_keys": 24333
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-003.root",
+          "t_entries": 19378,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19378,
+          "tgenBefore_entries": 24326,
+          "unique_t_keys": 19378,
+          "unique_tgenBefore_keys": 24326
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-004.root",
+          "t_entries": 19193,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19193,
+          "tgenBefore_entries": 24317,
+          "unique_t_keys": 19193,
+          "unique_tgenBefore_keys": 24317
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-005.root",
+          "t_entries": 19369,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19369,
+          "tgenBefore_entries": 24326,
+          "unique_t_keys": 19369,
+          "unique_tgenBefore_keys": 24326
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-006.root",
+          "t_entries": 19206,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19206,
+          "tgenBefore_entries": 24356,
+          "unique_t_keys": 19206,
+          "unique_tgenBefore_keys": 24356
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-007.root",
+          "t_entries": 19337,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19337,
+          "tgenBefore_entries": 24366,
+          "unique_t_keys": 19337,
+          "unique_tgenBefore_keys": 24366
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-008.root",
+          "t_entries": 19335,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19335,
+          "tgenBefore_entries": 24370,
+          "unique_t_keys": 19335,
+          "unique_tgenBefore_keys": 24370
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-009.root",
+          "t_entries": 19285,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19285,
+          "tgenBefore_entries": 24328,
+          "unique_t_keys": 19285,
+          "unique_tgenBefore_keys": 24328
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-010.root",
+          "t_entries": 19171,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19171,
+          "tgenBefore_entries": 24295,
+          "unique_t_keys": 19171,
+          "unique_tgenBefore_keys": 24295
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-011.root",
+          "t_entries": 19262,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19262,
+          "tgenBefore_entries": 24338,
+          "unique_t_keys": 19262,
+          "unique_tgenBefore_keys": 24338
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-012.root",
+          "t_entries": 19304,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19304,
+          "tgenBefore_entries": 24357,
+          "unique_t_keys": 19304,
+          "unique_tgenBefore_keys": 24357
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-013.root",
+          "t_entries": 19359,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19359,
+          "tgenBefore_entries": 24385,
+          "unique_t_keys": 19359,
+          "unique_tgenBefore_keys": 24385
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-014.root",
+          "t_entries": 19370,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19370,
+          "tgenBefore_entries": 24371,
+          "unique_t_keys": 19370,
+          "unique_tgenBefore_keys": 24371
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-015.root",
+          "t_entries": 19246,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19246,
+          "tgenBefore_entries": 24356,
+          "unique_t_keys": 19246,
+          "unique_tgenBefore_keys": 24356
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-016.root",
+          "t_entries": 19340,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19340,
+          "tgenBefore_entries": 24342,
+          "unique_t_keys": 19340,
+          "unique_tgenBefore_keys": 24342
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-017.root",
+          "t_entries": 19345,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19345,
+          "tgenBefore_entries": 24343,
+          "unique_t_keys": 19345,
+          "unique_tgenBefore_keys": 24343
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-018.root",
+          "t_entries": 19437,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19437,
+          "tgenBefore_entries": 24339,
+          "unique_t_keys": 19437,
+          "unique_tgenBefore_keys": 24339
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-019.root",
+          "t_entries": 19288,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19288,
+          "tgenBefore_entries": 24356,
+          "unique_t_keys": 19288,
+          "unique_tgenBefore_keys": 24356
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-020.root",
+          "t_entries": 19236,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19236,
+          "tgenBefore_entries": 24328,
+          "unique_t_keys": 19236,
+          "unique_tgenBefore_keys": 24328
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-021.root",
+          "t_entries": 19268,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19268,
+          "tgenBefore_entries": 24320,
+          "unique_t_keys": 19268,
+          "unique_tgenBefore_keys": 24320
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-022.root",
+          "t_entries": 19295,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19295,
+          "tgenBefore_entries": 24340,
+          "unique_t_keys": 19295,
+          "unique_tgenBefore_keys": 24340
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-023.root",
+          "t_entries": 19208,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19208,
+          "tgenBefore_entries": 24341,
+          "unique_t_keys": 19208,
+          "unique_tgenBefore_keys": 24341
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-024.root",
+          "t_entries": 19289,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19289,
+          "tgenBefore_entries": 24323,
+          "unique_t_keys": 19289,
+          "unique_tgenBefore_keys": 24323
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-025.root",
+          "t_entries": 19231,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19231,
+          "tgenBefore_entries": 24389,
+          "unique_t_keys": 19231,
+          "unique_tgenBefore_keys": 24389
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-026.root",
+          "t_entries": 19290,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19290,
+          "tgenBefore_entries": 24346,
+          "unique_t_keys": 19290,
+          "unique_tgenBefore_keys": 24346
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-027.root",
+          "t_entries": 19181,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19181,
+          "tgenBefore_entries": 24330,
+          "unique_t_keys": 19181,
+          "unique_tgenBefore_keys": 24330
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-028.root",
+          "t_entries": 19198,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19198,
+          "tgenBefore_entries": 24338,
+          "unique_t_keys": 19198,
+          "unique_tgenBefore_keys": 24338
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-029.root",
+          "t_entries": 19302,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19302,
+          "tgenBefore_entries": 24317,
+          "unique_t_keys": 19302,
+          "unique_tgenBefore_keys": 24317
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-030.root",
+          "t_entries": 19338,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19338,
+          "tgenBefore_entries": 24367,
+          "unique_t_keys": 19338,
+          "unique_tgenBefore_keys": 24367
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-031.root",
+          "t_entries": 19261,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19261,
+          "tgenBefore_entries": 24365,
+          "unique_t_keys": 19261,
+          "unique_tgenBefore_keys": 24365
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-032.root",
+          "t_entries": 19290,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19290,
+          "tgenBefore_entries": 24356,
+          "unique_t_keys": 19290,
+          "unique_tgenBefore_keys": 24356
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-033.root",
+          "t_entries": 19249,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19249,
+          "tgenBefore_entries": 24364,
+          "unique_t_keys": 19249,
+          "unique_tgenBefore_keys": 24364
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-034.root",
+          "t_entries": 19281,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19281,
+          "tgenBefore_entries": 24330,
+          "unique_t_keys": 19281,
+          "unique_tgenBefore_keys": 24330
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-035.root",
+          "t_entries": 19275,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19275,
+          "tgenBefore_entries": 24347,
+          "unique_t_keys": 19275,
+          "unique_tgenBefore_keys": 24347
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-036.root",
+          "t_entries": 19190,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19190,
+          "tgenBefore_entries": 24349,
+          "unique_t_keys": 19190,
+          "unique_tgenBefore_keys": 24349
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-037.root",
+          "t_entries": 19234,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19234,
+          "tgenBefore_entries": 24325,
+          "unique_t_keys": 19234,
+          "unique_tgenBefore_keys": 24325
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-038.root",
+          "t_entries": 19512,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19512,
+          "tgenBefore_entries": 24348,
+          "unique_t_keys": 19512,
+          "unique_tgenBefore_keys": 24348
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-039.root",
+          "t_entries": 19320,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19320,
+          "tgenBefore_entries": 24340,
+          "unique_t_keys": 19320,
+          "unique_tgenBefore_keys": 24340
+        },
+        {
+          "file": "LEP1MC1994_recons_aftercut-040.root",
+          "t_entries": 19296,
+          "t_key_match_fraction": 1.0,
+          "t_keys_found_in_tgenBefore": 19296,
+          "tgenBefore_entries": 24342,
+          "unique_t_keys": 19296,
+          "unique_tgenBefore_keys": 24342
+        }
+      ],
+      "pairing_basis": "not entry-aligned because `tgenBefore` has more entries; event-key matching checked as feasibility evidence",
+      "preparation_status": "candidate_efficiency_denominator_or_unmatched_truth_population; do not use as nominal response without semantic review"
+    }
+  }
+}

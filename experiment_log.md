@@ -353,3 +353,58 @@
 - Verification: `git diff --check` passed, and a pixi-backed term check found
   all required corrected-scope handoff terms in the addendum. No code, figures,
   pixi tasks, or Phase 2 JSON outputs were modified.
+
+## 2026-05-23 UTC — Phase 3 corrected-scope re-execution start
+
+- Executor role started from `/sandbox/work/jfc/src/agents/executor.md` for
+  corrected-scope Phase 3 re-execution. Repository instructions require
+  subagents to run as `model: "opus"`, but this execution tool exposes no opus
+  selector; the compatibility limitation is recorded in
+  `phase3_selection/logs/executor_phase3_corrected_scope_20260523T.md`.
+- No Read tool is exposed in this session. Complete-file shell reads are used
+  as fallback, and all Python execution will run through `pixi`.
+- Wrote `phase3_selection/corrected_scope_plan.md` before writing corrected
+  Phase 3 code or artifacts.
+- Plan: non-destructively add corrected-scope Phase 3 processing and artifact
+  scripts, producing machine-readable hadronic selected-yield, MC efficiency,
+  thrust branch-validation, comparison, and blocked-lepton-evidence handoffs
+  while preserving the existing blocked-scope Phase 3 outputs.
+
+## 2026-05-23 UTC — Phase 3 corrected-scope first outputs
+
+- Added corrected-scope Phase 3 scripts:
+  `phase3_selection/src/corrected_scope_processing.py` and
+  `phase3_selection/src/write_selection_corrected_scope.py`.
+- Updated `pixi.toml` with `p3-corrected-scope`,
+  `p3-corrected-artifact`, and corrected-scope chaining in `p3` and `all`.
+- Ran `pixi run p3-corrected-scope` and wrote
+  `hadronic_yields_corrected_scope.json`,
+  `hadronic_efficiency_inputs_corrected_scope.json`,
+  `thrust_branch_validation_corrected_scope.json`,
+  `phase3_comparison_corrected_scope.json`, and
+  `blocked_lepton_evidence_corrected_scope.json`.
+- Ran `pixi run p3-corrected-artifact` and wrote
+  `phase3_selection/outputs/SELECTION_CORRECTED_SCOPE.md`.
+- Sanity checks: archived-data hadronic selected count is 2,889,543 of
+  3,050,610 reconstructed data events; local MC reconstructed `passesAll`
+  retention is 731,006 of 771,597; `t -> tgen` preparation-level tau response
+  diagonal fraction is 0.589 with the current binning; detector-level thrust
+  recomputation on 1000-event data and MC slices agrees with `t/Thrust` at
+  median absolute delta around 1e-5.
+
+## 2026-05-23 UTC — Phase 3 corrected-scope verification
+
+- `pixi run p3` passed with the existing Phase 3 chain followed by
+  corrected-scope processing and artifact writing.
+- `pixi run all` passed and confirmed the corrected-scope Phase 3 tasks are
+  in the full reproducibility chain.
+- `pixi run lint-plots` passed after regenerated figures; `git diff --check`
+  passed; a `grep` fallback found no bare `print(` calls in Phase 3 scripts
+  because `rg` is unavailable in this environment.
+- A pixi-backed term check confirmed the corrected-scope JSON outputs and
+  `SELECTION_CORRECTED_SCOPE.md` contain the required handoff terms.
+- Integration fix: `pixi run all` exposed that the older Phase 4a expected
+  writer rewrote `COMMITMENTS.md` back to stale blocked-scope content. Updated
+  `phase4_inference/src/write_expected_feasibility.py` so it preserves an
+  existing root commitments tracker, restored the corrected commitments file,
+  and verified `pixi run p4a` now preserves it.

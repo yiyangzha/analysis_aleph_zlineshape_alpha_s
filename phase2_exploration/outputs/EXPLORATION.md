@@ -184,23 +184,23 @@ The missing-momentum variables are the only surveyed inputs that pass the explor
 
 ## Figures
 
-![Aplanarity in the reconstructed `aftercut` trees, normalized to unit area. The comparison is useful as an event-shape diagnostic, but the exploratory chi2 classifies it as poorly modelled for precision selection inputs.](figures/aplanarity.pdf){#fig:phase2-aplanarity}
+![Aplanarity in the reconstructed `aftercut` trees, normalized to unit area. The comparison is useful as an event-shape diagnostic, but the exploratory chi2 classifies it as poorly modelled for precision selection inputs. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.](figures/aplanarity.pdf){#fig:phase2-aplanarity}
 
 ![Energy coverage of the archived ALEPH reconstructed data and 1994 MC, shown as raw event counts. The plot shows that the data contain off-peak scan points while the local MC is concentrated at one near-peak energy, so Phase 3 and Phase 4 cannot assume full scan MC coverage.](figures/energy_coverage.pdf){#fig:phase2-energy}
 
-![Missing momentum in the reconstructed `aftercut` trees, normalized to unit area. This variable has acceptable normalized data/MC agreement in the exploratory chi2 test, but it cannot by itself provide tau-pair purity without a channel label or sideband closure.](figures/missing_momentum.pdf){#fig:phase2-miss-p}
+![Missing momentum in the reconstructed `aftercut` trees, normalized to unit area. This variable has acceptable normalized data/MC agreement in the exploratory chi2 test, but it cannot by itself provide tau-pair purity without a channel label or sideband closure. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.](figures/missing_momentum.pdf){#fig:phase2-miss-p}
 
-![Missing transverse momentum in the reconstructed `aftercut` trees, normalized to unit area. The modelling quality is acceptable for exploratory use, making it a plausible Phase 3 diagnostic variable for two-photon and tau-like sidebands.](figures/missing_transverse_momentum.pdf){#fig:phase2-miss-pt}
+![Missing transverse momentum in the reconstructed `aftercut` trees, normalized to unit area. The modelling quality is acceptable for exploratory use, making it a plausible Phase 3 diagnostic variable for two-photon and tau-like sidebands. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.](figures/missing_transverse_momentum.pdf){#fig:phase2-miss-pt}
 
-![Charged hadron multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The absence of strict two-prong data events and the poor normalized data/MC chi2 support the Phase 2 conclusion that these ntuples are hadronic-preselected rather than inclusive lepton-pair samples.](figures/charged_multiplicity.pdf){#fig:phase2-n-charged}
+![Charged hadron multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The absence of strict two-prong data events and the poor normalized data/MC chi2 support the Phase 2 conclusion that these ntuples are hadronic-preselected rather than inclusive lepton-pair samples. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.](figures/charged_multiplicity.pdf){#fig:phase2-n-charged}
 
-![Total reconstructed particle multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The multiplicity scale is characteristic of hadronic Z decays, and the low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements.](figures/particle_multiplicity.pdf){#fig:phase2-n-particle}
+![Total reconstructed particle multiplicity in the `aftercut` reconstructed `t` trees, normalized to unit area. The multiplicity scale is characteristic of hadronic Z decays, and the low-multiplicity region is too sparse to support independent e+e-, mu+mu-, or tau+tau- event-count measurements. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.](figures/particle_multiplicity.pdf){#fig:phase2-n-particle}
 
-![Sphericity in the reconstructed `aftercut` trees, normalized to unit area. The data/MC discrepancy is a modelling warning for event-shape based selections and must be revisited if this variable enters a Phase 3 classifier.](figures/sphericity.pdf){#fig:phase2-sphericity}
+![Sphericity in the reconstructed `aftercut` trees, normalized to unit area. The data/MC discrepancy is a modelling warning for event-shape based selections and must be revisited if this variable enters a Phase 3 classifier. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.](figures/sphericity.pdf){#fig:phase2-sphericity}
 
-![Thrust in the reconstructed `aftercut` trees, normalized to unit area. The observed shape difference is too large for direct MVA input use without calibration or rejection under the Phase 3 data/MC agreement gate.](figures/thrust.pdf){#fig:phase2-thrust}
+![Thrust in the reconstructed `aftercut` trees, normalized to unit area. The observed shape difference is too large for direct MVA input use without calibration or rejection under the Phase 3 data/MC agreement gate. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.](figures/thrust.pdf){#fig:phase2-thrust}
 
-![Scalar visible momentum from the sum of reconstructed particle momentum magnitudes, normalized to unit area. The broad data/MC difference is a Phase 3 input-variable warning and should not be corrected by an ad hoc scale factor without an independent calibration.](figures/visible_momentum.pdf){#fig:phase2-visible-p}
+![Scalar visible momentum from the sum of reconstructed particle momentum magnitudes, normalized to unit area. The broad data/MC difference is a Phase 3 input-variable warning and should not be corrected by an ad hoc scale factor without an independent calibration. The ratio panel applies a display-only mask that omits sparse bins with fewer than 25 data or MC events, or with relative ratio uncertainty above 100%; all bins used for the Phase 2 normalized chi2/ndf diagnostics remain included in `variable_survey.json`.](figures/visible_momentum.pdf){#fig:phase2-visible-p}
 
 ## Strategy Revision Inputs
 
@@ -221,7 +221,7 @@ The missing-momentum variables are the only surveyed inputs that pass the explor
 
 Status: **PASS**. Command: `pixi run build-pdf`.
 
-The required stub build passed with return code 0 in 7.7 seconds. The command emitted the known non-fatal pandoc-crossref glob warning before completing.
+The required stub build passed with return code 0 in 6.9 seconds. The command emitted the known non-fatal pandoc-crossref glob warning before completing.
 
 Temporary stub and generated Phase 5 files removed after the test: **yes**.
 
@@ -232,4 +232,4 @@ Temporary stub and generated Phase 5 files removed after the test: **yes**.
 - The published luminosity and beam-energy table remains unrecovered in machine-readable form.
 - If the analysis proceeds as a hadronic-only diagnostic, Phase 3 must define a revised objective that does not imply the full requested Z-lineshape and $\alpha_s$ measurement has been achieved.
 
-Prototype runtime estimate: the 1000-event slices implied 67.41 seconds serial for the selected event branches; production used ProcessPoolExecutor with forkserver, four workers.
+Prototype runtime estimate: the 1000-event slices implied 68.99 seconds serial for the selected event branches; production used ProcessPoolExecutor with forkserver, four workers.

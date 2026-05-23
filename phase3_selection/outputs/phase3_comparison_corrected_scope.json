@@ -1,0 +1,126 @@
+{
+  "created_utc": "2026-05-23T08:54:22+00:00",
+  "efficiency_acceptance_options": [
+    {
+      "denominator": 771597,
+      "denominator_definition": "all reconstructed MC `t` entries in the aftercut archive",
+      "efficiency": 0.9473935227845625,
+      "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+      "name": "archive_selection_retention_conditional_on_reconstructed_t",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.0002541496702368978
+    },
+    {
+      "denominator": 973769,
+      "denominator_definition": "all MC `tgenBefore` entries, interpreted only as a pre-reconstruction/pre-selection generated population candidate",
+      "efficiency": 0.7506975473649294,
+      "limitation": "`tgenBefore` has more entries than `t` and must be semantically validated before use as a nominal denominator",
+      "name": "generated_before_to_reconstructed_selected_efficiency_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.000438397230314974
+    },
+    {
+      "denominator": 771597,
+      "denominator_definition": "MC `tgen` entries; entry count matches reconstructed `t` in the local MC",
+      "efficiency": 0.9473935227845625,
+      "limitation": "not a generated-before-selection efficiency because `tgen` already has the reconstructed-entry count",
+      "name": "paired_tgen_to_reconstructed_selected_efficiency_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.0002541496702368978
+    },
+    {
+      "denominator": 771597,
+      "denominator_definition": "all reconstructed MC `t` entries in the aftercut archive",
+      "efficiency": 0.9473935227845625,
+      "limitation": "selection-level ISR flag accounting only; not a radiative-correction model",
+      "name": "isr_selected_reconstructed_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing both `passesAll` and `passesISR`",
+      "provenance": "measured_from_MC",
+      "stat_uncertainty_binomial": 0.0002541496702368978
+    }
+  ],
+  "scan_grouping_options": [
+    {
+      "limitation": "many local energy values must be matched to reviewed luminosity/beam-energy inputs before cross sections",
+      "option": "exact_local_energy_by_year_file",
+      "rows": 506,
+      "status": "prepared",
+      "strength": "maximally faithful to local metadata"
+    },
+    {
+      "groups": [
+        {
+          "local_scan_group": "high_scan",
+          "provenance": "measured_from_archived_data",
+          "selected_count": 190301,
+          "total_count": 201535,
+          "unselected_count": 11234
+        },
+        {
+          "local_scan_group": "low_scan",
+          "provenance": "measured_from_archived_data",
+          "selected_count": 123613,
+          "total_count": 130530,
+          "unselected_count": 6917
+        },
+        {
+          "local_scan_group": "near_peak_side",
+          "provenance": "measured_from_archived_data",
+          "selected_count": 131391,
+          "total_count": 138751,
+          "unselected_count": 7360
+        },
+        {
+          "local_scan_group": "peak",
+          "provenance": "measured_from_archived_data",
+          "selected_count": 2444238,
+          "total_count": 2579794,
+          "unselected_count": 135556
+        }
+      ],
+      "limitation": "too coarse for final lineshape fit without published point mapping",
+      "option": "coarse_local_scan_groups",
+      "rows": 4,
+      "status": "prepared",
+      "strength": "useful for stability and off-peak inventory"
+    },
+    {
+      "limitation": "Published ALEPH luminosity and beam-energy inputs are recovered from the PDF and can be nearest-assigned by year/energy to the local Energy metadata, but the mapping is not yet a complete measurement input. Residuals in merged 1994 and 1995 files show that exact period labels are still needed, 1994 and 1995 include indicative luminosity rows, the Ref. 41 full covariance material was not recovered, lepton-channel inputs are still absent, and off-peak detector-level modelling remains blocked.",
+      "option": "nearest_published_ALEPH_table4_assignment",
+      "source": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase4_inference/4a_expected/outputs/aleph_ep_99_104_mapping.json",
+      "status": "available_for_preparation_only",
+      "strength": "prepares period/energy matching against recovered ALEPH PDF transcription"
+    }
+  ],
+  "scope": "preparation_level_comparisons_not_final_inference",
+  "thrust_correction_options": [
+    {
+      "diagonal_fraction": 0.5889609661206611,
+      "option": "OPAL_style_bin_by_bin_t_to_tgen",
+      "phase4_requirement": "split-sample closure and stress tests before any corrected thrust or alpha_s quote",
+      "status": "usable_for_phase4_closure_tests"
+    },
+    {
+      "option": "response_matrix_or_iterative_unfolding_t_to_tgen",
+      "phase4_requirement": "build full response, covariance, closure, stress, and method comparison",
+      "status": "prepared_as_mandatory_cross_check"
+    },
+    {
+      "option": "moment_level_correction_cross_check",
+      "phase4_requirement": "use only as cross-check unless distribution-level correction fails with documented remediation",
+      "status": "feasible_preparation_only"
+    },
+    {
+      "option": "t_to_tgenBefore_efficiency_or_unmatched_truth",
+      "phase4_requirement": "settle tree semantics before nominal use",
+      "status": "candidate_efficiency_denominator_or_unmatched_truth_population; do not use as nominal response without semantic review"
+    }
+  ]
+}
