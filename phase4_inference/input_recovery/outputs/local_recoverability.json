@@ -361,7 +361,6 @@
       "error": "cannot broadcast records in equal"
     }
   },
-  "created_utc": "2026-05-23T03:58:22+00:00",
   "low_multiplicity_evidence_by_file": {
     "LEP1Data1992_recons_aftercut-MERGED.root": {
       "events_seen": 551474,

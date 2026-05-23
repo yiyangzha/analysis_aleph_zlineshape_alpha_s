@@ -5,7 +5,6 @@ import logging
 import math
 import re
 from collections import Counter
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -694,7 +693,6 @@ def build_recoverability(
         },
     ]
     recoverability = {
-        "created_utc": datetime.now(UTC).replace(microsecond=0).isoformat(),
         "blocker_matrix_input": blocker_matrix,
         "prior_phase3_recovery_summary_keys": sorted(prior_recovery.keys()),
         "aggregate_evidence": aggregate,
@@ -784,7 +782,6 @@ def main() -> None:
     aggregate = aggregate_status(inventory, event_summaries)
     recoverability, markdown = build_recoverability(inventory, event_summaries, doc_search, aggregate)
     output = {
-        "created_utc": recoverability["created_utc"],
         "data_dir": str(DATA_DIR),
         "mc_dir": str(MC_DIR),
         "root_inventory": inventory,

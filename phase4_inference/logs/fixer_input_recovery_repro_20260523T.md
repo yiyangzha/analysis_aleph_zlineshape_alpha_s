@@ -36,3 +36,13 @@
   rendering. The unstable generated-artifact line was removed from markdown,
   and the remaining archive-side count is tied to the same excluded-tree scan
   boundary used for candidate collection.
+
+## Orchestrator Follow-Up
+
+- Removed volatile `created_utc` fields from the generated local recovery JSON
+  outputs after a verification rerun showed the timestamp was the only
+  remaining source of output drift.
+- Reran `pixi run p4-input-recovery` twice after the change; the second run
+  introduced no new differences beyond the intended timestamp-field removal.
+- Reran `pixi run p4a-check`, `pixi run lint-plots`, and `git diff --check`;
+  all passed.
