@@ -49,3 +49,27 @@ Findings and planned fixes:
    - Regenerate Phase 4a artifacts and rebuild the AN/PDF.
    - Run at minimum `pixi run p4a-check`, `pixi run lint-plots`, `git diff --check`, a TeX/PDF build/log check, a figure-reference check, and a BibTeX/citation coverage sanity check.
    - Leave the worktree clean.
+
+## ALEPH Source-Recovery Implementation
+
+Finding: Category A luminosity/beam-energy source recovery was incomplete because the cited ALEPH PDF contains extractable tables.
+
+Planned local changes:
+
+- Add `phase4_inference/src/aleph_ep_99_104_inputs.py` with manually transcribed CERN-EP-99-104 Tables 2, 4, 5-7, and local-year Table 21 rows, with source table/page metadata.
+- Extend `phase4_inference/src/write_expected_feasibility.py` to write `aleph_ep_99_104_inputs.json` and `aleph_ep_99_104_mapping.json`.
+- Reclassify the luminosity/beam-energy blocker as partial source recovery with incomplete mapping/covariance, not as unrecovered.
+- Keep `can_quote` false and preserve the blocked-method conclusion because lepton samples/labels and off-peak detector modelling remain blocked.
+
+Source extraction notes:
+
+- Downloaded `https://cds.cern.ch/record/396345/files/ep-99-104.pdf` and extracted text with `pixi exec --spec poppler pdftotext -layout`.
+- Table 2 appears on PDF page 17; Table 4 on PDF page 19; Tables 5-7 on PDF pages 25-27; Table 21 on PDF page 75; Ref. 41 appears on PDF page 95.
+- Ref. 41 pointer attempts reached redirects, DNS failure, TLS host-name mismatch, or HTTP 403; the complementary material is documented as not recovered.
+
+Implementation result:
+
+- `pixi run p4a-expected` passed and regenerated `INFERENCE_EXPECTED.md`, `blocker_matrix.json`, `commitment_status.json`, `expected_diagnostics.json`, `aleph_ep_99_104_inputs.json`, and `aleph_ep_99_104_mapping.json`.
+- `pixi run p4a-check` passed with the expanded source-recovery checks.
+- Mapping summary: all 3,050,610 local entries receive a nearest same-year Table 4 assignment; the residual summaries show incomplete period mapping, with the largest residual 0.48999699999998825 GeV in the merged 1995 file and 0.20900100000000066 GeV in the merged 1994P3 file.
+- Neighborhood check: D8, D14, the luminosity/beam-energy blocker row, extraction per-subperiod granularity, luminosity/beam-energy systematic completeness rows, `COMMITMENTS.md`, `retrieval_log.md`, and `experiment_log.md` were updated together to avoid stale "not recovered" language in generated Phase 4a artifacts.

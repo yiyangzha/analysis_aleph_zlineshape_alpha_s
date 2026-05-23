@@ -1,0 +1,416 @@
+{
+  "conclusion": "Published ALEPH luminosity and beam-energy inputs are recovered from the PDF and can be nearest-assigned by year/energy to the local Energy metadata, but the mapping is not yet a complete measurement input. Residuals in merged 1994 and 1995 files show that exact period labels are still needed, 1994 and 1995 include indicative luminosity rows, the Ref. 41 full covariance material was not recovered, lepton-channel inputs are still absent, and off-peak detector-level modelling remains blocked.",
+  "file_mappings": [
+    {
+      "assigned_fraction": 1.0,
+      "entries_assigned_to_nearest_table4_point": 551474,
+      "file": "LEP1Data1992_recons_aftercut-MERGED.root",
+      "largest_residual_examples": [
+        {
+          "energy_gev": 91.269997,
+          "entries": 209149,
+          "nearest_table4_name": "sical",
+          "nearest_table4_sqrt_s_gev": 91.27,
+          "residual_gev": 2.999999992425728e-06
+        },
+        {
+          "energy_gev": 91.276001,
+          "entries": 342325,
+          "nearest_table4_name": "lcal",
+          "nearest_table4_sqrt_s_gev": 91.276,
+          "residual_gev": 9.999999974752427e-07
+        }
+      ],
+      "local_energy_max_gev": 91.2760009765625,
+      "local_energy_min_gev": 91.2699966430664,
+      "local_entries_with_energy": 551474,
+      "local_unique_energy_values": 2,
+      "max_residual_gev": 2.999999992425728e-06,
+      "nearest_table4_assignment_event_counts": {
+        "lcal": 342325,
+        "sical": 209149
+      },
+      "residual_p95_gev": 2.999999992425728e-06,
+      "table4_rows_same_year": [
+        {
+          "luminosity_nb_inv": 12297.5,
+          "luminosity_status": "measured",
+          "name": "lcal",
+          "sqrt_s_gev": 91.276
+        },
+        {
+          "luminosity_nb_inv": 8749.0,
+          "luminosity_status": "measured",
+          "name": "sical",
+          "sqrt_s_gev": 91.27
+        }
+      ],
+      "year": 1992
+    },
+    {
+      "assigned_fraction": 1.0,
+      "entries_assigned_to_nearest_table4_point": 538601,
+      "file": "LEP1Data1993_recons_aftercut-MERGED.root",
+      "largest_residual_examples": [
+        {
+          "energy_gev": 89.377998,
+          "entries": 3642,
+          "nearest_table4_name": "peak-2",
+          "nearest_table4_sqrt_s_gev": 89.432,
+          "residual_gev": 0.054001999999997
+        },
+        {
+          "energy_gev": 92.963997,
+          "entries": 2693,
+          "nearest_table4_name": "peak+2",
+          "nearest_table4_sqrt_s_gev": 93.015,
+          "residual_gev": 0.05100299999999436
+        },
+        {
+          "energy_gev": 91.143997,
+          "entries": 10409,
+          "nearest_table4_name": "peak",
+          "nearest_table4_sqrt_s_gev": 91.187,
+          "residual_gev": 0.04300299999999879
+        },
+        {
+          "energy_gev": 91.224998,
+          "entries": 118,
+          "nearest_table4_name": "peak",
+          "nearest_table4_sqrt_s_gev": 91.187,
+          "residual_gev": 0.03799800000000175
+        },
+        {
+          "energy_gev": 89.398003,
+          "entries": 155,
+          "nearest_table4_name": "peak-2",
+          "nearest_table4_sqrt_s_gev": 89.432,
+          "residual_gev": 0.03399699999999939
+        }
+      ],
+      "local_energy_max_gev": 93.04399871826172,
+      "local_energy_min_gev": 89.37799835205078,
+      "local_entries_with_energy": 538601,
+      "local_unique_energy_values": 213,
+      "max_residual_gev": 0.054001999999997,
+      "nearest_table4_assignment_event_counts": {
+        "peak": 230857,
+        "peak+2": 98033,
+        "peak-2": 66514,
+        "peak-pre-scan": 143197
+      },
+      "residual_p95_gev": 0.02699599999999691,
+      "table4_rows_same_year": [
+        {
+          "luminosity_nb_inv": 5313.6,
+          "luminosity_status": "measured",
+          "name": "peak-pre-scan",
+          "sqrt_s_gev": 91.303
+        },
+        {
+          "luminosity_nb_inv": 8069.6,
+          "luminosity_status": "measured",
+          "name": "peak-2",
+          "sqrt_s_gev": 89.432
+        },
+        {
+          "luminosity_nb_inv": 9135.4,
+          "luminosity_status": "measured",
+          "name": "peak",
+          "sqrt_s_gev": 91.187
+        },
+        {
+          "luminosity_nb_inv": 8690.3,
+          "luminosity_status": "measured",
+          "name": "peak+2",
+          "sqrt_s_gev": 93.015
+        }
+      ],
+      "year": 1993
+    },
+    {
+      "assigned_fraction": 1.0,
+      "entries_assigned_to_nearest_table4_point": 433947,
+      "file": "LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "largest_residual_examples": [
+        {
+          "energy_gev": 91.143997,
+          "entries": 26746,
+          "nearest_table4_name": "peak",
+          "nearest_table4_sqrt_s_gev": 91.197,
+          "residual_gev": 0.05300300000000391
+        },
+        {
+          "energy_gev": 91.181999,
+          "entries": 555,
+          "nearest_table4_name": "peak",
+          "nearest_table4_sqrt_s_gev": 91.197,
+          "residual_gev": 0.015000999999998044
+        },
+        {
+          "energy_gev": 91.233002,
+          "entries": 1203,
+          "nearest_table4_name": "peak-no-sical",
+          "nearest_table4_sqrt_s_gev": 91.219,
+          "residual_gev": 0.014002000000004955
+        },
+        {
+          "energy_gev": 91.182999,
+          "entries": 353,
+          "nearest_table4_name": "peak",
+          "nearest_table4_sqrt_s_gev": 91.197,
+          "residual_gev": 0.01400100000000748
+        },
+        {
+          "energy_gev": 91.183998,
+          "entries": 531,
+          "nearest_table4_name": "peak",
+          "nearest_table4_sqrt_s_gev": 91.197,
+          "residual_gev": 0.01300200000000018
+        }
+      ],
+      "local_energy_max_gev": 91.23300170898438,
+      "local_energy_min_gev": 91.14399719238281,
+      "local_entries_with_energy": 433947,
+      "local_unique_energy_values": 51,
+      "max_residual_gev": 0.05300300000000391,
+      "nearest_table4_assignment_event_counts": {
+        "peak": 231667,
+        "peak-no-sical": 202280
+      },
+      "residual_p95_gev": 0.05300300000000391,
+      "table4_rows_same_year": [
+        {
+          "luminosity_nb_inv": 12439.5,
+          "luminosity_status": "indicative_from_selected_hadrons",
+          "name": "peak-no-sical",
+          "sqrt_s_gev": 91.219
+        },
+        {
+          "luminosity_nb_inv": 42695.2,
+          "luminosity_status": "measured",
+          "name": "peak",
+          "sqrt_s_gev": 91.197
+        }
+      ],
+      "year": 1994
+    },
+    {
+      "assigned_fraction": 1.0,
+      "entries_assigned_to_nearest_table4_point": 447844,
+      "file": "LEP1Data1994P2_recons_aftercut-MERGED.root",
+      "largest_residual_examples": [
+        {
+          "energy_gev": 91.169998,
+          "entries": 1528,
+          "nearest_table4_name": "peak",
+          "nearest_table4_sqrt_s_gev": 91.197,
+          "residual_gev": 0.027001999999995974
+        },
+        {
+          "energy_gev": 91.170998,
+          "entries": 2999,
+          "nearest_table4_name": "peak",
+          "nearest_table4_sqrt_s_gev": 91.197,
+          "residual_gev": 0.02600200000000541
+        },
+        {
+          "energy_gev": 91.171997,
+          "entries": 3163,
+          "nearest_table4_name": "peak",
+          "nearest_table4_sqrt_s_gev": 91.197,
+          "residual_gev": 0.02500299999999811
+        },
+        {
+          "energy_gev": 91.172997,
+          "entries": 3857,
+          "nearest_table4_name": "peak",
+          "nearest_table4_sqrt_s_gev": 91.197,
+          "residual_gev": 0.024003000000007546
+        },
+        {
+          "energy_gev": 91.174004,
+          "entries": 3303,
+          "nearest_table4_name": "peak",
+          "nearest_table4_sqrt_s_gev": 91.197,
+          "residual_gev": 0.022996000000006234
+        }
+      ],
+      "local_energy_max_gev": 91.21700286865234,
+      "local_energy_min_gev": 91.16999816894531,
+      "local_entries_with_energy": 447844,
+      "local_unique_energy_values": 48,
+      "max_residual_gev": 0.027001999999995974,
+      "nearest_table4_assignment_event_counts": {
+        "peak": 428113,
+        "peak-no-sical": 19731
+      },
+      "residual_p95_gev": 0.02099700000000837,
+      "table4_rows_same_year": [
+        {
+          "luminosity_nb_inv": 12439.5,
+          "luminosity_status": "indicative_from_selected_hadrons",
+          "name": "peak-no-sical",
+          "sqrt_s_gev": 91.219
+        },
+        {
+          "luminosity_nb_inv": 42695.2,
+          "luminosity_status": "measured",
+          "name": "peak",
+          "sqrt_s_gev": 91.197
+        }
+      ],
+      "year": 1994
+    },
+    {
+      "assigned_fraction": 1.0,
+      "entries_assigned_to_nearest_table4_point": 483649,
+      "file": "LEP1Data1994P3_recons_aftercut-MERGED.root",
+      "largest_residual_examples": [
+        {
+          "energy_gev": 91.428001,
+          "entries": 341,
+          "nearest_table4_name": "peak-no-sical",
+          "nearest_table4_sqrt_s_gev": 91.219,
+          "residual_gev": 0.20900100000000066
+        },
+        {
+          "energy_gev": 91.424004,
+          "entries": 612,
+          "nearest_table4_name": "peak-no-sical",
+          "nearest_table4_sqrt_s_gev": 91.219,
+          "residual_gev": 0.2050040000000024
+        },
+        {
+          "energy_gev": 91.420998,
+          "entries": 159,
+          "nearest_table4_name": "peak-no-sical",
+          "nearest_table4_sqrt_s_gev": 91.219,
+          "residual_gev": 0.20199800000000323
+        },
+        {
+          "energy_gev": 91.419998,
+          "entries": 946,
+          "nearest_table4_name": "peak-no-sical",
+          "nearest_table4_sqrt_s_gev": 91.219,
+          "residual_gev": 0.20099800000001267
+        },
+        {
+          "energy_gev": 91.418999,
+          "entries": 667,
+          "nearest_table4_name": "peak-no-sical",
+          "nearest_table4_sqrt_s_gev": 91.219,
+          "residual_gev": 0.19999900000000537
+        }
+      ],
+      "local_energy_max_gev": 91.4280014038086,
+      "local_energy_min_gev": 91.14399719238281,
+      "local_entries_with_energy": 483649,
+      "local_unique_energy_values": 68,
+      "max_residual_gev": 0.20900100000000066,
+      "nearest_table4_assignment_event_counts": {
+        "peak": 325149,
+        "peak-no-sical": 158500
+      },
+      "residual_p95_gev": 0.05300300000000391,
+      "table4_rows_same_year": [
+        {
+          "luminosity_nb_inv": 12439.5,
+          "luminosity_status": "indicative_from_selected_hadrons",
+          "name": "peak-no-sical",
+          "sqrt_s_gev": 91.219
+        },
+        {
+          "luminosity_nb_inv": 42695.2,
+          "luminosity_status": "measured",
+          "name": "peak",
+          "sqrt_s_gev": 91.197
+        }
+      ],
+      "year": 1994
+    },
+    {
+      "assigned_fraction": 1.0,
+      "entries_assigned_to_nearest_table4_point": 595095,
+      "file": "LEP1Data1995_recons_aftercut-MERGED.root",
+      "largest_residual_examples": [
+        {
+          "energy_gev": 91.782997,
+          "entries": 189,
+          "nearest_table4_name": "peak-pre-scan",
+          "nearest_table4_sqrt_s_gev": 91.293,
+          "residual_gev": 0.48999699999998825
+        },
+        {
+          "energy_gev": 91.781998,
+          "entries": 235,
+          "nearest_table4_name": "peak-pre-scan",
+          "nearest_table4_sqrt_s_gev": 91.293,
+          "residual_gev": 0.48899799999999516
+        },
+        {
+          "energy_gev": 91.780998,
+          "entries": 405,
+          "nearest_table4_name": "peak-pre-scan",
+          "nearest_table4_sqrt_s_gev": 91.293,
+          "residual_gev": 0.4879979999999904
+        },
+        {
+          "energy_gev": 91.650002,
+          "entries": 1580,
+          "nearest_table4_name": "peak-pre-scan",
+          "nearest_table4_sqrt_s_gev": 91.293,
+          "residual_gev": 0.35700199999999427
+        },
+        {
+          "energy_gev": 91.634003,
+          "entries": 107,
+          "nearest_table4_name": "peak-pre-scan",
+          "nearest_table4_sqrt_s_gev": 91.293,
+          "residual_gev": 0.3410030000000006
+        }
+      ],
+      "local_energy_max_gev": 92.98500061035156,
+      "local_energy_min_gev": 89.41799926757812,
+      "local_entries_with_energy": 595095,
+      "local_unique_energy_values": 124,
+      "max_residual_gev": 0.48999699999998825,
+      "nearest_table4_assignment_event_counts": {
+        "peak": 207100,
+        "peak+2": 103502,
+        "peak-2": 64016,
+        "peak-pre-scan": 220477
+      },
+      "residual_p95_gev": 0.016997999999986746,
+      "table4_rows_same_year": [
+        {
+          "luminosity_nb_inv": 12396.0,
+          "luminosity_status": "indicative_from_selected_hadrons",
+          "name": "peak-pre-scan",
+          "sqrt_s_gev": 91.293
+        },
+        {
+          "luminosity_nb_inv": 8121.4,
+          "luminosity_status": "measured",
+          "name": "peak-2",
+          "sqrt_s_gev": 89.44
+        },
+        {
+          "luminosity_nb_inv": 4872.5,
+          "luminosity_status": "measured",
+          "name": "peak",
+          "sqrt_s_gev": 91.282
+        },
+        {
+          "luminosity_nb_inv": 9372.5,
+          "luminosity_status": "measured",
+          "name": "peak+2",
+          "sqrt_s_gev": 92.968
+        }
+      ],
+      "year": 1995
+    }
+  ],
+  "no_luminosity_fit_or_event_count_luminosity_derivation": true,
+  "source": "ALEPH CERN-EP-99-104 Table 4 mapped to local Phase 3 Energy metadata by year and nearest centre-of-mass energy."
+}

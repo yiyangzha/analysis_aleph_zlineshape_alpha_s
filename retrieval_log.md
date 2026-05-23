@@ -42,3 +42,13 @@
 - Query: "site:opendata.cern.ch ALEPH pid mapping recons aftercut", "site:opendata.cern.ch ALEPH LEP1 recons aftercut pid", and "site:opendata.cern.ch ALEPH particle ID pid".
   Outcome: no ALEPH-specific CERN Open Data result documenting the local compact `pid` schema was found; returned generic CERN Open Data pages and non-ALEPH documentation.
 - Phase 3 recovery conclusion after this audit: the ALEPH final paper remains available as a cited reference, but the required machine-readable luminosity/beam-energy table and authoritative compact-`pid` mapping remain unrecovered.
+
+## 2026-05-22 UTC — Phase 4a ALEPH luminosity/beam-energy PDF recovery
+
+- Reopened the ALEPH final Z-resonance paper at https://cds.cern.ch/record/396345/files/ep-99-104.pdf and extracted table text with `pixi exec --spec poppler pdftotext -layout`.
+- Transcribed Table 4 (PDF page 19) luminosity-weighted centre-of-mass energies and integrated luminosities for 1990-1995 into `phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json`.
+- Transcribed Table 2 (PDF page 17) scan-point centre-of-mass-energy covariance content, preserving the printed superscript-square convention without applying covariance algebra.
+- Transcribed Tables 5-7 (PDF pages 25-27) luminosity systematic uncertainties, correlated systematic uncertainties, and luminosity-error correlation coefficients.
+- Transcribed Table 21 rows for the local 1992-1995 years (PDF page 75) for source context only. These cross sections are not used to fit a lineshape or derive luminosity from local event counts.
+- Pursued the paper's Ref. 41 complementary information pointer from the reference list (PDF page 95): `http://alephwww.cern.ch/ALPUB/paper/paper 99.html`, URL-encoded variants, and HTTPS variants. Outcomes were redirects to `aleph.web.cern.ch` followed by DNS failure, TLS host-name mismatch, or HTTP 403. The complementary covariance material remains unrecovered.
+- Phase 4a recovery conclusion: the luminosity/beam-energy source is now `published_pdf_inputs_transcribed_mapping_partial`, not `not recovered`; exact local period mapping, full covariance recovery, lepton-channel inputs, and off-peak detector modelling remain blockers.

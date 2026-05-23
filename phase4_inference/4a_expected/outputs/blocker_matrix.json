@@ -14,11 +14,11 @@
     "status": "missing"
   },
   {
-    "evidence": "Phase 3 public-source audit did not recover a machine-readable final ALEPH per-energy/period luminosity and beam-energy table.",
-    "exact_input_required": "Machine-readable per-energy/per-period integrated luminosity and beam-energy values from a dedicated luminosity/energy source, including statistical, systematic, and correlation information.",
+    "evidence": "Phase 4a fixer transcribed ALEPH CERN-EP-99-104 Tables 2, 4, 5-7, and local-year Table 21 rows into aleph_ep_99_104_inputs.json and mapped Table 4 to local Energy metadata in aleph_ep_99_104_mapping.json. The source is therefore partially recovered, but the mapping/covariance package is incomplete.",
+    "exact_input_required": "A reviewed conversion of the transcribed ALEPH luminosity/energy/correlation material into the exact local period bins, including full covariance material from the paper's complementary Ref. 41 source or an equivalent published source.",
     "needed_for": "absolute cross sections and lineshape parameters",
     "required_input": "independent luminosity and beam-energy table with uncertainties/correlations",
-    "status": "missing"
+    "status": "published_pdf_inputs_transcribed_mapping_partial"
   },
   {
     "evidence": "Recovery JSON records data energy coverage across the scan while local detector-level MC has one reconstructed energy value.",

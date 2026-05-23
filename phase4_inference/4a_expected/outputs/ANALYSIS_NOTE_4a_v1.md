@@ -17,6 +17,11 @@ This Phase 4a analysis note documents the expected-results stage for the ALEPH Z
 - Documents the blocked-method status using `INFERENCE_EXPECTED.md`, `blocker_matrix.json`, `commitment_status.json`, and `expected_diagnostics.json`.
 - Includes the Phase 2 and Phase 3 diagnostic figures needed to understand recoverability, selection accounting, and why no local expected physics values are quoted.
 
+**Phase 4a v1 fixer update**
+- Adds ALEPH CERN-EP-99-104 Table 2, Table 4, Tables 5-7, and local-year Table 21 source recovery in machine-readable JSON.
+- Updates the luminosity/beam-energy blocker from "not recovered" to partial published-PDF recovery with incomplete local period mapping and covariance.
+- Preserves the blocked-method conclusion: no lineshape fit, luminosity derivation, or absolute expected result is introduced.
+
 # Introduction
 
 The requested analysis is an extraction measurement of Z-pole pseudo-observables from archived ALEPH reconstructed data: $M_Z$, $\Gamma_Z$, $\sigma^0_{had}$, $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$. The intended scientific path follows the LEP pseudo-observable convention used by the ALEPH Zedometry analysis and by the LEP electroweak combination [@ALEPHZedometry1999; @LEPEWWG2006]. The target measurement is a counting and lineshape extraction, not an event-shape substitute, and the $\alpha_s(M_Z)$ goal is tied to $R_\ell$ and cited QCD corrections [@BaikovChetyrkinKuehn2010; @BaikovChetyrkinKuehnRittinger2012; @PDGQCD2025].
@@ -29,21 +34,50 @@ The note therefore has a deliberate shape. It is complete in structure, but it i
 
 The local inputs consist of archived ALEPH reconstructed data files and local detector-level MC files. The event-count and seed-count numbers in this section come from `phase2_exploration/outputs/yields.json` and `phase2_exploration/outputs/sample_inventory.json`; the scan-coverage diagnostics come from `phase3_selection/outputs/recovery_status.json`. These are local archive metadata and diagnostic counts only. They are not luminosity-normalized yields and they are not cross-section measurements.
 
-The generic analysis-note template requires an integrated-luminosity column. For this analysis the luminosity column is intentionally marked missing. Strategy decision D1 forbids deriving luminosity from the same local event counts and a theoretical cross section, because that would make an absolute cross-section or lineshape fit algebraically circular. This is a deliberate deviation from the generic template and is enforced again in Phase 4a by the null expected-results artifact.
+The generic analysis-note template requires an integrated-luminosity column. The Phase 4a fix recovered published ALEPH Table 4 luminosities and luminosity-weighted energies from CERN-EP-99-104, but the local files are merged at coarser period granularity and do not carry the exact paper period labels needed for a reviewed luminosity assignment. Strategy decision D1 still forbids deriving luminosity from the same local event counts and a theoretical cross section, because that would make an absolute cross-section or lineshape fit algebraically circular.
 
 | Data period/file | Local year label | Reconstructed `t` entries | Local energy coverage [GeV] | Integrated luminosity | Provenance |
 | --- | ---: | ---: | --- | --- | --- |
-| `LEP1Data1992_recons_aftercut-MERGED.root` | 1992 | 551,474 | 91.269997 to 91.276001 | missing; not derived | Phase 2 inventory and Phase 1 strategy |
-| `LEP1Data1993_recons_aftercut-MERGED.root` | 1993 | 538,601 | 89.377998 to 93.043999 | missing; not derived | Phase 2 inventory and Phase 1 strategy |
-| `LEP1Data1994P1_recons_aftercut-MERGED.root` | 1994 | 433,947 | 91.143997 to 91.233002 | missing; not derived | Phase 2 inventory and Phase 1 strategy |
-| `LEP1Data1994P2_recons_aftercut-MERGED.root` | 1994 | 447,844 | 91.169998 to 91.217003 | missing; not derived | Phase 2 inventory and Phase 1 strategy |
-| `LEP1Data1994P3_recons_aftercut-MERGED.root` | 1994 | 483,649 | 91.143997 to 91.428001 | missing; not derived | Phase 2 inventory and Phase 1 strategy |
-| `LEP1Data1995_recons_aftercut-MERGED.root` | 1995 | 595,095 | 89.417999 to 92.985001 | missing; not derived | Phase 2 inventory and Phase 1 strategy |
-| Local data total | 1992-1995 | 3,050,610 | 89.37799835205078 to 93.04399871826172 | missing; not derived | `yields.json`; `recovery_status.json` |
+| `LEP1Data1992_recons_aftercut-MERGED.root` | 1992 | 551,474 | 91.269997 to 91.276001 | Table 4 lcal/sical rows recovered; file-level assignment incomplete | Phase 2 inventory; `aleph_ep_99_104_inputs.json` |
+| `LEP1Data1993_recons_aftercut-MERGED.root` | 1993 | 538,601 | 89.377998 to 93.043999 | Table 4 scan rows recovered; merged-file assignment incomplete | Phase 2 inventory; `aleph_ep_99_104_inputs.json` |
+| `LEP1Data1994P1_recons_aftercut-MERGED.root` | 1994 | 433,947 | 91.143997 to 91.233002 | Table 4 peak rows recovered; P-file mapping incomplete | Phase 2 inventory; `aleph_ep_99_104_inputs.json` |
+| `LEP1Data1994P2_recons_aftercut-MERGED.root` | 1994 | 447,844 | 91.169998 to 91.217003 | Table 4 peak rows recovered; P-file mapping incomplete | Phase 2 inventory; `aleph_ep_99_104_inputs.json` |
+| `LEP1Data1994P3_recons_aftercut-MERGED.root` | 1994 | 483,649 | 91.143997 to 91.428001 | Table 4 peak rows recovered; P-file mapping incomplete | Phase 2 inventory; `aleph_ep_99_104_inputs.json` |
+| `LEP1Data1995_recons_aftercut-MERGED.root` | 1995 | 595,095 | 89.417999 to 92.985001 | Table 4 scan rows recovered; merged-file assignment incomplete | Phase 2 inventory; `aleph_ep_99_104_inputs.json` |
+| Local data total | 1992-1995 | 3,050,610 | 89.37799835205078 to 93.04399871826172 | not summed or used; mapping/covariance incomplete | `yields.json`; `recovery_status.json`; `aleph_ep_99_104_mapping.json` |
 
-: Local data sample summary. The energy extrema are metadata from the local archive inventory, not independently calibrated beam-energy inputs. The missing luminosity entries are a hard guard against circular luminosity derivation. {#tbl:data-summary}
+: Local data sample summary. The energy extrema are metadata from the local archive inventory, not independently calibrated beam-energy inputs. Published ALEPH Table 4 luminosities are now transcribed, but they are not assigned as active luminosities because exact local period mapping and covariance completeness remain unresolved. {#tbl:data-summary}
 
-The data have nontrivial scan coverage, but that coverage does not by itself make a lineshape measurement possible. The Phase 3 recovery JSON reports 301 unique reconstructed-energy metadata values in data and an overall data energy range of 89.37799835205078 to 93.04399871826172 GeV. A lineshape fit would still need the independent luminosity and beam-energy table with uncertainties and correlations, which was not recovered.
+The data have nontrivial scan coverage, but that coverage does not by itself make a lineshape measurement possible. The Phase 3 recovery JSON reports 301 unique reconstructed-energy metadata values in data and an overall data energy range of 89.37799835205078 to 93.04399871826172 GeV. The Phase 4a source-recovery artifact nearest-assigns every local `Energy` value to a same-year Table 4 point and records residuals, but a lineshape fit still needs exact period assignment, complete covariance material, and off-peak detector modelling.
+
+## Published Luminosity and Beam-Energy Recovery
+
+The Phase 4a fix transcribed the relevant ALEPH CERN-EP-99-104 source material into `aleph_ep_99_104_inputs.json`. Table 4 gives the published luminosity-weighted centre-of-mass energies and integrated luminosities, Table 2 gives the scan-point energy covariance content for 1993-1995, and Tables 5-7 give luminosity systematic and correlation information. Table 21 rows for the local 1992-1995 years were also transcribed for source-context checks only; they are not used to derive luminosity or fit a lineshape.
+
+| Source material | PDF page | Recovered content | Phase 4a use |
+| --- | ---: | --- | --- |
+| Table 2 | 17 | scan-point centre-of-mass-energy covariance content | transcribed; no active covariance algebra |
+| Table 4 | 19 | 1990-1995 energies, luminosities, and luminosity statistical errors | mapping test only |
+| Tables 5-7 | 25-27 | luminosity systematic uncertainties and correlations | source-recovery evidence only |
+| Table 21 | 75 | local-year hadronic and leptonic cross-section rows | source context only; not a consistency fit |
+| Ref. 41 pointer | 95 | complementary information and full covariance pointer | pursued but not recovered |
+
+: Published ALEPH source material recovered in Phase 4a from CERN-EP-99-104 [@ALEPHZedometry1999]. The recovery narrows the luminosity/beam-energy blocker but does not by itself activate an absolute measurement. {#tbl:aleph-source-recovery}
+
+The local mapping test in `aleph_ep_99_104_mapping.json` compares each local file's `Energy` metadata to the same-year Table 4 scan points. It nearest-assigns each local energy value to a same-year Table 4 point and records residuals. It is intentionally a metadata-only test: no local event counts are divided by luminosity, no cross sections are computed, and no Table 21 values are used as fit targets.
+
+| Local file | Same-year Table 4 mapping status | Nearest-assigned entries | Residual p95 [GeV] | Max residual [GeV] |
+| --- | --- | ---: | ---: | ---: |
+| `LEP1Data1992_recons_aftercut-MERGED.root` | lcal/sical rows match the two local energy values | 551,474 / 551,474 | 0.000003 | 0.000003 |
+| `LEP1Data1993_recons_aftercut-MERGED.root` | peak-pre-scan, peak−2, peak, and peak+2 clusters match | 538,601 / 538,601 | 0.026996 | 0.054002 |
+| `LEP1Data1994P1_recons_aftercut-MERGED.root` | peak and peak-no-SICAL rows overlap, but P-file period labels are incomplete | 433,947 / 433,947 | 0.053003 | 0.053003 |
+| `LEP1Data1994P2_recons_aftercut-MERGED.root` | peak and peak-no-SICAL rows overlap, but P-file period labels are incomplete | 447,844 / 447,844 | 0.020997 | 0.027002 |
+| `LEP1Data1994P3_recons_aftercut-MERGED.root` | mostly assigns to peak rows; high-energy tail has large residuals | 483,649 / 483,649 | 0.053003 | 0.209001 |
+| `LEP1Data1995_recons_aftercut-MERGED.root` | peak-pre-scan, peak−2, peak, and peak+2 clusters mostly align | 595,095 / 595,095 | 0.016998 | 0.489997 |
+
+: Metadata-only mapping between local `Energy` values and ALEPH Table 4 scan points. The residuals show why the recovered source material still needs exact period mapping before it can be used as an active luminosity and beam-energy input. {#tbl:aleph-energy-mapping}
+
+The paper's complementary covariance pointer, Ref. 41, was also pursued. The printed URL and URL-encoded variants either redirect to an unavailable `aleph.web.cern.ch` host, fail TLS host-name validation, or return HTTP 403. This is recorded in `retrieval_log.md` and in the `complementary_covariance_pointer` block of `aleph_ep_99_104_inputs.json`.
 
 | MC sample group | Files | Reconstructed `t` entries | Generator trees | Energy coverage [GeV] | Generator/cross-section metadata | Intended use |
 | --- | ---: | ---: | --- | --- | --- | --- |
@@ -126,7 +160,7 @@ The final variable-quality decisions are shown in @tbl:variable-quality. All ent
 
 # Corrections / Unfolding
 
-No unfolding is part of the nominal analysis strategy. The intended method is a counting and extraction measurement with efficiency, background, luminosity, beam-energy, radiative-correction, and QCD-theory ingredients. In Phase 4a these contracts are inactive because the required inputs were not recovered. This section records the intended formulas so that the unblocking requirements are explicit, but no correction factor or derived physics value is computed from them.
+No unfolding is part of the nominal analysis strategy. The intended method is a counting and extraction measurement with efficiency, background, luminosity, beam-energy, radiative-correction, and QCD-theory ingredients. In Phase 4a these contracts are inactive because the full required input set was not recovered. This section records the intended formulas so that the unblocking requirements are explicit, but no correction factor or derived physics value is computed from them.
 
 The intended channel-count correction starts from the selected observed count for category $c$ in energy or period bin $k$. With signal efficiency $\epsilon_{c,k}$ and background estimate $B_{c,k}$, the corrected signal count would be
 
@@ -144,7 +178,7 @@ $$
 = \frac{N^{corr}_{c,k}}{\mathcal{L}_{k}} ,
 $$ {#eq:cross-section}
 
-where $\mathcal{L}_{k}$ is the independent integrated luminosity for the same period or energy bin. Equation @eq:cross-section is inactive because the independent luminosity table was not recovered. This note does not set $\mathcal{L}_{k}=N/\sigma$ from the same local event counts; doing so would violate D1 and D14.
+where $\mathcal{L}_{k}$ is the independent integrated luminosity for the same period or energy bin. Equation @eq:cross-section is inactive because the newly transcribed luminosity table has not been converted into a reviewed local period/covariance model. This note does not set $\mathcal{L}_{k}=N/\sigma$ from the same local event counts; doing so would violate D1 and D14.
 
 The hadronic pole cross section contract follows the LEP pseudo-observable convention cited in the strategy [@LEPEWWG2006]:
 
@@ -155,7 +189,7 @@ $$
 \frac{\Gamma_{ee}\Gamma_{had}}{\Gamma_Z^2}.
 $$ {#eq:pole-cross-section}
 
-Equation @eq:pole-cross-section is a definition-level contract, not a Phase 4a result. The local analysis has no independently luminosity-normalized cross sections, no beam-energy covariance, and no active radiative-correction model, so it cannot fit or infer the quantities in this expression.
+Equation @eq:pole-cross-section is a definition-level contract, not a Phase 4a result. The local analysis has no active luminosity-normalized cross sections, no reviewed beam-energy covariance model, and no active radiative-correction model, so it cannot fit or infer the quantities in this expression.
 
 The intended invisible-width chain is also inactive. If $\sigma^0_{had}$ and $R_\ell$ were available in the LEP convention, the strategy would form
 
@@ -233,21 +267,21 @@ No arbitrary placeholder uncertainty is assigned. In particular, there is no fla
 
 The luminosity uncertainty controls absolute cross sections and therefore the lineshape normalization. Its physical origin is the independent normalization of collision exposure for each period or energy point. For this analysis, the luminosity must be external to the local signal counts because D1 forbids deriving it from those same counts.
 
-The intended evaluation method is to use a machine-readable ALEPH or LEP luminosity table with per-energy or per-period values, uncertainties, and correlation labels. Those values would enter @eq:cross-section and the covariance model in @eq:cov-propagation. The Phase 3 public-source audit did not recover such a table, and `blocker_matrix.json` lists it as a missing input for absolute cross sections and lineshape parameters.
+The intended evaluation method is to use a machine-readable ALEPH or LEP luminosity table with per-energy or per-period values, uncertainties, and correlation labels. Phase 4a now provides a machine-readable transcription of ALEPH Table 4 and Tables 5-7, and the Table 4 rows have been mapped to local `Energy` metadata by year. Those values still do not enter @eq:cross-section because the exact local period mapping, the active covariance model, and the Ref. 41 complementary covariance material are incomplete.
 
-The numerical impact is therefore not evaluated. The entry in `commitment_status.json.reference_systematics` says: "Blocked: no independent machine-readable table recovered." This source is total-blocking for $M_Z$, $\Gamma_Z$, and $\sigma^0_{had}$ because without independent luminosity the absolute scan cannot become a measurement.
+The numerical impact is therefore not evaluated. The entry in `commitment_status.json.reference_systematics` now says that luminosity is partially recovered but still blocked by period mapping and covariance completeness. This source is still total-blocking for $M_Z$, $\Gamma_Z$, and $\sigma^0_{had}$ because the transcribed table has not become an active, reviewed luminosity model.
 
-The interpretation is straightforward: luminosity is the highest-priority unblocking input together with beam energy. Any future attempt to infer luminosity from local event counts would make the result circular and should be rejected before Phase 4b.
+The interpretation is straightforward: luminosity recovery has moved from "find the published table" to "complete and review the period mapping and covariance package." Any future attempt to infer luminosity from local event counts would make the result circular and should be rejected before Phase 4b.
 
 ## Beam Energy
 
 Beam energy determines the horizontal coordinate of the scan and directly affects the interpretation of the Z pole mass and width. Its physical origin is the accelerator energy calibration and the period-to-period correlation of the scan points. Local reconstructed `Energy` branch metadata show useful coverage but are not a substitute for the calibrated beam-energy table.
 
-The intended evaluation method is to use independent beam-energy assignments and uncertainties, including correlations, for each period or energy bin. Those values would be used in the lineshape model and would propagate to $M_Z$ and $\Gamma_Z$ through the fit covariance. Phase 3 did not recover the required table, and `blocker_matrix.json` lists this as part of the independent luminosity and beam-energy blocker.
+The intended evaluation method is to use independent beam-energy assignments and uncertainties, including correlations, for each period or energy bin. Phase 4a now transcribes ALEPH Table 2 and Table 4 energy content, but Table 2 preserves the paper's printed covariance convention and has not been converted into an active numerical covariance. These values would be used in the lineshape model and would propagate to $M_Z$ and $\Gamma_Z$ through the fit covariance only after review.
 
 No numerical impact is assigned. `expected_diagnostics.json.local_diagnostics_from_prior_phases` records the local data energy range and the single local MC energy, but those numbers are feasibility diagnostics only. They do not quantify beam-energy uncertainty.
 
-The interpretation is that local energy metadata are sufficient to show the analysis has scan-like data, but insufficient to fit the scan. Recovering a calibrated beam-energy table is a mandatory precursor to any absolute lineshape result.
+The interpretation is that local energy metadata are sufficient to show the analysis has scan-like data and to support the Table 4 mapping test, but insufficient to fit the scan. Completing a calibrated beam-energy and covariance model remains a mandatory precursor to any absolute lineshape result.
 
 ## Selection Efficiency and Acceptance
 
@@ -333,8 +367,8 @@ The systematic completeness summary from `commitment_status.json.reference_syste
 
 | Source | Convention status | Reference-analysis role | Phase 4a status |
 | --- | --- | --- | --- |
-| Luminosity | Required | ALEPH/LEP/OPAL/L3 method context | Blocked: no independent machine-readable table recovered |
-| Beam energy | Required | ALEPH/LEP/OPAL/L3 method context | Blocked: no beam-energy table with uncertainties/correlations recovered |
+| Luminosity | Required | ALEPH/LEP/OPAL/L3 method context | Partially recovered: ALEPH PDF luminosity rows and luminosity systematic/correlation tables are machine-readable locally, but period mapping and full covariance completeness remain incomplete |
+| Beam energy | Required | ALEPH/LEP/OPAL/L3 method context | Partially recovered: ALEPH PDF centre-of-mass energies and scan-point energy covariance content are machine-readable locally, but the full active covariance/mapping package remains incomplete |
 | Selection efficiency and acceptance | Required | ALEPH/LEP/OPAL/L3 method context | Blocked for full measurement; only hadronic diagnostics exist |
 | Lepton ID, category migration, and Bhabha treatment | Required | ALEPH/LEP/L3 method context | Blocked: lepton samples, labels, PID mapping, and electron-channel corrections are missing |
 | Background normalization and composition | Required | ALEPH/LEP/OPAL/L3 method context | Blocked: no channel model or control-region model can be built |
@@ -358,7 +392,7 @@ Phase 3 performed targeted recovery checks for the missing ingredients. The resu
 | Local tree and branch label recovery | blocked | `process` is constant at -1; no validated channel labels |
 | Inclusive or leptonic sample availability | blocked | 0 local leptonic-sample filenames; 0 strict two-charged data seeds; 15 low-multiplicity data seeds |
 | PID or lepton-ID mapping | blocked | no local auxiliary PID mapping; no validated electron or muon data seeds |
-| Independent luminosity and beam-energy table | blocked | 0 local non-ROOT luminosity/beam-energy candidates; public-source audit did not recover the table |
+| Independent luminosity and beam-energy table | partially recovered but blocked | ALEPH PDF tables transcribed and mapped by local Energy metadata; exact period mapping, Ref. 41 covariance, and active use contract incomplete |
 | Off-peak detector-level MC | blocked | data span 89.37799835205078 to 93.04399871826172 GeV; MC has one reconstructed energy value |
 
 : Local recovery checks from `phase3_selection/outputs/recovery_status.json`. These checks are the primary Phase 3 cross-checks for whether the original measurement can resume. {#tbl:recovery-checks}
@@ -367,7 +401,7 @@ The recovery checks are independent of the final expected-result decision in a l
 
 ## Circular-Luminosity Guard
 
-The circular-luminosity guard is implemented by absence: no luminosity is derived, no absolute cross section is quoted, and no lineshape parameter is estimated. `commitment_status.json.strategy_decisions` marks D1 as implemented with the Phase 4a disposition: "Implemented as a hard guard: no luminosity is derived and no absolute result is quoted." The same file marks D14 as implemented because absolute expected results are not quoted without a machine-readable luminosity and beam-energy table.
+The circular-luminosity guard is implemented by absence: no luminosity is derived, no absolute cross section is quoted, and no lineshape parameter is estimated. `commitment_status.json.strategy_decisions` marks D1 as implemented with the Phase 4a disposition: "Implemented as a hard guard: no luminosity is derived and no absolute result is quoted." The same file now marks D14 as blocked rather than fully implemented: the ALEPH PDF material is machine-readable locally, but it is not yet a reviewed period-mapped luminosity and beam-energy model.
 
 This cross-check matters because the local data event count is large enough to tempt a back-calculation. The guard prevents the analysis from using the final signal count to infer the normalization that would then be used to fit the same signal count. Such a loop could produce an artificially self-consistent result with no independent normalization content.
 
@@ -449,7 +483,7 @@ The blocker matrix in @tbl:blocker-matrix is the central Phase 4a output. It is 
 | --- | --- | --- | --- |
 | Inclusive or leptonic event samples, or published per-channel counts | missing | $R_\ell$, $N_\nu$, $\alpha_s(M_Z)$ | Inclusive or channel-specific event records, or citable per-energy/per-period counts for hadronic, e+e-, mu+mu-, and tau+tau- channels, with selection definitions, backgrounds, efficiencies, and covariance |
 | Validated q qbar/e/mu/tau labels or authoritative PID/lepton-ID mapping | missing | four-channel selection and migration corrections | Authoritative ALEPH archive documentation mapping compact PID values and/or event labels to q qbar, e+e-, mu+mu-, tau+tau-, plus validation of channel purity or contamination |
-| Independent luminosity and beam-energy table with uncertainties/correlations | missing | absolute cross sections and lineshape parameters | Machine-readable per-energy/per-period integrated luminosity and beam-energy values from a dedicated luminosity/energy source, including statistical, systematic, and correlation information |
+| Independent luminosity and beam-energy table with uncertainties/correlations | published PDF inputs transcribed; mapping partial | absolute cross sections and lineshape parameters | Reviewed conversion of the transcribed ALEPH luminosity/energy/correlation material into exact local period bins, including full covariance material from Ref. 41 or an equivalent published source |
 | Off-peak detector-level MC or validated acceptance-versus-energy correction | missing | scan-dependent efficiency and acceptance across data energies | Detector-level MC at the scan energies, or a measured/cited acceptance-versus-energy correction with uncertainty and closure evidence |
 | Exact $R_\ell$ to $\alpha_s(M_Z)$ theory contract | blocked_after_R_l | $\alpha_s(M_Z)$ | Cited formula and coefficients, electroweak normalization, mass/singlet/mixed corrections, uncertainties, and independent numerical validation |
 
@@ -466,13 +500,13 @@ Commitment traceability is shown in @tbl:strategy-traceability. The status value
 | D5 | implemented | no four-channel extraction is attempted from local aftercut files alone |
 | D6 | implemented | no MVA, migration matrix, or four-channel classifier is built |
 | D7 | blocked | $R_\ell$ remains blocked until channel inputs are recovered |
-| D8 | blocked | lineshape fitting remains blocked until luminosity, beam energy, and off-peak modelling are recovered |
+| D8 | blocked | ALEPH luminosity and beam-energy source material is partially recovered, but lineshape fitting remains blocked until period mapping, covariance, and off-peak modelling are complete |
 | D9 | implemented | no direct missing-energy $N_\nu$ path is substituted |
 | D10 | implemented | no event-shape $\alpha_s(M_Z)$ substitute is produced |
 | D11 | implemented | no arbitrary systematic variations are invented |
 | D12 | blocked | electron-channel Bhabha and interference treatment is blocked with the lepton extraction |
 | D13 | blocked | detector-level correction role is downscoped because no correction chain can be activated |
-| D14 | implemented | no absolute expected results are quoted without machine-readable luminosity and beam energy |
+| D14 | blocked | machine-readable source transcription exists, but no absolute expected results are quoted until the period-mapped luminosity/beam-energy model is reviewed |
 | D15 | implemented | the original goal is preserved rather than redefined around hadronic diagnostics |
 
 : Strategy decision traceability from `commitment_status.json`. The table is a review guard against silently replacing Phase 1 commitments. {#tbl:strategy-traceability}
@@ -483,7 +517,7 @@ The extraction convention status is reproduced in @tbl:extraction-status. It sho
 | --- | --- | --- |
 | MC pseudo-data for Phase 4a | blocked | nominal four-channel/counting or lineshape model cannot be constructed |
 | Fixed random seed | not applicable | no pseudo-data generation or subsampling is performed |
-| Per-subperiod granularity | blocked | year and energy metadata exist, but no luminosity table supports extraction |
+| Per-subperiod granularity | blocked | year and energy metadata plus Table 4 rows exist, but local merged files do not yet support exact period assignment |
 | Counting vs likelihood extraction | blocked | nominal model cannot be constructed |
 | Uncertainty propagation | blocked | no result, covariance, or transformed quantity exists to propagate |
 | Efficiency binning | blocked | no four-channel efficiency or acceptance model can be defined |
@@ -532,7 +566,7 @@ Priority 1 is to recover inclusive or channel-specific event inputs. The accepta
 
 Priority 2 is to recover authoritative channel labels or PID/lepton-ID mapping. The local `process` field is constant at -1, and the compact `pid` values are not validated for ALEPH lepton identification. A future analysis needs authoritative archive documentation or externally validated labels plus a purity or contamination study.
 
-Priority 3 is to recover the independent luminosity and beam-energy table. This must be machine-readable at the per-energy or per-period granularity needed by the local data, with uncertainties and correlations. It must be independent of the local event counts. This input is mandatory for any absolute cross-section, $M_Z$, $\Gamma_Z$, or $\sigma^0_{had}$ statement.
+Priority 3 is to complete the independent luminosity and beam-energy recovery. The ALEPH PDF table is now machine-readable locally, so the remaining work is exact local period mapping, recovery of the Ref. 41 complementary covariance material or an equivalent published covariance source, and review of the active luminosity/energy use contract. This input is still mandatory for any absolute cross-section, $M_Z$, $\Gamma_Z$, or $\sigma^0_{had}$ statement.
 
 Priority 4 is to recover off-peak detector-level MC or a validated acceptance-versus-energy correction. The local data span 89.37799835205078 to 93.04399871826172 GeV, while the local detector-level MC has one reconstructed energy value. Any scan-dependent correction must either use detector-level MC at the scan energies or a measured/cited energy-dependence correction with closure evidence.
 
@@ -544,7 +578,7 @@ Once any high-priority input is recovered, the strategy should be revised and re
 
 The most significant limitation is the missing four-channel measurement input. It was actively investigated in Phase 2 and Phase 3 by inspecting local schemas, process labels, seed counts, file names, and public-source recovery options. Its impact is total for $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$: all three corresponding fields are null in `expected_diagnostics.json`. The concrete fix is to recover inclusive/leptonic samples, published per-channel counts, or validated external channel labels.
 
-The second limitation is missing independent luminosity and beam-energy information. Phase 3 found 0 local non-ROOT luminosity or beam-energy candidates and did not recover a machine-readable final ALEPH table in the public-source audit. Its impact is total for absolute cross sections and lineshape parameters: `can_quote.M_Z_Gamma_Z_sigma0_had` is false. The concrete fix is to obtain the independent table with uncertainties and correlations.
+The second limitation is incomplete independent luminosity and beam-energy information. Phase 4a recovered and transcribed the published ALEPH PDF tables, but exact local period mapping and full covariance recovery remain incomplete. Its impact is still total for absolute cross sections and lineshape parameters: `can_quote.M_Z_Gamma_Z_sigma0_had` is false. The concrete fix is to complete the mapping/covariance package and review it before any fit.
 
 The third limitation is the single-energy local detector-level MC. The local MC energy range is 91.19999694824219 to 91.19999694824219 GeV, while the data energy range is 89.37799835205078 to 93.04399871826172 GeV. Its impact is that off-peak detector acceptance cannot be modelled across the scan from the current MC alone. The concrete fix is off-peak detector-level MC or a measured/cited acceptance-versus-energy correction with closure evidence.
 
@@ -578,6 +612,8 @@ All local numbers used in the note are traceable to the artifacts listed in @tbl
 | `phase4_inference/4a_expected/outputs/blocker_matrix.json` | exact missing-input matrix and unblock requirements |
 | `phase4_inference/4a_expected/outputs/commitment_status.json` | strategy, extraction, and systematic traceability |
 | `phase4_inference/4a_expected/outputs/expected_diagnostics.json` | null physics-result fields and Phase 4a status diagnostics |
+| `phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json` | transcribed ALEPH PDF luminosity, energy, systematic, correlation, and source-context cross-section inputs |
+| `phase4_inference/4a_expected/outputs/aleph_ep_99_104_mapping.json` | metadata-only mapping from local `Energy` values to ALEPH Table 4 scan points |
 | `COMMITMENTS.md` | root-level commitment tracking created at Phase 4a |
 | `experiment_log.md` | chronological record of recovery attempts, decisions, and verification |
 | `retrieval_log.md` | public-source retrieval fallback record |
@@ -613,17 +649,17 @@ The limitation index carries the Phase 1 decisions, constraints, and limitations
 | D5 | Do not assume four channels selectable from local aftercut files | enforced; no four-channel extraction attempted | recover channels, labels, or published counts |
 | D6 | Treat MVA four-channel classification as infeasible without labels | enforced; no MVA built | recover labels or validated control samples |
 | D7 | Use $R_\ell$ counting ratio only if channel inputs are recovered | blocked | recover channel counts and corrections |
-| D8 | Attempt lineshape fitting only after luminosity and beam energies are recovered | blocked | recover tables and off-peak modelling |
+| D8 | Attempt lineshape fitting only after luminosity and beam energies are recovered | blocked | complete Table 4 period mapping, covariance, and off-peak modelling |
 | D9 | Do not use direct missing-energy counting as nominal $N_\nu$ path | enforced | recover invisible-width inputs |
 | D10 | Do not substitute event-shape $\alpha_s(M_Z)$ | enforced | recover $R_\ell$ path |
 | D11 | Size variations from measured/cited uncertainties | enforced by not inventing systematics | evaluate after active model exists |
 | D12 | Electron channel nominal only with Bhabha/interference correction | blocked with lepton extraction | recover electron-channel treatment and covariance |
 | D13 | Archived ALEPH MC as detector correction source; generators only comparison | blocked/downscoped | recover correction chain and off-peak modelling |
-| D14 | Require machine-readable luminosity and beam-energy table | enforced; no absolute result quoted | recover table |
+| D14 | Require machine-readable luminosity and beam-energy table | partially recovered; no absolute result quoted | complete mapping and covariance review |
 | D15 | Preserve original goal; do not redefine success around hadronic diagnostics | enforced | revise strategy only after inputs recovered |
 | A1 | Lepton channels not recoverable from local aftercut ntuples alone | total block for $R_\ell$, $N_\nu$, $\alpha_s(M_Z)$ | recover inclusive/leptonic inputs or counts |
 | A2 | MC is 1994-only and single-energy | blocks scan-dependent detector corrections | recover off-peak MC or acceptance correction |
-| A3 | Published luminosity and beam-energy inputs missing | blocks absolute lineshape outputs | recover independent table |
+| A3 | Published luminosity and beam-energy inputs partially recovered | still blocks absolute lineshape outputs until mapping/covariance is complete | complete independent table use contract |
 | A4 | RAG tools unavailable; public retrieval used | auditability limitation | rerun retrieval with LEP corpus if available |
 | L1 | $R_\ell$, $N_\nu$, and $\alpha_s(M_Z)$ not measurable from local counts alone | all corresponding fields null | recover missing channel inputs |
 | L2 | Single-energy MC limits energy-dependent corrections | no scan acceptance model | off-peak MC or cited correction |
@@ -648,7 +684,7 @@ This reproduction contract documents the command sequence for the currently bloc
 | Phase 3 diagnostics | `pixi run p3-diagnostics` | hadronic cutflows, selection comparison, variable quality |
 | Phase 3 plots | `pixi run p3-plots` | Phase 3 figure PDFs and PNGs |
 | Phase 3 artifact | `pixi run p3-artifact` | `phase3_selection/outputs/SELECTION.md` |
-| Phase 4a expected artifact | `pixi run p4a-expected` | blocker matrix, commitment status, expected diagnostics, `INFERENCE_EXPECTED.md` |
+| Phase 4a expected artifact | `pixi run p4a-expected` | blocker matrix, commitment status, expected diagnostics, ALEPH source-recovery JSON, mapping JSON, `INFERENCE_EXPECTED.md` |
 | Phase 4a guard | `pixi run p4a-check` | verifies forbidden expected-result fields remain null |
 | Full current chain | `pixi run all` | regenerates the implemented chain through blocked Phase 4a |
 

@@ -1,4 +1,30 @@
 {
+  "aleph_source_recovery": {
+    "mapping_test": {
+      "assigned_entries": 3050610,
+      "assigned_fraction": 1.0,
+      "files_tested": 6,
+      "max_residual_gev": 0.48999699999998825,
+      "method": "nearest same-year Table 4 scan point assigned to each local Energy metadata value",
+      "total_entries": 3050610
+    },
+    "remaining_limitations": [
+      "local files are merged and do not carry the full paper period labels needed for an unambiguous luminosity assignment",
+      "Ref. 41 complementary full covariance material was pursued but not recovered",
+      "Table 2 covariance content is transcribed but not converted into an active numerical covariance",
+      "lepton-channel samples, labels, and published per-channel counts remain missing",
+      "off-peak detector-level MC or a validated acceptance-versus-energy correction remains missing"
+    ],
+    "source_tables": {
+      "table21_cross_sections_local_years": "transcribed_for_context_not_used_in_fit",
+      "table2_energy_covariance": "transcribed",
+      "table4_energies_luminosities": "transcribed",
+      "table5_luminosity_systematics": "transcribed",
+      "table6_correlated_luminosity_systematics": "transcribed",
+      "table7_luminosity_correlation_coefficients": "transcribed"
+    },
+    "status": "published_pdf_inputs_transcribed_mapping_partial"
+  },
   "can_quote": {
     "M_Z_Gamma_Z_sigma0_had": false,
     "R_l_N_nu_alpha_s": false
@@ -37,8 +63,9 @@
       "status": "blocked"
     },
     {
+      "evidence": "ALEPH CERN-EP-99-104 PDF tables transcribed and mapped; full period/covariance package incomplete.",
       "name": "independent_luminosity_and_beam_energy_table",
-      "status": "blocked"
+      "status": "partially_recovered_but_blocked"
     },
     {
       "name": "off_peak_detector_level_mc",

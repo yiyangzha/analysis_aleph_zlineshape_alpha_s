@@ -126,3 +126,11 @@
 - Added `phase4_inference/src/check_expected_artifact.py` and pixi tasks `p4a-expected`, `p4a-check`, and `p4a`; updated `all` to include Phase 4a.
 - Verification: `pixi run p4a-expected`, `pixi run p4a-check`, `pixi run p4a`, `pixi run lint-plots`, and `git diff --check` passed.
 - Scientific status remains blocked. No expected $M_Z$, $\Gamma_Z$, $\sigma^0_{had}$, $R_l$, $N_\nu$, or $\alpha_s(M_Z)$ values were quoted from local files, and no circular luminosity or event-shape-alpha_s substitute was introduced.
+
+## 2026-05-22 UTC — Phase 4a fixer: ALEPH PDF source recovery
+
+- Finding: the Phase 4a arbiter classified the previous luminosity/beam-energy downscope evidence as Category A because ALEPH CERN-EP-99-104 contains extractable luminosity, energy, systematic, correlation, and cross-section tables.
+- Change: added a machine-readable transcription in `phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json` covering Table 2, Table 4, Tables 5-7, and local-year Table 21 rows. The transcribed numbers are source inputs only; no fit or luminosity derivation was performed.
+- Change: added `phase4_inference/4a_expected/outputs/aleph_ep_99_104_mapping.json`, which nearest-assigns each local `Energy` metadata value to a same-year Table 4 centre-of-mass energy and records residuals. All 3,050,610 local entries receive a nearest same-year assignment; the maximum residual is 0.48999699999998825 GeV in the merged 1995 file.
+- Remaining blocker: exact period mapping and full covariance are incomplete. Ref. 41 complementary material was attempted but not recovered; local files remain merged at coarser period granularity; lepton-channel inputs and off-peak detector modelling remain blocked.
+- Verification: `pixi run p4a-expected` and `pixi run p4a-check` passed after the source-recovery update.

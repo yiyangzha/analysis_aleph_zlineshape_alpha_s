@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "phase4_inference" / "4a_expected" / "outputs"
 ARTIFACT = OUT / "INFERENCE_EXPECTED.md"
 DIAGNOSTICS = OUT / "expected_diagnostics.json"
+ALEPH_INPUTS = OUT / "aleph_ep_99_104_inputs.json"
+ALEPH_MAPPING = OUT / "aleph_ep_99_104_mapping.json"
 
 
 FORBIDDEN_RESULT_PATTERNS = [
@@ -37,8 +39,14 @@ def main() -> None:
         raise FileNotFoundError(ARTIFACT)
     if not DIAGNOSTICS.exists():
         raise FileNotFoundError(DIAGNOSTICS)
+    if not ALEPH_INPUTS.exists():
+        raise FileNotFoundError(ALEPH_INPUTS)
+    if not ALEPH_MAPPING.exists():
+        raise FileNotFoundError(ALEPH_MAPPING)
 
     diagnostics = json.loads(DIAGNOSTICS.read_text())
+    aleph_inputs = json.loads(ALEPH_INPUTS.read_text())
+    aleph_mapping = json.loads(ALEPH_MAPPING.read_text())
     non_null_results = {
         key: value
         for key, value in diagnostics["physics_results"].items()
@@ -60,10 +68,32 @@ def main() -> None:
         "The full requested ALEPH Z-lineshape",
         "blocker matrix",
         "expected_diagnostics.json",
+        "published PDF inputs transcribed",
+        "aleph_ep_99_104_inputs.json",
     ]
     missing = [phrase for phrase in required_phrases if phrase not in artifact]
     if missing:
         raise RuntimeError(f"Artifact is missing required blocked-status phrase(s): {missing}")
+
+    table4_rows = aleph_inputs["tables"]["table4_data_sample"]
+    if len(table4_rows) < 27:
+        raise RuntimeError("ALEPH Table 4 transcription is unexpectedly incomplete")
+    required_tables = [
+        "table2_energy_covariance",
+        "table5_luminosity_systematics",
+        "table6_luminosity_correlated_systematics",
+        "table7_luminosity_correlation_coefficients",
+        "table21_cross_sections_local_years",
+    ]
+    missing_tables = [
+        table
+        for table in required_tables
+        if table not in aleph_inputs["tables"]
+    ]
+    if missing_tables:
+        raise RuntimeError(f"ALEPH source transcription is missing table(s): {missing_tables}")
+    if not aleph_mapping["no_luminosity_fit_or_event_count_luminosity_derivation"]:
+        raise RuntimeError("ALEPH mapping artifact does not assert the circular-luminosity guard")
 
     log.info("Phase 4a forbidden-result consistency check passed")
 

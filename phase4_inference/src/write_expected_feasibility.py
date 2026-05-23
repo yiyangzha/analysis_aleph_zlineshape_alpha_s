@@ -2,10 +2,13 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from pathlib import Path
 from textwrap import dedent
 
 from rich.logging import RichHandler
+
+from aleph_ep_99_104_inputs import ALEPH_EP_99_104_INPUTS
 
 
 logging.basicConfig(
@@ -18,6 +21,8 @@ log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[2]
 PHASE4 = Path(__file__).resolve().parents[1]
 OUT = PHASE4 / "4a_expected" / "outputs"
+ALEPH_INPUTS = OUT / "aleph_ep_99_104_inputs.json"
+ALEPH_MAPPING = OUT / "aleph_ep_99_104_mapping.json"
 
 STRATEGY = ROOT / "phase1_strategy" / "outputs" / "STRATEGY.md"
 EXPLORATION = ROOT / "phase2_exploration" / "outputs" / "EXPLORATION.md"
@@ -44,6 +49,140 @@ def md_table(headers: list[str], rows: list[list[str]]) -> str:
     ]
     lines.extend("| " + " | ".join(row) + " |" for row in rows)
     return "\n".join(lines)
+
+
+def table4_rows_by_year() -> dict[int, list[dict[str, object]]]:
+    rows = ALEPH_EP_99_104_INPUTS["tables"]["table4_data_sample"]
+    by_year: dict[int, list[dict[str, object]]] = {}
+    for row in rows:
+        year = int(row["year"])
+        by_year.setdefault(year, []).append(row)
+    return by_year
+
+
+def build_aleph_mapping(recovery: dict) -> dict[str, object]:
+    by_year = table4_rows_by_year()
+    file_mappings: list[dict[str, object]] = []
+    for file_name, summary in recovery["local_value_summary"].items():
+        if not file_name.startswith("LEP1Data"):
+            continue
+        match = re.search(r"Data(\d{4})", file_name)
+        if match is None:
+            continue
+        year = int(match.group(1))
+        paper_rows = by_year.get(year, [])
+        energy_summary = summary["t"]["energy_summary"]
+        energy_counts = {
+            float(energy): int(count)
+            for energy, count in energy_summary["counts"].items()
+        }
+        assigned_counts = {str(row["name"]): 0 for row in paper_rows}
+        residual_examples: list[dict[str, object]] = []
+        weighted_residuals: list[tuple[float, int]] = []
+        max_residual = 0.0
+        for energy, count in energy_counts.items():
+            nearest = min(
+                paper_rows,
+                key=lambda row: abs(energy - float(row["sqrt_s_gev"])),
+            )
+            residual = abs(energy - float(nearest["sqrt_s_gev"]))
+            max_residual = max(max_residual, residual)
+            assigned_counts[str(nearest["name"])] += count
+            weighted_residuals.append((residual, count))
+            residual_examples.append(
+                {
+                    "energy_gev": energy,
+                    "entries": count,
+                    "nearest_table4_name": nearest["name"],
+                    "nearest_table4_sqrt_s_gev": nearest["sqrt_s_gev"],
+                    "residual_gev": residual,
+                }
+            )
+        total_entries = sum(energy_counts.values())
+        assigned_entries = sum(assigned_counts.values())
+        sorted_residuals = sorted(weighted_residuals)
+        cumulative = 0
+        residual_p95 = 0.0
+        target = 0.95 * total_entries
+        for residual, count in sorted_residuals:
+            cumulative += count
+            if cumulative >= target:
+                residual_p95 = residual
+                break
+        file_mappings.append(
+            {
+                "file": file_name,
+                "year": year,
+                "local_energy_min_gev": energy_summary["min_energy"],
+                "local_energy_max_gev": energy_summary["max_energy"],
+                "local_unique_energy_values": energy_summary["unique_energy_values"],
+                "local_entries_with_energy": total_entries,
+                "nearest_table4_assignment_event_counts": assigned_counts,
+                "entries_assigned_to_nearest_table4_point": assigned_entries,
+                "assigned_fraction": assigned_entries / total_entries if total_entries else 0.0,
+                "residual_p95_gev": residual_p95,
+                "max_residual_gev": max_residual,
+                "largest_residual_examples": sorted(
+                    residual_examples,
+                    key=lambda item: float(item["residual_gev"]),
+                    reverse=True,
+                )[:5],
+                "table4_rows_same_year": [
+                    {
+                        "name": row["name"],
+                        "sqrt_s_gev": row["sqrt_s_gev"],
+                        "luminosity_nb_inv": row["luminosity_nb_inv"],
+                        "luminosity_status": row["luminosity_status"],
+                    }
+                    for row in paper_rows
+                ],
+            }
+        )
+
+    return {
+        "source": "ALEPH CERN-EP-99-104 Table 4 mapped to local Phase 3 Energy metadata by year and nearest centre-of-mass energy.",
+        "no_luminosity_fit_or_event_count_luminosity_derivation": True,
+        "file_mappings": file_mappings,
+        "conclusion": (
+            "Published ALEPH luminosity and beam-energy inputs are recovered from the PDF and can be nearest-assigned by year/energy to the local Energy metadata, "
+            "but the mapping is not yet a complete measurement input. Residuals in merged 1994 and 1995 files show that exact period labels are still needed, "
+            "1994 and 1995 include indicative luminosity rows, the Ref. 41 full covariance material was not recovered, lepton-channel inputs are still absent, "
+            "and off-peak detector-level modelling remains blocked."
+        ),
+    }
+
+
+def source_recovery_summary(mapping: dict[str, object]) -> dict[str, object]:
+    file_mappings = mapping["file_mappings"]
+    assigned = sum(int(item["entries_assigned_to_nearest_table4_point"]) for item in file_mappings)
+    total = sum(int(item["local_entries_with_energy"]) for item in file_mappings)
+    max_residual = max(float(item["max_residual_gev"]) for item in file_mappings)
+    return {
+        "status": "published_pdf_inputs_transcribed_mapping_partial",
+        "source_tables": {
+            "table2_energy_covariance": "transcribed",
+            "table4_energies_luminosities": "transcribed",
+            "table5_luminosity_systematics": "transcribed",
+            "table6_correlated_luminosity_systematics": "transcribed",
+            "table7_luminosity_correlation_coefficients": "transcribed",
+            "table21_cross_sections_local_years": "transcribed_for_context_not_used_in_fit",
+        },
+        "mapping_test": {
+            "method": "nearest same-year Table 4 scan point assigned to each local Energy metadata value",
+            "assigned_entries": assigned,
+            "total_entries": total,
+            "assigned_fraction": assigned / total if total else 0.0,
+            "files_tested": len(file_mappings),
+            "max_residual_gev": max_residual,
+        },
+        "remaining_limitations": [
+            "local files are merged and do not carry the full paper period labels needed for an unambiguous luminosity assignment",
+            "Ref. 41 complementary full covariance material was pursued but not recovered",
+            "Table 2 covariance content is transcribed but not converted into an active numerical covariance",
+            "lepton-channel samples, labels, and published per-channel counts remain missing",
+            "off-peak detector-level MC or a validated acceptance-versus-energy correction remains missing",
+        ],
+    }
 
 
 def strategy_decisions() -> list[dict[str, str]]:
@@ -101,8 +240,8 @@ def strategy_decisions() -> list[dict[str, str]]:
             "id": "D8",
             "commitment": "Attempt lineshape fitting only after multiple scan points and independent luminosities and beam energies are recovered.",
             "status": "blocked",
-            "phase4a_status": "Blocked because independent luminosity/beam-energy inputs and off-peak detector modelling are absent.",
-            "evidence": "strategy_blockers.json third and fourth blocking inputs; recovery_status.json energy coverage.",
+            "phase4a_status": "Partially recovered: ALEPH CERN-EP-99-104 Tables 2, 4, 5-7, and local-year Table 21 rows are transcribed and mapping-tested, but the mapping/covariance package is not measurement-ready and off-peak detector modelling remains absent.",
+            "evidence": "aleph_ep_99_104_inputs.json; aleph_ep_99_104_mapping.json; strategy_blockers.json fourth blocking input.",
         },
         {
             "id": "D9",
@@ -142,9 +281,9 @@ def strategy_decisions() -> list[dict[str, str]]:
         {
             "id": "D14",
             "commitment": "Require a machine-readable luminosity and beam-energy table before quoting absolute cross sections or lineshape parameters.",
-            "status": "implemented",
-            "phase4a_status": "Implemented as a hard guard: absolute expected results are not quoted.",
-            "evidence": "strategy_blockers.json can_quote_M_Z_Gamma_Z_sigma0_had=false.",
+            "status": "blocked",
+            "phase4a_status": "Partially satisfied by the new machine-readable PDF transcription, but still blocked for quoting absolute results because mapping, covariance completeness, channel inputs, and off-peak detector modelling are incomplete.",
+            "evidence": "aleph_ep_99_104_inputs.json; aleph_ep_99_104_mapping.json; expected_diagnostics.json can_quote.M_Z_Gamma_Z_sigma0_had=false.",
         },
         {
             "id": "D15",
@@ -161,7 +300,7 @@ def extraction_commitments() -> list[dict[str, str]]:
     return [
         ("MC pseudo-data for Phase 4a", "blocked", blocked),
         ("Fixed random seed", "not_applicable", "Not used in Phase 4a because no pseudo-data generation or subsampling is performed."),
-        ("Per-subperiod granularity", "blocked", "Year and energy metadata exist, but no luminosity table supports per-period extraction."),
+        ("Per-subperiod granularity", "blocked", "Published ALEPH period/scan-point luminosity and energy rows are now transcribed, but local merged files do not carry enough period labels for a complete per-period extraction."),
         ("Counting vs likelihood extraction", "blocked", blocked),
         ("Uncertainty propagation", "blocked", "No result, covariance, or transformed quantity exists to propagate."),
         ("Efficiency binning", "blocked", "No four-channel efficiency or acceptance model can be defined."),
@@ -186,8 +325,8 @@ def extraction_commitments() -> list[dict[str, str]]:
 
 def reference_systematics() -> list[dict[str, str]]:
     rows = [
-        ("Luminosity", "Required", "ALEPH/LEP/OPAL/L3 method context", "Blocked: no independent machine-readable table recovered."),
-        ("Beam energy", "Required", "ALEPH/LEP/OPAL/L3 method context", "Blocked: no beam-energy table with uncertainties/correlations recovered."),
+        ("Luminosity", "Required", "ALEPH/LEP/OPAL/L3 method context", "Partially recovered: ALEPH PDF luminosity rows and luminosity systematic/correlation tables are machine-readable locally, but period mapping and full covariance completeness remain incomplete."),
+        ("Beam energy", "Required", "ALEPH/LEP/OPAL/L3 method context", "Partially recovered: ALEPH PDF centre-of-mass energies and scan-point energy covariance content are machine-readable locally, but the full active covariance/mapping package remains incomplete."),
         ("Selection efficiency and acceptance", "Required", "ALEPH/LEP/OPAL/L3 method context", "Blocked for the full measurement; only hadronic diagnostics exist."),
         ("Lepton ID, category migration, and Bhabha treatment", "Required", "ALEPH/LEP/L3 method context", "Blocked: lepton samples, labels, PID mapping, and electron-channel corrections are missing."),
         ("Background normalization and composition", "Required", "ALEPH/LEP/OPAL/L3 method context", "Blocked: no channel model or control-region model can be built."),
@@ -207,7 +346,7 @@ def reference_systematics() -> list[dict[str, str]]:
     ]
 
 
-def build_blocker_matrix(strategy_blockers: dict, recovery: dict) -> list[dict[str, str]]:
+def build_blocker_matrix(strategy_blockers: dict, recovery: dict, aleph_recovery: dict[str, object]) -> list[dict[str, str]]:
     evidence_by_input = {
         "inclusive or leptonic event samples, or published per-channel counts": (
             "Phase 2 reports no strict two-charged data events and only diagnostic low-multiplicity seeds; "
@@ -217,7 +356,9 @@ def build_blocker_matrix(strategy_blockers: dict, recovery: dict) -> list[dict[s
             "Phase 2 and Phase 3 report process=-1 in reconstructed and generator trees and no authoritative compact-pid mapping."
         ),
         "independent luminosity and beam-energy table with uncertainties/correlations": (
-            "Phase 3 public-source audit did not recover a machine-readable final ALEPH per-energy/period luminosity and beam-energy table."
+            "Phase 4a fixer transcribed ALEPH CERN-EP-99-104 Tables 2, 4, 5-7, and local-year Table 21 rows into "
+            "aleph_ep_99_104_inputs.json and mapped Table 4 to local Energy metadata in aleph_ep_99_104_mapping.json. "
+            "The source is therefore partially recovered, but the mapping/covariance package is incomplete."
         ),
         "off-peak detector-level MC or validated acceptance-versus-energy correction": (
             "Recovery JSON records data energy coverage across the scan while local detector-level MC has one reconstructed energy value."
@@ -233,8 +374,8 @@ def build_blocker_matrix(strategy_blockers: dict, recovery: dict) -> list[dict[s
             "plus validation of channel purity or contamination."
         ),
         "independent luminosity and beam-energy table with uncertainties/correlations": (
-            "Machine-readable per-energy/per-period integrated luminosity and beam-energy values from a dedicated luminosity/energy source, "
-            "including statistical, systematic, and correlation information."
+            "A reviewed conversion of the transcribed ALEPH luminosity/energy/correlation material into the exact local period bins, "
+            "including full covariance material from the paper's complementary Ref. 41 source or an equivalent published source."
         ),
         "off-peak detector-level MC or validated acceptance-versus-energy correction": (
             "Detector-level MC at the scan energies, or a measured/cited acceptance-versus-energy correction with uncertainty and closure evidence."
@@ -242,10 +383,13 @@ def build_blocker_matrix(strategy_blockers: dict, recovery: dict) -> list[dict[s
     }
     matrix = []
     for item in strategy_blockers["blocking_inputs"]:
+        status = item["status"]
+        if item["input"] == "independent luminosity and beam-energy table with uncertainties/correlations":
+            status = str(aleph_recovery["status"])
         matrix.append(
             {
                 "required_input": item["input"],
-                "status": item["status"],
+                "status": status,
                 "needed_for": item["needed_for"],
                 "evidence": evidence_by_input[item["input"]],
                 "exact_input_required": exact_by_input[item["input"]],
@@ -263,7 +407,14 @@ def build_blocker_matrix(strategy_blockers: dict, recovery: dict) -> list[dict[s
     return matrix
 
 
-def build_expected_diagnostics(strategy_blockers: dict, recovery: dict) -> dict:
+def build_expected_diagnostics(strategy_blockers: dict, recovery: dict, aleph_recovery: dict[str, object]) -> dict:
+    recovery_checks = []
+    for check in strategy_blockers["recovery_checks"]:
+        item = dict(check)
+        if item["name"] == "independent_luminosity_and_beam_energy_table":
+            item["status"] = "partially_recovered_but_blocked"
+            item["evidence"] = "ALEPH CERN-EP-99-104 PDF tables transcribed and mapped; full period/covariance package incomplete."
+        recovery_checks.append(item)
     return {
         "scope": "Phase 4a expected-results feasibility, not a physics-result extraction.",
         "can_quote": {
@@ -282,7 +433,8 @@ def build_expected_diagnostics(strategy_blockers: dict, recovery: dict) -> dict:
             "The inputs required to construct the nominal Asimov model are absent; producing expected values would require circular luminosity, "
             "unvalidated channel categories, or invented correction factors."
         ),
-        "recovery_checks": strategy_blockers["recovery_checks"],
+        "recovery_checks": recovery_checks,
+        "aleph_source_recovery": aleph_recovery,
         "local_diagnostics_from_prior_phases": {
             "data_energy_min": recovery["data_energy_status"]["min_energy"],
             "data_energy_max": recovery["data_energy_status"]["max_energy"],
@@ -328,6 +480,8 @@ def build_artifact(
     references: list[dict[str, str]],
     blocker_matrix: list[dict[str, str]],
     expected_diagnostics: dict,
+    aleph_mapping: dict[str, object],
+    aleph_recovery: dict[str, object],
 ) -> str:
     decision_rows = [
         [
@@ -374,6 +528,9 @@ def build_artifact(
         ]
         for check in strategy_blockers["recovery_checks"]
     ]
+    for row in recovery_rows:
+        if row[0] == "independent_luminosity_and_beam_energy_table":
+            row[1] = "partially_recovered_but_blocked"
     diagnostics_rows = [
         ["Data energy range", f'{recovery["data_energy_status"]["min_energy"]} to {recovery["data_energy_status"]["max_energy"]} GeV', "Phase 3 recovery_status.json"],
         ["Data unique reconstructed-energy values", str(recovery["data_energy_status"]["unique_energy_values"]), "Phase 3 recovery_status.json"],
@@ -382,6 +539,26 @@ def build_artifact(
         ["Local auxiliary candidates for luminosity/PID mapping", str(len(recovery["local_auxiliary_candidates"])), "Phase 3 recovery_status.json"],
         ["Can quote absolute lineshape observables", str(strategy_blockers["can_quote_M_Z_Gamma_Z_sigma0_had"]), "Phase 3 strategy_blockers.json"],
         ["Can quote R_l, N_nu, or alpha_s(M_Z)", str(strategy_blockers["can_quote_R_l_N_nu_alpha_s"]), "Phase 3 strategy_blockers.json"],
+        ["ALEPH PDF luminosity/beam-energy source recovery", str(aleph_recovery["status"]), "aleph_ep_99_104_inputs.json"],
+        ["ALEPH Table 4 nearest-assigned entries", f'{aleph_recovery["mapping_test"]["assigned_entries"]} / {aleph_recovery["mapping_test"]["total_entries"]}', "aleph_ep_99_104_mapping.json"],
+    ]
+    aleph_table_rows = [
+        ["Table 2", "Energy covariance content for 1993-1995 scan points", "transcribed with printed square convention preserved", "PDF page 17"],
+        ["Table 4", "Luminosity-weighted centre-of-mass energies and integrated luminosities", "transcribed for 1990-1995", "PDF page 19"],
+        ["Tables 5-7", "Luminosity systematic uncertainties and correlations", "transcribed", "PDF pages 25-27"],
+        ["Table 21", "Hadronic and leptonic cross sections for local 1992-1995 years", "transcribed for source context; not used in a fit", "PDF page 75"],
+        ["Ref. 41 pointer", "Complementary full cross-section/covariance material", "pursued but not recovered: redirects or HTTP 403", "reference list page 95"],
+    ]
+    mapping_rows = [
+        [
+            item["file"],
+            str(item["year"]),
+            f'{item["local_energy_min_gev"]:.6f} to {item["local_energy_max_gev"]:.6f}',
+            f'{item["entries_assigned_to_nearest_table4_point"]} / {item["local_entries_with_energy"]}',
+            f'{item["residual_p95_gev"]:.3f}',
+            f'{item["max_residual_gev"]:.3f}',
+        ]
+        for item in aleph_mapping["file_mappings"]
     ]
 
     artifact = dedent(
@@ -401,7 +578,9 @@ def build_artifact(
         - `phase1_strategy/outputs/STRATEGY.md`, including decisions [D1]-[D15], the Phase 4 formula contract, reference-analysis targets, and the extraction-convention enumeration.
         - `phase2_exploration/outputs/EXPLORATION.md`, which establishes the lepton-channel recoverability failure in the local `aftercut` ntuples.
         - `phase3_selection/outputs/SELECTION.md`, `strategy_blockers.json`, and `recovery_status.json`, which record the targeted recovery checks and current blocker state.
-        - `retrieval_log.md`, which records that RAG tools were unavailable and public-source fallback searches did not recover the required final ALEPH machine-readable luminosity/beam-energy table or compact-PID mapping.
+        - `phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json`, a Phase 4a machine-readable transcription of ALEPH CERN-EP-99-104 Tables 2, 4, 5-7, and local-year Table 21 rows.
+        - `phase4_inference/4a_expected/outputs/aleph_ep_99_104_mapping.json`, which maps the transcribed Table 4 scan points to local `Energy` metadata by year and nearest centre-of-mass energy.
+        - `retrieval_log.md`, which records that RAG tools were unavailable, the Phase 3 public-source search did not recover machine-readable ALEPH luminosity/beam-energy inputs, and the Phase 4a fixer subsequently transcribed the relevant ALEPH PDF tables.
         - `conventions/extraction.md`, because the requested analysis is an extraction/counting measurement.
 
         Public references are used only through sources already recorded in `STRATEGY.md` and `retrieval_log.md`: ALEPH final Zedometry, the LEP/SLD Electroweak Working Group final Z-resonance combination, OPAL and L3 method-context references, PDG QCD context, and the Baikov-Chetyrkin-Kuehn/Rittinger QCD papers. This artifact intentionally does not introduce new numeric constants beyond values traceable to prior machine-readable artifacts.
@@ -415,6 +594,18 @@ def build_artifact(
         {md_table(["Recovery check", "Status"], recovery_rows)}
 
         These diagnostics are not expected physics results. They are feasibility diagnostics showing why the nominal expected-results model cannot be constructed honestly.
+
+        ## ALEPH Luminosity And Beam-Energy Source Recovery
+
+        The Phase 4a fixer recovered the relevant published ALEPH luminosity and beam-energy material from CERN-EP-99-104. The recovery changes the luminosity/beam-energy row from "not recovered" to "published PDF inputs transcribed; mapping/covariance incomplete." It does not make the full measurement viable by itself, and no luminosity is derived from local event counts.
+
+        {md_table(["Source table", "Content", "Phase 4a status", "Source location"], aleph_table_rows)}
+
+        The local mapping test uses only the local `Energy` metadata to check whether the transcribed Table 4 scan points align with the local files. It nearest-assigns each local energy value to a same-year Table 4 scan point and records residuals. It does not fit a lineshape, compare event counts to cross sections, or infer luminosity.
+
+        {md_table(["Local file", "Year", "Local Energy range [GeV]", "Nearest-assigned entries", "Residual p95 [GeV]", "Max residual [GeV]"], mapping_rows)}
+
+        The mapping supports a partial source-recovery status: the published energies and luminosities align with the local year/energy metadata for almost all local entries, but the local files are merged and do not carry the exact paper period labels. The 1994 `peak-no-sical` and 1995 `peak-pre-scan` rows are explicitly labelled as indicative luminosities in the paper, and the paper's Ref. 41 complementary covariance material was pursued but not recovered. Therefore D8 and D14 remain blocked for result quotation until the period mapping and covariance package are completed and reviewed.
 
         ## Blocker Matrix
 
@@ -453,9 +644,9 @@ def build_artifact(
 
         ## Formal Downscoping And Blocked-Method Record
 
-        The full-strength approach is the Phase 1 strategy: recover or use inclusive/four-channel samples, independent luminosities and beam energies, detector-level off-peak modelling or a validated acceptance correction, then construct a counting/lineshape model with cited radiative and QCD inputs. Phase 2 and Phase 3 attempted the local recovery and public-source audit steps available in this environment. They found no usable local lepton samples, no validated q qbar/e/mu/tau labels, no authoritative compact-PID mapping, no local luminosity or beam-energy auxiliary files, no machine-readable final ALEPH luminosity/beam-energy table from the public-source audit, and no off-peak detector-level MC in the local sample.
+        The full-strength approach is the Phase 1 strategy: recover or use inclusive/four-channel samples, independent luminosities and beam energies, detector-level off-peak modelling or a validated acceptance correction, then construct a counting/lineshape model with cited radiative and QCD inputs. Phase 2 and Phase 3 attempted the local recovery and public-source audit steps available in this environment. They found no usable local lepton samples, no validated q qbar/e/mu/tau labels, no authoritative compact-PID mapping, no local luminosity or beam-energy auxiliary files, and no off-peak detector-level MC in the local sample. Phase 4a then strengthened the luminosity/beam-energy source recovery by transcribing the published ALEPH PDF tables and running the mapping test above.
 
-        The impact is total for the requested Phase 4a physics result: the original measurement cannot produce expected central values, systematic uncertainties, closure tests, or a covariance matrix without violating [D1], [D5], [D7], [D8], [D10], or [D14]. The best achievable Phase 4a output is therefore this blocked-method artifact plus machine-readable blocker and commitment status files.
+        The impact remains total for the requested Phase 4a physics result: the original measurement cannot produce expected central values, systematic uncertainties, closure tests, or a covariance matrix without violating [D1], [D5], [D7], [D8], [D10], or [D14]. The luminosity/beam-energy blocker is now narrower and better evidenced: published PDF inputs exist locally, but exact period mapping, complete covariance material, channel inputs, and off-peak detector modelling are still absent. The best achievable Phase 4a output is therefore this blocked-method artifact plus machine-readable blocker, commitment, source-recovery, and mapping status files.
 
         This downscope must be carried into the analysis note explicitly. The note should state that the local archive supports hadronic-Z diagnostics but does not yet support the requested full Z-lineshape, invisible-width, or $R_l$-based $\\alpha_s(M_Z)$ measurement. It should also list the exact missing inputs from the blocker matrix and avoid presenting prior ALEPH/LEP reference values as results of this local analysis.
 
@@ -464,6 +655,8 @@ def build_artifact(
         - `phase4_inference/4a_expected/outputs/blocker_matrix.json`: exact blocker matrix and inputs required to resume the original measurement.
         - `phase4_inference/4a_expected/outputs/commitment_status.json`: status of strategy decisions, extraction commitments, and reference-analysis systematic categories.
         - `phase4_inference/4a_expected/outputs/expected_diagnostics.json`: explicit null physics-result fields and non-result feasibility diagnostics.
+        - `phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json`: transcribed ALEPH PDF luminosity, beam-energy, luminosity-systematic, correlation, and context cross-section inputs.
+        - `phase4_inference/4a_expected/outputs/aleph_ep_99_104_mapping.json`: documented local Energy-metadata mapping test against Table 4.
         - `COMMITMENTS.md`: root-level tracking file created because it was missing at Phase 4a start.
 
         ## Code Reference
@@ -476,7 +669,7 @@ def build_artifact(
 
         - Recover inclusive/leptonic event samples or published per-channel counts by energy and period.
         - Recover validated q qbar/e/mu/tau labels or an authoritative ALEPH compact-PID/lepton-ID mapping.
-        - Recover independent luminosity and beam-energy tables with uncertainties and correlations.
+        - Complete, review, and activate the transcribed ALEPH luminosity and beam-energy material: exact local period mapping, full covariance from Ref. 41 or equivalent published material, and a documented use contract.
         - Recover off-peak detector-level MC or a cited and validated acceptance-versus-energy correction.
         - Recover and validate the exact $R_l \\to \\alpha_s(M_Z)$ theory inputs only after $R_l$ itself becomes measurable.
 
@@ -497,6 +690,8 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     strategy_blockers = read_json(BLOCKERS_JSON)
     recovery = read_json(RECOVERY_JSON)
+    aleph_mapping = build_aleph_mapping(recovery)
+    aleph_recovery = source_recovery_summary(aleph_mapping)
 
     decisions = strategy_decisions()
     conventions = [
@@ -509,8 +704,8 @@ def main() -> None:
         for source, status, disposition in extraction_commitments()
     ]
     references = reference_systematics()
-    blocker_matrix = build_blocker_matrix(strategy_blockers, recovery)
-    expected_diagnostics = build_expected_diagnostics(strategy_blockers, recovery)
+    blocker_matrix = build_blocker_matrix(strategy_blockers, recovery, aleph_recovery)
+    expected_diagnostics = build_expected_diagnostics(strategy_blockers, recovery, aleph_recovery)
 
     commitment_status = {
         "strategy_decisions": decisions,
@@ -518,6 +713,8 @@ def main() -> None:
         "reference_systematics": references,
     }
 
+    write_json(ALEPH_INPUTS, ALEPH_EP_99_104_INPUTS)
+    write_json(ALEPH_MAPPING, aleph_mapping)
     write_json(OUT / "blocker_matrix.json", blocker_matrix)
     write_json(OUT / "commitment_status.json", commitment_status)
     write_json(OUT / "expected_diagnostics.json", expected_diagnostics)
@@ -531,6 +728,8 @@ def main() -> None:
         references,
         blocker_matrix,
         expected_diagnostics,
+        aleph_mapping,
+        aleph_recovery,
     )
     (OUT / "INFERENCE_EXPECTED.md").write_text(artifact)
     log.info("Wrote Phase 4a expected feasibility artifact to %s", OUT / "INFERENCE_EXPECTED.md")

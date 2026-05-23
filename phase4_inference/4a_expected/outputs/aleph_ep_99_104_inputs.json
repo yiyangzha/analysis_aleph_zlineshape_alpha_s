@@ -1,0 +1,861 @@
+{
+  "complementary_covariance_pointer": {
+    "attempts": [
+      {
+        "outcome": "HTTP 302 to http://aleph.web.cern.ch/ALPUB/paper/paper%2099.html, then DNS resolution failure for aleph.web.cern.ch",
+        "url": "http://alephwww.cern.ch/ALPUB/paper/paper%2099.html"
+      },
+      {
+        "outcome": "HTTP 302 to http://aleph.web.cern.ch/ALPUB/paper/paper99.html, then DNS resolution failure for aleph.web.cern.ch",
+        "url": "http://alephwww.cern.ch/ALPUB/paper/paper99.html"
+      },
+      {
+        "outcome": "TLS host-name mismatch; insecure retry reached https://aleph.web.cern.ch/ALPUB/paper/paper99.html with HTTP 403",
+        "url": "https://alephwww.cern.ch/ALPUB/paper/paper99.html"
+      },
+      {
+        "outcome": "HTTP 403",
+        "url": "https://aleph.web.cern.ch/ALPUB/paper/paper99.html"
+      }
+    ],
+    "description": "ALEPH Collaboration, Complementary information on the paper 'Measurement of the Z Resonance Parameters at LEP', ALEPH 99-086, PHYSIC 99-033.",
+    "printed_url": "http://alephwww.cern.ch/ALPUB/paper/paper 99.html",
+    "reference_number": 41,
+    "retrieval_status": "not_recovered"
+  },
+  "source": {
+    "collaboration": "ALEPH Collaboration",
+    "doi": "10.1007/s100520000319",
+    "extraction_date_utc": "2026-05-22",
+    "extraction_method": "Manual transcription from the PDF text extracted with pixi exec --spec poppler pdftotext -layout.",
+    "key": "ALEPHZedometry1999",
+    "notes": [
+      "No Z-lineshape fit is performed from these inputs in Phase 4a.",
+      "The transcribed inputs are source-recovery evidence and mapping-test inputs only.",
+      "Table 2 entries are stored with the printed superscript-square convention preserved; no covariance algebra is applied in Phase 4a."
+    ],
+    "report_number": "CERN-EP-99-104",
+    "title": "Measurement of the Z Resonance Parameters at LEP",
+    "url": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf"
+  },
+  "tables": {
+    "table21_cross_sections_local_years": {
+      "caption": "Hadronic and leptonic cross sections for the local 1992-1995 years.",
+      "note": "Transcribed for source context and consistency-audit readiness only; Phase 4a does not fit or derive luminosity from these cross sections.",
+      "paper_page": 70,
+      "pdf_page": 75,
+      "rows": [
+        {
+          "luminosity_nb_inv": 12298,
+          "ratio_only_due_luminosity": false,
+          "sigma_ee_nb": 1.493,
+          "sigma_ee_stat_nb": 0.014,
+          "sigma_ee_syst_nb": 0.003,
+          "sigma_had_nb": 30.734,
+          "sigma_had_stat_nb": 0.071,
+          "sigma_had_syst_nb": 0.022,
+          "sigma_mumu_nb": 1.488,
+          "sigma_mumu_stat_nb": 0.012,
+          "sigma_mumu_syst_nb": 0.001,
+          "sigma_tautau_nb": 1.496,
+          "sigma_tautau_stat_nb": 0.013,
+          "sigma_tautau_syst_nb": 0.004,
+          "sqrt_s_gev": 91.276,
+          "year": 1992
+        },
+        {
+          "luminosity_nb_inv": 8749,
+          "ratio_only_due_luminosity": false,
+          "sigma_ee_nb": 1.509,
+          "sigma_ee_stat_nb": 0.017,
+          "sigma_ee_syst_nb": 0.003,
+          "sigma_had_nb": 30.632,
+          "sigma_had_stat_nb": 0.07,
+          "sigma_had_syst_nb": 0.022,
+          "sigma_mumu_nb": 1.49,
+          "sigma_mumu_stat_nb": 0.014,
+          "sigma_mumu_syst_nb": 0.001,
+          "sigma_tautau_nb": 1.488,
+          "sigma_tautau_stat_nb": 0.015,
+          "sigma_tautau_syst_nb": 0.004,
+          "sqrt_s_gev": 91.27,
+          "year": 1992
+        },
+        {
+          "luminosity_nb_inv": 5314,
+          "ratio_only_due_luminosity": false,
+          "sigma_ee_nb": 1.496,
+          "sigma_ee_stat_nb": 0.021,
+          "sigma_ee_syst_nb": 0.003,
+          "sigma_had_nb": 30.645,
+          "sigma_had_stat_nb": 0.089,
+          "sigma_had_syst_nb": 0.022,
+          "sigma_mumu_nb": 1.47,
+          "sigma_mumu_stat_nb": 0.018,
+          "sigma_mumu_syst_nb": 0.002,
+          "sigma_tautau_nb": 1.488,
+          "sigma_tautau_stat_nb": 0.019,
+          "sigma_tautau_syst_nb": 0.004,
+          "sqrt_s_gev": 91.303,
+          "year": 1993
+        },
+        {
+          "luminosity_nb_inv": 8070,
+          "ratio_only_due_luminosity": false,
+          "sigma_ee_nb": 0.489,
+          "sigma_ee_stat_nb": 0.012,
+          "sigma_ee_syst_nb": 0.002,
+          "sigma_had_nb": 9.891,
+          "sigma_had_stat_nb": 0.037,
+          "sigma_had_syst_nb": 0.011,
+          "sigma_mumu_nb": 0.481,
+          "sigma_mumu_stat_nb": 0.0085,
+          "sigma_mumu_syst_nb": 0.001,
+          "sigma_tautau_nb": 0.4984,
+          "sigma_tautau_stat_nb": 0.009,
+          "sigma_tautau_syst_nb": 0.0024,
+          "sqrt_s_gev": 89.432,
+          "year": 1993
+        },
+        {
+          "luminosity_nb_inv": 9135,
+          "ratio_only_due_luminosity": false,
+          "sigma_ee_nb": 1.459,
+          "sigma_ee_stat_nb": 0.016,
+          "sigma_ee_syst_nb": 0.003,
+          "sigma_had_nb": 30.468,
+          "sigma_had_stat_nb": 0.068,
+          "sigma_had_syst_nb": 0.021,
+          "sigma_mumu_nb": 1.484,
+          "sigma_mumu_stat_nb": 0.014,
+          "sigma_mumu_syst_nb": 0.002,
+          "sigma_tautau_nb": 1.489,
+          "sigma_tautau_stat_nb": 0.014,
+          "sigma_tautau_syst_nb": 0.004,
+          "sqrt_s_gev": 91.187,
+          "year": 1993
+        },
+        {
+          "luminosity_nb_inv": 8690,
+          "ratio_only_due_luminosity": false,
+          "sigma_ee_nb": 0.699,
+          "sigma_ee_stat_nb": 0.011,
+          "sigma_ee_syst_nb": 0.002,
+          "sigma_had_nb": 14.032,
+          "sigma_had_stat_nb": 0.043,
+          "sigma_had_syst_nb": 0.013,
+          "sigma_mumu_nb": 0.6724,
+          "sigma_mumu_stat_nb": 0.0097,
+          "sigma_mumu_syst_nb": 0.0015,
+          "sigma_tautau_nb": 0.703,
+          "sigma_tautau_stat_nb": 0.01,
+          "sigma_tautau_syst_nb": 0.003,
+          "sqrt_s_gev": 93.015,
+          "year": 1993
+        },
+        {
+          "luminosity_nb_inv": 12440,
+          "ratio_only_due_luminosity": true,
+          "sigma_ee_nb": 1.488,
+          "sigma_ee_stat_nb": 0.014,
+          "sigma_ee_syst_nb": 0.002,
+          "sigma_had_nb": 30.454,
+          "sigma_had_stat_nb": 0.071,
+          "sigma_had_syst_nb": 0.022,
+          "sigma_mumu_nb": 1.473,
+          "sigma_mumu_stat_nb": 0.012,
+          "sigma_mumu_syst_nb": 0.001,
+          "sigma_tautau_nb": 1.489,
+          "sigma_tautau_stat_nb": 0.012,
+          "sigma_tautau_syst_nb": 0.003,
+          "sqrt_s_gev": 91.219,
+          "year": 1994
+        },
+        {
+          "luminosity_nb_inv": 42695,
+          "ratio_only_due_luminosity": false,
+          "sigma_ee_nb": 1.4938,
+          "sigma_ee_stat_nb": 0.0075,
+          "sigma_ee_syst_nb": 0.0024,
+          "sigma_had_nb": 30.39,
+          "sigma_had_stat_nb": 0.031,
+          "sigma_had_syst_nb": 0.022,
+          "sigma_mumu_nb": 1.4808,
+          "sigma_mumu_stat_nb": 0.0065,
+          "sigma_mumu_syst_nb": 0.0013,
+          "sigma_tautau_nb": 1.4771,
+          "sigma_tautau_stat_nb": 0.0066,
+          "sigma_tautau_syst_nb": 0.0027,
+          "sqrt_s_gev": 91.197,
+          "year": 1994
+        },
+        {
+          "luminosity_nb_inv": 12396,
+          "ratio_only_due_luminosity": true,
+          "sigma_ee_nb": 1.479,
+          "sigma_ee_stat_nb": 0.014,
+          "sigma_ee_syst_nb": 0.003,
+          "sigma_had_nb": 30.669,
+          "sigma_had_stat_nb": 0.071,
+          "sigma_had_syst_nb": 0.022,
+          "sigma_mumu_nb": 1.5,
+          "sigma_mumu_stat_nb": 0.012,
+          "sigma_mumu_syst_nb": 0.002,
+          "sigma_tautau_nb": 1.496,
+          "sigma_tautau_stat_nb": 0.012,
+          "sigma_tautau_syst_nb": 0.004,
+          "sqrt_s_gev": 91.293,
+          "year": 1995
+        },
+        {
+          "luminosity_nb_inv": 8121,
+          "ratio_only_due_luminosity": false,
+          "sigma_ee_nb": 0.495,
+          "sigma_ee_stat_nb": 0.012,
+          "sigma_ee_syst_nb": 0.002,
+          "sigma_had_nb": 9.978,
+          "sigma_had_stat_nb": 0.041,
+          "sigma_had_syst_nb": 0.012,
+          "sigma_mumu_nb": 0.4927,
+          "sigma_mumu_stat_nb": 0.0086,
+          "sigma_mumu_syst_nb": 0.0011,
+          "sigma_tautau_nb": 0.4897,
+          "sigma_tautau_stat_nb": 0.0089,
+          "sigma_tautau_syst_nb": 0.0021,
+          "sqrt_s_gev": 89.44,
+          "year": 1995
+        },
+        {
+          "luminosity_nb_inv": 4873,
+          "ratio_only_due_luminosity": false,
+          "sigma_ee_nb": 1.497,
+          "sigma_ee_stat_nb": 0.022,
+          "sigma_ee_syst_nb": 0.003,
+          "sigma_had_nb": 30.53,
+          "sigma_had_stat_nb": 0.12,
+          "sigma_had_syst_nb": 0.02,
+          "sigma_mumu_nb": 1.464,
+          "sigma_mumu_stat_nb": 0.019,
+          "sigma_mumu_syst_nb": 0.002,
+          "sigma_tautau_nb": 1.468,
+          "sigma_tautau_stat_nb": 0.02,
+          "sigma_tautau_syst_nb": 0.004,
+          "sqrt_s_gev": 91.282,
+          "year": 1995
+        },
+        {
+          "luminosity_nb_inv": 9373,
+          "ratio_only_due_luminosity": false,
+          "sigma_ee_nb": 0.697,
+          "sigma_ee_stat_nb": 0.011,
+          "sigma_ee_syst_nb": 0.002,
+          "sigma_had_nb": 14.297,
+          "sigma_had_stat_nb": 0.049,
+          "sigma_had_syst_nb": 0.013,
+          "sigma_mumu_nb": 0.7114,
+          "sigma_mumu_stat_nb": 0.0097,
+          "sigma_mumu_syst_nb": 0.0016,
+          "sigma_tautau_nb": 0.703,
+          "sigma_tautau_stat_nb": 0.01,
+          "sigma_tautau_syst_nb": 0.003,
+          "sqrt_s_gev": 92.968,
+          "year": 1995
+        }
+      ]
+    },
+    "table2_energy_covariance": {
+      "caption": "Covariance matrix of the errors on the centre-of-mass energies at the ALEPH interaction point for the scan points in 1993-1995.",
+      "entry_encoding_note": "The PDF prints entries such as 3.42 with a superscript 2. Values below store the printed base number and a superscript_square flag; users must resolve the convention before numerical covariance use.",
+      "labels": [
+        "1993 peak-2",
+        "1993 peak",
+        "1993 peak+2",
+        "1994 peak",
+        "1995 peak-2",
+        "1995 peak",
+        "1995 peak+2"
+      ],
+      "paper_page": 12,
+      "pdf_page": 17,
+      "special_scan_points": [
+        {
+          "correlation_note": "uncorrelated",
+          "label": "1993 peak-pre-scan",
+          "printed": "18^2, uncorrelated"
+        },
+        {
+          "correlation_note": "30% correlated with 1994 peak",
+          "label": "1994 peak-no-sical",
+          "printed": "10^2, 30% correlated with 1994 peak"
+        },
+        {
+          "correlation_note": "uncorrelated",
+          "label": "1995 peak-pre-scan",
+          "printed": "10^2, uncorrelated"
+        }
+      ],
+      "superscript_square_present": true,
+      "unit": "MeV^2",
+      "upper_triangle_printed_base": [
+        [
+          3.42,
+          2.75,
+          2.59,
+          2.25,
+          1.27,
+          1.17,
+          1.19
+        ],
+        [
+          6.69,
+          2.63,
+          2.38,
+          1.12,
+          1.18,
+          1.14
+        ],
+        [
+          2.95,
+          2.16,
+          1.21,
+          1.24,
+          1.31
+        ],
+        [
+          3.66,
+          1.22,
+          1.28,
+          1.22
+        ],
+        [
+          1.82,
+          1.23,
+          1.21
+        ],
+        [
+          5.41,
+          1.33
+        ],
+        [
+          1.73
+        ]
+      ]
+    },
+    "table4_data_sample": [
+      {
+        "luminosity_nb_inv": 482.0,
+        "luminosity_status": "measured",
+        "name": "peak-3",
+        "sqrt_s_gev": 88.223,
+        "stat_error_per_mil": 8.6,
+        "year": 1990
+      },
+      {
+        "luminosity_nb_inv": 520.1,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "sqrt_s_gev": 89.217,
+        "stat_error_per_mil": 8.4,
+        "year": 1990
+      },
+      {
+        "luminosity_nb_inv": 447.2,
+        "luminosity_status": "measured",
+        "name": "peak-1",
+        "sqrt_s_gev": 90.217,
+        "stat_error_per_mil": 9.1,
+        "year": 1990
+      },
+      {
+        "luminosity_nb_inv": 3624.0,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "sqrt_s_gev": 91.215,
+        "stat_error_per_mil": 3.2,
+        "year": 1990
+      },
+      {
+        "luminosity_nb_inv": 554.6,
+        "luminosity_status": "measured",
+        "name": "peak+1",
+        "sqrt_s_gev": 92.207,
+        "stat_error_per_mil": 8.4,
+        "year": 1990
+      },
+      {
+        "luminosity_nb_inv": 597.2,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "sqrt_s_gev": 93.209,
+        "stat_error_per_mil": 8.2,
+        "year": 1990
+      },
+      {
+        "luminosity_nb_inv": 641.8,
+        "luminosity_status": "measured",
+        "name": "peak+3",
+        "sqrt_s_gev": 94.202,
+        "stat_error_per_mil": 8.0,
+        "year": 1990
+      },
+      {
+        "luminosity_nb_inv": 4609.2,
+        "luminosity_status": "measured",
+        "name": "peak-pre-scan",
+        "sqrt_s_gev": 91.238,
+        "stat_error_per_mil": 2.9,
+        "year": 1991
+      },
+      {
+        "luminosity_nb_inv": 668.4,
+        "luminosity_status": "measured",
+        "name": "peak-3",
+        "sqrt_s_gev": 88.464,
+        "stat_error_per_mil": 7.3,
+        "year": 1991
+      },
+      {
+        "luminosity_nb_inv": 796.8,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "sqrt_s_gev": 89.455,
+        "stat_error_per_mil": 6.7,
+        "year": 1991
+      },
+      {
+        "luminosity_nb_inv": 753.2,
+        "luminosity_status": "measured",
+        "name": "peak-1",
+        "sqrt_s_gev": 90.212,
+        "stat_error_per_mil": 7.0,
+        "year": 1991
+      },
+      {
+        "luminosity_nb_inv": 2937.3,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "sqrt_s_gev": 91.207,
+        "stat_error_per_mil": 3.6,
+        "year": 1991
+      },
+      {
+        "luminosity_nb_inv": 693.2,
+        "luminosity_status": "measured",
+        "name": "peak+1",
+        "sqrt_s_gev": 91.952,
+        "stat_error_per_mil": 7.5,
+        "year": 1991
+      },
+      {
+        "luminosity_nb_inv": 677.3,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "sqrt_s_gev": 92.952,
+        "stat_error_per_mil": 7.6,
+        "year": 1991
+      },
+      {
+        "luminosity_nb_inv": 796.6,
+        "luminosity_status": "measured",
+        "name": "peak+3",
+        "sqrt_s_gev": 93.701,
+        "stat_error_per_mil": 7.1,
+        "year": 1991
+      },
+      {
+        "luminosity_nb_inv": 12297.5,
+        "luminosity_status": "measured",
+        "name": "lcal",
+        "sqrt_s_gev": 91.276,
+        "stat_error_per_mil": 1.8,
+        "year": 1992
+      },
+      {
+        "luminosity_nb_inv": 8749.0,
+        "luminosity_status": "measured",
+        "name": "sical",
+        "sqrt_s_gev": 91.27,
+        "stat_error_per_mil": 1.2,
+        "year": 1992
+      },
+      {
+        "luminosity_nb_inv": 5313.6,
+        "luminosity_status": "measured",
+        "name": "peak-pre-scan",
+        "sqrt_s_gev": 91.303,
+        "stat_error_per_mil": 1.5,
+        "year": 1993
+      },
+      {
+        "luminosity_nb_inv": 8069.6,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "sqrt_s_gev": 89.432,
+        "stat_error_per_mil": 1.2,
+        "year": 1993
+      },
+      {
+        "luminosity_nb_inv": 9135.4,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "sqrt_s_gev": 91.187,
+        "stat_error_per_mil": 1.1,
+        "year": 1993
+      },
+      {
+        "luminosity_nb_inv": 8690.3,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "sqrt_s_gev": 93.015,
+        "stat_error_per_mil": 1.2,
+        "year": 1993
+      },
+      {
+        "luminosity_nb_inv": 12439.5,
+        "luminosity_status": "indicative_from_selected_hadrons",
+        "name": "peak-no-sical",
+        "sqrt_s_gev": 91.219,
+        "stat_error_per_mil": null,
+        "year": 1994
+      },
+      {
+        "luminosity_nb_inv": 42695.2,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "sqrt_s_gev": 91.197,
+        "stat_error_per_mil": 0.5,
+        "year": 1994
+      },
+      {
+        "luminosity_nb_inv": 12396.0,
+        "luminosity_status": "indicative_from_selected_hadrons",
+        "name": "peak-pre-scan",
+        "sqrt_s_gev": 91.293,
+        "stat_error_per_mil": null,
+        "year": 1995
+      },
+      {
+        "luminosity_nb_inv": 8121.4,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "sqrt_s_gev": 89.44,
+        "stat_error_per_mil": 2.0,
+        "year": 1995
+      },
+      {
+        "luminosity_nb_inv": 4872.5,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "sqrt_s_gev": 91.282,
+        "stat_error_per_mil": 2.7,
+        "year": 1995
+      },
+      {
+        "luminosity_nb_inv": 9372.5,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "sqrt_s_gev": 92.968,
+        "stat_error_per_mil": 2.0,
+        "year": 1995
+      }
+    ],
+    "table5_luminosity_systematics": {
+      "caption": "Summary of luminosity measurement relative systematic uncertainties.",
+      "columns": [
+        "lcal_1990",
+        "lcal_1991",
+        "lcal_1992",
+        "sical_1992",
+        "sical_1993",
+        "sical_1994",
+        "sical_1995"
+      ],
+      "paper_page": 20,
+      "pdf_page": 25,
+      "rows": {
+        "acoplanarity_cut": [
+          100,
+          30,
+          30,
+          5,
+          5,
+          5,
+          5
+        ],
+        "background_off_momentum_e": [
+          4,
+          4,
+          4,
+          18,
+          3,
+          0.7,
+          0.9
+        ],
+        "background_physics_sources": [
+          20,
+          20,
+          20,
+          10,
+          10,
+          10,
+          10
+        ],
+        "bunch_train_operation": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1.2
+        ],
+        "energy_cuts": [
+          234,
+          100,
+          100,
+          15,
+          4,
+          15,
+          38
+        ],
+        "external_alignment": [
+          120,
+          70,
+          70,
+          49,
+          46,
+          47,
+          46
+        ],
+        "fiducial_cut_precision": [
+          247,
+          247,
+          247,
+          50,
+          30,
+          34,
+          34
+        ],
+        "mechanical_precision": [
+          210,
+          210,
+          210,
+          58,
+          29,
+          29,
+          29
+        ],
+        "simulation_statistics": [
+          190,
+          140,
+          140,
+          120,
+          24,
+          24,
+          26
+        ],
+        "subtotal": [
+          430,
+          348,
+          348,
+          95,
+          63,
+          69,
+          76
+        ],
+        "theoretical_error": [
+          320,
+          210,
+          210,
+          160,
+          61,
+          61,
+          61
+        ],
+        "total_error": [
+          570,
+          430,
+          430,
+          221,
+          91,
+          95,
+          101
+        ],
+        "total_experimental_error": [
+          470,
+          375,
+          375,
+          153,
+          67,
+          73,
+          80
+        ],
+        "trigger_efficiency": [
+          1,
+          1,
+          1,
+          1,
+          0.2,
+          0.6,
+          3
+        ]
+      },
+      "unit": "10^-5 relative Delta L/L"
+    },
+    "table6_luminosity_correlated_systematics": {
+      "caption": "Summary of luminosity measurement correlated relative systematic uncertainties for typical lcal and sical year sets.",
+      "columns": [
+        "lcal_1991_1992",
+        "sical_1993_1995"
+      ],
+      "paper_page": 21,
+      "pdf_page": 26,
+      "rows": {
+        "acoplanarity_cut": [
+          30,
+          5
+        ],
+        "background_estimation": [
+          20,
+          10
+        ],
+        "energy_cuts": [
+          100,
+          4
+        ],
+        "external_alignment": [
+          35,
+          15
+        ],
+        "fiducial_cut_precision": [
+          125,
+          30
+        ],
+        "mechanical_precision": [
+          210,
+          27
+        ],
+        "subtotal": [
+          269,
+          44
+        ],
+        "theoretical_error": [
+          210,
+          61
+        ],
+        "total_correlated_error": [
+          341,
+          75
+        ],
+        "total_correlated_experimental_error": [
+          269,
+          44
+        ]
+      },
+      "unit": "10^-5 relative Delta L/L"
+    },
+    "table7_luminosity_correlation_coefficients": {
+      "caption": "Summary of correlation coefficients between the luminosity systematic errors in the different run periods.",
+      "nonzero_coefficients": [
+        {
+          "column": "1990",
+          "rho": 1.0,
+          "row": "1990"
+        },
+        {
+          "column": "1991",
+          "rho": 0.376,
+          "row": "1990"
+        },
+        {
+          "column": "1992_lcal",
+          "rho": 0.376,
+          "row": "1990"
+        },
+        {
+          "column": "1992_sical",
+          "rho": 0.202,
+          "row": "1990"
+        },
+        {
+          "column": "1991",
+          "rho": 1.0,
+          "row": "1991"
+        },
+        {
+          "column": "1992_lcal",
+          "rho": 0.629,
+          "row": "1991"
+        },
+        {
+          "column": "1992_sical",
+          "rho": 0.269,
+          "row": "1991"
+        },
+        {
+          "column": "1992_lcal",
+          "rho": 1.0,
+          "row": "1992_lcal"
+        },
+        {
+          "column": "1992_sical",
+          "rho": 0.269,
+          "row": "1992_lcal"
+        },
+        {
+          "column": "1992_sical",
+          "rho": 1.0,
+          "row": "1992_sical"
+        },
+        {
+          "column": "1993",
+          "rho": 0.28,
+          "row": "1992_sical"
+        },
+        {
+          "column": "1994",
+          "rho": 0.268,
+          "row": "1992_sical"
+        },
+        {
+          "column": "1995",
+          "rho": 0.252,
+          "row": "1992_sical"
+        },
+        {
+          "column": "1993",
+          "rho": 1.0,
+          "row": "1993"
+        },
+        {
+          "column": "1994",
+          "rho": 0.651,
+          "row": "1993"
+        },
+        {
+          "column": "1995",
+          "rho": 0.612,
+          "row": "1993"
+        },
+        {
+          "column": "1994",
+          "rho": 1.0,
+          "row": "1994"
+        },
+        {
+          "column": "1995",
+          "rho": 0.586,
+          "row": "1994"
+        },
+        {
+          "column": "1995",
+          "rho": 1.0,
+          "row": "1995"
+        }
+      ],
+      "note": "Only nonzero terms are quoted in the paper.",
+      "paper_page": 22,
+      "pdf_page": 27
+    }
+  }
+}

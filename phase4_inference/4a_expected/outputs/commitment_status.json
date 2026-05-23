@@ -14,7 +14,7 @@
     },
     {
       "evidence": "STRATEGY.md extraction convention enumeration; conventions/extraction.md; Phase 3 blocker outputs.",
-      "phase4a_status": "Year and energy metadata exist, but no luminosity table supports per-period extraction.",
+      "phase4a_status": "Published ALEPH period/scan-point luminosity and energy rows are now transcribed, but local merged files do not carry enough period labels for a complete per-period extraction.",
       "source": "Per-subperiod granularity",
       "status": "blocked"
     },
@@ -138,13 +138,13 @@
       "conventions": "Required",
       "references": "ALEPH/LEP/OPAL/L3 method context",
       "source": "Luminosity",
-      "this_analysis": "Blocked: no independent machine-readable table recovered."
+      "this_analysis": "Partially recovered: ALEPH PDF luminosity rows and luminosity systematic/correlation tables are machine-readable locally, but period mapping and full covariance completeness remain incomplete."
     },
     {
       "conventions": "Required",
       "references": "ALEPH/LEP/OPAL/L3 method context",
       "source": "Beam energy",
-      "this_analysis": "Blocked: no beam-energy table with uncertainties/correlations recovered."
+      "this_analysis": "Partially recovered: ALEPH PDF centre-of-mass energies and scan-point energy covariance content are machine-readable locally, but the full active covariance/mapping package remains incomplete."
     },
     {
       "conventions": "Required",
@@ -241,9 +241,9 @@
     },
     {
       "commitment": "Attempt lineshape fitting only after multiple scan points and independent luminosities and beam energies are recovered.",
-      "evidence": "strategy_blockers.json third and fourth blocking inputs; recovery_status.json energy coverage.",
+      "evidence": "aleph_ep_99_104_inputs.json; aleph_ep_99_104_mapping.json; strategy_blockers.json fourth blocking input.",
       "id": "D8",
-      "phase4a_status": "Blocked because independent luminosity/beam-energy inputs and off-peak detector modelling are absent.",
+      "phase4a_status": "Partially recovered: ALEPH CERN-EP-99-104 Tables 2, 4, 5-7, and local-year Table 21 rows are transcribed and mapping-tested, but the mapping/covariance package is not measurement-ready and off-peak detector modelling remains absent.",
       "status": "blocked"
     },
     {
@@ -283,10 +283,10 @@
     },
     {
       "commitment": "Require a machine-readable luminosity and beam-energy table before quoting absolute cross sections or lineshape parameters.",
-      "evidence": "strategy_blockers.json can_quote_M_Z_Gamma_Z_sigma0_had=false.",
+      "evidence": "aleph_ep_99_104_inputs.json; aleph_ep_99_104_mapping.json; expected_diagnostics.json can_quote.M_Z_Gamma_Z_sigma0_had=false.",
       "id": "D14",
-      "phase4a_status": "Implemented as a hard guard: absolute expected results are not quoted.",
-      "status": "implemented"
+      "phase4a_status": "Partially satisfied by the new machine-readable PDF transcription, but still blocked for quoting absolute results because mapping, covariance completeness, channel inputs, and off-peak detector modelling are incomplete.",
+      "status": "blocked"
     },
     {
       "commitment": "Preserve the original measurement goal if inputs are recovered; do not redefine success around hadronic-only diagnostics.",
