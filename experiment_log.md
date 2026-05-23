@@ -548,3 +548,22 @@ the PDF is present at
 
 Verification for the AN v3 checkpoint passed with `pixi run p4a-check`,
 `pixi run lint-plots`, and `git diff --check`.
+
+## 2026-05-23 Phase 4a v3 re-review fixer: legend and overfull cleanup
+
+Started a targeted v3 re-review fix for the remaining Category A/B findings.
+The required `opus` subagent model is not selectable in this tool environment,
+so this fixer is proceeding with the inherited model and recording the
+limitation. The fix is limited to the `thrust_systematic_impacts` legend
+collision and severe AN v3 overfull hboxes from long audit/status table text;
+no physics numbers or corrected-scope claims are being changed.
+
+Completed the targeted fix. `pixi run p4a-plots` regenerated
+`thrust_systematic_impacts.{png,pdf}` through the existing plot task; visual
+inspection shows the legend no longer overlaps the ALEPH Open Simulation label
+or the plotted peak. `ANALYSIS_NOTE_4a_v3.{tex,pdf,log}` was rebuilt after
+shortening/reflowing the affected table status strings. The rebuilt log records
+35 pages, no undefined citations/references, and no severe overfull hboxes from
+the reviewer-flagged rows. Two small unrelated overfulls remain, 14.13042 pt
+and 7.75351 pt. Verification passed with `pixi run p4a-check`,
+`pixi run lint-plots`, and `git diff --check`.

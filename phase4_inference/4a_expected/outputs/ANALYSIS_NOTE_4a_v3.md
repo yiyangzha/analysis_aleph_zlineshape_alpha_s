@@ -240,9 +240,9 @@ The summary budget is expressed as density impact, not alpha-s impact, because $
 | Source | Status | Variation source | Max abs density impact | Interpretation |
 |---|---|---|---:|---|
 | MC statistical uncertainty | propagated | event-category bootstrap equivalent | 0.056579 | finite MC correction uncertainty |
-| Correction method | propagated_as_outer_product | bin-by-bin minus NNLS density | 0.138547 | method dependence included in total covariance |
-| Truth-tree semantics | candidate_systematic_blocks_final_alpha_s_without_documentation | matched `tgenBefore` minus `tgen` density | 0.000000 | zero measured impact but semantic blocker |
-| Stress non-closure | validation_only_not_added_to_total_covariance | graded deformation closure residuals | 0.043369 | resolving-power diagnostic only |
+| Correction method | propagated as outer product | bin-by-bin minus NNLS density | 0.138547 | method dependence included in total covariance |
+| Truth-tree semantics | candidate blocker; final alpha-s not quoted | matched `tgenBefore` minus `tgen` density | 0.000000 | zero measured impact but semantic blocker |
+| Stress non-closure | validation only; not in total covariance | graded deformation closure residuals | 0.043369 | resolving-power diagnostic only |
 
 : Phase 4a thrust systematic and validation-impact summary from `thrust_systematics.json`. The values are density impacts in the normalized $\tau$ spectrum. {#tbl:systematics-summary}
 
@@ -348,10 +348,10 @@ The pull RMS values are all below 0.7, so the stress tests are overcovered. The 
 
 | Stress amplitude | Diagonal chi2 | Diagonal p-value | Dominant variance component | Interpretation |
 |---:|---:|---:|---|---|
-| 0.05 | 3.172 | 0.957 | correction_factor_uncertainty | diagnostic-only overcoverage check |
-| 0.10 | 3.200 | 0.956 | correction_factor_uncertainty | diagnostic-only overcoverage check |
-| 0.20 | 3.259 | 0.953 | correction_factor_uncertainty | diagnostic-only overcoverage check |
-| 0.50 | 3.406 | 0.946 | correction_factor_uncertainty | diagnostic-only overcoverage check |
+| 0.05 | 3.172 | 0.957 | correction factor uncertainty | diagnostic-only overcoverage check |
+| 0.10 | 3.200 | 0.956 | correction factor uncertainty | diagnostic-only overcoverage check |
+| 0.20 | 3.259 | 0.953 | correction factor uncertainty | diagnostic-only overcoverage check |
+| 0.50 | 3.406 | 0.946 | correction factor uncertainty | diagnostic-only overcoverage check |
 
 : Stress-test diagnostic decomposition. These diagonal p-values are not used for pass/fail; they remain in the note to make the overcoverage source auditable. {#tbl:stress-diag}
 

@@ -188,8 +188,6 @@ def plot_systematics(result: dict[str, Any], systematics: dict[str, Any]) -> Non
     fig, ax = plt.subplots(figsize=(10, 10))
     for source in systematics["sources"]:
         name = source["name"]
-        if name == "Truth-tree semantics":
-            name = "Truth-tree semantics (zero shift; unresolved)"
         if source["name"] == "MC statistical uncertainty":
             values = np.asarray(source["impact_density"], dtype=np.float64)
         else:
@@ -198,7 +196,7 @@ def plot_systematics(result: dict[str, Any], systematics: dict[str, Any]) -> Non
     ax.set_xlabel(r"$\tau = 1 - T$")
     ax.set_ylabel(r"Absolute density impact")
     ax.set_xlim(float(np.min(array(result, "bin_edges_tau"))), float(np.max(array(result, "bin_edges_tau"))))
-    ax.legend(fontsize="x-small", loc="upper right")
+    ax.legend(fontsize="x-small", loc="upper right", frameon=True)
     mh.mpl_magic(ax)
     label(ax)
     save(fig, "thrust_systematic_impacts")

@@ -957,27 +957,11 @@ File: figures/thrust_response_matrix.pdf Graphic file (type pdf)
 <use figures/thrust_response_matrix.pdf>
 File: figures/thrust_correction_factors.pdf Graphic file (type pdf)
 <use figures/thrust_correction_factors.pdf>
-
-Overfull \hbox (41.21663pt too wide) in paragraph at lines 907--907
-[]|\TU/lmr/m/n/9 propagated_as_outer_product|  
- []
-
-
-Overfull \hbox (203.98163pt too wide) in paragraph at lines 911--911
-[]|\TU/lmr/m/n/9 candidate_systematic_blocks_final_alpha_s_without_documentatio
-n|  
- []
-
-
-Overfull \hbox (119.26463pt too wide) in paragraph at lines 914--915
-[]|\TU/lmr/m/n/9 validation_only_not_added_to_total_covariance|  
- []
-
-[14]
+ [14]
 File: figures/thrust_systematic_impacts.pdf Graphic file (type pdf)
 <use figures/thrust_systematic_impacts.pdf>
  [15] [16]
-Overfull \hbox (7.75351pt too wide) in paragraph at lines 1080--1080
+Overfull \hbox (7.75351pt too wide) in paragraph at lines 1078--1078
 []|\TU/lmr/m/n/9 hadronization/nonperturbative 
  []
 
@@ -987,27 +971,7 @@ File: figures/thrust_closure_pulls.pdf Graphic file (type pdf)
  [19]
 File: figures/thrust_covariance_correlation.pdf Graphic file (type pdf)
 <use figures/thrust_covariance_correlation.pdf>
-
-Overfull \hbox (47.1127pt too wide) in paragraph at lines 1253--1253
-[]|\TU/lmr/m/n/9 correction_factor_uncertainty|  
- []
-
-
-Overfull \hbox (47.1127pt too wide) in paragraph at lines 1255--1255
-[]|\TU/lmr/m/n/9 correction_factor_uncertainty|  
- []
-
-
-Overfull \hbox (47.1127pt too wide) in paragraph at lines 1257--1257
-[]|\TU/lmr/m/n/9 correction_factor_uncertainty|  
- []
-
-
-Overfull \hbox (47.1127pt too wide) in paragraph at lines 1259--1259
-[]|\TU/lmr/m/n/9 correction_factor_uncertainty|  
- []
-
-[20]
+ [20]
 File: figures/thrust_stress_tests.pdf Graphic file (type pdf)
 <use figures/thrust_stress_tests.pdf>
  [21]
@@ -1035,7 +999,8 @@ File: figures/visible_momentum.pdf Graphic file (type pdf)
  [29] [30] [31]
 File: figures/selected_missing_momentum.pdf Graphic file (type pdf)
 <use figures/selected_missing_momentum.pdf>
- [32]
+
+[32]
 File: figures/selected_charged_multiplicity.pdf Graphic file (type pdf)
 <use figures/selected_charged_multiplicity.pdf>
 File: figures/selected_thrust.pdf Graphic file (type pdf)
@@ -1045,6 +1010,5 @@ File: figures/selected_visible_momentum.pdf Graphic file (type pdf)
 <use figures/selected_visible_momentum.pdf>
 File: figures/selected_sphericity.pdf Graphic file (type pdf)
 <use figures/selected_sphericity.pdf>
- [34]
-[35] (ANALYSIS_NOTE_4a_v3.aux) )
-Output written on ANALYSIS_NOTE_4a_v3.xdv (35 pages, 661928 bytes).
+ [34] [35] (ANALYSIS_NOTE_4a_v3.aux) )
+Output written on ANALYSIS_NOTE_4a_v3.xdv (35 pages, 661736 bytes).

@@ -516,3 +516,67 @@ Post-rebuild checks:
 - `pixi run p4a-check` passed.
 - `pixi run lint-plots` passed with no plotting violations in 19 files.
 - `git diff --check` passed.
+
+## Narrow v3 re-review fix: legend overlap and severe overfull hboxes
+
+Compatibility limitation: the analysis instructions require subagents to use
+`model: "opus"`, but this tool environment exposes no `opus` model selector.
+This narrow fixer is proceeding with the inherited available model and records
+the limitation here before the re-review fix execution.
+
+Findings under repair:
+
+- Category A: `thrust_systematic_impacts.png` legend collides with the ALEPH
+  Open Simulation label and the plotted peak region. Fixed should mean the
+  regenerated PNG/PDF have a readable experiment label, readable legend, and
+  no text/data collision.
+- Category B: `ANALYSIS_NOTE_4a_v3.log` has severe overfull hboxes from long
+  audit/status strings. Fixed should mean the rebuilt log no longer contains
+  the 203.98163 pt, 119.26463 pt, or repeated 47.1127 pt overfull entries
+  identified by reviewers, while keeping page count above 30 and preserving
+  resolved citations/references.
+
+Minimum changes made:
+
+- Shortened the visible `thrust_systematic_impacts` legend entry for the
+  truth-tree semantic source while preserving the unresolved semantic blocker
+  language in the figure caption and AN text.
+- Reworded the affected AN v3 table cells from underscore-delimited machine
+  keys into line-breakable table text, preserving the same status information.
+
+Verification results:
+
+- Ran `pixi run p4a-plots`; it regenerated the Phase 4a figures through the
+  existing task. Visual inspection of
+  `phase4_inference/4a_expected/outputs/figures/thrust_systematic_impacts.png`
+  shows the legend in the upper-right whitespace, with no overlap with the
+  ALEPH Open Simulation label or the early-bin correction-method peak.
+- Rebuilt `ANALYSIS_NOTE_4a_v3.{tex,pdf,log}` from
+  `ANALYSIS_NOTE_4a_v3.md` using pandoc, the Phase 4a postprocessor, the
+  deterministic table-caption repair, and Tectonic. One attempted pandoc call
+  using bare `pixi` failed because `pixi` was not on `PATH` in the output
+  directory shell; reran successfully with `/sandbox/fake_home/.pixi/bin/pixi`.
+- Page count remains above gate: `ANALYSIS_NOTE_4a_v3.log` records
+  `Output written on ANALYSIS_NOTE_4a_v3.xdv (35 pages, 661736 bytes)`.
+- Severe overfull hboxes from reviewer-flagged rows are gone. The strings
+  `candidate_systematic_blocks_final_alpha_s_without_documentation`,
+  `validation_only_not_added_to_total_covariance`,
+  `correction_factor_uncertainty`, and `propagated_as_outer_product` no longer
+  occur in the AN v3 markdown or TeX.
+- Residual overfulls are small and unrelated to the reviewed rows:
+  14.13042 pt in the compact one-row MC inventory table and 7.75351 pt in the
+  conventions table. They do not affect readability of the fixed audit/status
+  tables and are far below the previous 203.98163 pt, 119.26463 pt, and
+  repeated 47.1127 pt failures.
+- Citation/reference check: no undefined citation or undefined-reference
+  diagnostics were found in the rebuilt log.
+- Required checks passed: `pixi run p4a-check`, `pixi run lint-plots`, and
+  `git diff --check`.
+
+Neighborhood check:
+
+- Confirmed the fixed AN strings are absent from both markdown and TeX.
+- Confirmed the caption still carries the unresolved truth-tree semantic
+  blocker language, so shortening the visible legend did not change the
+  physics interpretation.
+- No physics numbers changed, so numeric propagation was not applicable.
