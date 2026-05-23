@@ -193,3 +193,23 @@
   `phase4_inference/input_recovery/outputs/local_archive_inventory.json` and
   `phase4_inference/input_recovery/outputs/local_recoverability.md`.
 - Phase 4b remains blocked. No physics result was produced.
+
+## 2026-05-23 UTC — Phase 4a fixer: input recovery reproducibility
+
+- Finding: the local archive recovery script reported an informational
+  analysis-repo candidate count that changed when generated analysis docs/logs
+  contained recovery search terms.
+- Change: `phase4_inference/input_recovery/src/local_archive_scan.py` now
+  excludes `/sandbox/work/jfc` before auxiliary text term matching. The
+  archive-side search remains rooted at `/sandbox/work` but considers only
+  files outside the JFC framework/analysis tree, and the markdown output no
+  longer reports the unstable generated-artifact count.
+- Updated `pixi.toml` so `all` runs `p4-input-recovery` after Phase 4a expected
+  generation and `p4a-check`.
+- Compatibility limitation: repository instructions require `model: "opus"`,
+  but this tool exposes no opus selector. This is also recorded in
+  `phase4_inference/logs/fixer_input_recovery_repro_20260523T.md`.
+- Verification: `pixi run p4-input-recovery`, `pixi run p4a-check`,
+  `pixi run lint-plots`, and `git diff --check` passed.
+- Scientific status remains unchanged. Phase 4b was not advanced and no
+  physics result was produced.

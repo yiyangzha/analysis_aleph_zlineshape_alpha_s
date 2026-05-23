@@ -448,12 +448,14 @@ def path_is_under(path: Path, parent: Path) -> bool:
 
 def search_auxiliary_docs() -> dict[str, Any]:
     candidates: list[dict[str, Any]] = []
-    external_candidates: list[dict[str, Any]] = []
     archive_side_candidates: list[dict[str, Any]] = []
+    excluded_tree = WORK_DIR / "jfc"
     skipped_dirs = {".git", ".pixi", ".pixi-cache", "__pycache__"}
     term_re = re.compile("|".join(re.escape(term) for term in DOC_TERMS), re.IGNORECASE)
     for path in sorted(WORK_DIR.rglob("*")):
         if not path.is_file():
+            continue
+        if path_is_under(path, excluded_tree):
             continue
         if any(part in skipped_dirs for part in path.parts):
             continue
@@ -485,26 +487,25 @@ def search_auxiliary_docs() -> dict[str, Any]:
         item = {
             "path": rel,
             "size_bytes": size,
-            "in_analysis_repo": path_is_under(path, ANALYSIS),
-            "in_jfc_framework_or_other_analysis": path_is_under(path, WORK_DIR / "jfc"),
+            "in_analysis_repo": False,
+            "in_jfc_framework_or_other_analysis": False,
             "name_matches": name_matches,
             "text_matches": text_matches,
             "snippets": snippets,
         }
         candidates.append(item)
-        if not item["in_analysis_repo"]:
-            external_candidates.append(item)
-        if not item["in_jfc_framework_or_other_analysis"]:
-            archive_side_candidates.append(item)
+        archive_side_candidates.append(item)
     return {
         "search_root": str(WORK_DIR),
+        "excluded_tree": str(excluded_tree),
+        "note": "Auxiliary text search excludes /sandbox/work/jfc so generated analysis artifacts/logs cannot change archive-side recovery counts.",
         "terms": list(DOC_TERMS),
         "candidate_count": len(candidates),
-        "external_candidate_count": len(external_candidates),
+        "external_candidate_count": len(candidates),
         "archive_side_candidate_count": len(archive_side_candidates),
-        "external_candidates": external_candidates[:100],
+        "external_candidates": candidates[:100],
         "archive_side_candidates": archive_side_candidates[:100],
-        "analysis_repo_candidates_count": len(candidates) - len(external_candidates),
+        "analysis_repo_candidates_count": 0,
     }
 
 
@@ -744,9 +745,9 @@ def render_markdown(recoverability: dict[str, Any]) -> str:
         "## Auxiliary File Search",
         "",
         f"- Search root: `{recoverability['auxiliary_document_search']['search_root']}`",
+        f"- Excluded generated/framework tree: `{recoverability['auxiliary_document_search']['excluded_tree']}`",
         f"- External candidate files with relevant name/content terms: {recoverability['auxiliary_document_search']['external_candidate_count']}",
         f"- Archive-side candidate files outside `/sandbox/work/jfc`: {recoverability['auxiliary_document_search']['archive_side_candidate_count']}",
-        f"- Analysis-repo candidate files with relevant terms: {recoverability['auxiliary_document_search']['analysis_repo_candidates_count']}",
         "",
     ]
     archive_side = recoverability["auxiliary_document_search"].get("archive_side_candidates", [])

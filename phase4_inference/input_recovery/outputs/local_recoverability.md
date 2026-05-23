@@ -29,9 +29,9 @@ The charge-topology count is diagnostic only. It is not a lepton-channel count b
 ## Auxiliary File Search
 
 - Search root: `/sandbox/work`
-- External candidate files with relevant name/content terms: 53
+- Excluded generated/framework tree: `/sandbox/work/jfc`
+- External candidate files with relevant name/content terms: 0
 - Archive-side candidate files outside `/sandbox/work/jfc`: 0
-- Analysis-repo candidate files with relevant terms: 115
 
 No archive-side auxiliary documentation candidate outside the JFC framework/analysis tree supplied a PID/channel/luminosity/MC-composition mapping.
 
