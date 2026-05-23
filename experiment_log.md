@@ -328,3 +328,28 @@
   threshold `c tau > 10 mm` in `STRATEGY.md` and propagated the traceability
   to `COMMITMENTS.md`. No hadronic/thrust scope, method choices, or downstream
   implementation status were changed.
+
+## 2026-05-23 UTC — Phase 2 corrected-scope addendum start
+
+- Executor role started from `/sandbox/work/jfc/src/agents/executor.md` for a
+  targeted Phase 2 addendum after corrected Phase 1 regression PASS.
+- Compatibility limitation: repository instructions require subagents to run
+  as model `opus`, but this tool exposes no `opus` selector. The limitation is
+  recorded in
+  `phase2_exploration/logs/executor_phase2_corrected_scope_20260523T.md`.
+- Wrote `phase2_exploration/corrected_scope_plan.md` before writing the
+  addendum or any code.
+- Decision: existing Phase 2 inventory, yields, energy metadata, truth-tree
+  inventory, event-shape survey, and lepton-channel blocker evidence are
+  sufficient for the corrected hadronic/thrust scope. A narrow pixi-backed
+  metadata check of `schema_summary.json` confirmed the needed thrust-like
+  branch map in `t`, `tgen`, and `tgenBefore`; no ROOT event scan or figure
+  update is currently needed.
+- Wrote
+  `phase2_exploration/outputs/EXPLORATION_CORRECTED_SCOPE_ADDENDUM.md`.
+  The addendum preserves the Phase 2 lepton-channel blocker evidence,
+  supersedes only the stale broad-blocked framing, and hands Phase 3 a
+  provenance-labelled hadronic lineshape and thrust scope.
+- Verification: `git diff --check` passed, and a pixi-backed term check found
+  all required corrected-scope handoff terms in the addendum. No code, figures,
+  pixi tasks, or Phase 2 JSON outputs were modified.
