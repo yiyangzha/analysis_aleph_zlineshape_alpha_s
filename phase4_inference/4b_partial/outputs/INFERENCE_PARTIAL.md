@@ -6,7 +6,7 @@ This Phase 4b artifact records the fixed-seed 10 percent archived-data validatio
 
 The deterministic split scanned 3,050,610 entries and retained 305,413 entries, giving a fraction of 0.100115. The 10 percent selected hadronic diagnostic contains 289,131 selected events, with 289,131 selected events inside the tau binning used by the Phase 4a correction. The selected-key digest is `835d24b1caca6aa95fc5ad0ad5caa19c`, which is the reproducibility fingerprint for this partial-unblinding sample.
 
-The corrected 10 percent thrust diagnostic compared with the Phase 4a expected particle-level truth reference gives full-covariance chi2/ndf = 34.801/9 = 3.867 with p = 6.461e-05. The maximum absolute pull is 2.96. The comparison status is `review_required_chi2_alarm`. Threshold crossings are validation findings for review, not tuning instructions.
+The primary D19-aligned corrected thrust diagnostic now uses the `peak` partition, while `all_scan` is serialized only as a cross-check. The primary comparison with the Phase 4a expected particle-level truth reference gives full-covariance chi2/ndf = 35.549/9 = 3.95 with p = 4.766e-05. The maximum absolute pull is 3.018, the pull RMS is 1.618, and the counts of bins with |pull| > 2 and |pull| > 3 are 2 and 1. The comparison status is `review_required_chi2_alarm`. Threshold crossings are validation findings for review, not tuning instructions.
 
 ## Inputs And Provenance
 
@@ -65,31 +65,73 @@ The scan-group rows compare the partial selected yields with the Phase 3 correct
 
 ## Thrust 10 Percent Data Diagnostic
 
-The thrust observable is the same tau = 1 - T binning used in Phase 4a. The Phase 4a bin-by-bin correction factors are applied to the fixed-seed 10 percent detector-level distribution. The result is a normalized diagnostic shape, not a final observed particle-level measurement and not an alpha_s extraction.
+The thrust observable is the same tau = 1 - T binning used in Phase 4a. The Phase 4a bin-by-bin correction factors are applied to the fixed-seed 10 percent detector-level distribution without retuning. The D19-aligned primary validation is the `peak` partition; `all_scan` remains cross-check only until scan-dependent response closure exists. The result is a normalized diagnostic shape, not a final observed particle-level measurement and not an alpha_s extraction.
+
+| Partition | Role | Selected | Tau in bins | Primary | Cross-check only |
+| --- | --- | --- | --- | --- | --- |
+| peak | primary_d19_aligned_validation | 244,682 | 244,682 | 1 | 0 |
+| 1994_near_peak | response_matched_subset_diagnostic | 129,040 | 129,040 | 0 | 0 |
+| near_peak_side | off_peak_diagnostic | 12,960 | 12,960 | 0 | 0 |
+| low_scan | off_peak_diagnostic | 12,443 | 12,443 | 0 | 0 |
+| high_scan | off_peak_diagnostic | 19,046 | 19,046 | 0 | 0 |
+| off_peak_sideband | off_peak_combined_diagnostic | 44,449 | 44,449 | 0 | 0 |
+| all_scan | cross_check_only_not_nominal | 289,131 | 289,131 | 0 | 1 |
+
+The partition table is serialized in `phase4_inference/4b_partial/outputs/results/partial_thrust_partition_diagnostics.json`. It uses the same selected event keys as the original fixed-seed 10 percent split; no new random split and no full-data access are introduced.
+
+| No-tuning contract item | Value |
+| --- | --- |
+| binning_or_fit_range_changed_after_10_percent_data | 0 |
+| correction_factors_retuned_after_10_percent_data | 0 |
+| covariance_resized_after_10_percent_data | 0 |
+| interpretation | Partition diagnostics localize the validation alarm; they do not authorize data-driven retuning. |
+| systematic_sizes_changed_after_10_percent_data | 0 |
 
 | Bin | Tau low | Tau high | Reco count | Corrected density | Data minus expected | Pull |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 | 0.02 | 6.369e+04 | 6.523 | -0.06266 | -0.6438 |
-| 1 | 0.02 | 0.04 | 8.448e+04 | 15.88 | 0.2265 | 1.45 |
-| 2 | 0.04 | 0.06 | 4.465e+04 | 8.629 | 0.1376 | 1.777 |
-| 3 | 0.06 | 0.08 | 2.669e+04 | 5.2 | 0.01134 | 0.2097 |
-| 4 | 0.08 | 0.1 | 1.81e+04 | 3.536 | -0.001652 | -0.03035 |
-| 5 | 0.1 | 0.12 | 1.266e+04 | 2.472 | -0.08536 | -1.487 |
-| 6 | 0.12 | 0.16 | 1.645e+04 | 1.629 | -0.02088 | -1.066 |
-| 7 | 0.16 | 0.2 | 9613 | 0.9524 | -0.04894 | -2.96 |
-| 8 | 0.2 | 0.3 | 1.11e+04 | 0.4446 | -0.01593 | -2.589 |
-| 9 | 0.3 | 0.5 | 1702 | 0.03762 | -0.0006567 | -0.4815 |
+| 0 | 0 | 0.02 | 5.402e+04 | 6.54 | -0.04639 | -0.4736 |
+| 1 | 0.02 | 0.04 | 7.162e+04 | 15.91 | 0.2594 | 1.649 |
+| 2 | 0.04 | 0.06 | 3.769e+04 | 8.608 | 0.1173 | 1.484 |
+| 3 | 0.06 | 0.08 | 2.256e+04 | 5.196 | 0.007506 | 0.135 |
+| 4 | 0.08 | 0.1 | 1.535e+04 | 3.543 | 0.005815 | 0.1048 |
+| 5 | 0.1 | 0.12 | 1.072e+04 | 2.474 | -0.08287 | -1.425 |
+| 6 | 0.12 | 0.16 | 1.383e+04 | 1.618 | -0.03132 | -1.546 |
+| 7 | 0.16 | 0.2 | 8112 | 0.95 | -0.05136 | -3.018 |
+| 8 | 0.2 | 0.3 | 9378 | 0.4441 | -0.01637 | -2.559 |
+| 9 | 0.3 | 0.5 | 1413 | 0.03692 | -0.00136 | -0.9634 |
 
-![Detector-level thrust data and MC comparison. The upper panel compares the 10 percent selected data tau distribution with the Phase 4a validation-half reconstructed MC shape, and the lower panel shows the data-to-MC ratio. The MC is single-energy near-peak simulation, so off-peak interpretation remains limited.](figures/partial_detector_thrust_data_mc_ratio.pdf)
-
-
-![Corrected 10 percent thrust diagnostic. The corrected partial-data normalized tau distribution is compared with the Phase 4a expected particle-level truth reference using the carried diagnostic covariance. This is a data-readiness check, not a final observed thrust result.](figures/partial_corrected_thrust_vs_expected.pdf)
+![Primary peak detector-level thrust data and MC comparison. The upper panel compares the fixed-seed 10 percent peak-partition data tau distribution with the Phase 4a validation-half reconstructed MC shape, and the lower panel shows the data-to-MC ratio. The MC is single-energy near-peak simulation, so this is the D19-aligned detector diagnostic.](figures/partial_detector_thrust_data_mc_ratio.pdf)
 
 
-![Corrected 10 percent thrust pulls. Pulls compare the corrected partial-data density with the Phase 4a expected truth reference using the total diagnostic covariance. Threshold lines mark the predeclared 3 sigma diagnostic warning level without implying any retuning of the correction.](figures/partial_corrected_thrust_pulls.pdf)
+![Primary peak corrected 10 percent thrust diagnostic. The corrected peak-partition normalized tau distribution is compared with the Phase 4a expected particle-level truth reference using the carried diagnostic covariance. This is a data-readiness check, not a final observed thrust result.](figures/partial_corrected_thrust_vs_expected.pdf)
 
 
-The primary comparison uses the Phase 4a validation truth density as the expected reference and the reduced full covariance with the final bin dropped because normalized densities have a unit-area constraint. The secondary comparison to the Phase 4a corrected expected density gives chi2/ndf = 43.046/9 = 4.783 with p = 2.114e-06.
+![Primary peak corrected 10 percent thrust pulls. Pulls compare the corrected peak-partition density with the Phase 4a expected truth reference using the total diagnostic covariance. Threshold lines mark the predeclared 3 sigma diagnostic warning level without implying any retuning of the correction.](figures/partial_corrected_thrust_pulls.pdf)
+
+
+| Partition | Chi2 | NDF | Chi2/NDF | p-value | Pull RMS | |pull| > 2 | |pull| > 3 | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| peak | 35.55 | 9 | 3.95 | 4.766e-05 | 1.618 | 2 | 1 | review_required_chi2_alarm |
+| 1994_near_peak | 38.14 | 9 | 4.238 | 1.643e-05 | 1.675 | 3 | 0 | review_required_chi2_alarm |
+| near_peak_side | 14.33 | 9 | 1.592 | 0.1111 | 1.219 | 1 | 0 | passes_predeclared_diagnostic_thresholds |
+| low_scan | 4.961 | 9 | 0.5513 | 0.8377 | 0.749 | 0 | 0 | passes_predeclared_diagnostic_thresholds |
+| high_scan | 24.21 | 9 | 2.69 | 0.003985 | 1.526 | 4 | 0 | review_required_chi2_pvalue_alarm |
+| off_peak_sideband | 15.68 | 9 | 1.742 | 0.07388 | 1.188 | 1 | 0 | passes_predeclared_diagnostic_thresholds |
+| all_scan | 34.8 | 9 | 3.867 | 6.461e-05 | 1.574 | 2 | 0 | review_required_chi2_alarm |
+
+![Partitioned thrust chi2 summary. The markers show full-covariance chi2/ndf for the fixed-seed 10 percent peak, 1994 near-peak, off-peak, and all-scan partitions. The primary peak and all-scan cross-check are distinguished so the D19 scope is visible at review.](figures/partial_partition_chi2_summary.pdf)
+
+
+![All-scan detector-level thrust cross-check. The upper panel compares the fixed-seed 10 percent scan-inclusive data tau distribution with the Phase 4a validation-half reconstructed MC shape, and the lower panel shows the data-to-MC ratio. This figure is labelled cross-check only because D19 does not permit scan-inclusive nominal thrust use without scan-dependent response closure.](figures/partial_all_scan_detector_thrust_data_mc_ratio.pdf)
+
+
+![All-scan corrected 10 percent thrust cross-check. The corrected scan-inclusive normalized tau distribution is compared with the Phase 4a expected particle-level truth reference using the same frozen correction and covariance inputs. It is diagnostic only and is not promoted to the nominal Phase 4b validation.](figures/partial_all_scan_corrected_thrust_vs_expected.pdf)
+
+
+![All-scan corrected 10 percent thrust pulls. Pulls compare the corrected scan-inclusive density with the Phase 4a expected truth reference using the total diagnostic covariance. Threshold lines mark the same predeclared warning level used for the primary peak partition.](figures/partial_all_scan_corrected_thrust_pulls.pdf)
+
+
+The primary comparison uses the Phase 4a validation truth density as the expected reference and the reduced full covariance with the final bin dropped because normalized densities have a unit-area constraint. The secondary comparison to the Phase 4a corrected expected density gives chi2/ndf = 44.56/9 = 4.951 with p = 1.113e-06. The peak and 1994 near-peak partitions still fail the predeclared chi2/p-value checks, so the regression is not cleared by demoting scan-inclusive aggregation alone.
 
 ## Covariance Diagnostics
 
@@ -97,12 +139,36 @@ The total diagnostic covariance is the sum of the 10 percent data statistical co
 
 | Matrix | Rank | Min eig. | Max eig. | Cond. | PSD |
 | --- | --- | --- | --- | --- | --- |
-| data_stat_density_covariance | 9 | -6.185e-20 | 0.002371 | 867.6 | 1 |
+| data_stat_density_covariance | 9 | 3.148e-20 | 0.002804 | 883.4 | 1 |
 | phase4a_expected_model_covariance_density | 9 | -9.978e-20 | 0.0366 | 1.034e+04 | 1 |
-| total_diagnostic_covariance_density | 9 | 1.487e-20 | 0.03847 | 6113 | 1 |
-| total_diagnostic_covariance_reduced_drop_last_bin | 9 | 4.531e-06 | 0.03847 | 8492 | 1 |
+| total_diagnostic_covariance_density | 9 | 7.598e-21 | 0.03882 | 5763 | 1 |
+| total_diagnostic_covariance_reduced_drop_last_bin | 9 | 4.849e-06 | 0.03882 | 8005 | 1 |
 
-![Partial thrust covariance correlation. The matrix shows the total diagnostic correlation used for the 10 percent corrected-thrust comparison after adding data statistics and Phase 4a expected-model covariance. The unit-area normalization constraint is handled by dropping the final bin for chi2 calculations.](figures/partial_covariance_correlation.pdf)
+![Primary peak partial thrust covariance correlation. The matrix shows the total diagnostic correlation used for the peak corrected-thrust comparison after adding data statistics and Phase 4a expected-model covariance. The unit-area normalization constraint is handled by dropping the final bin for chi2 calculations.](figures/partial_covariance_correlation.pdf)
+
+
+The covariance-component diagnostics below are diagnostics only. They decompose the primary peak residual with data-stat-only, Phase 4a-model-only, and total covariance choices; they do not redefine the pass/fail statistic.
+
+| Component | Chi2 | NDF | Chi2/NDF | p-value | Trace fraction |
+| --- | --- | --- | --- | --- | --- |
+| data_stat_only | 84.37 | 9 | 9.374 | 2.18e-14 | 0.1455 |
+| phase4a_model_only | 78.53 | 9 | 8.725 | 3.166e-13 | 0.8545 |
+| total | 35.55 | 9 | 3.95 | 4.766e-05 | 1 |
+
+The leading reduced-covariance eigenmodes localize which whitened residuals dominate the primary peak chi2. These values are serialized in `phase4_inference/4b_partial/outputs/results/partial_validation_comparisons.json` and plotted for the primary and cross-check partitions.
+
+| Mode | Eigenvalue | Whitened residual | Chi2 contribution |
+| --- | --- | --- | --- |
+| 3 | 0.0007044 | -3.245 | 10.53 |
+| 4 | 0.001543 | -2.768 | 7.662 |
+| 2 | 0.0003372 | 2.333 | 5.444 |
+| 7 | 0.003903 | 2.287 | 5.229 |
+| 1 | 0.0001082 | -1.632 | 2.664 |
+
+![Primary peak whitened residuals. The bars show the reduced-covariance eigenmode residuals for the peak corrected-thrust comparison with the Phase 4a expected truth reference. This decomposes the failing chi2 without changing correction factors, binning, or covariance sizes.](figures/partial_whitened_residuals_peak.pdf)
+
+
+![All-scan whitened residuals. The bars show the reduced-covariance eigenmode residuals for the scan-inclusive cross-check against the Phase 4a expected truth reference. This is diagnostic only and remains separate from the D19-aligned primary validation.](figures/partial_whitened_residuals_all_scan.pdf)
 
 
 ## Hadronic Lineshape Readiness
@@ -142,6 +208,7 @@ Published-input-derived `R_l`, `N_nu`, and width quantities remain external refe
 | D15 | Corrected hadronic/thrust scope preserved without four-channel claims. |
 | D17 | Unfolding/correction conventions carried into 10 percent data diagnostic with covariance and pulls. |
 | D18 | Published R_l and N_nu remain external reference context only. |
+| D19 | Primary Phase 4b thrust validation is peak-only under the binding D19 scope; 1994_near_peak and off-peak partitions are serialized as diagnostics, and all_scan is cross-check only until scan-dependent response closure exists. |
 | D21 | Published-input anti-tautology rule preserved. |
 | D5 | Resolved guard remains active: no local four-channel classification is attempted. |
 | D7 | Blocked guard remains active: no local R_l is formed from archived aftercut files. |
@@ -155,6 +222,7 @@ Published-input-derived `R_l`, `N_nu`, and width quantities remain external refe
 - `phase4_inference/4b_partial/outputs/results/partial_thrust_data_result.json`: corrected 10 percent thrust diagnostic and covariance arrays.
 - `phase4_inference/4b_partial/outputs/results/partial_validation_comparisons.json`: pulls and full-covariance chi2 comparisons to Phase 4a expected references.
 - `phase4_inference/4b_partial/outputs/results/partial_covariance_diagnostics.json`: covariance matrices, correlations, eigenvalues, rank, and PSD checks.
+- `phase4_inference/4b_partial/outputs/results/partial_thrust_partition_diagnostics.json`: D19-relevant partition diagnostics, covariance decompositions, eigenmode residuals, and no-tuning metadata.
 - `phase4_inference/4b_partial/outputs/results/partial_input_provenance.json`: provenance labels for the inputs used here.
 - `phase4_inference/4b_partial/outputs/results/partial_commitment_status.json`: commitment carry-forward for Phase 4b.
 - `phase4_inference/4b_partial/outputs/results/blinding_guard.json`: fixed-seed partial-unblinding guard and forbidden-output checklist.
@@ -177,4 +245,4 @@ pixi run p4b
 
 ## Human Gate Status
 
-This artifact is ready to hand to the Phase 4b note writer after executor verification. The note writer should update `ANALYSIS_NOTE_4a_v3.md` into `ANALYSIS_NOTE_4b_v1.md`, add the 10 percent diagnostics above, and preserve the statement that Phase 4c full-data results require explicit human approval after 4-bot+bib review.
+This artifact is ready to hand to the Phase 4b note writer after executor verification. For the regression iteration, the note writer should produce a non-destructive `ANALYSIS_NOTE_4b_v2.md`, add the partition diagnostics above, and preserve the statement that Phase 4c full-data results require explicit human approval after 4-bot+bib review.

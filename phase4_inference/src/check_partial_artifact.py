@@ -28,6 +28,7 @@ REQUIRED_JSON = [
     "partial_thrust_data_result.json",
     "partial_validation_comparisons.json",
     "partial_covariance_diagnostics.json",
+    "partial_thrust_partition_diagnostics.json",
     "partial_input_provenance.json",
     "partial_commitment_status.json",
     "blinding_guard.json",
@@ -38,7 +39,13 @@ REQUIRED_FIGURES = [
     "partial_detector_thrust_data_mc_ratio",
     "partial_corrected_thrust_vs_expected",
     "partial_corrected_thrust_pulls",
+    "partial_all_scan_detector_thrust_data_mc_ratio",
+    "partial_all_scan_corrected_thrust_vs_expected",
+    "partial_all_scan_corrected_thrust_pulls",
     "partial_covariance_correlation",
+    "partial_partition_chi2_summary",
+    "partial_whitened_residuals_peak",
+    "partial_whitened_residuals_all_scan",
     "partial_lineshape_readiness",
 ]
 FORBIDDEN_KEY_PARTS = [
@@ -89,6 +96,8 @@ def main() -> None:
     guard = read_json(RESULTS / "blinding_guard.json")
     comparisons = read_json(RESULTS / "partial_validation_comparisons.json")
     covariance = read_json(RESULTS / "partial_covariance_diagnostics.json")
+    partitions = read_json(RESULTS / "partial_thrust_partition_diagnostics.json")
+    commitments = read_json(RESULTS / "partial_commitment_status.json")
 
     require(split["partial_data_seed"] == 2026052304, "Unexpected Phase 4b split seed")
     require(abs(split["partial_fraction"] - 0.10) < 1e-12, "Unexpected Phase 4b split fraction")
@@ -100,6 +109,20 @@ def main() -> None:
     frac = split["totals"]["partial_entry_fraction"]
     require(0.095 <= frac <= 0.105, f"Partial entry fraction outside broad 10 percent check: {frac}")
     require(comparisons["full_covariance_chi2_vs_phase4a_truth"]["status"] == "computed", "Primary chi2 was not computed")
+    require(comparisons["primary_partition"] == "peak", "Primary thrust validation is not the D19 peak partition")
+    require(comparisons["cross_check_partition"] == "all_scan", "Cross-check thrust partition is not all_scan")
+    require("D19" in commitments, "Commitment status does not explicitly clear D19")
+    require(partitions["primary_partition"] == "peak", "Partition diagnostics primary partition is not peak")
+    require(partitions["cross_check_partition"] == "all_scan", "Partition diagnostics cross-check partition is not all_scan")
+    require(
+        partitions["partitions"]["all_scan"]["thrust"]["cross_check_only"] is True,
+        "all_scan partition is not labelled cross-check only",
+    )
+    no_tuning = partitions["no_tuning_contract"]
+    require(no_tuning["correction_factors_retuned_after_10_percent_data"] is False, "Correction factors were marked retuned")
+    require(no_tuning["covariance_resized_after_10_percent_data"] is False, "Covariance was marked resized")
+    require(no_tuning["systematic_sizes_changed_after_10_percent_data"] is False, "Systematic sizes were marked changed")
+    require(no_tuning["binning_or_fit_range_changed_after_10_percent_data"] is False, "Binning or fit range was marked changed")
     require(
         covariance["diagnostics"]["total_diagnostic_covariance_reduced_drop_last_bin"]["is_psd_with_tolerance"] is True,
         "Reduced total diagnostic covariance is not PSD within tolerance",
@@ -109,7 +132,10 @@ def main() -> None:
     require(arrays_path.exists(), f"Missing arrays file: {arrays_path}")
     arrays = np.load(arrays_path)
     require("corrected_partial_density" in arrays.files, "Arrays file lacks corrected_partial_density")
+    require("partition_corrected_partial_density" in arrays.files, "Arrays file lacks partition corrected densities")
+    require("partition_pulls_vs_phase4a_truth" in arrays.files, "Arrays file lacks partition pulls")
     require(np.all(np.isfinite(arrays["corrected_partial_density"])), "Corrected partial density contains non-finite values")
+    require(arrays["partition_corrected_partial_density"].shape[0] == 7, "Arrays file does not contain all seven partitions")
 
     captions = read_json(OUT / "figure_captions.json")
     for name in REQUIRED_FIGURES:
@@ -124,6 +150,8 @@ def main() -> None:
     text = artifact.read_text()
     require("not a final observed result" in text.lower(), "Artifact does not clearly distinguish 10 percent diagnostics")
     require("count-derived luminosity" in text.lower(), "Artifact lacks count-derived luminosity guard")
+    require("d19" in text.lower(), "Artifact does not document the D19 partition scope")
+    require("all_scan" in text, "Artifact does not document the all_scan cross-check")
     log.info("Phase 4b partial artifact checks passed")
 
 

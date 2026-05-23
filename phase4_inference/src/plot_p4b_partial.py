@@ -103,13 +103,26 @@ def plot_hadronic_yields(yields: dict[str, Any]) -> None:
     save(fig, "partial_hadronic_yields_by_scan_group")
 
 
-def plot_detector_ratio(thrust: dict[str, Any]) -> None:
+def partition_label(partition: str) -> str:
+    return partition.replace("_", " ")
+
+
+def partition_thrust(thrust: dict[str, Any], partition: str) -> dict[str, Any]:
+    return thrust["partitions"][partition]
+
+
+def partition_comparison(comparisons: dict[str, Any], partition: str) -> dict[str, Any]:
+    return comparisons["partition_comparisons"][partition]
+
+
+def plot_detector_ratio(thrust: dict[str, Any], partition: str, name: str) -> None:
     centers = arr(thrust, "bin_centers_tau")
     widths = arr(thrust, "bin_widths_tau")
-    data_density = arr(thrust, "detector_selected_tau_density")
-    mc_density = arr(thrust, "phase4a_detector_mc_density")
-    counts = arr(thrust, "raw_detector_selected_tau_counts")
-    ratio = arr(thrust, "detector_selected_data_over_phase4a_mc_ratio")
+    payload = partition_thrust(thrust, partition)
+    data_density = arr(payload, "detector_selected_tau_density")
+    mc_density = arr(payload, "phase4a_detector_mc_density")
+    counts = arr(payload, "raw_detector_selected_tau_counts")
+    ratio = arr(payload, "detector_selected_data_over_phase4a_mc_ratio")
     sigma_density = np.divide(data_density, np.sqrt(np.maximum(counts, 1.0)), out=np.zeros_like(data_density), where=counts > 0)
     sigma_ratio = np.divide(sigma_density, mc_density, out=np.zeros_like(sigma_density), where=mc_density > 0)
 
@@ -121,7 +134,16 @@ def plot_detector_ratio(thrust: dict[str, Any]) -> None:
         sharex=True,
     )
     fig.subplots_adjust(hspace=0)
-    ax.errorbar(centers, data_density, xerr=widths / 2, yerr=sigma_density, fmt="o", color="black", label="10 percent data")
+    data_label = "10 percent " + partition_label(partition) + " data"
+    ax.errorbar(
+        centers,
+        data_density,
+        xerr=widths / 2,
+        yerr=sigma_density,
+        fmt="o",
+        color="black",
+        label=data_label,
+    )
     ax.errorbar(centers, mc_density, xerr=widths / 2, fmt="s", color="tab:orange", label="Phase 4a reco MC")
     rax.errorbar(centers, ratio, xerr=widths / 2, yerr=sigma_ratio, fmt="o", color="black")
     rax.axhline(1.0, color="tab:orange", linestyle="--")
@@ -130,15 +152,17 @@ def plot_detector_ratio(thrust: dict[str, Any]) -> None:
     rax.set_xlabel(r"$\tau = 1 - T$")
     ax.legend(fontsize="x-small")
     label(ax)
-    save(fig, "partial_detector_thrust_data_mc_ratio")
+    save(fig, name)
 
 
-def plot_corrected_vs_expected(thrust: dict[str, Any], comparisons: dict[str, Any]) -> None:
+def plot_corrected_vs_expected(thrust: dict[str, Any], comparisons: dict[str, Any], partition: str, name: str) -> None:
     centers = arr(thrust, "bin_centers_tau")
     widths = arr(thrust, "bin_widths_tau")
-    corrected = arr(thrust, "corrected_partial_density")
-    covariance = np.asarray(thrust["total_diagnostic_covariance_density"], dtype=np.float64)
-    expected = corrected - arr(comparisons, "corrected_minus_phase4a_truth_density")
+    thrust_payload = partition_thrust(thrust, partition)
+    comparison_payload = partition_comparison(comparisons, partition)
+    corrected = arr(thrust_payload, "corrected_partial_density")
+    covariance = np.asarray(thrust_payload["total_diagnostic_covariance_density"], dtype=np.float64)
+    expected = corrected - arr(comparison_payload, "corrected_minus_phase4a_truth_density")
     sigma = np.sqrt(np.clip(np.diag(covariance), 0.0, np.inf))
     with np.errstate(divide="ignore", invalid="ignore"):
         ratio = corrected / expected
@@ -154,7 +178,16 @@ def plot_corrected_vs_expected(thrust: dict[str, Any], comparisons: dict[str, An
         sharex=True,
     )
     fig.subplots_adjust(hspace=0)
-    ax.errorbar(centers, corrected, xerr=widths / 2, yerr=sigma, fmt="o", color="black", label="Corrected 10 percent data")
+    corrected_label = "Corrected 10 percent " + partition_label(partition) + " data"
+    ax.errorbar(
+        centers,
+        corrected,
+        xerr=widths / 2,
+        yerr=sigma,
+        fmt="o",
+        color="black",
+        label=corrected_label,
+    )
     ax.errorbar(centers, expected, xerr=widths / 2, fmt="s", color="tab:orange", label="Phase 4a expected truth")
     rax.errorbar(centers, ratio, xerr=widths / 2, yerr=ratio_sigma, fmt="o", color="black")
     rax.axhline(1.0, color="tab:orange", linestyle="--")
@@ -163,23 +196,28 @@ def plot_corrected_vs_expected(thrust: dict[str, Any], comparisons: dict[str, An
     rax.set_xlabel(r"$\tau = 1 - T$")
     ax.legend(fontsize="x-small")
     label(ax)
-    save(fig, "partial_corrected_thrust_vs_expected")
+    save(fig, name)
 
 
-def plot_pulls(thrust: dict[str, Any], comparisons: dict[str, Any]) -> None:
+def plot_pulls(thrust: dict[str, Any], comparisons: dict[str, Any], partition: str, name: str) -> None:
     centers = arr(thrust, "bin_centers_tau")
     widths = arr(thrust, "bin_widths_tau")
-    pulls = np.asarray([np.nan if value is None else value for value in comparisons["pulls_vs_phase4a_truth"]], dtype=np.float64)
+    comparison_payload = partition_comparison(comparisons, partition)
+    pulls = np.asarray([np.nan if value is None else value for value in comparison_payload["pulls_vs_phase4a_truth"]], dtype=np.float64)
+    finite = pulls[np.isfinite(pulls)]
+    y_limit = max(4.5, float(np.max(np.abs(finite))) + 0.8) if len(finite) else 4.5
     fig, ax = plt.subplots(figsize=(10, 10))
-    ax.errorbar(centers, pulls, xerr=widths / 2, fmt="o", color="black", label="10 percent data pulls")
+    pulls_label = partition_label(partition) + " pulls"
+    ax.errorbar(centers, pulls, xerr=widths / 2, fmt="o", color="black", label=pulls_label)
     ax.axhline(0.0, color="tab:orange", linestyle="--")
     ax.axhline(3.0, color="tab:red", linestyle=":")
     ax.axhline(-3.0, color="tab:red", linestyle=":")
+    ax.set_ylim(-y_limit, y_limit)
     ax.set_ylabel("Pull vs Phase 4a expected")
     ax.set_xlabel(r"$\tau = 1 - T$")
-    ax.legend(fontsize="x-small")
+    ax.legend(fontsize="x-small", loc="upper center", bbox_to_anchor=(0.5, 1.10))
     label(ax)
-    save(fig, "partial_corrected_thrust_pulls")
+    save(fig, name)
 
 
 def plot_correlation(covariance: dict[str, Any]) -> None:
@@ -192,6 +230,75 @@ def plot_correlation(covariance: dict[str, Any]) -> None:
     ax.set_ylabel("Tau bin")
     label(ax)
     save(fig, "partial_covariance_correlation")
+
+
+def plot_partition_chi2_summary(thrust: dict[str, Any], comparisons: dict[str, Any]) -> None:
+    rows = thrust["partition_rows"]
+    partitions = [row["partition"] for row in rows]
+    x = np.arange(len(partitions))
+    chi2_ndf = np.array(
+        [
+            comparisons["partition_comparisons"][partition]["full_covariance_chi2_vs_phase4a_truth"]["chi2_ndf"]
+            for partition in partitions
+        ],
+        dtype=np.float64,
+    )
+    p_values = np.array(
+        [
+            comparisons["partition_comparisons"][partition]["full_covariance_chi2_vs_phase4a_truth"]["p_value"]
+            for partition in partitions
+        ],
+        dtype=np.float64,
+    )
+
+    fig, ax = plt.subplots(figsize=(10, 10))
+    used_labels: set[str] = set()
+    for index, partition in enumerate(partitions):
+        if partition == comparisons["primary_partition"]:
+            color = "black"
+            marker = "o"
+            series_label = "Primary"
+        elif partition == comparisons["cross_check_partition"]:
+            color = "tab:blue"
+            marker = "D"
+            series_label = "Cross-check only"
+        else:
+            color = "tab:gray" if p_values[index] >= 0.05 and chi2_ndf[index] <= 3.0 else "tab:red"
+            marker = "s"
+            series_label = "Diagnostic partitions"
+        label_text = series_label if series_label not in used_labels else None
+        ax.errorbar(index, chi2_ndf[index], fmt=marker, color=color, label=label_text)
+        used_labels.add(series_label)
+    ax.axhline(1.0, color="tab:orange", linestyle="--", label="Unit chi2/ndf")
+    ax.axhline(3.0, color="tab:red", linestyle=":", label="High-chi2 alarm")
+    ax.set_xticks(x)
+    ax.set_xticklabels([partition_label(partition) for partition in partitions], rotation=30, ha="right")
+    ax.set_ylabel("Full-covariance chi2/ndf")
+    ax.set_xlabel("Fixed 10 percent partition")
+    ax.legend(fontsize="x-small")
+    label(ax)
+    save(fig, "partial_partition_chi2_summary")
+
+
+def plot_whitened_residuals(comparisons: dict[str, Any], partition: str, name: str) -> None:
+    payload = partition_comparison(comparisons, partition)["eigenmode_diagnostics_vs_phase4a_truth"]
+    residuals = np.asarray(payload["whitened_residuals"], dtype=np.float64)
+    x = np.arange(len(residuals))
+    finite = residuals[np.isfinite(residuals)]
+    y_limit = max(4.5, float(np.max(np.abs(finite))) + 0.8) if len(finite) else 4.5
+    fig, ax = plt.subplots(figsize=(10, 10))
+    residual_label = partition_label(partition) + " eigenmode residuals"
+    ax.vlines(x, 0.0, residuals, color="black")
+    ax.errorbar(x, residuals, fmt="o", color="black", label=residual_label)
+    ax.axhline(0.0, color="tab:orange", linestyle="--")
+    ax.axhline(3.0, color="tab:red", linestyle=":", label="3 sigma threshold")
+    ax.axhline(-3.0, color="tab:red", linestyle=":")
+    ax.set_ylim(-y_limit, y_limit)
+    ax.set_ylabel("Whitened residual")
+    ax.set_xlabel("Reduced-covariance eigenmode")
+    ax.legend(fontsize="x-small", loc="upper center", bbox_to_anchor=(0.5, 1.10))
+    label(ax)
+    save(fig, name)
 
 
 def plot_lineshape_readiness() -> None:
@@ -221,19 +328,31 @@ def main() -> None:
 
     plot_split_fraction(yields)
     plot_hadronic_yields(yields)
-    plot_detector_ratio(thrust)
-    plot_corrected_vs_expected(thrust, comparisons)
-    plot_pulls(thrust, comparisons)
+    plot_detector_ratio(thrust, "peak", "partial_detector_thrust_data_mc_ratio")
+    plot_corrected_vs_expected(thrust, comparisons, "peak", "partial_corrected_thrust_vs_expected")
+    plot_pulls(thrust, comparisons, "peak", "partial_corrected_thrust_pulls")
+    plot_detector_ratio(thrust, "all_scan", "partial_all_scan_detector_thrust_data_mc_ratio")
+    plot_corrected_vs_expected(thrust, comparisons, "all_scan", "partial_all_scan_corrected_thrust_vs_expected")
+    plot_pulls(thrust, comparisons, "all_scan", "partial_all_scan_corrected_thrust_pulls")
     plot_correlation(covariance)
+    plot_partition_chi2_summary(thrust, comparisons)
+    plot_whitened_residuals(comparisons, "peak", "partial_whitened_residuals_peak")
+    plot_whitened_residuals(comparisons, "all_scan", "partial_whitened_residuals_all_scan")
     plot_lineshape_readiness()
 
     captions = {
         "partial_split_fraction_by_file": "Partial split fraction by file. The points show the deterministic fixed-seed 10 percent data fraction in each archived data file, with binomial uncertainties around the target fraction. Agreement with the target verifies the split mechanics and is not a physics result.",
         "partial_hadronic_yields_by_scan_group": "Partial hadronic yields by scan group. The 10 percent selected yields are compared with the Phase 3 full-data selected-yield handoff scaled by the predeclared split fraction. These points validate the partial-unblinding split and do not form absolute cross sections or luminosities.",
-        "partial_detector_thrust_data_mc_ratio": "Detector-level thrust data and MC comparison. The upper panel compares the 10 percent selected data tau distribution with the Phase 4a validation-half reconstructed MC shape, and the lower panel shows the data-to-MC ratio. The MC is single-energy near-peak simulation, so off-peak interpretation remains limited.",
-        "partial_corrected_thrust_vs_expected": "Corrected 10 percent thrust diagnostic. The corrected partial-data normalized tau distribution is compared with the Phase 4a expected particle-level truth reference using the carried diagnostic covariance. This is a data-readiness check, not a final observed thrust result.",
-        "partial_corrected_thrust_pulls": "Corrected 10 percent thrust pulls. Pulls compare the corrected partial-data density with the Phase 4a expected truth reference using the total diagnostic covariance. Threshold lines mark the predeclared 3 sigma diagnostic warning level without implying any retuning of the correction.",
-        "partial_covariance_correlation": "Partial thrust covariance correlation. The matrix shows the total diagnostic correlation used for the 10 percent corrected-thrust comparison after adding data statistics and Phase 4a expected-model covariance. The unit-area normalization constraint is handled by dropping the final bin for chi2 calculations.",
+        "partial_detector_thrust_data_mc_ratio": "Primary peak detector-level thrust data and MC comparison. The upper panel compares the fixed-seed 10 percent peak-partition data tau distribution with the Phase 4a validation-half reconstructed MC shape, and the lower panel shows the data-to-MC ratio. The MC is single-energy near-peak simulation, so this is the D19-aligned detector diagnostic.",
+        "partial_corrected_thrust_vs_expected": "Primary peak corrected 10 percent thrust diagnostic. The corrected peak-partition normalized tau distribution is compared with the Phase 4a expected particle-level truth reference using the carried diagnostic covariance. This is a data-readiness check, not a final observed thrust result.",
+        "partial_corrected_thrust_pulls": "Primary peak corrected 10 percent thrust pulls. Pulls compare the corrected peak-partition density with the Phase 4a expected truth reference using the total diagnostic covariance. Threshold lines mark the predeclared 3 sigma diagnostic warning level without implying any retuning of the correction.",
+        "partial_all_scan_detector_thrust_data_mc_ratio": "All-scan detector-level thrust cross-check. The upper panel compares the fixed-seed 10 percent scan-inclusive data tau distribution with the Phase 4a validation-half reconstructed MC shape, and the lower panel shows the data-to-MC ratio. This figure is labelled cross-check only because D19 does not permit scan-inclusive nominal thrust use without scan-dependent response closure.",
+        "partial_all_scan_corrected_thrust_vs_expected": "All-scan corrected 10 percent thrust cross-check. The corrected scan-inclusive normalized tau distribution is compared with the Phase 4a expected particle-level truth reference using the same frozen correction and covariance inputs. It is diagnostic only and is not promoted to the nominal Phase 4b validation.",
+        "partial_all_scan_corrected_thrust_pulls": "All-scan corrected 10 percent thrust pulls. Pulls compare the corrected scan-inclusive density with the Phase 4a expected truth reference using the total diagnostic covariance. Threshold lines mark the same predeclared warning level used for the primary peak partition.",
+        "partial_covariance_correlation": "Primary peak partial thrust covariance correlation. The matrix shows the total diagnostic correlation used for the peak corrected-thrust comparison after adding data statistics and Phase 4a expected-model covariance. The unit-area normalization constraint is handled by dropping the final bin for chi2 calculations.",
+        "partial_partition_chi2_summary": "Partitioned thrust chi2 summary. The markers show full-covariance chi2/ndf for the fixed-seed 10 percent peak, 1994 near-peak, off-peak, and all-scan partitions. The primary peak and all-scan cross-check are distinguished so the D19 scope is visible at review.",
+        "partial_whitened_residuals_peak": "Primary peak whitened residuals. The bars show the reduced-covariance eigenmode residuals for the peak corrected-thrust comparison with the Phase 4a expected truth reference. This decomposes the failing chi2 without changing correction factors, binning, or covariance sizes.",
+        "partial_whitened_residuals_all_scan": "All-scan whitened residuals. The bars show the reduced-covariance eigenmode residuals for the scan-inclusive cross-check against the Phase 4a expected truth reference. This is diagnostic only and remains separate from the D19-aligned primary validation.",
         "partial_lineshape_readiness": "Hadronic lineshape readiness at Phase 4b. The statuses carry forward the Phase 4a readiness assessment after adding 10 percent split diagnostics. Exact period mapping, backgrounds, off-peak acceptance, ISR modelling, and active covariance remain insufficient for a non-circular lineshape fit.",
     }
     (OUT / "figure_captions.json").write_text(json.dumps(captions, indent=2, sort_keys=True) + "\n")

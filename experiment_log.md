@@ -669,3 +669,20 @@ Residual warnings are the previously accepted small overfull hboxes at
   propagation.
 - Verification before checkpoint commit: `pixi run p4b-check` passed and
   `git diff --check` passed.
+
+## 2026-05-23 UTC - Phase 4b plot and artifact propagation
+
+- Committed the partition-diagnostics checkpoint in `35c51d3`
+  (`fix(phase4b): add thrust partition diagnostics`).
+- Updated Phase 4b plotting so the existing primary thrust figures now render
+  the D19-aligned `peak` partition, with `all_scan` rendered as explicitly
+  cross-check-only figures. Added the partition chi2 summary and peak/all-scan
+  whitened-residual figures.
+- Fixed the reviewer-flagged pull-plot issue by moving the pull legend outside
+  the axes and away from the +3 diagnostic threshold line.
+- Updated `INFERENCE_PARTIAL.md`, figure captions, and the Phase 4b checker to
+  require `partial_thrust_partition_diagnostics.json`, D19 scope, all-scan
+  cross-check labelling, partition arrays, and the no-tuning metadata.
+- Verification passed for this group: `pixi run py -m py_compile` on the
+  changed scripts, `pixi run p4b-plots`, `pixi run p4b-artifact`,
+  `pixi run p4b-check`, `pixi run lint-plots`, and `git diff --check`.

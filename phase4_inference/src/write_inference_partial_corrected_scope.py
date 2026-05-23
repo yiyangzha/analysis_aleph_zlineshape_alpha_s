@@ -67,6 +67,7 @@ def main() -> None:
     thrust = read_json(RESULTS / "partial_thrust_data_result.json")
     comparisons = read_json(RESULTS / "partial_validation_comparisons.json")
     covariance = read_json(RESULTS / "partial_covariance_diagnostics.json")
+    partitions = read_json(RESULTS / "partial_thrust_partition_diagnostics.json")
     provenance = read_json(RESULTS / "partial_input_provenance.json")
     commitments = read_json(RESULTS / "partial_commitment_status.json")
     blinding = read_json(RESULTS / "blinding_guard.json")
@@ -76,6 +77,9 @@ def main() -> None:
     totals = yields["totals"]
     primary_chi2 = comparisons["full_covariance_chi2_vs_phase4a_truth"]
     closure_chi2 = comparisons["full_covariance_chi2_vs_phase4a_corrected_expected"]
+    primary_partition = comparisons["primary_partition"]
+    cross_check_partition = comparisons["cross_check_partition"]
+    primary_summary = comparisons["pull_summary_vs_phase4a_truth"]
 
     file_rows = [
         [
@@ -111,6 +115,59 @@ def main() -> None:
         ]
         for i in range(len(thrust["bin_centers_tau"]))
     ]
+    partition_rows = [
+        [
+            row["partition"],
+            row["role"],
+            row["partial_selected_count"],
+            row["partial_selected_tau_in_bins"],
+            row["primary_for_phase4b_validation"],
+            row["cross_check_only"],
+        ]
+        for row in thrust["partition_rows"]
+    ]
+    partition_comparison_rows = []
+    for row in thrust["partition_rows"]:
+        partition = row["partition"]
+        comparison = comparisons["partition_comparisons"][partition]
+        chi2 = comparison["full_covariance_chi2_vs_phase4a_truth"]
+        summary = comparison["pull_summary_vs_phase4a_truth"]
+        partition_comparison_rows.append(
+            [
+                partition,
+                chi2["chi2"],
+                chi2["ndf"],
+                chi2["chi2_ndf"],
+                chi2["p_value"],
+                summary["pull_rms"],
+                summary["n_abs_pull_gt_2"],
+                summary["n_abs_pull_gt_3"],
+                comparison["status"],
+            ]
+        )
+    component_rows = []
+    for name, diagnostic in comparisons["covariance_component_diagnostics_vs_phase4a_truth"].items():
+        chi2 = diagnostic["full_covariance_chi2"]
+        component_rows.append(
+            [
+                name,
+                chi2["chi2"],
+                chi2["ndf"],
+                chi2["chi2_ndf"],
+                chi2["p_value"],
+                diagnostic["fraction_of_total_reduced_trace"],
+            ]
+        )
+    eigen_rows = [
+        [
+            mode["mode_index"],
+            mode["eigenvalue"],
+            mode["whitened_residual"],
+            mode["chi2_contribution"],
+        ]
+        for mode in comparisons["eigenmode_diagnostics_vs_phase4a_truth"]["dominant_modes"]
+    ]
+    no_tuning_rows = [[key, value] for key, value in partitions["no_tuning_contract"].items()]
     provenance_rows = [[item["name"], item["provenance"], item["role"], item["path"]] for item in provenance["inputs"]]
     requirement_rows = [[item["item"], item["status"], item["evidence"]] for item in lineshape["requirements"]]
     covariance_rows = [
@@ -134,7 +191,7 @@ This Phase 4b artifact records the fixed-seed 10 percent archived-data validatio
 
 The deterministic split scanned {fmt(totals["entries_scanned"])} entries and retained {fmt(totals["partial_entries"])} entries, giving a fraction of {fmt(totals["partial_entry_fraction"], 6)}. The 10 percent selected hadronic diagnostic contains {fmt(totals["partial_selected_count"])} selected events, with {fmt(totals["partial_selected_tau_in_bins"])} selected events inside the tau binning used by the Phase 4a correction. The selected-key digest is `{split["selected_key_digest_blake2b16"]}`, which is the reproducibility fingerprint for this partial-unblinding sample.
 
-The corrected 10 percent thrust diagnostic compared with the Phase 4a expected particle-level truth reference gives full-covariance chi2/ndf = {fmt(primary_chi2["chi2"], 5)}/{primary_chi2["ndf"]} = {fmt(primary_chi2["chi2_ndf"], 4)} with p = {fmt(primary_chi2["p_value"], 4)}. The maximum absolute pull is {fmt(comparisons["max_abs_pull_vs_phase4a_truth"], 4)}. The comparison status is `{comparisons["status"]}`. Threshold crossings are validation findings for review, not tuning instructions.
+The primary D19-aligned corrected thrust diagnostic now uses the `{primary_partition}` partition, while `{cross_check_partition}` is serialized only as a cross-check. The primary comparison with the Phase 4a expected particle-level truth reference gives full-covariance chi2/ndf = {fmt(primary_chi2["chi2"], 5)}/{primary_chi2["ndf"]} = {fmt(primary_chi2["chi2_ndf"], 4)} with p = {fmt(primary_chi2["p_value"], 4)}. The maximum absolute pull is {fmt(comparisons["max_abs_pull_vs_phase4a_truth"], 4)}, the pull RMS is {fmt(primary_summary["pull_rms"], 4)}, and the counts of bins with |pull| > 2 and |pull| > 3 are {primary_summary["n_abs_pull_gt_2"]} and {primary_summary["n_abs_pull_gt_3"]}. The comparison status is `{comparisons["status"]}`. Threshold crossings are validation findings for review, not tuning instructions.
 
 ## Inputs And Provenance
 
@@ -174,7 +231,13 @@ The scan-group rows compare the partial selected yields with the Phase 3 correct
 
 ## Thrust 10 Percent Data Diagnostic
 
-The thrust observable is the same tau = 1 - T binning used in Phase 4a. The Phase 4a bin-by-bin correction factors are applied to the fixed-seed 10 percent detector-level distribution. The result is a normalized diagnostic shape, not a final observed particle-level measurement and not an alpha_s extraction.
+The thrust observable is the same tau = 1 - T binning used in Phase 4a. The Phase 4a bin-by-bin correction factors are applied to the fixed-seed 10 percent detector-level distribution without retuning. The D19-aligned primary validation is the `{primary_partition}` partition; `{cross_check_partition}` remains cross-check only until scan-dependent response closure exists. The result is a normalized diagnostic shape, not a final observed particle-level measurement and not an alpha_s extraction.
+
+{md_table(["Partition", "Role", "Selected", "Tau in bins", "Primary", "Cross-check only"], partition_rows)}
+
+The partition table is serialized in {list_file(RESULTS / "partial_thrust_partition_diagnostics.json")}. It uses the same selected event keys as the original fixed-seed 10 percent split; no new random split and no full-data access are introduced.
+
+{md_table(["No-tuning contract item", "Value"], no_tuning_rows)}
 
 {md_table(["Bin", "Tau low", "Tau high", "Reco count", "Corrected density", "Data minus expected", "Pull"], bin_rows)}
 
@@ -184,7 +247,17 @@ The thrust observable is the same tau = 1 - T binning used in Phase 4a. The Phas
 
 {figure_markdown(captions, "partial_corrected_thrust_pulls")}
 
-The primary comparison uses the Phase 4a validation truth density as the expected reference and the reduced full covariance with the final bin dropped because normalized densities have a unit-area constraint. The secondary comparison to the Phase 4a corrected expected density gives chi2/ndf = {fmt(closure_chi2["chi2"], 5)}/{closure_chi2["ndf"]} = {fmt(closure_chi2["chi2_ndf"], 4)} with p = {fmt(closure_chi2["p_value"], 4)}.
+{md_table(["Partition", "Chi2", "NDF", "Chi2/NDF", "p-value", "Pull RMS", "|pull| > 2", "|pull| > 3", "Status"], partition_comparison_rows)}
+
+{figure_markdown(captions, "partial_partition_chi2_summary")}
+
+{figure_markdown(captions, "partial_all_scan_detector_thrust_data_mc_ratio")}
+
+{figure_markdown(captions, "partial_all_scan_corrected_thrust_vs_expected")}
+
+{figure_markdown(captions, "partial_all_scan_corrected_thrust_pulls")}
+
+The primary comparison uses the Phase 4a validation truth density as the expected reference and the reduced full covariance with the final bin dropped because normalized densities have a unit-area constraint. The secondary comparison to the Phase 4a corrected expected density gives chi2/ndf = {fmt(closure_chi2["chi2"], 5)}/{closure_chi2["ndf"]} = {fmt(closure_chi2["chi2_ndf"], 4)} with p = {fmt(closure_chi2["p_value"], 4)}. The peak and 1994 near-peak partitions still fail the predeclared chi2/p-value checks, so the regression is not cleared by demoting scan-inclusive aggregation alone.
 
 ## Covariance Diagnostics
 
@@ -193,6 +266,18 @@ The total diagnostic covariance is the sum of the 10 percent data statistical co
 {md_table(["Matrix", "Rank", "Min eig.", "Max eig.", "Cond.", "PSD"], covariance_rows)}
 
 {figure_markdown(captions, "partial_covariance_correlation")}
+
+The covariance-component diagnostics below are diagnostics only. They decompose the primary peak residual with data-stat-only, Phase 4a-model-only, and total covariance choices; they do not redefine the pass/fail statistic.
+
+{md_table(["Component", "Chi2", "NDF", "Chi2/NDF", "p-value", "Trace fraction"], component_rows)}
+
+The leading reduced-covariance eigenmodes localize which whitened residuals dominate the primary peak chi2. These values are serialized in {list_file(RESULTS / "partial_validation_comparisons.json")} and plotted for the primary and cross-check partitions.
+
+{md_table(["Mode", "Eigenvalue", "Whitened residual", "Chi2 contribution"], eigen_rows)}
+
+{figure_markdown(captions, "partial_whitened_residuals_peak")}
+
+{figure_markdown(captions, "partial_whitened_residuals_all_scan")}
 
 ## Hadronic Lineshape Readiness
 
@@ -221,6 +306,7 @@ Published-input-derived `R_l`, `N_nu`, and width quantities remain external refe
 - {list_file(RESULTS / "partial_thrust_data_result.json")}: corrected 10 percent thrust diagnostic and covariance arrays.
 - {list_file(RESULTS / "partial_validation_comparisons.json")}: pulls and full-covariance chi2 comparisons to Phase 4a expected references.
 - {list_file(RESULTS / "partial_covariance_diagnostics.json")}: covariance matrices, correlations, eigenvalues, rank, and PSD checks.
+- {list_file(RESULTS / "partial_thrust_partition_diagnostics.json")}: D19-relevant partition diagnostics, covariance decompositions, eigenmode residuals, and no-tuning metadata.
 - {list_file(RESULTS / "partial_input_provenance.json")}: provenance labels for the inputs used here.
 - {list_file(RESULTS / "partial_commitment_status.json")}: commitment carry-forward for Phase 4b.
 - {list_file(RESULTS / "blinding_guard.json")}: fixed-seed partial-unblinding guard and forbidden-output checklist.
@@ -243,7 +329,7 @@ pixi run p4b
 
 ## Human Gate Status
 
-This artifact is ready to hand to the Phase 4b note writer after executor verification. The note writer should update `ANALYSIS_NOTE_4a_v3.md` into `ANALYSIS_NOTE_4b_v1.md`, add the 10 percent diagnostics above, and preserve the statement that Phase 4c full-data results require explicit human approval after 4-bot+bib review.
+This artifact is ready to hand to the Phase 4b note writer after executor verification. For the regression iteration, the note writer should produce a non-destructive `ANALYSIS_NOTE_4b_v2.md`, add the partition diagnostics above, and preserve the statement that Phase 4c full-data results require explicit human approval after 4-bot+bib review.
 """
 
     ARTIFACT.write_text(artifact)

@@ -37,3 +37,15 @@ with the inherited model under the user's explicit process note.
   scan-inclusive aggregation mistake.
 - Verification before checkpoint commit: `pixi run p4b-check` passed and
   `git diff --check` passed.
+- Checkpoint committed as `35c51d3` (`fix(phase4b): add thrust partition
+  diagnostics`).
+- Plot/artifact/checker propagation completed. Existing primary thrust figures
+  now show the `peak` partition, `all_scan` is plotted separately as a
+  cross-check, partition chi2 and whitened-residual figures were added, and
+  the pull legend was moved away from the +3 line.
+- `INFERENCE_PARTIAL.md` and `check_partial_artifact.py` now require the D19
+  partition scope, no-tuning metadata, partition arrays, and
+  `partial_thrust_partition_diagnostics.json`.
+- Verification for this group passed: `pixi run py -m py_compile` on changed
+  scripts, `pixi run p4b-plots`, `pixi run p4b-artifact`,
+  `pixi run p4b-check`, `pixi run lint-plots`, and `git diff --check`.
