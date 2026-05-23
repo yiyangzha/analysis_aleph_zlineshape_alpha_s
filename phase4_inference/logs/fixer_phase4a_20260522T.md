@@ -92,3 +92,11 @@ Finding: Phase 2 ratio panels carried sparse high-uncertainty tail bins into the
 Fix: `phase2_exploration/src/plot_exploration.py` now uses the same display-only ratio mask as Phase 3: finite positive data/MC ratio, at least 25 raw data and MC events in the bin, and relative ratio uncertainty no more than 100%. The mask is applied only to the ratio-panel points and y-axis range; the normalized spectra and Phase 2 `variable_survey.json` chi2/ndf diagnostics are unchanged.
 
 Verification: `pixi run p2-plots` passed and regenerated Phase 2 figures and `figure_captions.json`. The caption metadata now reports displayed, masked, and valid ratio-bin counts for every Phase 2 ratio figure. Neighborhood check: all Phase 2 ratio comparison figures, not only the three named by the arbiter, now carry the display policy and the quantitative-diagnostics preservation statement; the energy-coverage raw-count plot is explicitly left without ratio-display metadata.
+
+## BibTeX Metadata Fix
+
+Finding: the Phase 4a BibTeX validator found an official-record title mismatch for `ALEPHZedometry1999` and missing published DOI/journal metadata for `OPALZedometry2000` and `L3ZPole2000`.
+
+Fix: `phase4_inference/4a_expected/outputs/references.bib` now uses the official ALEPH title `Measurement of the Z Resonance Parameters at LEP` with EPJ C 14, pages 1-50, issued 2000, DOI `10.1007/s100520000319`; OPAL now has DOI `10.1007/s100520100627`, EPJ C 19, pages 587-651, issued 2001; L3 now has DOI `10.1007/s100520050001`, EPJ C 16, pages 1-40, issued 2000.
+
+Neighborhood check: the three Z-pole reference entries were checked together for title, journal, volume, pages, issued year, DOI, arXiv/url retention, and plain-text title formatting compatible with citeproc.

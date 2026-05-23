@@ -141,3 +141,9 @@
 - Change: `phase2_exploration/src/plot_exploration.py` now applies the Phase 3 display-only ratio mask to Phase 2 ratio panels: bins must have finite positive ratios, at least 25 raw data and MC events, and relative ratio uncertainty no more than 100%.
 - Display-policy semantics: the mask only controls ratio-panel rendering and y-axis scaling. The normalized spectra and all bins used in Phase 2 quantitative diagnostics remain included in `phase2_exploration/outputs/variable_survey.json`.
 - Verification: `pixi run p2-plots` passed and regenerated the Phase 2 figure PDFs/PNGs and `figure_captions.json`, which now records the display policy and ratio-bin accounting for all Phase 2 ratio figures.
+
+## 2026-05-23 UTC — Phase 4a fixer: bibliography metadata repair
+
+- Finding: Phase 4a BibTeX validation flagged the ALEPH title as an official-record mismatch and OPAL/L3 as missing published DOI and journal metadata.
+- Change: `phase4_inference/4a_expected/outputs/references.bib` now gives `ALEPHZedometry1999` the official title "Measurement of the Z Resonance Parameters at LEP", European Physical Journal C 14, pages 1-50, issued 2000, DOI `10.1007/s100520000319`.
+- Change: `OPALZedometry2000` now includes DOI `10.1007/s100520100627`, European Physical Journal C 19, pages 587-651, issued 2001; `L3ZPole2000` now includes DOI `10.1007/s100520050001`, European Physical Journal C 16, pages 1-40, issued 2000.

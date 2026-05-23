@@ -52,3 +52,9 @@
 - Transcribed Table 21 rows for the local 1992-1995 years (PDF page 75) for source context only. These cross sections are not used to fit a lineshape or derive luminosity from local event counts.
 - Pursued the paper's Ref. 41 complementary information pointer from the reference list (PDF page 95): `http://alephwww.cern.ch/ALPUB/paper/paper 99.html`, URL-encoded variants, and HTTPS variants. Outcomes were redirects to `aleph.web.cern.ch` followed by DNS failure, TLS host-name mismatch, or HTTP 403. The complementary covariance material remains unrecovered.
 - Phase 4a recovery conclusion: the luminosity/beam-energy source is now `published_pdf_inputs_transcribed_mapping_partial`, not `not recovered`; exact local period mapping, full covariance recovery, lepton-channel inputs, and off-peak detector modelling remain blockers.
+
+## 2026-05-23 UTC — Phase 4a bibliography metadata repair
+
+- Checked public metadata records for the ALEPH final Z-resonance paper after the Phase 4a BibTeX validation finding. CDS/INSPIRE-style records identify the official title as "Measurement of the Z Resonance Parameters at LEP", European Physical Journal C 14, pages 1-50, issued 2000, DOI `10.1007/s100520000319`.
+- Used the arbiter-provided verified OPAL metadata: DOI `10.1007/s100520100627`, European Physical Journal C 19, pages 587-651, issued 2001.
+- Used the arbiter-provided verified L3 metadata: DOI `10.1007/s100520050001`, European Physical Journal C 16, pages 1-40, issued 2000.
