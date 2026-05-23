@@ -636,3 +636,36 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Process limitation: the available subagent spawn tool does not expose the
   required `opus` model override. The fixer will be spawned with the inherited
   model, and this deviation is recorded here for audit.
+
+## 2026-05-23 UTC - Phase 4b regression fixer start
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for
+  `phase4_inference/4b_partial/review/regression/REGRESSION_TICKET.md`.
+- Compatibility limitation: repository instructions require subagents to run as
+  `model: "opus"`, but this execution tool exposes no `opus` selector. This
+  fixer is proceeding with the inherited model and also records the limitation
+  in `phase4_inference/logs/fixer_phase4b_regression_20260523T205342Z.md`.
+- Approved scope: preserve the fixed-seed 10 percent split exactly; add
+  partitioned thrust diagnostics for peak, 1994 near-peak, sideband/scan, and
+  all-scan cross-checks; do not retune corrections or uncertainties; do not
+  produce full-data or Phase 4c outputs.
+
+## 2026-05-23 UTC - Phase 4b partition diagnostics checkpoint
+
+- Implemented partitioned Phase 4b thrust diagnostics in
+  `phase4_inference/src/p4b_partial_data.py` and regenerated JSON/NPZ outputs
+  with `pixi run p4b-partial`.
+- The fixed-seed 10 percent split was preserved exactly: selected-key digest
+  remains `835d24b1caca6aa95fc5ad0ad5caa19c`.
+- New primary validation partition is `peak`, matching D19 peak-only nominal
+  scope; `all_scan` is retained as a cross-check-only partition. Additional
+  serialized partitions are `1994_near_peak`, `near_peak_side`, `low_scan`,
+  `high_scan`, and `off_peak_sideband`.
+- Diagnostic outcome: `peak` still has chi2/ndf = 35.549/9 = 3.950 with
+  p = 4.766e-05 and status `review_required_chi2_alarm`; `1994_near_peak`
+  has chi2/ndf = 38.143/9 = 4.238 with p = 1.641e-05. This means the
+  regression cannot be cleared by demoting all-scan aggregation alone and must
+  be documented for Phase 4a/Phase 3 escalation consideration after artifact
+  propagation.
+- Verification before checkpoint commit: `pixi run p4b-check` passed and
+  `git diff --check` passed.

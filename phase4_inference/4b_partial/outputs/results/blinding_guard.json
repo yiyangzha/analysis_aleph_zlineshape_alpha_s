@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-05-23T18:31:05+00:00",
+  "created_utc": "2026-05-23T21:14:20+00:00",
   "fixed_seed_10_percent_only": true,
   "forbidden_outputs_absent": [
     "Phase 4c observed result",
@@ -20,6 +20,7 @@
     "partial_thrust_data_result.json",
     "partial_validation_comparisons.json",
     "partial_covariance_diagnostics.json",
+    "partial_thrust_partition_diagnostics.json",
     "partial_input_provenance.json",
     "partial_commitment_status.json",
     "blinding_guard.json",

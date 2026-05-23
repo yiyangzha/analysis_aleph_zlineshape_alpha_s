@@ -39,6 +39,37 @@ PARTIAL_FRACTION = 0.10
 HASH_METHOD = "blake2b_digest64_seed_file_entry_run_event"
 TAU_BINS = np.array([0.0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.16, 0.20, 0.30, 0.50])
 SELECTION_DESCRIPTION = "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+PRIMARY_THRUST_PARTITION = "peak"
+CROSS_CHECK_THRUST_PARTITION = "all_scan"
+PARTITION_ORDER = [
+    "peak",
+    "1994_near_peak",
+    "near_peak_side",
+    "low_scan",
+    "high_scan",
+    "off_peak_sideband",
+    "all_scan",
+]
+SCAN_GROUP_NAMES = ("low_scan", "near_peak_side", "peak", "high_scan")
+OFF_PEAK_GROUP_NAMES = ("low_scan", "near_peak_side", "high_scan")
+PARTITION_DEFINITIONS = {
+    "peak": "Fixed-seed 10 percent selected events with local reconstructed Energy in the peak scan window.",
+    "1994_near_peak": "Subset of peak events from local year 1994, matching the available near-peak detector-response period most closely.",
+    "near_peak_side": "Fixed-seed 10 percent selected events outside the peak window but still close to the Z peak.",
+    "low_scan": "Fixed-seed 10 percent selected events in the lower-energy scan side.",
+    "high_scan": "Fixed-seed 10 percent selected events in the higher-energy scan side.",
+    "off_peak_sideband": "Union of low_scan, near_peak_side, and high_scan partitions; diagnostic only.",
+    "all_scan": "Union of all finite-energy scan groups; cross-check only under Phase 1 D19 until scan-dependent response closure exists.",
+}
+PARTITION_ROLES = {
+    "peak": "primary_d19_aligned_validation",
+    "1994_near_peak": "response_matched_subset_diagnostic",
+    "near_peak_side": "off_peak_diagnostic",
+    "low_scan": "off_peak_diagnostic",
+    "high_scan": "off_peak_diagnostic",
+    "off_peak_sideband": "off_peak_combined_diagnostic",
+    "all_scan": "cross_check_only_not_nominal",
+}
 
 
 def created_utc() -> str:
@@ -115,6 +146,22 @@ def scan_group(energy: float) -> str:
     if 91.10 <= energy <= 91.30:
         return "peak"
     return "near_peak_side"
+
+
+def scan_groups_array(energy: np.ndarray) -> np.ndarray:
+    return np.array([scan_group(float(value)) for value in energy], dtype=object)
+
+
+def partition_masks(years: np.ndarray, groups: np.ndarray) -> dict[str, np.ndarray]:
+    return {
+        "peak": groups == "peak",
+        "1994_near_peak": (groups == "peak") & (years == 1994),
+        "near_peak_side": groups == "near_peak_side",
+        "low_scan": groups == "low_scan",
+        "high_scan": groups == "high_scan",
+        "off_peak_sideband": np.isin(groups, OFF_PEAK_GROUP_NAMES),
+        "all_scan": np.isin(groups, SCAN_GROUP_NAMES),
+    }
 
 
 def hash_fraction(file_name: str, entry_index: int, run_no: int, event_no: int) -> float:
@@ -206,12 +253,165 @@ def pull_values(diff: np.ndarray, covariance: np.ndarray) -> list[float | None]:
     return pulls
 
 
+def pull_summary(pulls: list[float | None]) -> dict[str, Any]:
+    finite = np.array([pull for pull in pulls if pull is not None], dtype=np.float64)
+    if len(finite) == 0:
+        return {
+            "pull_rms": None,
+            "max_abs_pull": None,
+            "n_abs_pull_gt_2": 0,
+            "n_abs_pull_gt_3": 0,
+        }
+    abs_pulls = np.abs(finite)
+    return {
+        "pull_rms": float(np.sqrt(np.mean(finite**2))),
+        "max_abs_pull": float(np.max(abs_pulls)),
+        "n_abs_pull_gt_2": int(np.count_nonzero(abs_pulls > 2.0)),
+        "n_abs_pull_gt_3": int(np.count_nonzero(abs_pulls > 3.0)),
+    }
+
+
+def eigenmode_diagnostics(diff: np.ndarray, covariance: np.ndarray, drop_last: bool = True) -> dict[str, Any]:
+    vector = diff[:-1] if drop_last else diff
+    matrix = covariance[:-1, :-1] if drop_last else covariance
+    if len(vector) == 0:
+        return {"status": "not_computed", "reason": "empty vector"}
+    try:
+        eigenvalues, eigenvectors = np.linalg.eigh(matrix)
+    except np.linalg.LinAlgError as exc:
+        return {"status": "not_computed", "reason": str(exc)}
+    positive = eigenvalues > 1e-12
+    projections = eigenvectors.T @ vector
+    whitened = np.full_like(projections, np.nan, dtype=np.float64)
+    whitened[positive] = projections[positive] / np.sqrt(eigenvalues[positive])
+    contributions = whitened**2
+    order = np.argsort(np.nan_to_num(contributions, nan=-np.inf))[::-1]
+    return {
+        "status": "computed",
+        "drop_last_bin": drop_last,
+        "eigenvalues": eigenvalues,
+        "mode_projections": projections,
+        "whitened_residuals": whitened,
+        "chi2_contributions": contributions,
+        "dominant_modes": [
+            {
+                "mode_index": int(index),
+                "eigenvalue": float(eigenvalues[index]),
+                "whitened_residual": None if not math.isfinite(float(whitened[index])) else float(whitened[index]),
+                "chi2_contribution": None if not math.isfinite(float(contributions[index])) else float(contributions[index]),
+            }
+            for index in order[: min(5, len(order))]
+        ],
+    }
+
+
+def covariance_component_diagnostics(
+    diff: np.ndarray,
+    data_stat_cov: np.ndarray,
+    expected_model_cov: np.ndarray,
+    total_cov: np.ndarray,
+) -> dict[str, Any]:
+    components = {
+        "data_stat_only": data_stat_cov,
+        "phase4a_model_only": expected_model_cov,
+        "total": total_cov,
+    }
+    total_trace = float(np.trace(total_cov[:-1, :-1]))
+    diagnostics: dict[str, Any] = {}
+    for name, covariance in components.items():
+        reduced = covariance[:-1, :-1]
+        trace = float(np.trace(reduced))
+        diagnostics[name] = {
+            "full_covariance_chi2": chi2_with_covariance(diff, covariance, drop_last=True),
+            "reduced_trace": trace,
+            "fraction_of_total_reduced_trace": trace / total_trace if total_trace > 0 else None,
+            "covariance_diagnostics_reduced": covariance_diagnostics(reduced),
+        }
+    return diagnostics
+
+
 def correlation_from_covariance(covariance: np.ndarray) -> np.ndarray:
     diag = np.sqrt(np.clip(np.diag(covariance), 0.0, np.inf))
     with np.errstate(divide="ignore", invalid="ignore"):
         corr = covariance / np.outer(diag, diag)
     corr[~np.isfinite(corr)] = 0.0
     return corr
+
+
+def build_partition_diagnostic(
+    partition: str,
+    tau_counts: np.ndarray,
+    correction_factors: np.ndarray,
+    expected_model_cov: np.ndarray,
+    expected_truth: np.ndarray,
+    expected_corrected: np.ndarray,
+    detector_mc_density: np.ndarray,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    corrected_counts = tau_counts * correction_factors
+    count_cov = np.diag(np.maximum(tau_counts, 0.0) * correction_factors**2)
+    stat_cov = density_covariance(corrected_counts, count_cov)
+    total_cov = stat_cov + expected_model_cov
+    corrected_density = density_from_counts(corrected_counts)
+    detector_density = density_from_counts(tau_counts)
+    diff_truth = corrected_density - expected_truth
+    diff_corrected = corrected_density - expected_corrected
+    primary_chi2 = chi2_with_covariance(diff_truth, total_cov, drop_last=True)
+    closure_reference_chi2 = chi2_with_covariance(diff_corrected, total_cov, drop_last=True)
+    pulls = pull_values(diff_truth, total_cov)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        detector_data_mc_ratio = detector_density / detector_mc_density
+    detector_data_mc_ratio[~np.isfinite(detector_data_mc_ratio)] = np.nan
+
+    covariance_payload = {
+        "data_stat_density_covariance": stat_cov,
+        "phase4a_expected_model_covariance_density": expected_model_cov,
+        "total_diagnostic_covariance_density": total_cov,
+        "total_diagnostic_correlation_density": correlation_from_covariance(total_cov),
+        "diagnostics": {
+            "data_stat_density_covariance": covariance_diagnostics(stat_cov),
+            "phase4a_expected_model_covariance_density": covariance_diagnostics(expected_model_cov),
+            "total_diagnostic_covariance_density": covariance_diagnostics(total_cov),
+            "total_diagnostic_covariance_reduced_drop_last_bin": covariance_diagnostics(total_cov[:-1, :-1]),
+        },
+    }
+    comparison_payload = {
+        "partition": partition,
+        "role": PARTITION_ROLES[partition],
+        "reference_role": "primary" if partition == PRIMARY_THRUST_PARTITION else PARTITION_ROLES[partition],
+        "cross_check_only": partition == CROSS_CHECK_THRUST_PARTITION,
+        "corrected_minus_phase4a_truth_density": diff_truth,
+        "corrected_minus_phase4a_corrected_expected_density": diff_corrected,
+        "pulls_vs_phase4a_truth": pulls,
+        "pull_summary_vs_phase4a_truth": pull_summary(pulls),
+        "max_abs_pull_vs_phase4a_truth": pull_summary(pulls)["max_abs_pull"],
+        "full_covariance_chi2_vs_phase4a_truth": primary_chi2,
+        "full_covariance_chi2_vs_phase4a_corrected_expected": closure_reference_chi2,
+        "covariance_component_diagnostics_vs_phase4a_truth": covariance_component_diagnostics(
+            diff_truth,
+            stat_cov,
+            expected_model_cov,
+            total_cov,
+        ),
+        "eigenmode_diagnostics_vs_phase4a_truth": eigenmode_diagnostics(diff_truth, total_cov, drop_last=True),
+        "status": comparison_status(primary_chi2, pulls),
+    }
+    thrust_payload = {
+        "partition": partition,
+        "role": PARTITION_ROLES[partition],
+        "definition": PARTITION_DEFINITIONS[partition],
+        "primary_for_phase4b_validation": partition == PRIMARY_THRUST_PARTITION,
+        "cross_check_only": partition == CROSS_CHECK_THRUST_PARTITION,
+        "raw_detector_selected_tau_counts": tau_counts,
+        "detector_selected_tau_density": detector_density,
+        "phase4a_detector_mc_density": detector_mc_density,
+        "detector_selected_data_over_phase4a_mc_ratio": detector_data_mc_ratio,
+        "correction_factors_from_phase4a": correction_factors,
+        "corrected_partial_counts": corrected_counts,
+        "corrected_partial_density": corrected_density,
+        "data_stat_density_covariance": stat_cov,
+        "total_diagnostic_covariance_density": total_cov,
+    }
+    return thrust_payload, comparison_payload, covariance_payload
 
 
 def aggregate_scan_rows(counter: Counter[tuple[str, str]], expected: dict[str, dict[str, int]]) -> list[dict[str, Any]]:
@@ -230,6 +430,33 @@ def aggregate_scan_rows(counter: Counter[tuple[str, str]], expected: dict[str, d
                 "expected_partial_selected_from_phase3": None if full_selected is None else PARTIAL_FRACTION * full_selected,
                 "selected_split_pull": binomial_pull(partial_selected, full_selected),
                 "selection": SELECTION_DESCRIPTION,
+                "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+            }
+        )
+    return rows
+
+
+def aggregate_partition_rows(
+    partition_total_counter: Counter[str],
+    partition_selected_counter: Counter[str],
+    partition_tau_counter: Counter[str],
+) -> list[dict[str, Any]]:
+    rows = []
+    for partition in PARTITION_ORDER:
+        partial_total = int(partition_total_counter[partition])
+        partial_selected = int(partition_selected_counter[partition])
+        tau_in_bins = int(partition_tau_counter[partition])
+        rows.append(
+            {
+                "partition": partition,
+                "role": PARTITION_ROLES[partition],
+                "definition": PARTITION_DEFINITIONS[partition],
+                "partial_total_count": partial_total,
+                "partial_selected_count": partial_selected,
+                "partial_selected_tau_in_bins": tau_in_bins,
+                "selected_fraction_of_partition": partial_selected / partial_total if partial_total else None,
+                "primary_for_phase4b_validation": partition == PRIMARY_THRUST_PARTITION,
+                "cross_check_only": partition == CROSS_CHECK_THRUST_PARTITION,
                 "provenance": "measured_from_fixed_seed_10_percent_archived_data",
             }
         )
@@ -273,8 +500,12 @@ def build_partial_data() -> dict[str, Any]:
 
     tau_counts = np.zeros(len(TAU_BINS) - 1, dtype=np.float64)
     detector_tau_counts_all_partial = np.zeros(len(TAU_BINS) - 1, dtype=np.float64)
+    partition_tau_counts = {partition: np.zeros(len(TAU_BINS) - 1, dtype=np.float64) for partition in PARTITION_ORDER}
     scan_counter: Counter[tuple[str, str]] = Counter()
     selected_scan_counter: Counter[tuple[str, str]] = Counter()
+    partition_total_counter: Counter[str] = Counter()
+    partition_selected_counter: Counter[str] = Counter()
+    partition_tau_counter: Counter[str] = Counter()
     file_rows = []
     selected_digest = hashlib.blake2b(digest_size=16)
 
@@ -313,6 +544,9 @@ def build_partial_data() -> dict[str, Any]:
                 years = parse_year(record, scalar_array(batch, "year", default=-1))
                 thrust = scalar_array(batch, "Thrust")
                 tau = 1.0 - thrust
+                rounded_energy = np.round(energy, 6)
+                groups = scan_groups_array(rounded_energy)
+                masks_by_partition = partition_masks(years, groups)
 
                 file_entries += n_batch
                 file_partial += int(np.count_nonzero(keep))
@@ -331,12 +565,25 @@ def build_partial_data() -> dict[str, Any]:
                     tau_counts += binned
                     file_tau_in_bins += int(np.sum(binned))
 
+                for partition, partition_mask in masks_by_partition.items():
+                    partial_partition_mask = keep & partition_mask
+                    selected_partition_mask = partial_selected_mask & partition_mask
+                    partition_total_counter[partition] += int(np.count_nonzero(partial_partition_mask))
+                    partition_selected_counter[partition] += int(np.count_nonzero(selected_partition_mask))
+                    partition_bins, partition_valid = bin_indices(tau[selected_partition_mask], TAU_BINS)
+                    if len(partition_bins):
+                        partition_binned = np.bincount(
+                            partition_bins[partition_valid],
+                            minlength=len(TAU_BINS) - 1,
+                        )
+                        partition_tau_counts[partition] += partition_binned
+                        partition_tau_counter[partition] += int(np.sum(partition_binned))
+
                 for entry, run, event in zip(entry_indices[partial_selected_mask], run_no[partial_selected_mask], event_no[partial_selected_mask], strict=True):
                     selected_digest.update(f"{file_name}|{int(entry)}|{int(run)}|{int(event)}\n".encode())
 
-                rounded_energy = np.round(energy, 6)
-                for group in sorted({scan_group(float(value)) for value in rounded_energy[keep & np.isfinite(rounded_energy)]}):
-                    group_mask = keep & np.array([scan_group(float(value)) == group for value in rounded_energy], dtype=bool)
+                for group in sorted(set(groups[keep & np.isfinite(rounded_energy)].tolist())):
+                    group_mask = keep & (groups == group)
                     scan_counter[(group, "total")] += int(np.count_nonzero(group_mask))
                     scan_counter[(group, "selected")] += int(np.count_nonzero(group_mask & selected))
                 for year in sorted(set(years[keep].tolist())):
@@ -370,6 +617,7 @@ def build_partial_data() -> dict[str, Any]:
     return {
         "file_rows": file_rows,
         "scan_group_rows": aggregate_scan_rows(scan_counter, expected_by_group),
+        "partition_rows": aggregate_partition_rows(partition_total_counter, partition_selected_counter, partition_tau_counter),
         "year_rows": [
             {
                 "year": year,
@@ -389,6 +637,7 @@ def build_partial_data() -> dict[str, Any]:
             "selected_split_pull": binomial_pull(partial_selected, phase3_yields["totals"]["selected_count"]),
         },
         "tau_counts": tau_counts,
+        "partition_tau_counts": partition_tau_counts,
         "detector_tau_counts_all_partial": detector_tau_counts_all_partial,
         "selected_key_digest": selected_digest.hexdigest(),
     }
@@ -399,67 +648,83 @@ def build_thrust_outputs(partial: dict[str, Any]) -> tuple[dict[str, Any], dict[
     validation = read_json(P4A_RESULTS / "thrust_validation.json")
     systematics = read_json(P4A_RESULTS / "thrust_systematics.json")
 
-    tau_counts = np.asarray(partial["tau_counts"], dtype=np.float64)
     correction_factors = np.asarray(expected["correction_factors"], dtype=np.float64)
-    corrected_counts = tau_counts * correction_factors
-    count_cov = np.diag(np.maximum(tau_counts, 0.0) * correction_factors**2)
-    stat_cov = density_covariance(corrected_counts, count_cov)
     expected_model_cov = np.asarray(expected["total_covariance_density"], dtype=np.float64)
-    total_cov = stat_cov + expected_model_cov
-    corrected_density = density_from_counts(corrected_counts)
-    detector_density = density_from_counts(tau_counts)
-    detector_all_partial_density = density_from_counts(np.asarray(partial["detector_tau_counts_all_partial"], dtype=np.float64))
-
     expected_truth = np.asarray(expected["validation_truth_density"], dtype=np.float64)
     expected_corrected = np.asarray(expected["corrected_expected_density"], dtype=np.float64)
-    diff_truth = corrected_density - expected_truth
-    diff_corrected = corrected_density - expected_corrected
-    primary_chi2 = chi2_with_covariance(diff_truth, total_cov, drop_last=True)
-    closure_reference_chi2 = chi2_with_covariance(diff_corrected, total_cov, drop_last=True)
-    pulls = pull_values(diff_truth, total_cov)
-    finite_pulls = np.array([pull for pull in pulls if pull is not None], dtype=np.float64)
-
     detector_mc_counts = np.asarray(expected["validation_reco_counts"], dtype=np.float64)
     detector_mc_density = density_from_counts(detector_mc_counts)
-    with np.errstate(divide="ignore", invalid="ignore"):
-        detector_data_mc_ratio = detector_density / detector_mc_density
-    detector_data_mc_ratio[~np.isfinite(detector_data_mc_ratio)] = np.nan
+
+    partition_thrust: dict[str, Any] = {}
+    partition_comparisons: dict[str, Any] = {}
+    partition_covariances: dict[str, Any] = {}
+    for partition in PARTITION_ORDER:
+        tau_counts = np.asarray(partial["partition_tau_counts"][partition], dtype=np.float64)
+        thrust_payload, comparison_payload, covariance_payload = build_partition_diagnostic(
+            partition,
+            tau_counts,
+            correction_factors,
+            expected_model_cov,
+            expected_truth,
+            expected_corrected,
+            detector_mc_density,
+        )
+        partition_thrust[partition] = thrust_payload
+        partition_comparisons[partition] = comparison_payload
+        partition_covariances[partition] = covariance_payload
+
+    primary_thrust = partition_thrust[PRIMARY_THRUST_PARTITION]
+    primary_comparison = partition_comparisons[PRIMARY_THRUST_PARTITION]
+    primary_covariance = partition_covariances[PRIMARY_THRUST_PARTITION]
+    all_scan_thrust = partition_thrust[CROSS_CHECK_THRUST_PARTITION]
+    detector_all_partial_density = density_from_counts(np.asarray(partial["detector_tau_counts_all_partial"], dtype=np.float64))
 
     covariance = {
         "created_utc": created_utc(),
+        "primary_partition": PRIMARY_THRUST_PARTITION,
+        "cross_check_partition": CROSS_CHECK_THRUST_PARTITION,
         "normalization_constraint_note": "The normalized-density covariance is singular by construction; chi2 drops the final tau bin.",
-        "data_stat_density_covariance": stat_cov,
+        "partition_definitions": PARTITION_DEFINITIONS,
+        "partition_roles": PARTITION_ROLES,
+        "partitions": partition_covariances,
+        "data_stat_density_covariance": primary_covariance["data_stat_density_covariance"],
         "phase4a_expected_model_covariance_density": expected_model_cov,
-        "total_diagnostic_covariance_density": total_cov,
-        "total_diagnostic_correlation_density": correlation_from_covariance(total_cov),
-        "diagnostics": {
-            "data_stat_density_covariance": covariance_diagnostics(stat_cov),
-            "phase4a_expected_model_covariance_density": covariance_diagnostics(expected_model_cov),
-            "total_diagnostic_covariance_density": covariance_diagnostics(total_cov),
-            "total_diagnostic_covariance_reduced_drop_last_bin": covariance_diagnostics(total_cov[:-1, :-1]),
-        },
+        "total_diagnostic_covariance_density": primary_covariance["total_diagnostic_covariance_density"],
+        "total_diagnostic_correlation_density": primary_covariance["total_diagnostic_correlation_density"],
+        "diagnostics": primary_covariance["diagnostics"],
     }
 
     thrust = {
         "created_utc": created_utc(),
         "scope": "Phase 4b fixed-seed 10 percent archived-data thrust validation; not a final observed result",
+        "primary_partition": PRIMARY_THRUST_PARTITION,
+        "cross_check_partition": CROSS_CHECK_THRUST_PARTITION,
+        "partition_definitions": PARTITION_DEFINITIONS,
+        "partition_roles": PARTITION_ROLES,
+        "partition_rows": partial["partition_rows"],
+        "partitions": partition_thrust,
         "observable": expected["observable"],
         "bin_edges_tau": TAU_BINS,
         "bin_centers_tau": 0.5 * (TAU_BINS[:-1] + TAU_BINS[1:]),
         "bin_widths_tau": np.diff(TAU_BINS),
         "partial_data_seed": PARTIAL_DATA_SEED,
         "partial_fraction": PARTIAL_FRACTION,
-        "raw_detector_selected_tau_counts": tau_counts,
+        "raw_detector_selected_tau_counts": primary_thrust["raw_detector_selected_tau_counts"],
         "raw_detector_all_partial_tau_counts": partial["detector_tau_counts_all_partial"],
-        "detector_selected_tau_density": detector_density,
+        "detector_selected_tau_density": primary_thrust["detector_selected_tau_density"],
         "detector_all_partial_tau_density": detector_all_partial_density,
         "phase4a_detector_mc_density": detector_mc_density,
-        "detector_selected_data_over_phase4a_mc_ratio": detector_data_mc_ratio,
+        "detector_selected_data_over_phase4a_mc_ratio": primary_thrust["detector_selected_data_over_phase4a_mc_ratio"],
+        "all_scan_detector_selected_tau_density": all_scan_thrust["detector_selected_tau_density"],
+        "all_scan_detector_selected_data_over_phase4a_mc_ratio": all_scan_thrust[
+            "detector_selected_data_over_phase4a_mc_ratio"
+        ],
         "correction_factors_from_phase4a": correction_factors,
-        "corrected_partial_counts": corrected_counts,
-        "corrected_partial_density": corrected_density,
-        "data_stat_density_covariance": stat_cov,
-        "total_diagnostic_covariance_density": total_cov,
+        "corrected_partial_counts": primary_thrust["corrected_partial_counts"],
+        "corrected_partial_density": primary_thrust["corrected_partial_density"],
+        "all_scan_corrected_partial_density": all_scan_thrust["corrected_partial_density"],
+        "data_stat_density_covariance": primary_thrust["data_stat_density_covariance"],
+        "total_diagnostic_covariance_density": primary_thrust["total_diagnostic_covariance_density"],
         "alpha_s_status": {
             "quoted": False,
             "reason": "Phase 4b is a 10 percent validation gate; alpha_s remains unquoted until Phase 4c approval and theory/hadronization prerequisites.",
@@ -473,23 +738,40 @@ def build_thrust_outputs(partial: dict[str, Any]) -> tuple[dict[str, Any], dict[
     comparisons = {
         "created_utc": created_utc(),
         "scope": "10 percent data diagnostics compared to Phase 4a expected references",
+        "primary_partition": PRIMARY_THRUST_PARTITION,
+        "cross_check_partition": CROSS_CHECK_THRUST_PARTITION,
+        "partition_definitions": PARTITION_DEFINITIONS,
+        "partition_roles": PARTITION_ROLES,
+        "partition_comparisons": partition_comparisons,
         "primary_reference": "phase4a_validation_truth_density",
         "secondary_reference": "phase4a_corrected_expected_density",
-        "corrected_minus_phase4a_truth_density": diff_truth,
-        "corrected_minus_phase4a_corrected_expected_density": diff_corrected,
-        "pulls_vs_phase4a_truth": pulls,
-        "max_abs_pull_vs_phase4a_truth": float(np.max(np.abs(finite_pulls))) if len(finite_pulls) else None,
-        "full_covariance_chi2_vs_phase4a_truth": primary_chi2,
-        "full_covariance_chi2_vs_phase4a_corrected_expected": closure_reference_chi2,
+        "corrected_minus_phase4a_truth_density": primary_comparison["corrected_minus_phase4a_truth_density"],
+        "corrected_minus_phase4a_corrected_expected_density": primary_comparison[
+            "corrected_minus_phase4a_corrected_expected_density"
+        ],
+        "pulls_vs_phase4a_truth": primary_comparison["pulls_vs_phase4a_truth"],
+        "pull_summary_vs_phase4a_truth": primary_comparison["pull_summary_vs_phase4a_truth"],
+        "max_abs_pull_vs_phase4a_truth": primary_comparison["max_abs_pull_vs_phase4a_truth"],
+        "full_covariance_chi2_vs_phase4a_truth": primary_comparison["full_covariance_chi2_vs_phase4a_truth"],
+        "full_covariance_chi2_vs_phase4a_corrected_expected": primary_comparison[
+            "full_covariance_chi2_vs_phase4a_corrected_expected"
+        ],
+        "covariance_component_diagnostics_vs_phase4a_truth": primary_comparison[
+            "covariance_component_diagnostics_vs_phase4a_truth"
+        ],
+        "eigenmode_diagnostics_vs_phase4a_truth": primary_comparison["eigenmode_diagnostics_vs_phase4a_truth"],
+        "all_scan_cross_check": partition_comparisons[CROSS_CHECK_THRUST_PARTITION],
         "diagonal_chi2_role": "diagnostic_only",
         "diagnostic_thresholds": {
             "chi2_ndf_low_alarm": 0.1,
             "chi2_ndf_high_alarm": 3.0,
+            "chi2_p_value_alarm": 0.05,
             "pull_warning_abs": 3.0,
             "pull_blocker_abs": 5.0,
             "result_interpretation": "Threshold crossings are validation findings, not reasons to tune the correction.",
         },
-        "status": comparison_status(primary_chi2, pulls),
+        "status": primary_comparison["status"],
+        "all_scan_cross_check_status": partition_comparisons[CROSS_CHECK_THRUST_PARTITION]["status"],
         "phase4a_split_closure_reference": validation["split_closure"]["full_covariance_chi2"],
         "phase4a_systematic_sources_carried": [source["name"] for source in systematics["sources"]],
     }
@@ -500,10 +782,13 @@ def comparison_status(chi2: dict[str, Any], pulls: list[float | None]) -> str:
     if chi2.get("status") != "computed":
         return "blocker_chi2_not_computed"
     chi2_ndf = chi2.get("chi2_ndf")
+    p_value = chi2.get("p_value")
     finite_pulls = [abs(pull) for pull in pulls if pull is not None]
     max_pull = max(finite_pulls) if finite_pulls else 0.0
     if chi2_ndf is not None and (chi2_ndf < 0.1 or chi2_ndf > 3.0):
         return "review_required_chi2_alarm"
+    if p_value is not None and p_value < 0.05:
+        return "review_required_chi2_pvalue_alarm"
     if max_pull > 5.0:
         return "review_required_pull_blocker"
     if max_pull > 3.0:
@@ -536,6 +821,7 @@ def build_yields(partial: dict[str, Any]) -> dict[str, Any]:
         "partial_fraction": PARTIAL_FRACTION,
         "file_rows": partial["file_rows"],
         "scan_group_rows": partial["scan_group_rows"],
+        "partition_rows": partial["partition_rows"],
         "year_rows": partial["year_rows"],
         "totals": partial["totals"],
     }
@@ -585,6 +871,7 @@ def build_commitment_status(comparison_status_value: str) -> dict[str, Any]:
         "D15": "Corrected hadronic/thrust scope preserved without four-channel claims.",
         "D17": "Unfolding/correction conventions carried into 10 percent data diagnostic with covariance and pulls.",
         "D18": "Published R_l and N_nu remain external reference context only.",
+        "D19": "Primary Phase 4b thrust validation is peak-only under the binding D19 scope; 1994_near_peak and off-peak partitions are serialized as diagnostics, and all_scan is cross-check only until scan-dependent response closure exists.",
         "D21": "Published-input anti-tautology rule preserved.",
         "phase4b_validation_status": comparison_status_value,
     }
@@ -613,10 +900,61 @@ def build_blinding_guard(outputs: list[str]) -> dict[str, Any]:
 
 def save_arrays(thrust: dict[str, Any], comparisons: dict[str, Any], covariance: dict[str, Any], expected: dict[str, Any]) -> None:
     ARRAYS.mkdir(parents=True, exist_ok=True)
+    partition_counts = np.vstack(
+        [
+            np.asarray(thrust["partitions"][partition]["raw_detector_selected_tau_counts"], dtype=np.float64)
+            for partition in PARTITION_ORDER
+        ]
+    )
+    partition_corrected_density = np.vstack(
+        [np.asarray(thrust["partitions"][partition]["corrected_partial_density"], dtype=np.float64) for partition in PARTITION_ORDER]
+    )
+    partition_pulls = np.vstack(
+        [
+            np.asarray(
+                [
+                    np.nan if pull is None else pull
+                    for pull in comparisons["partition_comparisons"][partition]["pulls_vs_phase4a_truth"]
+                ],
+                dtype=np.float64,
+            )
+            for partition in PARTITION_ORDER
+        ]
+    )
+    partition_chi2 = np.asarray(
+        [
+            comparisons["partition_comparisons"][partition]["full_covariance_chi2_vs_phase4a_truth"]["chi2"]
+            for partition in PARTITION_ORDER
+        ],
+        dtype=np.float64,
+    )
+    partition_chi2_ndf = np.asarray(
+        [
+            comparisons["partition_comparisons"][partition]["full_covariance_chi2_vs_phase4a_truth"]["chi2_ndf"]
+            for partition in PARTITION_ORDER
+        ],
+        dtype=np.float64,
+    )
+    partition_p_values = np.asarray(
+        [
+            comparisons["partition_comparisons"][partition]["full_covariance_chi2_vs_phase4a_truth"]["p_value"]
+            for partition in PARTITION_ORDER
+        ],
+        dtype=np.float64,
+    )
     np.savez_compressed(
         ARRAYS / "partial_thrust_arrays.npz",
         bin_edges_tau=np.asarray(thrust["bin_edges_tau"], dtype=np.float64),
         bin_centers_tau=np.asarray(thrust["bin_centers_tau"], dtype=np.float64),
+        partition_order=np.asarray(PARTITION_ORDER),
+        primary_partition=np.asarray([PRIMARY_THRUST_PARTITION]),
+        cross_check_partition=np.asarray([CROSS_CHECK_THRUST_PARTITION]),
+        partition_raw_detector_selected_tau_counts=partition_counts,
+        partition_corrected_partial_density=partition_corrected_density,
+        partition_pulls_vs_phase4a_truth=partition_pulls,
+        partition_chi2=partition_chi2,
+        partition_chi2_ndf=partition_chi2_ndf,
+        partition_p_values=partition_p_values,
         raw_detector_selected_tau_counts=np.asarray(thrust["raw_detector_selected_tau_counts"], dtype=np.float64),
         corrected_partial_counts=np.asarray(thrust["corrected_partial_counts"], dtype=np.float64),
         corrected_partial_density=np.asarray(thrust["corrected_partial_density"], dtype=np.float64),
@@ -643,6 +981,30 @@ def main() -> None:
     yields = build_yields(partial)
     provenance = build_provenance()
     commitments = build_commitment_status(comparisons["status"])
+    partition_diagnostics = {
+        "created_utc": created_utc(),
+        "scope": "Fixed-seed 10 percent Phase 4b thrust diagnostics by D19-relevant data partition.",
+        "primary_partition": PRIMARY_THRUST_PARTITION,
+        "cross_check_partition": CROSS_CHECK_THRUST_PARTITION,
+        "partition_definitions": PARTITION_DEFINITIONS,
+        "partition_roles": PARTITION_ROLES,
+        "partition_rows": partial["partition_rows"],
+        "partitions": {
+            partition: {
+                "thrust": thrust["partitions"][partition],
+                "comparison": comparisons["partition_comparisons"][partition],
+                "covariance": covariance["partitions"][partition],
+            }
+            for partition in PARTITION_ORDER
+        },
+        "no_tuning_contract": {
+            "correction_factors_retuned_after_10_percent_data": False,
+            "covariance_resized_after_10_percent_data": False,
+            "systematic_sizes_changed_after_10_percent_data": False,
+            "binning_or_fit_range_changed_after_10_percent_data": False,
+            "interpretation": "Partition diagnostics localize the validation alarm; they do not authorize data-driven retuning.",
+        },
+    }
 
     outputs = [
         "partial_split_manifest.json",
@@ -650,6 +1012,7 @@ def main() -> None:
         "partial_thrust_data_result.json",
         "partial_validation_comparisons.json",
         "partial_covariance_diagnostics.json",
+        "partial_thrust_partition_diagnostics.json",
         "partial_input_provenance.json",
         "partial_commitment_status.json",
         "blinding_guard.json",
@@ -662,6 +1025,7 @@ def main() -> None:
     write_json(RESULTS / "partial_thrust_data_result.json", thrust)
     write_json(RESULTS / "partial_validation_comparisons.json", comparisons)
     write_json(RESULTS / "partial_covariance_diagnostics.json", covariance)
+    write_json(RESULTS / "partial_thrust_partition_diagnostics.json", partition_diagnostics)
     write_json(RESULTS / "partial_input_provenance.json", provenance)
     write_json(RESULTS / "partial_commitment_status.json", commitments)
     write_json(RESULTS / "blinding_guard.json", blinding)

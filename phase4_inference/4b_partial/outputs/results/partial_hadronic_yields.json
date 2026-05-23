@@ -1,6 +1,6 @@
 {
   "anti_tautology_guard": "No luminosity is derived from counts; these are split and shape diagnostics only.",
-  "created_utc": "2026-05-23T18:31:05+00:00",
+  "created_utc": "2026-05-23T21:14:20+00:00",
   "description": "Fixed-seed 10 percent hadronic selected-yield diagnostics from archived ALEPH aftercut data.",
   "file_rows": [
     {
@@ -90,6 +90,92 @@
   ],
   "partial_data_seed": 2026052304,
   "partial_fraction": 0.1,
+  "partition_rows": [
+    {
+      "cross_check_only": false,
+      "definition": "Fixed-seed 10 percent selected events with local reconstructed Energy in the peak scan window.",
+      "partial_selected_count": 244682,
+      "partial_selected_tau_in_bins": 244682,
+      "partial_total_count": 258407,
+      "partition": "peak",
+      "primary_for_phase4b_validation": true,
+      "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+      "role": "primary_d19_aligned_validation",
+      "selected_fraction_of_partition": 0.946886113766268
+    },
+    {
+      "cross_check_only": false,
+      "definition": "Subset of peak events from local year 1994, matching the available near-peak detector-response period most closely.",
+      "partial_selected_count": 129040,
+      "partial_selected_tau_in_bins": 129040,
+      "partial_total_count": 136289,
+      "partition": "1994_near_peak",
+      "primary_for_phase4b_validation": false,
+      "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+      "role": "response_matched_subset_diagnostic",
+      "selected_fraction_of_partition": 0.9468115548576921
+    },
+    {
+      "cross_check_only": false,
+      "definition": "Fixed-seed 10 percent selected events outside the peak window but still close to the Z peak.",
+      "partial_selected_count": 12960,
+      "partial_selected_tau_in_bins": 12960,
+      "partial_total_count": 13724,
+      "partition": "near_peak_side",
+      "primary_for_phase4b_validation": false,
+      "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+      "role": "off_peak_diagnostic",
+      "selected_fraction_of_partition": 0.9443310988050131
+    },
+    {
+      "cross_check_only": false,
+      "definition": "Fixed-seed 10 percent selected events in the lower-energy scan side.",
+      "partial_selected_count": 12443,
+      "partial_selected_tau_in_bins": 12443,
+      "partial_total_count": 13139,
+      "partition": "low_scan",
+      "primary_for_phase4b_validation": false,
+      "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+      "role": "off_peak_diagnostic",
+      "selected_fraction_of_partition": 0.9470279321105107
+    },
+    {
+      "cross_check_only": false,
+      "definition": "Fixed-seed 10 percent selected events in the higher-energy scan side.",
+      "partial_selected_count": 19046,
+      "partial_selected_tau_in_bins": 19046,
+      "partial_total_count": 20143,
+      "partition": "high_scan",
+      "primary_for_phase4b_validation": false,
+      "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+      "role": "off_peak_diagnostic",
+      "selected_fraction_of_partition": 0.9455393933376359
+    },
+    {
+      "cross_check_only": false,
+      "definition": "Union of low_scan, near_peak_side, and high_scan partitions; diagnostic only.",
+      "partial_selected_count": 44449,
+      "partial_selected_tau_in_bins": 44449,
+      "partial_total_count": 47006,
+      "partition": "off_peak_sideband",
+      "primary_for_phase4b_validation": false,
+      "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+      "role": "off_peak_combined_diagnostic",
+      "selected_fraction_of_partition": 0.9456026890184231
+    },
+    {
+      "cross_check_only": true,
+      "definition": "Union of all finite-energy scan groups; cross-check only under Phase 1 D19 until scan-dependent response closure exists.",
+      "partial_selected_count": 289131,
+      "partial_selected_tau_in_bins": 289131,
+      "partial_total_count": 305413,
+      "partition": "all_scan",
+      "primary_for_phase4b_validation": false,
+      "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+      "role": "cross_check_only_not_nominal",
+      "selected_fraction_of_partition": 0.9466885823458726
+    }
+  ],
   "scan_group_rows": [
     {
       "expected_partial_selected_from_phase3": 19030.100000000002,
