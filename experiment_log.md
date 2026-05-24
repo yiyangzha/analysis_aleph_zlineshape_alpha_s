@@ -1116,3 +1116,37 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Updated diagnostic conclusion: unchanged, `no_local_candidate_clears_semantic_review`. Mean ratios remain unchanged; max diagonal pulls are now 156.70 for archive/ISR/paired candidates, 102.05 for generated-before, and 187.43 for raw selected rate. D19 remains blocked.
 - Verification passed: `pixi run p4a-hadronic-applicability`, `pixi run p4a-check`, `pixi run p4b-check`, and `pixi run lint-plots`. `pixi run d19-thrust-downstream-gate` failed as expected with `D19 unsupported_downscope_required`. A first `git diff --check` found only a trailing blank line introduced during logging; cleanup is in progress before final commit.
 - Final whitespace and guard verification: synthetic forbidden-result probe was rejected by the new scanner, and `git diff --check` passed after log cleanup.
+
+## 2026-05-24 UTC - Run/period local metadata recovery executor start
+
+- Started a diagnostic local archive metadata recovery pass for the ALEPH
+  hadronic lineshape blocker.
+- Repository instructions require analysis subagents to run as
+  `model: "opus"`, but this execution interface exposes no opus model
+  override. The executor proceeds under the inherited model and records the
+  limitation in
+  `phase4_inference/logs/executor_run_period_local_20260524T.md`.
+- Wrote the required plan artifact
+  `phase4_inference/input_recovery/plan_run_period_local.md` before diagnostic
+  code or source-recovery artifact content.
+- Scope guard: this pass will inspect only local metadata and source
+  recoverability. It will not derive final cross sections, quote final
+  lineshape parameters, use archive fractions as corrections, or revive D19
+  thrust.
+
+## 2026-05-24 UTC - Run/period local metadata recovery executor completion
+
+- Added `phase4_inference/src/inspect_run_period_local.py` plus pixi task
+  `p4-run-period-local`, and updated the `all` task to include the diagnostic.
+- Produced
+  `phase4_inference/input_recovery/outputs/run_period_local_metadata.md` and
+  `.json`.
+- Diagnostic status: `local_metadata_insufficient`. Local `year` and `Energy`
+  support nearest-energy candidate grouping to 12 transcribed ALEPH Table 4
+  rows, and local `RunNo` ranges can be reported for those candidates. The
+  local archive still does not provide official Table 4 run boundaries, period
+  labels, luminosity denominators, prescale/subsample semantics, or archive
+  sampling fractions.
+- Verification passed: `pixi run p4-run-period-local`, `pixi run p4a-check`,
+  `pixi run p4b-check`, `pixi run lint-plots`, and `git diff --check`.
+  D19 thrust was not used or revived.
