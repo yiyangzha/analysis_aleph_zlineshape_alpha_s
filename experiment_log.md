@@ -1,5 +1,30 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 3 regression plot-validation fixer
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the
+  Category A findings in
+  `phase3_selection/review/validation/phase3_plot_validation_regression_from_4a_20260524T.md`.
+- Process limitation: repository instructions require subagents to run as
+  `model: "opus"`, but this execution tool exposes no `opus` selector. This
+  fixer proceeded with the inherited model and records the limitation in
+  `phase3_selection/logs/fixer_phase3_regression_plot_repair_20260524T0528Z.md`.
+- Addressed only the plot-validation findings: derived selection, branch, and
+  composition tail-ratio plots now pass explicit `yerr=` values from the
+  serialized bin-level `data_mc_ratio_uncertainty` arrays in the existing
+  Phase 3 regression JSONs. All currently plotted tail-ratio values had finite
+  serialized uncertainties; no uncertainty bars were omitted.
+- Replaced composition scan-group tick labels in the affected plot with
+  publication-quality labels: `high scan`, `low scan`, `near-peak side`, and
+  `peak`.
+- Regenerated Phase 3 regression plots with `pixi run
+  p3-regression-plots-from-4a`. The caption JSON and
+  `SELECTION_PHASE3_REGRESSION_FROM_4A.md` artifact content did not change, so
+  `pixi run p3-regression-artifact-from-4a` was not rerun. No Phase 4 tasks
+  were run.
+- Verification before logging: `pixi run p3-regression-check-from-4a`,
+  `pixi run lint-plots`, and `git diff --check` passed.
+
 ## 2026-05-24 UTC - Phase 3 regression fixer from Phase 4a audit
 
 - Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for

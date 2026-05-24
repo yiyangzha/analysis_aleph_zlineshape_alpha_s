@@ -39,6 +39,16 @@ BRANCH_LABELS = {
     "Thrust_neutral": "Neutral",
     "nChargedHadrons_GT0p4Thrust": "nCh > 0.4T",
 }
+TAIL_RATIO_BIN_INDICES = {
+    "0.16-0.20": 7,
+    "0.20-0.30": 8,
+}
+SCAN_GROUP_LABELS = {
+    "high_scan": "high scan",
+    "low_scan": "low scan",
+    "near_peak_side": "near-peak side",
+    "peak": "peak",
+}
 
 
 def read_json(name: str) -> dict[str, Any]:
@@ -73,6 +83,37 @@ def finite_range(values: list[float | None]) -> tuple[float, float]:
     high = max(float(np.max(finite)), 1.0)
     margin = max(0.08 * (high - low), 0.02)
     return low - margin, high + margin
+
+
+def tail_ratio_uncertainty(item: dict[str, Any], label: str, context: str) -> float:
+    index = TAIL_RATIO_BIN_INDICES[label]
+    uncertainties = item.get("data_mc_ratio_uncertainty")
+    if not isinstance(uncertainties, list) or index >= len(uncertainties):
+        log.warning("Missing serialized ratio uncertainty for %s %s", context, label)
+        return np.nan
+    uncertainty = uncertainties[index]
+    if uncertainty is None:
+        log.warning("Null serialized ratio uncertainty for %s %s", context, label)
+        return np.nan
+    value = float(uncertainty)
+    if not np.isfinite(value):
+        log.warning("Non-finite serialized ratio uncertainty for %s %s", context, label)
+        return np.nan
+    return value
+
+
+def extend_with_yerr(values: list[float], errors: list[float]) -> list[float]:
+    extents: list[float] = []
+    for value, error in zip(values, errors, strict=True):
+        if np.isfinite(value):
+            extents.append(value)
+            if np.isfinite(error):
+                extents.extend([value - error, value + error])
+    return extents
+
+
+def scan_group_label(scan_group: str) -> str:
+    return SCAN_GROUP_LABELS.get(scan_group, scan_group.replace("_", " "))
 
 
 def plot_nominal_tau_ratio(detector_tau: dict[str, Any]) -> dict[str, str]:
@@ -119,13 +160,17 @@ def plot_selection_tail_ratios(detector_tau: dict[str, Any]) -> dict[str, str]:
     width = 0.36
     fig, ax = plt.subplots(figsize=(10, 10))
     values_by_tail: dict[str, list[float]] = {"0.16-0.20": [], "0.20-0.30": []}
+    errors_by_tail: dict[str, list[float]] = {"0.16-0.20": [], "0.20-0.30": []}
     for selection in selections:
-        tails = detector_tau["comparisons"][selection]["Thrust"]["peak"]["tail_0p16_0p30_ratios"]
+        item = detector_tau["comparisons"][selection]["Thrust"]["peak"]
+        tails = item["tail_0p16_0p30_ratios"]
         for label in values_by_tail:
             values_by_tail[label].append(float(tails[label]))
+            errors_by_tail[label].append(tail_ratio_uncertainty(item, label, f"selection {selection}"))
     ax.errorbar(
         x - width / 2.0,
         values_by_tail["0.16-0.20"],
+        yerr=errors_by_tail["0.16-0.20"],
         marker="o",
         linestyle="none",
         label=r"$0.16 < \tau < 0.20$",
@@ -134,6 +179,7 @@ def plot_selection_tail_ratios(detector_tau: dict[str, Any]) -> dict[str, str]:
     ax.errorbar(
         x + width / 2.0,
         values_by_tail["0.20-0.30"],
+        yerr=errors_by_tail["0.20-0.30"],
         marker="s",
         linestyle="none",
         label=r"$0.20 < \tau < 0.30$",
@@ -142,7 +188,10 @@ def plot_selection_tail_ratios(detector_tau: dict[str, Any]) -> dict[str, str]:
     ax.axhline(1.0, color="#d62728", linestyle="--", linewidth=1.5)
     ax.set_xticks(x, [SELECTION_LABELS[item] for item in selections], rotation=30, ha="right")
     ax.set_ylabel("Peak detector-level Data/MC")
-    y_limits = finite_range(values_by_tail["0.16-0.20"] + values_by_tail["0.20-0.30"])
+    y_limits = finite_range(
+        extend_with_yerr(values_by_tail["0.16-0.20"], errors_by_tail["0.16-0.20"])
+        + extend_with_yerr(values_by_tail["0.20-0.30"], errors_by_tail["0.20-0.30"])
+    )
     ax.legend(loc="upper right", fontsize="x-small")
     add_label(ax)
     mh.mpl_magic(ax, soft_fail=True)
@@ -156,14 +205,20 @@ def plot_branch_tail_ratios(detector_tau: dict[str, Any]) -> dict[str, str]:
     width = 0.36
     fig, ax = plt.subplots(figsize=(10, 10))
     values_by_tail: dict[str, list[float]] = {"0.16-0.20": [], "0.20-0.30": []}
+    errors_by_tail: dict[str, list[float]] = {"0.16-0.20": [], "0.20-0.30": []}
     for branch in branch_items:
-        tails = detector_tau["comparisons"]["archive_passes_all"][branch]["peak"].get("tail_0p16_0p30_ratios", {})
+        item = detector_tau["comparisons"]["archive_passes_all"][branch]["peak"]
+        tails = item.get("tail_0p16_0p30_ratios", {})
         for label in values_by_tail:
             value = tails.get(label)
             values_by_tail[label].append(float(value) if value is not None else np.nan)
+            errors_by_tail[label].append(
+                tail_ratio_uncertainty(item, label, f"branch {branch}") if value is not None else np.nan
+            )
     ax.errorbar(
         x - width / 2.0,
         values_by_tail["0.16-0.20"],
+        yerr=errors_by_tail["0.16-0.20"],
         marker="o",
         linestyle="none",
         label=r"$0.16 < \tau < 0.20$",
@@ -172,6 +227,7 @@ def plot_branch_tail_ratios(detector_tau: dict[str, Any]) -> dict[str, str]:
     ax.errorbar(
         x + width / 2.0,
         values_by_tail["0.20-0.30"],
+        yerr=errors_by_tail["0.20-0.30"],
         marker="s",
         linestyle="none",
         label=r"$0.20 < \tau < 0.30$",
@@ -180,7 +236,12 @@ def plot_branch_tail_ratios(detector_tau: dict[str, Any]) -> dict[str, str]:
     ax.axhline(1.0, color="#d62728", linestyle="--", linewidth=1.5)
     ax.set_xticks(x, [BRANCH_LABELS[item] for item in branch_items], rotation=35, ha="right")
     ax.set_ylabel("Peak detector-level Data/MC")
-    finite_values = [value for values in values_by_tail.values() for value in values if np.isfinite(value)]
+    finite_values = [
+        extent
+        for label in values_by_tail
+        for extent in extend_with_yerr(values_by_tail[label], errors_by_tail[label])
+        if np.isfinite(extent)
+    ]
     y_limits = finite_range(finite_values)
     ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.50), fontsize="x-small")
     add_label(ax)
@@ -195,19 +256,27 @@ def plot_composition_tail_ratios(composition: dict[str, Any]) -> dict[str, str]:
         for row in composition["file_rows"]
         if row["comparison_to_mc_reference"].get("tail_0p16_0p30_ratios", {}).get("0.16-0.20") is not None
     ]
-    labels = [f"{row['year']} {row['local_scan_group']}" for row in rows]
+    labels = [f"{row['year']} {scan_group_label(row['local_scan_group'])}" for row in rows]
     values = [
         float(row["comparison_to_mc_reference"]["tail_0p16_0p30_ratios"]["0.16-0.20"])
         for row in rows
     ]
+    errors = [
+        tail_ratio_uncertainty(
+            row["comparison_to_mc_reference"],
+            "0.16-0.20",
+            f"composition {row['year']} {row['local_scan_group']}",
+        )
+        for row in rows
+    ]
     x = np.arange(len(rows), dtype=np.float64)
     fig, ax = plt.subplots(figsize=(10, 10))
-    ax.errorbar(x, values, marker="o", linestyle="none", color="black")
+    ax.errorbar(x, values, yerr=errors, marker="o", linestyle="none", color="black")
     ax.axhline(1.0, color="#d62728", linestyle="--", linewidth=1.5)
     ax.set_xticks(x, labels, rotation=40, ha="right")
     ax.set_ylabel(r"Data/MC in $0.16 < \tau < 0.20$")
     ax.set_xlabel("File-year scan group")
-    y_limits = finite_range(values)
+    y_limits = finite_range(extend_with_yerr(values, errors))
     add_label(ax)
     mh.mpl_magic(ax, soft_fail=True)
     ax.set_ylim(*y_limits)
