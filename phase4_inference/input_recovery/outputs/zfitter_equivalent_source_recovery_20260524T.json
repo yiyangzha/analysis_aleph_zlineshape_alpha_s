@@ -1,0 +1,333 @@
+{
+  "access_date_utc": "2026-05-24",
+  "artifact": "phase4_inference/input_recovery/outputs/zfitter_equivalent_source_recovery_20260524T.md",
+  "created_utc": "2026-05-24T22:04:40Z",
+  "executive_status": "source_candidates_found_not_activated",
+  "scope": {
+    "authorized": [
+      "targeted public-source metadata recovery for ZFITTER/TOPAZ0/DIZET-equivalent implementations",
+      "HTTP status and redirect/header recording",
+      "source/citation/licence/access classification",
+      "activation-readiness status update"
+    ],
+    "not_authorized": [
+      "external Fortran code integration",
+      "source-payload download beyond metadata/header probes",
+      "pixi build integration",
+      "benchmark execution",
+      "Phase 4b execution",
+      "10 percent validation",
+      "human-gate package preparation",
+      "Phase 4c",
+      "full unblinding",
+      "final hadronic lineshape values",
+      "event-shape results",
+      "local lepton results",
+      "local R_l",
+      "local Gamma_l",
+      "local N_nu",
+      "alpha-s"
+    ]
+  },
+  "process_limitations": [
+    "Repository instructions require subagents with model: \"opus\", but this session's API exposes no opus model selector. This pass cannot claim opus compliance.",
+    "No dedicated Read tool is exposed in this interface; required context was inspected with non-mutating full-file shell fallbacks. rg is unavailable.",
+    "No external code payload was downloaded or integrated.",
+    "No new scripts were created."
+  ],
+  "authorization": {
+    "source_candidate_found": true,
+    "implementation_activated": false,
+    "blocker_passes": false,
+    "phase4b_execution_authorized": false,
+    "ten_percent_validation_executed": false,
+    "human_gate_package_ready": false,
+    "phase4c_authorized": false,
+    "full_unblinding_performed": false,
+    "final_results_authorized": false,
+    "fit_performed": false,
+    "fortran_code_integrated": false,
+    "code_payload_downloaded": false
+  },
+  "activation_guard": {
+    "source_candidate_found_is_not_implementation_activated": true,
+    "must_remain_non_passing_until_all_true": [
+      "code acquired under reviewed access and licence terms",
+      "pixi-managed build succeeds",
+      "benchmarks reproduce cited ALEPH/LEP/ZFITTER/TOPAZ0/DIZET references",
+      "ALEPH ZFITTER 6.10 versus recovered-version compatibility assessed",
+      "implementation reviewed",
+      "connected to full-covariance non-circular corrected inputs"
+    ],
+    "this_pass_attempted_activation": false,
+    "this_pass_activation_steps_completed": []
+  },
+  "source_probes": [
+    {
+      "probe_id": "desy_zfitter_download",
+      "url": "https://zfitter.desy.de/download/",
+      "method": "curl -L -I --max-time 30 plus page metadata grep",
+      "http_status_chain": [
+        200
+      ],
+      "final_url": "https://zfitter.desy.de/download/",
+      "content_type": "text/html; charset=utf-8",
+      "source_type": "official project download/access page",
+      "code_package_availability": "ZFITTER v6.21 and v6.42 linked through CPC; v6.43 and development v6.44 request-only from Tord Riemann",
+      "citation_status": "CPC-linked",
+      "licensing_access_status": "CPC licence linked; request-only later versions require access/licence review",
+      "source_candidate_found": true,
+      "implementation_activated": false,
+      "evidence_class": "official_source_access_trail",
+      "notes": "The page identifies ZFITTER as a Fortran package and points to CPC entries and maintainer request access."
+    },
+    {
+      "probe_id": "sanc_zfitter_page",
+      "url": "https://sanc.jinr.ru/users/zfitter/",
+      "method": "curl -L -I --max-time 30 and indexed public search",
+      "http_status_chain": [],
+      "final_url": "https://sanc.jinr.ru/users/zfitter/",
+      "content_type": null,
+      "source_type": "project/reference page",
+      "code_package_availability": "Indexed public evidence reports ZFITTER versions through v6.43 available on request and DIZET_v6.45.tgz listed",
+      "citation_status": "project page evidence",
+      "licensing_access_status": "direct curl returned HTTP/2 protocol error or empty reply in this session; access needs retry or maintainer path",
+      "source_candidate_found": true,
+      "implementation_activated": false,
+      "evidence_class": "partial_source_access_trail",
+      "notes": "Direct shell header probe did not complete cleanly; public indexed evidence was used only as partial metadata."
+    },
+    {
+      "probe_id": "elsevier_zfitter_642_dataset",
+      "url": "https://elsevier.digitalcommonsdata.com/datasets/3s638dgjgh/1",
+      "method": "curl -L -I --max-time 30 plus page metadata grep",
+      "http_status_chain": [
+        200
+      ],
+      "final_url": "https://elsevier.digitalcommonsdata.com/datasets/3s638dgjgh/1",
+      "content_type": "text/html; charset=utf-8",
+      "source_type": "CPC-imported dataset metadata",
+      "code_package_availability": "ZFITTER version 6.42 (18 May 2005), Catalogue Id ADMJ_v2_0",
+      "citation_status": "dataset DOI 10.17632/3s638dgjgh.1; CPC article DOI 10.1016/j.cpc.2005.12.009",
+      "licensing_access_status": "CPC licence metadata present",
+      "source_candidate_found": true,
+      "implementation_activated": false,
+      "evidence_class": "official_cpc_imported_source_candidate",
+      "notes": "Metadata describes ZFITTER as a Fortran program for fermion-pair production and radiative corrections at high-energy e+e- colliders."
+    },
+    {
+      "probe_id": "arxiv_zfitter_642_manual",
+      "url": "https://arxiv.org/abs/hep-ph/0507146",
+      "method": "curl -L -I --max-time 30",
+      "http_status_chain": [
+        200
+      ],
+      "final_url": "https://arxiv.org/abs/hep-ph/0507146",
+      "content_type": "text/html; charset=utf-8",
+      "source_type": "manual/citation source",
+      "code_package_availability": "manual source only in this pass",
+      "citation_status": "arXiv hep-ph/0507146",
+      "licensing_access_status": "arXiv abstract reachable; e-print HEAD returns TeX source archive metadata",
+      "source_candidate_found": true,
+      "implementation_activated": false,
+      "evidence_class": "manual_source",
+      "notes": "The e-print endpoint was checked by HEAD only and was not downloaded."
+    },
+    {
+      "probe_id": "arxiv_zfitter_642_eprint_head",
+      "url": "https://arxiv.org/e-print/hep-ph/0507146",
+      "method": "curl -L -I --max-time 30",
+      "http_status_chain": [
+        200
+      ],
+      "final_url": "https://arxiv.org/e-print/hep-ph/0507146",
+      "content_type": "application/gzip",
+      "source_type": "manual TeX source archive header",
+      "code_package_availability": "not a reviewed code package",
+      "citation_status": "arXiv hep-ph/0507146 e-print metadata",
+      "licensing_access_status": "header only; not downloaded",
+      "source_candidate_found": false,
+      "implementation_activated": false,
+      "evidence_class": "metadata_only",
+      "notes": "Header reports filename arXiv-hep-ph0507146v1.tar.gz."
+    },
+    {
+      "probe_id": "arxiv_dizet_645_manual",
+      "url": "https://arxiv.org/abs/2301.07168",
+      "method": "curl -L -I --max-time 30 and indexed public search",
+      "http_status_chain": [
+        200
+      ],
+      "final_url": "https://arxiv.org/abs/2301.07168",
+      "content_type": "text/html; charset=utf-8",
+      "source_type": "manual/citation source",
+      "code_package_availability": "DIZET v6.45 described; CPC program-file DOI identified from indexed CPC metadata",
+      "citation_status": "arXiv 2301.07168; CPC DOI 10.1016/j.cpc.2023.108846",
+      "licensing_access_status": "arXiv reachable; CPC/Code Ocean access requires separate review",
+      "source_candidate_found": true,
+      "implementation_activated": false,
+      "evidence_class": "maintained_library_candidate",
+      "notes": "DIZET is related to ZFITTER electroweak/QCD library content, but not an activated ALEPH lineshape implementation."
+    },
+    {
+      "probe_id": "arxiv_dizet_645_eprint_head",
+      "url": "https://arxiv.org/e-print/2301.07168",
+      "method": "curl -L -I --max-time 30",
+      "http_status_chain": [
+        200
+      ],
+      "final_url": "https://arxiv.org/e-print/2301.07168",
+      "content_type": "application/gzip",
+      "source_type": "manual TeX source archive header",
+      "code_package_availability": "not a reviewed code package",
+      "citation_status": "arXiv 2301.07168 e-print metadata",
+      "licensing_access_status": "header only; not downloaded",
+      "source_candidate_found": false,
+      "implementation_activated": false,
+      "evidence_class": "metadata_only",
+      "notes": "Header reports filename arXiv-2301.07168v1.tar.gz."
+    },
+    {
+      "probe_id": "mendeley_topaz0_40_dataset",
+      "url": "https://data.mendeley.com/datasets/k5mzn97gnk/1",
+      "method": "curl -L -I --max-time 30 plus page metadata grep",
+      "http_status_chain": [
+        200
+      ],
+      "final_url": "https://data.mendeley.com/datasets/k5mzn97gnk/1",
+      "content_type": "text/html; charset=utf-8",
+      "source_type": "CPC-imported dataset metadata",
+      "code_package_availability": "TOPAZ0 4.0, Catalogue Id ACNT_v3_0",
+      "citation_status": "dataset DOI 10.17632/k5mzn97gnk.1; CPC article DOI 10.1016/S0010-4655(98)00080-0",
+      "licensing_access_status": "CPC licence metadata present",
+      "source_candidate_found": true,
+      "implementation_activated": false,
+      "evidence_class": "official_cpc_imported_source_candidate",
+      "notes": "ALEPH contract names TOPAZ0 4.4 as a cross-check; this v4.0 candidate does not close the version gap."
+    },
+    {
+      "probe_id": "old_cpc_zfitter_summary",
+      "url": "http://cpc.cs.qub.ac.uk/summaries/ADMJ_v2_0.html",
+      "method": "curl -L -I --max-time 30",
+      "http_status_chain": [],
+      "final_url": "http://cpc.cs.qub.ac.uk/summaries/ADMJ_v2_0.html",
+      "content_type": null,
+      "source_type": "old CPC host URL",
+      "code_package_availability": "not recovered from old host in this session",
+      "citation_status": "superseded by reachable Mendeley/Elsevier metadata",
+      "licensing_access_status": "DNS resolution failed",
+      "source_candidate_found": false,
+      "implementation_activated": false,
+      "evidence_class": "negative_access_evidence",
+      "notes": "Failure applies only to old host direct access."
+    },
+    {
+      "probe_id": "old_cpc_topaz0_summary",
+      "url": "http://cpc.cs.qub.ac.uk/summaries/ACNT_v3_0.html",
+      "method": "curl -L -I --max-time 30",
+      "http_status_chain": [],
+      "final_url": "http://cpc.cs.qub.ac.uk/summaries/ACNT_v3_0.html",
+      "content_type": null,
+      "source_type": "old CPC host URL",
+      "code_package_availability": "not recovered from old host in this session",
+      "citation_status": "superseded by reachable Mendeley metadata",
+      "licensing_access_status": "DNS resolution failed",
+      "source_candidate_found": false,
+      "implementation_activated": false,
+      "evidence_class": "negative_access_evidence",
+      "notes": "Failure applies only to old host direct access."
+    }
+  ],
+  "candidate_summary": [
+    {
+      "name": "ZFITTER",
+      "versions_identified": [
+        "6.42",
+        "6.43 request-only",
+        "6.44 development request-only"
+      ],
+      "source_candidate_found": true,
+      "citation_or_dataset_ids": [
+        "10.17632/3s638dgjgh.1",
+        "10.1016/j.cpc.2005.12.009",
+        "hep-ph/0507146"
+      ],
+      "licence_or_access": "CPC licence for v6.42 candidate; later versions request-only from maintainer",
+      "activation_status": "not_activated"
+    },
+    {
+      "name": "DIZET",
+      "versions_identified": [
+        "6.45"
+      ],
+      "source_candidate_found": true,
+      "citation_or_dataset_ids": [
+        "arXiv:2301.07168",
+        "10.1016/j.cpc.2023.108846",
+        "10.17632/2fr58v92xc.1"
+      ],
+      "licence_or_access": "CPC/Code Ocean trail; access/licence not reviewed in this pass",
+      "activation_status": "not_activated"
+    },
+    {
+      "name": "TOPAZ0",
+      "versions_identified": [
+        "4.0"
+      ],
+      "source_candidate_found": true,
+      "citation_or_dataset_ids": [
+        "10.17632/k5mzn97gnk.1",
+        "10.1016/S0010-4655(98)00080-0"
+      ],
+      "licence_or_access": "CPC licence metadata present",
+      "activation_status": "not_activated",
+      "version_gap": "ALEPH contract cites TOPAZ0 4.4 cross-check, while this pass found TOPAZ0 4.0 metadata."
+    }
+  ],
+  "blocker_updates": [
+    {
+      "blocker_id": "isr_convoluted_fit_implementation",
+      "prior_status": "reduced_toy_diagnostic_not_zfitter_equivalent",
+      "updated_status": "source_candidates_found_not_activated",
+      "passes": false,
+      "reason": "Source candidates were found, but no implementation was acquired under reviewed access/licence terms, built through pixi, benchmarked, reviewed, or connected to full-covariance non-circular inputs."
+    },
+    {
+      "blocker_id": "full_fit_covariance",
+      "prior_status": "row_level_candidate_covariance_not_final_fit_covariance",
+      "updated_status": "row_level_candidate_covariance_not_final_fit_covariance",
+      "passes": false,
+      "reason": "No full fit covariance package was recovered or built."
+    },
+    {
+      "blocker_id": "exact_local_period_and_luminosity_denominator_mapping",
+      "prior_status": "blocked_exact_mapping_not_recovered",
+      "updated_status": "blocked_exact_mapping_not_recovered",
+      "passes": false,
+      "reason": "No exact local period or luminosity-denominator mapping source was recovered."
+    },
+    {
+      "blocker_id": "correction_background_applicability",
+      "prior_status": "candidate_only_not_activated",
+      "updated_status": "candidate_only_not_activated",
+      "passes": false,
+      "reason": "No source was recovered proving correction/background applicability to the compact local aftercut denominator."
+    },
+    {
+      "blocker_id": "full_generated_to_selected_efficiency",
+      "prior_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final",
+      "updated_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final",
+      "passes": false,
+      "reason": "No scan-wide generated-to-selected efficiency package was recovered."
+    },
+    {
+      "blocker_id": "offpeak_acceptance_or_detector_mc",
+      "prior_status": "STILL BLOCKED",
+      "updated_status": "STILL BLOCKED",
+      "passes": false,
+      "reason": "No off-peak detector MC or acceptance-versus-energy source was recovered."
+    }
+  ],
+  "next_action": "prepare_reviewed_activation_plan_or_request_external_access",
+  "overall_conclusion": "Official or recoverable ZFITTER/TOPAZ0/DIZET source candidates exist, but none is activated in this analysis. The isr_convoluted_fit_implementation blocker remains non-passing."
+}

@@ -1988,3 +1988,33 @@ compliance.
   validation, human-gate package, Phase 4c output, full unblinding, local
   lepton result, local `R_l`, local `Gamma_l`, local `N_nu`, event-shape
   result, or alpha-s result was produced.
+
+## 2026-05-24 UTC - ZFITTER-equivalent source/toolchain recovery extension
+
+- Executed the approved scoped source/toolchain recovery pass for the
+  `isr_convoluted_fit_implementation` blocker.
+- Process limitation: repository instructions require subagents with
+  `model: "opus"`, but this session's API exposes no opus model selector. This
+  pass cannot claim opus compliance.
+- Tooling limitation: no dedicated Read tool is exposed in this interface, and
+  `rg` is unavailable. Required context was inspected with non-mutating
+  full-file shell fallbacks.
+- Public metadata/header probes found official or recoverable source candidates:
+  DESY identifies ZFITTER v6.42 via CPC and v6.43/v6.44 by maintainer request;
+  Elsevier/Digital Commons Data mirrors ZFITTER v6.42 under DOI
+  `10.17632/3s638dgjgh.1` with CPC licence metadata; DIZET v6.45 has an
+  arXiv/CPC/Code Ocean trail; TOPAZ0 4.0 has Mendeley/CPC metadata under DOI
+  `10.17632/k5mzn97gnk.1`.
+- No external Fortran code was integrated, no code payload was downloaded
+  beyond metadata/header probes, no pixi build was attempted, and no benchmark
+  was run.
+- Wrote
+  `phase4_inference/input_recovery/outputs/zfitter_equivalent_source_recovery_20260524T.md`
+  and
+  `phase4_inference/input_recovery/outputs/zfitter_equivalent_source_recovery_20260524T.json`.
+- The `isr_convoluted_fit_implementation` blocker remains non-passing:
+  `source_candidate_found=true`, `implementation_activated=false`, and
+  `blocker_passes=false`. Phase 4b execution, 10 percent validation,
+  human-gate package, Phase 4c, full unblinding, final hadronic lineshape
+  values, event-shape results, local lepton results, local `R_l`, local
+  `Gamma_l`, local `N_nu`, and alpha-s remain unauthorized.
