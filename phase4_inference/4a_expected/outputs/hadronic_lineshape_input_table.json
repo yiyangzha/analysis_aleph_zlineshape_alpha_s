@@ -1,6 +1,6 @@
 {
   "anti_tautology_guard": "Published luminosities are read from ALEPH Table 4 and are never back-calculated from selected archived counts.",
-  "created_utc": "2026-05-24T09:23:00+00:00",
+  "created_utc": "2026-05-24T09:32:53+00:00",
   "description": "Hadronic lineshape input table for corrected-scope continuation. Rows are preparation inputs only; no cross-section or fit result is quoted.",
   "provenance_classes": [
     "measured_from_archived_data",
@@ -12,7 +12,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -170,7 +170,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -328,7 +328,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -486,7 +486,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -644,7 +644,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -802,7 +802,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -960,7 +960,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -1118,7 +1118,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -1276,7 +1276,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -1434,7 +1434,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -1592,7 +1592,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -1750,7 +1750,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -1908,7 +1908,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -2066,7 +2066,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -2224,7 +2224,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -2382,7 +2382,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -2541,7 +2541,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -2700,7 +2700,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -2859,7 +2859,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -3018,7 +3018,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -3177,7 +3177,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -3336,7 +3336,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -3498,7 +3498,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -3659,7 +3659,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -3819,7 +3819,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -3978,7 +3978,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },
@@ -4137,7 +4137,7 @@
     {
       "acceptance": {
         "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
-        "provenance": "measured_from_MC",
+        "provenance": "published_external_input",
         "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
         "status": "published_offpeak_evidence_available_not_local_correction"
       },

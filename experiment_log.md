@@ -1,5 +1,26 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Hadronic correction-candidate provenance fixer
+
+- Fixer role started from `agents/fixer.md` for the targeted Phase 4a
+  Category B review finding in
+  `phase4_inference/4a_expected/review/critical/hadronic_corrections_critical_review_20260524T.md`.
+- Process limitation: repository instructions require analysis subagents to
+  run as `model: "opus"`, but this execution tool exposes no opus selector.
+  This fixer proceeded under the inherited model and records the limitation in
+  `phase4_inference/logs/fixer_hadronic_corrections_provenance_20260524T.md`.
+- Changed only the row-level `acceptance` provenance emitted by
+  `phase4_inference/src/p4a_hadronic_continuation.py` from
+  `measured_from_MC` to `published_external_input`, matching the ALEPH
+  published off-peak evidence contract while preserving the
+  `published_offpeak_evidence_available_not_local_correction` blocker.
+- Regenerated the hadronic continuation outputs with `pixi run
+  p4a-hadronic-continuation` and `pixi run p4a-hadronic-artifact`.
+  Verification passed: structured provenance/status check, `pixi run
+  p4a-check`, `pixi run p4b-check`, and `git diff --check`. The D19
+  downstream gate still intentionally fails with `D19
+  unsupported_downscope_required`.
+
 ## 2026-05-24 UTC - Hadronic continuation plot/provenance fixer
 
 - Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the

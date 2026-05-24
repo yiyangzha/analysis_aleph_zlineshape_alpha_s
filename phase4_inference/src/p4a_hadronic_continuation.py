@@ -303,7 +303,7 @@ def build_input_rows(
                 },
                 "acceptance": {
                     "status": "published_offpeak_evidence_available_not_local_correction",
-                    "provenance": PROVENANCE_MC,
+                    "provenance": PROVENANCE_PUBLISHED,
                     "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
                     "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
                 },
