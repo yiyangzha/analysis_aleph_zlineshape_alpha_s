@@ -16042,11 +16042,11 @@
       }
     }
   },
-  "created_utc": "2026-05-24T08:22:11+00:00",
+  "created_utc": "2026-05-24T08:34:08+00:00",
   "mc_reference": "all local 1994 near-peak detector-level MC at Energy = 91.199997 GeV",
   "no_tuning_guard": "The Phase 4b 10 percent detector ratios are included only as origin context. They do not select the branch, selection, binning, correction, covariance, systematic, fit range, or method.",
   "phase4b_10_percent_origin_context": {
-    "created_utc": "2026-05-24T01:49:25+00:00",
+    "created_utc": "2026-05-24T08:22:26+00:00",
     "no_tuning_guard": "The 10 percent data are used only to diagnose whether the validation failure is already visible before correction.",
     "recommendation": "Open a Phase 3 regression before further Phase 4b approval: peak and 1994_near_peak corrected validations fail, and the peak detector-level tail deficit is already visible before applying Phase 4a correction.",
     "rows": [

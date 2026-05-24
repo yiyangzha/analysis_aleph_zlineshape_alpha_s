@@ -169,7 +169,7 @@
       "local invisible-width N_nu",
       "local R_l-based alpha_s(M_Z)"
     ],
-    "created_utc": "2026-05-24T08:21:15+00:00",
+    "created_utc": "2026-05-24T08:33:11+00:00",
     "evidence": {
       "lepton_recoverability_gate": {
         "data_seed_counts": {
@@ -283,6 +283,6 @@
     "provenance": "measured_from_archived_data_and_MC_metadata",
     "status": "blocked_independent_local_lepton_channels_preserved"
   },
-  "created_utc": "2026-05-24T08:22:26+00:00",
+  "created_utc": "2026-05-24T08:34:23+00:00",
   "scope": "published-input-derived reference quantities only; not local Phase 4a expected results"
 }

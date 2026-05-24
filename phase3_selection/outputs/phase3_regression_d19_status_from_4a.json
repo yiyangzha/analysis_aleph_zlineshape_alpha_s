@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-05-24T08:22:11+00:00",
+  "created_utc": "2026-05-24T08:34:08+00:00",
   "d19_status": "unsupported_downscope_required",
   "no_tuning_guard": "The Phase 4b 10 percent data are used only to diagnose the failure origin. They are not used to tune Phase 3 selection, branch choice, binning, correction factors, covariance sizes, systematic magnitudes, fit ranges, or method choice.",
   "nominal_1994_near_peak_status": {

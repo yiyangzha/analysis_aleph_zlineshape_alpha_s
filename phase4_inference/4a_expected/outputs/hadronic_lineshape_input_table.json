@@ -1,6 +1,6 @@
 {
   "anti_tautology_guard": "Published luminosities are read from ALEPH Table 4 and are never back-calculated from selected archived counts.",
-  "created_utc": "2026-05-24T08:22:34+00:00",
+  "created_utc": "2026-05-24T08:34:31+00:00",
   "description": "Hadronic lineshape input table for corrected-scope continuation. Rows are preparation inputs only; no cross-section or fit result is quoted.",
   "provenance_classes": [
     "measured_from_archived_data",
