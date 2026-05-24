@@ -1,5 +1,26 @@
 # Experiment Log
 
+## 2026-05-24T16:49:46Z - Phase 4b v6 hadronic-lineshape gate plan
+
+- Started the next Phase 4b executor pass as a v6 hadronic-lineshape gate
+  continuation, not Phase 4c.
+- Process limitation: repository instructions require all analysis subagents
+  to run with `model: "opus"`, but this tool exposes no opus/model override.
+  This pass uses the inherited model available in the current interface and
+  records the limitation in
+  `phase4_inference/logs/executor_4b_v6_hadronic_gate_20260524T.md`.
+- Tooling limitation: no dedicated Read tool is exposed in this interface.
+  Required context was read with non-mutating full-file shell fallbacks and
+  Pixi-managed structured JSON inspection; `rg` is unavailable locally.
+- Wrote the plan artifact
+  `phase4_inference/4b_partial/hadronic_lineshape_v6_plan.md` before any
+  analysis code, results, figures, AN updates, or commits.
+- Planned route: add row-level twelve-point diagnostics, generated-before
+  denominator semantics audit, row-level candidate covariance, and a reduced
+  non-final fit/downscope decision package. Human gate remains blocked and
+  Phase 4c remains unauthorized unless a later reviewed v6 package explicitly
+  clears all blockers.
+
 ## 2026-05-24 UTC - Phase 4b v5 covariance plot fixer start
 
 - Fixer role started from `agents/fixer.md` for the Phase 4b v5 critical and
