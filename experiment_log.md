@@ -1,5 +1,26 @@
 # Experiment Log
 
+## 2026-05-24T14:44Z - Phase 4b v4 status note writer
+
+- Started from `/sandbox/work/jfc/src/agents/note_writer.md` and wrote the
+  required plan in
+  `phase4_inference/logs/note_writer_4b_v4_status_20260524T.md` before
+  drafting note text.
+- Process limitation: repository instructions require `model: "opus"` for
+  analysis subagents, but this spawn interface exposes no model override.
+  This limitation is recorded in the session log.
+- Wrote
+  `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v4.md` as a
+  status-only Phase 4b note after the Phase 4a v4 preparation PASS and the
+  Phase 4b hadronic status guard. It is not a human-gate approval package and
+  does not authorize Phase 4c or full unblinding.
+- The note quotes the fixed-seed 10 percent hadronic split/yield check only as
+  mechanics validation, preserves D19 as `unsupported_downscope_required`
+  legacy audit history, and quotes no final local `M_Z`, `Gamma_Z`,
+  `sigma0_had`, local lepton, local `R_l`, local `N_nu`, or alpha-s result.
+- Verification passed: figure-reference existence check, `pixi run
+  p4b-check`, and `git diff --check`.
+
 ## 2026-05-24T14:29:17Z - Phase 4b hadronic-scope executor start
 
 - Executor role started from `/sandbox/work/jfc/src/agents/executor.md` for
