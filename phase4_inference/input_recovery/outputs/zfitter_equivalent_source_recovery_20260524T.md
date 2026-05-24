@@ -145,7 +145,7 @@ any Phase 4b package uses the implementation.
 
 ## Verification
 
-Planned verification:
+Completed verification:
 
 ```bash
 pixi run py -m json.tool phase4_inference/input_recovery/outputs/zfitter_equivalent_source_recovery_20260524T.json
