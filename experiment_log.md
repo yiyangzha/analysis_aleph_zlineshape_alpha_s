@@ -1402,3 +1402,9 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Public-source lookup found EP-99-104 official-analysis off-peak MC and energy-dependent efficiency context but no public source proving local compact-aftercut schema equivalence, matched off-peak detector-level MC, or an acceptance-vs-energy correction with uncertainties/covariance for the local archive.
 - Wrote `phase4_inference/4a_expected/outputs/HADRONIC_OFFPEAK_ACCEPTANCE.md` and `phase4_inference/4a_expected/outputs/hadronic_offpeak_acceptance.json`.
 - The contract deliberately keeps `offpeak_correction_activated=false`, `table21_or_archive_fraction_used_for_correction=false`, and `blocked_for_final_cross_sections=true`.
+
+## 2026-05-24T13:04:43Z — Phase 4a note writer v4 planning
+
+- Started `ANALYSIS_NOTE_4a_v4.md` note-writing pass to integrate reviewed hadronic-only preparation contracts after v3.
+- Recorded process limitation: repository instructions require `model: "opus"` for subagents, but this spawn interface exposes no model override.
+- Scope guard retained: local four-channel/leptonic quantities and D19 thrust remain blocked/downscoped; hadronic lineshape preparation remains active and non-final.
