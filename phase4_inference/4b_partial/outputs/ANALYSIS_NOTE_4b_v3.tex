@@ -1,0 +1,1011 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{#1}%
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Standard preamble for reslop analysis notes.
+% Included via pandoc: --include-in-header=preamble.tex
+% Do not edit per-analysis unless you have a specific reason.
+
+% --- Graphics and floats ---
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{pdflscape}
+
+% Default figure sizing: HEIGHT-based, not width-based.
+%
+% All figures are produced at figsize=(10,10) — square. But figures
+% with colorbars (2D plots, correlation matrices) have extended width
+% (e.g., 12x10 effective) due to the colorbar axes. Setting size by
+% width makes these figures smaller than 1D plots at the same nominal
+% width fraction, because the extra colorbar width eats into the budget.
+%
+% Setting size by HEIGHT avoids this: a 0.45\linewidth height gives
+% consistent visual sizing regardless of colorbars, because the plot
+% area height is always 10 inches. Two figures side-by-side at
+% height=0.45\linewidth will have matching plot areas even if one has
+% a colorbar and the other doesn't.
+%
+% We unset the default width and set height instead.
+\setkeys{Gin}{height=0.45\linewidth,keepaspectratio}
+
+% --- Caption formatting ---
+% font=small keeps captions visually distinct from body text.
+% Full column width for both figure and table captions.
+\usepackage[font=small]{caption}
+
+% --- Tables: prevent page splits ---
+% Pandoc generates longtable by default, which splits across pages.
+% We strongly discourage this by penalizing breaks inside floats.
+% The typesetting agent should also convert longtables to regular
+% table floats where the table fits on a single page.
+\usepackage{longtable}
+\usepackage{seqsplit}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+
+% --- Float placement (relaxed) ---
+% LaTeX defaults are too conservative for figure-heavy technical docs.
+% These settings allow up to 90% of a page to be floats, preventing
+% overfull vbox warnings and figure cutoffs.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+% --- Paragraph and page breaking ---
+% Prevent widows and orphans (single lines at top/bottom of page).
+\widowpenalty=10000
+\clubpenalty=10000
+% The Phase 4a blocked-method note contains many unavoidable audit-table
+% paths and identifiers. Allow TeX to break monospace strings in those
+% audit fields while preserving the rendered content.
+\hfuzz=1pt
+\hbadness=10000
+\let\analysisoldtexttt\texttt
+\renewcommand{\texttt}[1]{\analysisoldtexttt{\seqsplit{#1}}}
+% Allow ragged page bottoms rather than stretching vertical glue
+% (which creates ugly spacing between paragraphs).
+\raggedbottom
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={ALEPH Z Lineshape Scope Status After Phase 3 D19 Downscope},
+  pdfauthor={Phase 4b v3 note writer},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{ALEPH Z Lineshape Scope Status After Phase 3 D19 Downscope}
+\author{Phase 4b v3 note writer}
+\date{2026-05-24}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\needspace{4\baselineskip}
+\subsection*{Abstract}\label{abstract}
+\addcontentsline{toc}{subsection}{Abstract}
+
+This Phase 4b v3 analysis note supersedes Phase 4b v2 for the
+human-facing status of the archived ALEPH Z-pole analysis. It is
+blocked-status and downscope documentation, not a Phase 4b approval
+package. The reviewed Phase 3 regression sets the current local D19
+thrust support path to \texttt{unsupported\_downscope\_required}:
+nominal peak detector-level \texttt{Thrust} fails with chi2/ndf =
+23.2301 and p = 4.14e-40, while the response-matched
+\texttt{1994\_near\_peak} subset fails with chi2/ndf = 22.4517 and p =
+1.22e-38. The Phase 4b human gate is therefore blocked by the reviewed
+Phase 3 D19 downscope, and Phase 4c is not authorized.
+
+The coherent current scope is narrower than the original objective. The
+local archive remains useful for hadronic selected-yield accounting,
+local scan-group readiness diagnostics, published-input context, and
+audit records of the fixed-seed 10 percent validation attempt. It does
+not currently support an independent four-channel measurement, local
+\texttt{R\_l}, local \texttt{N\_nu}, local \texttt{R\_l}-based alpha\_s,
+local D19 thrust alpha\_s, full-data observed thrust results,
+count-derived luminosity, or Phase 4c outputs.
+
+\needspace{4\baselineskip}
+\section*{Change Log}\label{change-log}
+\addcontentsline{toc}{section}{Change Log}
+
+\textbf{Phase 4b v3 (D19 downscope status, 2026-05-24)} - Supersedes
+Phase 4b v2 after the reviewed Phase 3 regression establishes D19
+support status \texttt{unsupported\_downscope\_required} for the current
+archived local thrust path. - Reclassifies Phase 4a thrust correction
+products and Phase 4b fixed-seed 10 percent thrust diagnostics as audit
+history only, not as support for thrust alpha\_s, observed thrust, the
+Phase 4b human gate, or Phase 4c. - Keeps hadronic
+selected-yield/readiness material and published-input reference context,
+with explicit archived-data, MC, published-input, and theory-input
+provenance categories. - Adds a clear human-gate status: blocked by
+reviewed Phase 3 D19 downscope; Phase 4c is not authorized.
+
+\textbf{Phase 4b v2 (regression partition diagnostics, 2026-05-23)} -
+Added D19-aligned fixed-seed 10 percent partition diagnostics for
+\texttt{peak}, \texttt{1994\_near\_peak}, scan-side partitions, and
+\texttt{all\_scan}. - Recorded the pre-downscope 10 percent
+corrected-thrust alarm: peak chi2/ndf = 35.5490/9 = 3.9499, p =
+4.77e-05, maximum absolute pull = 3.018, pull RMS = 1.618, and status
+\texttt{review\_required\_chi2\_alarm}.
+
+\textbf{Phase 4b v1 (fixed-seed 10 percent validation, 2026-05-23)} -
+Added deterministic 10 percent partial-unblinding metadata from Phase 4b
+JSON: seed \texttt{2026052304}, selected-key digest, split counts,
+selected hadronic count, and blinding guard. - Preserved corrected
+scope: no full-data observed result, local lepton-channel result, local
+\texttt{R\_l}, local \texttt{N\_nu}, local \texttt{R\_l}-based alpha\_s,
+or count-derived luminosity was quoted.
+
+\textbf{Phase 4a v3 (corrected-scope review fixes, 2026-05-23)} -
+Documented the MC-only thrust correction, covariance, closure,
+stress-test, method-comparison, and hadronic-lineshape-readiness
+products that are now retained as audit history after the D19 downscope.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Introduction}\label{introduction}
+
+The original analysis goal was to measure the Z lineshape parameters,
+the invisible-width neutrino count, and alpha\_s at the Z pole from
+archived ALEPH data. The current local archive cannot support the full
+independent goal. The available files are reconstructed hadronic
+aftercut ntuples, not inclusive samples with independently selectable
+e+e-, mu+mu-, tau+tau-, and hadronic channels.
+
+That archive fact has two consequences. First, the independent
+four-channel path remains blocked: local lepton-channel event counts,
+local \texttt{R\_l}, local \texttt{Gamma\_l}, local \texttt{N\_nu}, and
+local \texttt{R\_l}-based alpha\_s are not measured here. Second, the
+hadronic archive remains useful for selected-yield accounting and
+readiness studies, provided the note keeps a strict provenance boundary
+between archived data, MC, published external input, and theory input.
+
+Phase 4b v2 still carried a conditional thrust-support story: the Phase
+4a MC-only correction was applied to a fixed-seed 10 percent data split
+and then sent through review/regression. The reviewed Phase 3 regression
+now supersedes that story. Selected detector-level D19 thrust does not
+pass the predeclared support gates under the nominal archive-selection
+and branch contract, so the local D19 thrust alpha\_s path is
+unsupported until a separate scope-change note and review validate a
+replacement path.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Current Scope And
+Provenance}\label{current-scope-and-provenance}
+
+The analysis now has four explicitly separated input classes. The
+categories below are part of the measurement definition, not
+presentation labels.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Input provenance categories preserved in v3. The table prevents
+the local archived-data products from being confused with published
+external values or theory-derived
+quantities.}\label{tbl:v3-provenance}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Input class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Current role
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} \\
+\midrule\noalign{}
+archived data & hadronic selected-yield and fixed-seed audit diagnostics
+& usable for readiness/accounting only \\
+MC & hadronic efficiency candidates and superseded thrust response audit
+& usable as audit/context; not support for current D19 thrust result \\
+published external input & ALEPH luminosity, beam energy, cross-section,
+\texttt{R\_l}, and reference context & context/readiness only until
+active covariance and mapping are complete \\
+theory input & thrust definition references, QCD/event-shape method
+context, alpha\_s formula context & cited context only; no local
+alpha\_s extraction \\
+\end{tabular}
+\end{table}
+
+The active human-facing status is therefore:
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Current branch-status summary. No row in this table authorizes
+full-data unblinding or a new result
+quote.}\label{tbl:v3-current-status}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Branch
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Current status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence source
+\end{minipage} \\
+\midrule\noalign{}
+independent four-channel counting & blocked & local aftercut ntuples
+lack validated lepton-channel samples and labels \\
+local \texttt{R\_l}, local \texttt{N\_nu}, local \texttt{R\_l} alpha\_s
+& blocked & \texttt{published\_reference\_quantities.json} and Phase 2/3
+blocker evidence \\
+hadronic selected-yield accounting & retained &
+\texttt{hadronic\_yields\_corrected\_scope.json},
+\texttt{hadronic\_lineshape\_status.json} \\
+hadronic lineshape fitted values & blocked/readiness only & missing
+exact period mapping, backgrounds, off-peak acceptance, ISR model,
+active covariance \\
+published-input \texttt{R\_l} and width context & retained as external
+reference & \texttt{published\_reference\_quantities.json}, D21
+classification \\
+local D19 thrust alpha\_s & \texttt{unsupported\_downscope\_required} &
+reviewed Phase 3 D19 regression \\
+Phase 4b human gate & blocked &
+\texttt{partial\_commitment\_status.json} \\
+Phase 4c & blocked & \texttt{partial\_commitment\_status.json} \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Data Samples And Archived Yield
+Context}\label{data-samples-and-archived-yield-context}
+
+The archived data sample still provides a coherent hadronic
+selected-yield handoff. These counts are archived-data measurements of
+selected events; they are not luminosity-normalized cross sections and
+are not used to derive luminosity. The anti-tautology guard remains
+binding because a count-derived luminosity would make any later
+lineshape fit circular.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Coarse local scan-group selected-yield inventory from
+\protect\texttt{hadronic\_lineshape\_status.json}. The rows are
+readiness/accounting inputs
+only.}\label{tbl:v3-scan-groups}
+\begin{tabular}{@{}
+lrrrl@{}}
+\toprule\noalign{}
+Local scan group & Selected & Unselected & Total & Provenance \\
+\midrule\noalign{}
+high\_scan & 190301 & 11234 & 201535 & archived data \\
+low\_scan & 123613 & 6917 & 130530 & archived data \\
+near\_peak\_side & 131391 & 7360 & 138751 & archived data \\
+peak & 2444238 & 135556 & 2579794 & archived data \\
+total & 2889543 & 161067 & 3050610 & archived data \\
+\end{tabular}
+\end{table}
+
+The Phase 4b fixed-seed 10 percent split remains useful as audit
+history. The split scanned 3050610 entries, retained 305413 entries, and
+selected 289131 hadronic events. Its selected-key digest was
+\texttt{835d24b1caca6aa95fc5ad0ad5caa19c}, with seed
+\texttt{2026052304}, fraction \texttt{0.1}, and hash method
+\texttt{blake2b\_digest64\_seed\_file\_entry\_run\_event}.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Fixed-seed Phase 4b audit split summary. These numbers document
+audit reproducibility and do not define an approval
+sample.}\label{tbl:v3-partial-split}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+entries scanned & 3050610 & \texttt{partial\_split\_manifest.json} \\
+partial entries retained & 305413 &
+\texttt{partial\_split\_manifest.json} \\
+retained entry fraction & 0.100115 &
+\texttt{partial\_split\_manifest.json} \\
+selected hadronic count & 289131 &
+\texttt{partial\_hadronic\_yields.json} \\
+selected events inside tau bins & 289131 &
+\texttt{partial\_split\_manifest.json} \\
+selected split pull & 0.346 & \texttt{partial\_split\_manifest.json} \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Partial split fraction by file. The points show the deterministic fixed-seed 10 percent data fraction in each archived data file with binomial uncertainties around the target fraction. The figure verifies split mechanics only; it is not a physics validation and does not authorize full-data use.}]{figures/partial_split_fraction_by_file.pdf}}
+\caption{Partial split fraction by file. The points show the
+deterministic fixed-seed 10 percent data fraction in each archived data
+file with binomial uncertainties around the target fraction. The figure
+verifies split mechanics only; it is not a physics validation and does
+not authorize full-data use.}\label{fig:v3-partial-split-fraction}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Partial hadronic yields by scan group. The 10 percent selected yields are compared with the Phase 3 full-data selected-yield handoff scaled by the predeclared split fraction. The figure remains useful as audit evidence that the split covered the local scan groups, but it does not form absolute cross sections or luminosities.}]{figures/partial_hadronic_yields_by_scan_group.pdf}}
+\caption{Partial hadronic yields by scan group. The 10 percent selected
+yields are compared with the Phase 3 full-data selected-yield handoff
+scaled by the predeclared split fraction. The figure remains useful as
+audit evidence that the split covered the local scan groups, but it does
+not form absolute cross sections or
+luminosities.}\label{fig:v3-partial-hadronic-yields}
+\end{figure}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Blocked Four-Channel And Published-Input
+Context}\label{blocked-four-channel-and-published-input-context}
+
+The local lepton-channel path remains blocked by the archive content.
+The stored aftercut files do not provide validated e+e-, mu+mu-, or
+tau+tau- samples, and the local \texttt{process} label is constant
+rather than a usable channel truth label. The resulting blocked local
+quantities are independent lepton-channel yields, local \texttt{R\_l},
+local \texttt{Gamma\_l}, local \texttt{N\_nu}, and local
+\texttt{R\_l}-based alpha\_s.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Blocked local lepton-channel evidence from
+\protect\texttt{published\_reference\_quantities.json.blocked\_local\_branch\_evidence}.
+These are scope evidence counts, not final physics-channel
+yields.}\label{tbl:v3-blocked-leptons}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Seed or label diagnostic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Data count
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+MC count
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation
+\end{minipage} \\
+\midrule\noalign{}
+strict two charged & 0 & 19 & blocks basic local e+e-/mu+mu-like seed \\
+low multiplicity & 15 & 13 & too sparse and unlabelled for channel
+counting \\
+electron PID seed & 0 & 0 & no validated local electron channel \\
+muon PID seed & 0 & 0 & no validated local muon channel \\
+tau topology seed & 10607 & 1054 & diagnostic only without purity
+estimate \\
+hadronic seed & 2889543 & 731006 & retained hadronic selected-yield
+path \\
+\end{tabular}
+\end{table}
+
+Published-input \texttt{R\_l} rows are retained only as external
+reference context. In \texttt{published\_reference\_quantities.json},
+\texttt{R\_l.status} is
+\texttt{external\_reference\_rows\_available\_from\_ALEPH\_Table\_21},
+local independent \texttt{N\_nu} is false with status
+\texttt{not\_computed\_in\_phase4a}, and
+\texttt{R\_l\_based\_alpha\_s.status} is \texttt{blocked}. These labels
+are not optional: a published ratio cannot be relabelled as a local
+archived-data measurement.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Hadronic Lineshape
+Readiness}\label{hadronic-lineshape-readiness}
+
+The hadronic lineshape branch is not abandoned, but it remains
+readiness-only. The archived hadronic selected yields and published
+ALEPH input tables are preparation inputs. They are insufficient for
+quoting \(M_Z\), \(\Gamma_Z\), or sigma0\_had because exact period
+mapping, backgrounds, off-peak acceptance, ISR modelling, and active
+covariance are not complete.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Hadronic lineshape readiness from
+\protect\texttt{hadronic\_lineshape\_status.json}.
+\protect\texttt{fit\_quoted} is false and the physics-result fields are
+null.}\label{tbl:v3-lineshape-readiness}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Required input
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence
+\end{minipage} \\
+\midrule\noalign{}
+published luminosity & partial & ALEPH Table 4 transcribed; exact local
+period assignment still preparation-only \\
+published beam energy & partial & ALEPH Tables 2 and 4 transcribed;
+covariance convention unresolved \\
+luminosity covariance & partial & ALEPH Tables 5-7 transcribed; active
+covariance not yet built \\
+exact local period mapping & blocked & local files are merged and lack
+paper period labels \\
+hadronic backgrounds & blocked & no source-specific published/control
+uncertainties activated \\
+hadronic efficiency and acceptance & partial & near-peak local MC
+conditional efficiency exists; off-peak acceptance absent \\
+off-peak detector modelling & blocked & conditional on events already
+present in reconstructed aftercut ntuples; not a full
+generated-to-selected efficiency \\
+ISR-convoluted fit model & blocked & not implemented until non-circular
+corrected cross-section inputs exist \\
+full fit covariance & blocked & Ref. 41 or equivalent covariance package
+not recovered and activated \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Hadronic lineshape readiness at Phase 4b. The statuses carry forward the readiness assessment after adding 10 percent split diagnostics. The figure documents why selected-yield preparation survives the D19 downscope while lineshape fitted values remain blocked.}]{figures/partial_lineshape_readiness.pdf}}
+\caption{Hadronic lineshape readiness at Phase 4b. The statuses carry
+forward the readiness assessment after adding 10 percent split
+diagnostics. The figure documents why selected-yield preparation
+survives the D19 downscope while lineshape fitted values remain
+blocked.}\label{fig:v3-partial-lineshape-readiness}
+\end{figure}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Reviewed Phase 3 D19
+Downscope}\label{reviewed-phase-3-d19-downscope}
+
+D19 fixed the intended local thrust-support contract: normalized
+\(\tau = 1 - T\), stable particles with c tau greater than 10 mm from
+the cited Rivet metadata, neutrino and photon inclusion, full
+particle-level phase space, ISR/FSR conventions, peak-only nominal
+alpha\_s scope, and the reconstructed \texttt{Thrust} branch mapping
+(\citeproc{ref-Farhi1977Thrust}{Farhi 1977};
+\citeproc{ref-RivetMCLeadJetUEInfo}{Rivet Authors 2026}). The reviewed
+Phase 3 regression asked whether the current local archive actually
+supports that contract under the nominal selected detector-level branch
+and selection. It does not.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Reviewed Phase 3 D19 support gates from
+\protect\texttt{phase3\_regression\_d19\_status\_from\_4a.json}. The
+machine-readable D19 status is
+\protect\texttt{unsupported\_downscope\_required}.}\label{tbl:v3-d19-gates}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+D19 detector-level gate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+chi2/ndf
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p-value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Max abs pull
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} \\
+\midrule\noalign{}
+nominal peak \texttt{Thrust} & 23.2301 & 4.14e-40 & 8.678 &
+fail\_chi2\_alarm \\
+\texttt{1994\_near\_peak} \texttt{Thrust} & 22.4517 & 1.22e-38 & 8.092 &
+fail\_chi2\_alarm \\
+\end{tabular}
+\end{table}
+
+The regression also preserves the no-tuning guard. The Phase 4b 10
+percent data were used only to diagnose failure origin. They were not
+used to tune Phase 3 selection, branch choice, binning, correction
+factors, covariance sizes, systematic magnitudes, fit ranges, or method
+choice.
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Nominal detector-level thrust tau ratio in Phase 4 tau bins. The stored archive selection and t/Thrust branch fail the predeclared detector-level gate in both the full peak and 1994 near-peak partitions. This is the central reviewed evidence for the D19 downscope and is not used to tune the Phase 4 correction.}]{../../../phase3_selection/outputs/figures/phase3_regression_nominal_tau_ratio.pdf}}
+\caption{Nominal detector-level thrust tau ratio in Phase 4 tau bins.
+The stored archive selection and \protect\texttt{t/Thrust} branch fail
+the predeclared detector-level gate in both the full peak and 1994
+near-peak partitions. This is the central reviewed evidence for the D19
+downscope and is not used to tune the Phase 4
+correction.}\label{fig:v3-phase3-regression-nominal-tau-ratio}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Tail-bin detector-level thrust ratios for audited selection definitions. Including passesNeuNch or switching to explicit diagnostic selections does not provide a documented nominal support path. The rows audit selection semantics only and do not select a new operating point from the 10 percent validation residual.}]{../../../phase3_selection/outputs/figures/phase3_regression_selection_tail_ratios.pdf}}
+\caption{Tail-bin detector-level thrust ratios for audited selection
+definitions. Including \protect\texttt{passesNeuNch} or switching to
+explicit diagnostic selections does not provide a documented nominal
+support path. The rows audit selection semantics only and do not select
+a new operating point from the 10 percent validation
+residual.}\label{fig:v3-phase3-regression-selection-tail-ratios}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Tail-bin detector-level ratios for available reconstructed thrust-like branches. Alternative branches are shown to localize branch semantics and modelling effects, but none is promoted without archive documentation matching the D19 particle-level definition. The nominal branch remains t/Thrust until a formal strategy or regression revision changes it.}]{../../../phase3_selection/outputs/figures/phase3_regression_branch_tail_ratios.pdf}}
+\caption{Tail-bin detector-level ratios for available reconstructed
+thrust-like branches. Alternative branches are shown to localize branch
+semantics and modelling effects, but none is promoted without archive
+documentation matching the D19 particle-level definition. The nominal
+branch remains \protect\texttt{t/Thrust} until a formal strategy or
+regression revision changes
+it.}\label{fig:v3-phase3-regression-branch-tail-ratios}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={File-year and scan-group composition of the nominal detector-level thrust tail. The tail deficit is compared to the same local 1994 MC reference used by the corrected-scope handoff. The figure diagnoses whether the deficit is localized in period or energy composition rather than applying an off-peak response correction.}]{../../../phase3_selection/outputs/figures/phase3_regression_composition_tail_ratios.pdf}}
+\caption{File-year and scan-group composition of the nominal
+detector-level thrust tail. The tail deficit is compared to the same
+local 1994 MC reference used by the corrected-scope handoff. The figure
+diagnoses whether the deficit is localized in period or energy
+composition rather than applying an off-peak response
+correction.}\label{fig:v3-phase3-regression-composition-tail-ratios}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected event-shape and selection-input modelling quality for the peak partition. Variables above the chi2/ndf alarm line are poor detector-level support inputs for an unrestricted D19 thrust correction. These decisions are support/downscope diagnostics, not a retuning of the selected sample.}]{../../../phase3_selection/outputs/figures/phase3_regression_variable_quality.pdf}}
+\caption{Selected event-shape and selection-input modelling quality for
+the peak partition. Variables above the chi2/ndf alarm line are poor
+detector-level support inputs for an unrestricted D19 thrust correction.
+These decisions are support/downscope diagnostics, not a retuning of the
+selected sample.}\label{fig:v3-phase3-regression-variable-quality}
+\end{figure}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Phase 4a And Phase 4b Thrust Audit
+History}\label{phase-4a-and-phase-4b-thrust-audit-history}
+
+The Phase 4a thrust products are retained because they document what was
+tried before the D19 downscope. They include MC-only bin-by-bin
+correction factors, a response-matrix cross-check, split closure, stress
+tests, covariance diagnostics, and systematic-impact diagnostics. After
+the reviewed Phase 3 regression, those products are audit history only:
+they cannot support local D19 thrust alpha\_s, an observed thrust
+distribution, a human-gate package, or Phase 4c.
+
+The pre-downscope Phase 4b fixed-seed diagnostic used the \texttt{peak}
+partition as the primary D19-aligned comparison and \texttt{all\_scan}
+as a cross-check. The primary corrected 10 percent comparison gave
+chi2/ndf = 35.5490/9 = 3.9499, p = 4.77e-05, maximum absolute pull =
+3.018, pull RMS = 1.618, and status
+\texttt{review\_required\_chi2\_alarm}. This result is not bypassed or
+tuned; it is superseded for gate purposes by the reviewed Phase 3
+finding that selected detector-level D19 thrust is unsupported.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Fixed-seed Phase 4b thrust diagnostics from
+\protect\texttt{partial\_validation\_comparisons.json} and
+\protect\texttt{partial\_thrust\_partition\_diagnostics.json}. In v3 all
+rows are audit history, not gate evidence for
+proceeding.}\label{tbl:v3-partial-thrust-audit}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1300}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1300}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1300}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Partition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role in v3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+chi2/ndf
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p-value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pull RMS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} \\
+\midrule\noalign{}
+\texttt{peak} & audit history, pre-downscope primary & 3.9499 & 4.77e-05 & 1.618
+& \texttt{review\_required\_chi2\_alarm} \\
+\texttt{1994\_near\_peak} & audit history, response-matched diagnostic & 4.2382 &
+1.64e-05 & 1.675 & \texttt{review\_required\_chi2\_alarm} \\
+\texttt{all\_scan} & audit history, cross-check only & 3.8667 & 6.46e-05 & 1.574
+& \texttt{review\_required\_chi2\_alarm} \\
+\texttt{high\_scan} & audit history, off-peak diagnostic & 2.6898 & 0.00398 &
+1.526 & \texttt{review\_required\_chi2\_pvalue\_alarm} \\
+\texttt{near\_peak\_side} & audit history, off-peak diagnostic & 1.5922 & 0.111 &
+1.219 & \texttt{passes\_predeclared\_diagnostic\_thresholds} \\
+\texttt{low\_scan} & audit history, off-peak diagnostic & 0.5513 & 0.838 & 0.749
+& \texttt{passes\_predeclared\_diagnostic\_thresholds} \\
+\texttt{off\_peak\_sideband} & audit history, off-peak combined diagnostic &
+1.7422 & 0.0739 & 1.188 &
+\texttt{passes\_predeclared\_diagnostic\_thresholds} \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Partitioned thrust chi2 summary. The markers show full-covariance chi2/ndf for the fixed-seed 10 percent peak, 1994 near-peak, off-peak, and all-scan partitions. In v3 the figure is retained to document the pre-downscope audit trail, while the reviewed Phase 3 detector-level gate is the controlling status evidence.}]{figures/partial_partition_chi2_summary.pdf}}
+\caption{Partitioned thrust chi2 summary. The markers show
+full-covariance chi2/ndf for the fixed-seed 10 percent peak, 1994
+near-peak, off-peak, and all-scan partitions. In v3 the figure is
+retained to document the pre-downscope audit trail, while the reviewed
+Phase 3 detector-level gate is the controlling status
+evidence.}\label{fig:v3-partial-partition-chi2}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Primary peak detector-level thrust data and MC comparison. The upper panel compares the fixed-seed 10 percent peak-partition data tau distribution with the Phase 4a validation-half reconstructed MC shape, and the lower panel shows the data-to-MC ratio. This was the pre-downscope D19-aligned detector diagnostic and is now retained as audit history only.}]{figures/partial_detector_thrust_data_mc_ratio.pdf}}
+\caption{Primary peak detector-level thrust data and MC comparison. The
+upper panel compares the fixed-seed 10 percent peak-partition data tau
+distribution with the Phase 4a validation-half reconstructed MC shape,
+and the lower panel shows the data-to-MC ratio. This was the
+pre-downscope D19-aligned detector diagnostic and is now retained as
+audit history only.}\label{fig:v3-partial-detector-thrust}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Primary peak corrected 10 percent thrust diagnostic. The corrected peak-partition normalized tau distribution is compared with the Phase 4a expected particle-level truth reference using the carried diagnostic covariance. This is an audit diagnostic, not a final observed thrust result and not a human-gate package.}]{figures/partial_corrected_thrust_vs_expected.pdf}}
+\caption{Primary peak corrected 10 percent thrust diagnostic. The
+corrected peak-partition normalized tau distribution is compared with
+the Phase 4a expected particle-level truth reference using the carried
+diagnostic covariance. This is an audit diagnostic, not a final observed
+thrust result and not a human-gate
+package.}\label{fig:v3-partial-corrected-thrust}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Primary peak corrected 10 percent thrust pulls. Pulls compare the corrected peak-partition density with the Phase 4a expected truth reference using the total diagnostic covariance. The threshold lines document the diagnostic alarm without implying any retuning of correction factors, binning, or covariance sizes.}]{figures/partial_corrected_thrust_pulls.pdf}}
+\caption{Primary peak corrected 10 percent thrust pulls. Pulls compare
+the corrected peak-partition density with the Phase 4a expected truth
+reference using the total diagnostic covariance. The threshold lines
+document the diagnostic alarm without implying any retuning of
+correction factors, binning, or covariance
+sizes.}\label{fig:v3-partial-corrected-pulls}
+\end{figure}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Commitment Status}\label{commitment-status}
+
+The status tracker is now downscope-driven rather than readiness-driven
+for the thrust path. The key distinction is that the blocked
+four-channel and hadronic-readiness guards remain valid, while the
+previously active local D19 thrust path is unsupported for the current
+archive.
+
+\vspace{1em}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{v3 commitment-status summary from
+\protect\texttt{COMMITMENTS.md},
+\protect\texttt{commitment\_status\_phase4a.json}, and
+\protect\texttt{partial\_commitment\_status.json}.}\label{tbl:v3-commitments}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Decision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+v3 status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Decision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+v3 status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D1 & resolved guard & no count-derived luminosity or absolute cross
+section is formed \\
+D3 & downscoped & local \texttt{R\_l} alpha\_s is blocked; current D19
+thrust alpha\_s is unsupported \\
+D5 & resolved guard & no local four-channel classification is
+attempted \\
+D7 & blocked & no local \texttt{R\_l} is formed from archived aftercut
+files \\
+D8 & blocked/readiness & hadronic lineshape remains preparation-only \\
+D10 & downscoped & Phase 4a/4b thrust products are audit history only \\
+D13 & downscoped & archived MC response products cannot support current
+D19 downstream use \\
+D15 & downscoped & prior active thrust branch is superseded by Phase 3
+D19 downscope \\
+D17 & downscoped guard & unfolding conventions remain binding for any
+future thrust scope \\
+D18 & resolved & published \texttt{R\_l} and \texttt{N\_nu} context
+remains external only \\
+D19 & \texttt{unsupported\_downscope\_required} & nominal peak and 1994
+near-peak detector gates fail \\
+D20 & downscoped & method-parity products are audit-only \\
+D21 & resolved & published-input anti-tautology classification remains
+present \\
+\end{longtable}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Human Gate Status}\label{human-gate-status}
+
+This note is not a Phase 4b human-gate approval package. The human gate
+is blocked by the reviewed Phase 3 D19 downscope, independently of the
+earlier Phase 4b corrected-thrust validation alarm. The next downstream
+package must be a separate scope-change note, typesetting pass, and
+review package before any new validation or full-data step.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Human-gate status from
+\protect\texttt{partial\_commitment\_status.json} and
+\protect\texttt{blinding\_guard.json}.}\label{tbl:v3-human-gate}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gate item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+v3 status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Consequence
+\end{minipage} \\
+\midrule\noalign{}
+full unblinding performed & false & no full-data observed result
+exists \\
+forbidden outputs absent & true & no local \texttt{R\_l}, local
+\texttt{N\_nu}, local alpha\_s, or count-derived luminosity is quoted \\
+D19 support for current local thrust path &
+\texttt{unsupported\_downscope\_required} & local D19 thrust alpha\_s is
+downscoped \\
+Phase 4b human gate & \texttt{blocked\_by\_phase3\_d19\_downscope} & do
+not present v3 as approval material \\
+Phase 4c & blocked & no Phase 4c work is authorized \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Reproducibility And Machine-Readable
+Sources}\label{reproducibility-and-machine-readable-sources}
+
+This note was written from artifacts, JSON files, reviews, and figure
+inventories only. It does not read ROOT data files and does not write
+analysis code. The relevant machine-readable sources are:
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Machine-readable source inventory for Phase 4b v3. JSON files
+are the source of truth for the numbers in this
+note.}\label{tbl:v3-json-sources}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role in v3
+\end{minipage} \\
+\midrule\noalign{}
+\texttt{phase3\_regression\_d19\_status\_from\_4a.json} & controlling
+D19 downscope status and detector-gate numbers \\
+\texttt{partial\_commitment\_status.json} & Phase 4b human-gate and
+Phase 4c blocked status \\
+\texttt{commitment\_status\_phase4a.json} & downscoped Phase 4a
+commitment statuses \\
+\texttt{partial\_split\_manifest.json} & fixed-seed 10 percent audit
+split metadata \\
+\texttt{partial\_hadronic\_yields.json} & partial archived-data
+selected-yield diagnostics \\
+\texttt{partial\_validation\_comparisons.json} & pre-downscope
+corrected-thrust audit diagnostics \\
+\texttt{partial\_thrust\_partition\_diagnostics.json} & partitioned
+thrust audit diagnostics and no-tuning contract \\
+\texttt{hadronic\_lineshape\_status.json} & hadronic readiness
+requirements and null fitted results \\
+\texttt{input\_provenance.json} & Phase 4a provenance categories \\
+\texttt{published\_reference\_quantities.json} & blocked local lepton
+branch and published-reference labels \\
+\end{tabular}
+\end{table}
+
+No Phase 4 generation chain, Phase 4c task, full-data task, or
+\texttt{pixi\ run\ all} is needed or authorized for this note-writing
+step. The current \texttt{all} chain is expected to stop at the
+downstream D19 gate until a separate approved scope change replaces the
+unsupported thrust path.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Conclusions}\label{conclusions}
+
+The reviewed Phase 3 regression changes the Phase 4b status. The current
+local D19 thrust path is \texttt{unsupported\_downscope\_required}, with
+nominal peak chi2/ndf = 23.2301 and p = 4.14e-40 and
+\texttt{1994\_near\_peak} chi2/ndf = 22.4517 and p = 1.22e-38. The Phase
+4a thrust correction and Phase 4b fixed-seed 10 percent diagnostics are
+retained only as audit history.
+
+The remaining coherent analysis content is hadronic
+selected-yield/readiness and published-input context with strict
+provenance labelling. Independent local four-channel measurement, local
+\texttt{R\_l}, local \texttt{N\_nu}, local \texttt{R\_l} alpha\_s, local
+D19 thrust alpha\_s, full-data observed thrust, count-derived
+luminosity, and Phase 4c outputs are not present. Phase 4b human-gate
+review is blocked, and Phase 4c is not authorized.
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-Farhi1977Thrust}
+Farhi, Edward. 1977. {``A QCD Test for Jets.''} \emph{Physical Review
+Letters} 39: 1587--88.
+\url{https://doi.org/10.1103/PhysRevLett.39.1587}.
+
+\bibitem[\citeproctext]{ref-RivetMCLeadJetUEInfo}
+Rivet Authors. 2026. \emph{Rivet MC\_LEADJETUE Analysis Information
+File}.
+\url{https://gitlab.com/hepcedar/rivet/-/raw/release-4-1-x/analyses/pluginMC/MC_LEADJETUE.info}.
+
+\end{CSLReferences}
+
+\end{document}
