@@ -54,6 +54,15 @@ FIELDS_OF_INTEREST = {
     "artificAcceptEffCorrection",
 }
 
+PHASE_TRANSITION_GUARDS = {
+    "source_preparation_only": True,
+    "phase4b_authorized": False,
+    "phase4c_authorized": False,
+    "human_gate_package_ready": False,
+    "unblinding_authorized": False,
+    "final_results_authorized": False,
+}
+
 
 def created_utc() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat()
@@ -345,6 +354,7 @@ def build_contract() -> dict[str, Any]:
             "fit_mz_gamma_z_sigma0_had": False,
             "allowed_use_of_table21_or_archive_fraction": "external_diagnostic_only_not_correction",
         },
+        "phase_transition_guards": PHASE_TRANSITION_GUARDS,
         "external_source_request": exact_request,
         "final_result_guard": (
             "No hadronic correction/background component is active for final "
@@ -406,6 +416,10 @@ def render_markdown(contract: dict[str, Any]) -> str:
     source_rows = [
         [item["path"], item["role"], item["status"]]
         for item in contract["source_basis"]
+    ]
+    phase_guard_rows = [
+        [key, str(value).lower()]
+        for key, value in contract["phase_transition_guards"].items()
     ]
 
     return "\n\n".join(
@@ -492,6 +506,17 @@ def render_markdown(contract: dict[str, Any]) -> str:
                 "fractions. Those diagnostics remain external consistency "
                 "checks only. The contract also does not quote final corrected "
                 "cross sections or fit `M_Z`, `Gamma_Z`, or `sigma0_had`."
+            ),
+            "## Phase Transition Guards",
+            md_table(["Guard", "Value"], phase_guard_rows),
+            (
+                "This contract is source preparation only; it authorizes no "
+                "Phase 4b, no Phase 4c, no human-gate/unblinding package, and "
+                "no final results. Guard summary: source_preparation_only = "
+                "true; phase4b_authorized = false; phase4c_authorized = "
+                "false; human_gate_package_ready = false; "
+                "unblinding_authorized = false; final_results_authorized = "
+                "false."
             ),
             "## External Source Request",
             f"> {contract['external_source_request']}",

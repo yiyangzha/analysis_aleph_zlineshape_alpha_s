@@ -54,6 +54,15 @@ CORRECTED_SCOPE_BRANCH_STATUS = RESULTS / "corrected_scope_branch_status.json"
 FIGURES = OUT / "figures"
 
 
+REQUIRED_PHASE_TRANSITION_GUARDS = {
+    "source_preparation_only": True,
+    "phase4b_authorized": False,
+    "phase4c_authorized": False,
+    "human_gate_package_ready": False,
+    "unblinding_authorized": False,
+    "final_results_authorized": False,
+}
+
 FORBIDDEN_RESULT_PATTERNS = [
     r"expected\s+`?\$?M_Z\$?`?\s*[=:]\s*\d",
     r"`?\$?M_Z\$?`?\s*[=:]\s*\d",
@@ -152,6 +161,15 @@ def require_no_truthy_final_flags(payload: dict, label: str) -> None:
         raise RuntimeError(f"{label} has truthy final-result/anti-tautology flag(s): {hits}")
 
 
+def require_phase_transition_guards(payload: dict, label: str) -> None:
+    guards = payload.get("phase_transition_guards")
+    if guards != REQUIRED_PHASE_TRANSITION_GUARDS:
+        raise RuntimeError(
+            f"{label} has wrong phase-transition guard contract: {guards}; "
+            f"expected {REQUIRED_PHASE_TRANSITION_GUARDS}"
+        )
+
+
 def require_hadronic_correction_contract(contract: dict) -> None:
     status = contract.get("executive_status", {})
     if status.get("status") != "nonfinal_applicability_contract_source_traced":
@@ -161,6 +179,7 @@ def require_hadronic_correction_contract(contract: dict) -> None:
     if not status.get("blocked_for_final_cross_sections"):
         raise RuntimeError("Hadronic correction contract does not block final corrected cross sections")
     require_no_truthy_final_flags(contract, "Hadronic correction contract")
+    require_phase_transition_guards(contract, "Hadronic correction contract")
 
     required_statuses = {
         "published_candidate_only",
@@ -230,6 +249,7 @@ def require_hadronic_offpeak_contract(contract: dict) -> None:
         if not status.get(required_status):
             raise RuntimeError(f"Hadronic off-peak contract status {required_status} is not true")
     require_no_truthy_final_flags(contract, "Hadronic off-peak contract")
+    require_phase_transition_guards(contract, "Hadronic off-peak contract")
 
     source_context = contract.get("source_context", {})
     claims = source_context.get("ep_99_104_offpeak_claims", {})
@@ -594,6 +614,13 @@ def main() -> None:
         "No correction factor, efficiency, background normalization, archive fraction, luminosity, or acceptance factor is derived from Table 21 agreement or from local implied archive fractions.",
         "does not quote final corrected cross sections or fit `M_Z`, `Gamma_Z`, or `sigma0_had`",
         "Final cross sections and fitted `M_Z`, `Gamma_Z`, and `sigma0_had` remain blocked",
+        "source preparation only; it authorizes no Phase 4b, no Phase 4c, no human-gate/unblinding package, and no final results.",
+        "source_preparation_only = true",
+        "phase4b_authorized = false",
+        "phase4c_authorized = false",
+        "human_gate_package_ready = false",
+        "unblinding_authorized = false",
+        "final_results_authorized = false",
     ]
     require_phrases(HADRONIC_CORRECTION, correction_required_phrases)
 
@@ -605,6 +632,13 @@ def main() -> None:
         "blocked_for_final_cross_sections",
         "published_offpeak_context_candidate",
         "Table 21 agreement, implied archive fractions, and selected-rate ratios are not used to infer an acceptance correction.",
+        "source preparation only; it authorizes no Phase 4b, no Phase 4c, no human-gate/unblinding package, and no final results.",
+        "source_preparation_only = true",
+        "phase4b_authorized = false",
+        "phase4c_authorized = false",
+        "human_gate_package_ready = false",
+        "unblinding_authorized = false",
+        "final_results_authorized = false",
     ]
     require_phrases(HADRONIC_OFFPEAK, offpeak_required_phrases)
 

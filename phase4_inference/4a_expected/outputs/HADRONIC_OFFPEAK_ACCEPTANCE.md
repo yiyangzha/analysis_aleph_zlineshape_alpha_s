@@ -94,6 +94,19 @@ The correction remains blocked if only the following are available:
 
 Current decision: `blocked_for_final_cross_sections`.
 
+## Phase Transition Guards
+
+| Guard | Value |
+| --- | --- |
+| `source_preparation_only` | true |
+| `phase4b_authorized` | false |
+| `phase4c_authorized` | false |
+| `human_gate_package_ready` | false |
+| `unblinding_authorized` | false |
+| `final_results_authorized` | false |
+
+This contract is source preparation only; it authorizes no Phase 4b, no Phase 4c, no human-gate/unblinding package, and no final results. Guard summary: source_preparation_only = true; phase4b_authorized = false; phase4c_authorized = false; human_gate_package_ready = false; unblinding_authorized = false; final_results_authorized = false.
+
 ## Exact External Source Request
 
 Please provide off-peak detector-level ALEPH hadronic MC samples or schema-matched acceptance-versus-energy corrections for the 1990-1995 Z-scan hadronic selection, explicitly applicable to the local compact `recons_aftercut` ROOT archive. The package must include the local schema/file mapping, generated-to-selected denominator definition, period/run mapping to ALEPH Table 4 rows, selection-equivalence or closure evidence for the local aftercut flags, correction central values by scan point or validated energy parameterization, statistical and systematic uncertainties, and the covariance/correlation treatment across scan points. If the official EP-99-104 off-peak MC or weighted peak-MC correction is intended to apply, provide the exact source or preservation package that connects those samples/corrections to the local compact aftercut archive.

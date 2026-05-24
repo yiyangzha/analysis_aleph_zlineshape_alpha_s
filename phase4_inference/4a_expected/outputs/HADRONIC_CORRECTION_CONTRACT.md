@@ -82,6 +82,19 @@ Published tau-pair, two-photon, Bhabha, muon, beam-gas, and cosmic-background st
 
 No correction factor, efficiency, background normalization, archive fraction, luminosity, or acceptance factor is derived from Table 21 agreement or from local implied archive fractions. Those diagnostics remain external consistency checks only. The contract also does not quote final corrected cross sections or fit `M_Z`, `Gamma_Z`, or `sigma0_had`.
 
+## Phase Transition Guards
+
+| Guard | Value |
+| --- | --- |
+| source_preparation_only | true |
+| phase4b_authorized | false |
+| phase4c_authorized | false |
+| human_gate_package_ready | false |
+| unblinding_authorized | false |
+| final_results_authorized | false |
+
+This contract is source preparation only; it authorizes no Phase 4b, no Phase 4c, no human-gate/unblinding package, and no final results. Guard summary: source_preparation_only = true; phase4b_authorized = false; phase4c_authorized = false; human_gate_package_ready = false; unblinding_authorized = false; final_results_authorized = false.
+
 ## External Source Request
 
 > Please provide the official ALEPH 1990-1995 Z-scan run-period mapping and local archive metadata needed to connect `RunNo`, file names, and energy metadata in the archived selected hadronic ROOT files to ALEPH Table 4 period labels and luminosity denominators. The needed package should include run-number ranges for each Table 4 row, the run-number namespace or conversion needed to compare DPHEP run context with local ROOT `RunNo` values, any file-provenance mapping, any prescale/skim/archive sampling fraction or MIT-format subsample semantics, treatment of `peak-no-sical` and `peak-pre-scan` rows whose luminosities are indicative from selected hadrons, and the ALEPH Ref. 41 covariance/source package or equivalent correction and covariance metadata. If EP-99-104 Table 9 hadronic efficiency/background corrections are intended to apply to the archived aftercut ROOT files, please provide the selection-equivalence or closure documentation establishing that denominator match, including source-specific background applicability for tau-pair, two-photon, Bhabha, muon, beam-gas, and cosmic backgrounds and the uncertainty/correlation model for the local compact archive.

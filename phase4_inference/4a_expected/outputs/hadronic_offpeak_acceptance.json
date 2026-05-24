@@ -815,7 +815,7 @@
       "year": 1995
     }
   ],
-  "created_utc": "2026-05-24T12:19:38.857450+00:00",
+  "created_utc": "2026-05-24T12:39:59.709552+00:00",
   "executive_status": {
     "blocked_for_final_cross_sections": true,
     "local_detector_mc_peak_only": true,
@@ -838,6 +838,14 @@
     "mc_energy_unique_rounded": 1,
     "mc_t_entries": 771597,
     "published_table4_rows": 27
+  },
+  "phase_transition_guards": {
+    "final_results_authorized": false,
+    "human_gate_package_ready": false,
+    "phase4b_authorized": false,
+    "phase4c_authorized": false,
+    "source_preparation_only": true,
+    "unblinding_authorized": false
   },
   "process_limitation": "Repository instructions request subagents with model: \"opus\", but this spawn interface exposes no opus model override.",
   "scope": {

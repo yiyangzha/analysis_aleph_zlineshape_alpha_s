@@ -117,7 +117,7 @@
     "implication": "Even if a correction candidate were accepted, final corrected cross sections would still require source-specific correction and background covariance.",
     "source": "phase4_inference/4a_expected/outputs/hadronic_covariance_contract.json"
   },
-  "created_utc": "2026-05-24T12:17:30+00:00",
+  "created_utc": "2026-05-24T12:39:55+00:00",
   "denominator_equivalence_checks": [
     {
       "can_perform_with_current_sources": "partial_semantic_inventory_only",
@@ -528,6 +528,14 @@
       "sufficient_for_selection_equivalence": false
     }
   ],
+  "phase_transition_guards": {
+    "final_results_authorized": false,
+    "human_gate_package_ready": false,
+    "phase4b_authorized": false,
+    "phase4c_authorized": false,
+    "source_preparation_only": true,
+    "unblinding_authorized": false
+  },
   "process_limitations": [
     "Repository instructions request subagents with model: \"opus\", but this spawn interface exposes no model override.",
     "No dedicated Read tool is exposed in this interface; local repository discovery used shell reads after `rg` was unavailable."

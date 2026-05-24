@@ -28,6 +28,15 @@ PROCESS_LIMITATION = (
     "spawn interface exposes no opus model override."
 )
 
+PHASE_TRANSITION_GUARDS = {
+    "source_preparation_only": True,
+    "phase4b_authorized": False,
+    "phase4c_authorized": False,
+    "human_gate_package_ready": False,
+    "unblinding_authorized": False,
+    "final_results_authorized": False,
+}
+
 
 def read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text())
@@ -169,6 +178,7 @@ def build_payload() -> dict[str, Any]:
             "offpeak_correction_activated": False,
             "table21_or_archive_fraction_used_for_correction": False,
         },
+        "phase_transition_guards": PHASE_TRANSITION_GUARDS,
         "executive_status": {
             "local_detector_mc_peak_only": True,
             "published_offpeak_context_candidate": True,
@@ -290,6 +300,10 @@ def render_markdown(payload: dict[str, Any]) -> str:
     request = payload["external_source_request"]
     active_lines = "\n".join(f"- {item}" for item in payload["activation_contract"]["active_if_all_true"])
     blocked_lines = "\n".join(f"- {item}" for item in payload["activation_contract"]["blocked_if_only_available"])
+    phase_guard_lines = "\n".join(
+        f"| `{key}` | {str(value).lower()} |"
+        for key, value in payload["phase_transition_guards"].items()
+    )
 
     return f"""# Hadronic Off-Peak Acceptance Coverage Contract
 
@@ -361,6 +375,14 @@ The correction remains blocked if only the following are available:
 {blocked_lines}
 
 Current decision: `{payload["activation_contract"]["current_decision"]}`.
+
+## Phase Transition Guards
+
+| Guard | Value |
+| --- | --- |
+{phase_guard_lines}
+
+This contract is source preparation only; it authorizes no Phase 4b, no Phase 4c, no human-gate/unblinding package, and no final results. Guard summary: source_preparation_only = true; phase4b_authorized = false; phase4c_authorized = false; human_gate_package_ready = false; unblinding_authorized = false; final_results_authorized = false.
 
 ## Exact External Source Request
 

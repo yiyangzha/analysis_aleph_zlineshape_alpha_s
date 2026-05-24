@@ -1,5 +1,37 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Hadronic correction/off-peak phase-transition guard fixer
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the
+  Category B finding in
+  `phase4_inference/4a_expected/review/constructive/hadronic_correction_offpeak_constructive_review_20260524T.md`.
+- Process limitation: repository instructions request subagents with
+  `model: "opus"`, but this spawn interface exposes no opus override. This
+  fixer proceeded under the inherited model and records the limitation in
+  `phase4_inference/logs/fixer_hadronic_correction_offpeak_guards_20260524T.md`.
+- Planned minimum effective fix: add matching `phase_transition_guards`
+  booleans to the generated correction/background and off-peak contracts,
+  render explicit markdown guard language, and enforce both in `p4a-check`.
+- Implemented the guard in both generators and regenerated
+  `HADRONIC_CORRECTION_CONTRACT.md`,
+  `hadronic_correction_contract.json`, `HADRONIC_OFFPEAK_ACCEPTANCE.md`, and
+  `hadronic_offpeak_acceptance.json`. The guard preserves the blocked status:
+  source preparation only is true; Phase 4b, Phase 4c, human-gate package,
+  unblinding, and final results are all false/not authorized.
+- Updated `p4a-check` to require the exact JSON guard object and corresponding
+  markdown phrases for both contracts.
+- Neighborhood check: existing no-final-result, inactive-correction,
+  anti-tautology, and forbidden-result scans for both contracts remain active
+  in `p4a-check`.
+- Verification passed: `pixi run py -m py_compile
+  phase4_inference/src/p4a_hadronic_correction_contract.py
+  phase4_inference/src/p4a_hadronic_offpeak_acceptance.py
+  phase4_inference/src/check_expected_artifact.py`, `pixi run
+  p4a-hadronic-correction-contract`, `pixi run
+  p4a-hadronic-offpeak-acceptance`, JSON validation for both generated
+  payloads, `pixi run p4a-check`, `pixi run p4b-check`, and
+  `git diff --check`.
+
 ## 2026-05-24 UTC - Hadronic correction/off-peak contract integration fixer
 
 - Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` to integrate
