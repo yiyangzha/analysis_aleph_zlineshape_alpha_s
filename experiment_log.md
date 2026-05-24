@@ -1,5 +1,22 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Run-period public source-recovery executor
+
+- Started a focused executor-style source-recovery pass for the ALEPH
+  hadronic lineshape blocker: official period/run mapping, luminosity
+  denominators, prescale/subsample/archive semantics, and hadronic correction
+  applicability.
+- Process limitation: repository instructions require subagents to run with
+  `model: "opus"`, but this execution interface exposes no opus model
+  override. This pass proceeds under the inherited model and records the
+  limitation in
+  `phase4_inference/logs/executor_run_period_sources_20260524T.md`.
+- Tooling limitation: no dedicated Read tool is exposed and `rg` is
+  unavailable, so local file reads/searches use shell fallbacks.
+- Wrote the required plan artifact
+  `phase4_inference/input_recovery/plan_run_period_sources.md` before primary
+  source-recovery artifact content.
+
 ## 2026-05-24 UTC - Phase 4a hadronic period-mapping executor
 
 - Started a targeted Phase 4a executor pass for the corrected-scope ALEPH
