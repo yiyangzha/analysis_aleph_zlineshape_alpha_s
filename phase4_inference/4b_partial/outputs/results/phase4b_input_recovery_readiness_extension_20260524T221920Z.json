@@ -1,0 +1,161 @@
+{
+  "accepted_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "artifact": "phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_EXTENSION_20260524T221920Z.md",
+  "authorization": {
+    "alpha_s_authorized": false,
+    "analysis_note_updated": false,
+    "event_shape_measurement_path_open": false,
+    "final_results_authorized": false,
+    "full_unblinding_performed": false,
+    "human_gate_package_ready": false,
+    "pdf_updated": false,
+    "phase4b_execution_authorized": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "ten_percent_validation_executed": false
+  },
+  "created_utc": "2026-05-24T22:19:20Z",
+  "d19_current_path": {
+    "approved_for_phase4_use": false,
+    "status": "unsupported_downscope_required"
+  },
+  "d22_reviewed_support_scan": {
+    "approval_consequence": "No replacement event-shape measurement path is open.",
+    "approved_for_phase4_use": false,
+    "detector_support_passing_branches": [],
+    "event_shape_measurement_approved": false,
+    "review_status": "passed_support_only_review",
+    "source_artifacts": [
+      "phase4_inference/4b_partial/outputs/PHASE4B_D22_READINESS_EXTENSION_20260524T.md",
+      "phase4_inference/4b_partial/outputs/results/phase4b_d22_readiness_extension_20260524T.json"
+    ]
+  },
+  "hadronic_lineshape_blockers": [
+    {
+      "blocker_id": "exact_local_period_and_luminosity_denominator_mapping",
+      "current_passes": false,
+      "current_status": "blocked_exact_mapping_not_recovered",
+      "reviewed_input_recovery_evidence": [
+        "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.md",
+        "phase4_inference/input_recovery/review/critical/ref41_period_covariance_recovery_critical_review_20260524T.md"
+      ]
+    },
+    {
+      "blocker_id": "correction_background_applicability",
+      "current_passes": false,
+      "current_status": "candidate_only_not_activated",
+      "reviewed_input_recovery_evidence": [
+        "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.md",
+        "phase4_inference/input_recovery/review/critical/ref41_period_covariance_recovery_critical_review_20260524T.md"
+      ]
+    },
+    {
+      "blocker_id": "full_generated_to_selected_efficiency",
+      "current_passes": false,
+      "current_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final",
+      "reviewed_input_recovery_evidence": [
+        "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.md",
+        "phase4_inference/input_recovery/review/critical/ref41_period_covariance_recovery_critical_review_20260524T.md"
+      ]
+    },
+    {
+      "blocker_id": "offpeak_acceptance_or_detector_mc",
+      "current_passes": false,
+      "current_status": "STILL BLOCKED",
+      "reviewed_input_recovery_evidence": [
+        "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.md",
+        "phase4_inference/input_recovery/review/critical/ref41_period_covariance_recovery_critical_review_20260524T.md"
+      ]
+    },
+    {
+      "blocker_id": "full_fit_covariance",
+      "current_passes": false,
+      "current_status": "row_level_candidate_covariance_not_final_fit_covariance",
+      "reviewed_input_recovery_evidence": [
+        "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.md",
+        "phase4_inference/input_recovery/review/critical/ref41_period_covariance_recovery_critical_review_20260524T.md",
+        "phase4_inference/input_recovery/outputs/zfitter_equivalent_source_recovery_20260524T.md",
+        "phase4_inference/input_recovery/review/critical/zfitter_equivalent_source_recovery_critical_review_20260524T.md"
+      ]
+    },
+    {
+      "blocker_id": "isr_convoluted_fit_implementation",
+      "current_passes": false,
+      "current_status": "source_candidates_found_not_activated",
+      "reviewed_input_recovery_evidence": [
+        "phase4_inference/input_recovery/outputs/zfitter_equivalent_source_recovery_20260524T.md",
+        "phase4_inference/input_recovery/review/critical/zfitter_equivalent_source_recovery_critical_review_20260524T.md"
+      ]
+    }
+  ],
+  "blockers_currently_passing_count": 0,
+  "next_action": "pause_for_external_inputs_or_targeted_blocker_resolution",
+  "phase": "4b_input_recovery_readiness_extension",
+  "process_limitations": [
+    "The repository instructions require subagents to be spawned with model: \"opus\", but the available spawn API for this session does not expose an opus model option. This execution cannot claim opus compliance.",
+    "No dedicated Read tool is exposed in this interface; required context was inspected with non-mutating full-file shell fallbacks. rg is unavailable.",
+    "No scripts or figures were created."
+  ],
+  "ref41_recovery": {
+    "actual_ref41_complementary_covariance_package_recovered": false,
+    "bibliographic_source_existence_strengthened": true,
+    "equivalent_official_covariance_run_period_package_recovered": false,
+    "local_archive_runno_namespace_or_conversion_recovered": false,
+    "official_exact_run_period_mapping_recovered": false,
+    "official_luminosity_denominator_mapping_recovered": false,
+    "review_status": "passed_scoped_critical_review",
+    "usable_as_covariance_source": false
+  },
+  "scope_boundary": {
+    "authorized": [
+      "readiness/status aggregation",
+      "incorporation of reviewed Ref. 41 recovery status",
+      "incorporation of reviewed ZFITTER-equivalent source-recovery status",
+      "guard status aggregation"
+    ],
+    "not_authorized": [
+      "Phase 4b execution",
+      "10 percent validation",
+      "analysis-note update",
+      "PDF update",
+      "human-gate package preparation or presentation",
+      "Phase 4c",
+      "full unblinding",
+      "final hadronic lineshape parameters",
+      "event-shape measurement path",
+      "local leptonic results",
+      "local R_l",
+      "local Gamma_l",
+      "local N_nu",
+      "alpha-s",
+      "any final or full-data result"
+    ]
+  },
+  "source_artifacts": [
+    "phase4_inference/4b_partial/outputs/PHASE4B_SCOPE_REOPEN_READINESS_20260524T.md",
+    "phase4_inference/4b_partial/outputs/results/phase4b_scope_reopen_readiness_20260524T.json",
+    "phase4_inference/4b_partial/outputs/PHASE4B_D22_READINESS_EXTENSION_20260524T.md",
+    "phase4_inference/4b_partial/outputs/results/phase4b_d22_readiness_extension_20260524T.json",
+    "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.md",
+    "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.json",
+    "phase4_inference/input_recovery/outputs/zfitter_equivalent_source_recovery_20260524T.md",
+    "phase4_inference/input_recovery/outputs/zfitter_equivalent_source_recovery_20260524T.json"
+  ],
+  "status": "blocked_for_phase4b_execution",
+  "zfitter_equivalent_source_recovery": {
+    "activation_steps_completed": [],
+    "blocker_passes": false,
+    "code_payload_downloaded": false,
+    "fortran_code_integrated": false,
+    "implementation_activated": false,
+    "pixi_build_attempted": false,
+    "review_status": "passed_scoped_critical_review",
+    "source_candidate_found": true,
+    "status_for_isr_blocker": "source_candidates_found_not_activated"
+  }
+}

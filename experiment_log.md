@@ -2018,3 +2018,28 @@ compliance.
   human-gate package, Phase 4c, full unblinding, final hadronic lineshape
   values, event-shape results, local lepton results, local `R_l`, local
   `Gamma_l`, local `N_nu`, and alpha-s remain unauthorized.
+
+## 2026-05-24 UTC - Phase 4b input-recovery readiness aggregation
+
+- Executed the approved scoped Phase 4b readiness/status aggregation
+  incorporating the reviewed Ref. 41 recovery status and reviewed
+  ZFITTER-equivalent source-recovery status.
+- Process limitation: repository instructions require subagents with
+  `model: "opus"`, but this session's API exposes no opus model selector. This
+  pass cannot claim opus compliance.
+- Tooling limitation: no dedicated Read tool is exposed in this interface, and
+  `rg` is unavailable. Required context was inspected with non-mutating
+  full-file shell fallbacks.
+- Wrote
+  `phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_EXTENSION_20260524T221920Z.md`
+  and
+  `phase4_inference/4b_partial/outputs/results/phase4b_input_recovery_readiness_extension_20260524T221920Z.json`.
+- The D22 event-shape path remains closed. Ref. 41 package recovery booleans
+  remain false. The ISR blocker status is updated to
+  `source_candidates_found_not_activated`, but `current_passes` and
+  `blocker_passes` remain false.
+- All six hadronic lineshape blockers remain non-passing. No Phase 4b
+  execution, 10 percent validation, analysis-note/PDF update, human gate,
+  Phase 4c, full unblinding, final hadronic lineshape result, event-shape
+  result, local lepton result, local `R_l`, local `Gamma_l`, local `N_nu`, or
+  alpha-s result was produced or authorized.
