@@ -1334,3 +1334,10 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Process limitation: repository instructions request subagents with `model: "opus"`, but this spawn interface exposes no opus model override.
 - Tooling limitation: repository instructions ask subagents to use a dedicated Read tool, but this interface exposes no such tool; required context was read with non-mutating shell commands.
 - Wrote `phase4_inference/4a_expected/plan_hadronic_offpeak.md` before final contract artifact content or code.
+
+## 2026-05-24T12:19:38Z — executor_hadronic_offpeak contract generation
+
+- Added `phase4_inference/src/p4a_hadronic_offpeak_acceptance.py` within the allowed write scope to deterministically assemble a non-final off-peak acceptance coverage contract from existing source-recovery and local-metadata JSON artifacts.
+- Public-source lookup found EP-99-104 official-analysis off-peak MC and energy-dependent efficiency context but no public source proving local compact-aftercut schema equivalence, matched off-peak detector-level MC, or an acceptance-vs-energy correction with uncertainties/covariance for the local archive.
+- Wrote `phase4_inference/4a_expected/outputs/HADRONIC_OFFPEAK_ACCEPTANCE.md` and `phase4_inference/4a_expected/outputs/hadronic_offpeak_acceptance.json`.
+- The contract deliberately keeps `offpeak_correction_activated=false`, `table21_or_archive_fraction_used_for_correction=false`, and `blocked_for_final_cross_sections=true`.

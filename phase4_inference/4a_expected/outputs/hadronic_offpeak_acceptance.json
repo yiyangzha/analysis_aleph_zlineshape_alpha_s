@@ -1,0 +1,921 @@
+{
+  "activation_contract": {
+    "active_if_all_true": [
+      "Off-peak detector-level MC is available in or convertible to the local compact aftercut ROOT schema, or an acceptance-versus-energy model is explicitly schema matched.",
+      "The source proves selection-equivalence or closure between the official ALEPH correction denominator and the local compact aftercut denominator.",
+      "The correction includes uncertainties and covariance/correlation semantics across scan points.",
+      "The correction is independent of Table 21 agreement, implied archive fractions, or final cross-section targets."
+    ],
+    "blocked_if_only_available": [
+      "Peak-only local detector-level MC.",
+      "Local off-peak data without matched off-peak detector-level MC.",
+      "EP-99-104 official-analysis context without local compact-archive equivalence.",
+      "Table 21 agreement, implied archive fractions, or selected-rate ratio diagnostics."
+    ],
+    "current_decision": "blocked_for_final_cross_sections"
+  },
+  "anti_tautology_guard": {
+    "applies_ep_99_104_offpeak_decrease_to_local_archive": false,
+    "derives_luminosity_from_counts": false,
+    "uses_archive_fraction_for_correction": false,
+    "uses_table21_agreement_for_correction": false
+  },
+  "blocker_evidence": {
+    "blocker": "off_peak_detector_level_mc_or_validated_acceptance_vs_energy",
+    "evidence": [
+      "Data Energy metadata span 89.37799835205078 to 93.04399871826172 GeV with 301 rounded values.",
+      "MC reconstructed Energy metadata span 91.19999694824219 to 91.19999694824219 GeV with 1 rounded values.",
+      "No off-peak detector-level MC samples or local acceptance-versus-energy correction document were recovered."
+    ],
+    "status": "STILL BLOCKED"
+  },
+  "coverage_rows": [
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 2.9769969482421885,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak-3",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 88.223,
+      "table4_key": "1990:peak-3",
+      "year": 1990
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 1.9829969482421888,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak-2",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 89.217,
+      "table4_key": "1990:peak-2",
+      "year": 1990
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.9829969482421888,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak-1",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 90.217,
+      "table4_key": "1990:peak-1",
+      "year": 1990
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": false,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.01500305175781591,
+        "coverage_assessment": "near_peak_detector_mc_candidate_only_not_period_or_schema_matched",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.215,
+      "table4_key": "1990:peak",
+      "year": 1990
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 1.0070030517578061,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak+1",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 92.207,
+      "table4_key": "1990:peak+1",
+      "year": 1990
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 2.0090030517578157,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak+2",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 93.209,
+      "table4_key": "1990:peak+2",
+      "year": 1990
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 3.0020030517578107,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak+3",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 94.202,
+      "table4_key": "1990:peak+3",
+      "year": 1990
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": false,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.038003051757812045,
+        "coverage_assessment": "near_peak_detector_mc_candidate_only_not_period_or_schema_matched",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak-pre-scan",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.238,
+      "table4_key": "1991:peak-pre-scan",
+      "year": 1991
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 2.735996948242189,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak-3",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 88.464,
+      "table4_key": "1991:peak-3",
+      "year": 1991
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 1.7449969482421892,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak-2",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 89.455,
+      "table4_key": "1991:peak-2",
+      "year": 1991
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.9879969482421842,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak-1",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 90.212,
+      "table4_key": "1991:peak-1",
+      "year": 1991
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": false,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.0070030517578061335,
+        "coverage_assessment": "near_peak_detector_mc_candidate_only_not_period_or_schema_matched",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.207,
+      "table4_key": "1991:peak",
+      "year": 1991
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.7520030517578107,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak+1",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.952,
+      "table4_key": "1991:peak+1",
+      "year": 1991
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 1.7520030517578107,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak+2",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 92.952,
+      "table4_key": "1991:peak+2",
+      "year": 1991
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "no_local_selected_assignment",
+        "candidate_files": [],
+        "candidate_selected_count": 0,
+        "max_abs_energy_residual_gev": null,
+        "status": "no_local_compact_data_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 2.501003051757806,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak+3",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 93.701,
+      "table4_key": "1991:peak+3",
+      "year": 1991
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": false,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1992_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 324135,
+        "max_abs_energy_residual_gev": 9.999999974752427e-07,
+        "status": "local_peak_or_near_peak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.07600305175780875,
+        "coverage_assessment": "near_peak_detector_mc_candidate_only_not_period_or_schema_matched",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "lcal",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.276,
+      "table4_key": "1992:lcal",
+      "year": 1992
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": false,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1992_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 198391,
+        "max_abs_energy_residual_gev": 2.999999992425728e-06,
+        "status": "local_peak_or_near_peak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.07000305175780852,
+        "coverage_assessment": "near_peak_detector_mc_candidate_only_not_period_or_schema_matched",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "sical",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.27,
+      "table4_key": "1992:sical",
+      "year": 1992
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": false,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 135619,
+        "max_abs_energy_residual_gev": 0.027001999999995974,
+        "status": "local_peak_or_near_peak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.10300305175780977,
+        "coverage_assessment": "near_peak_detector_mc_candidate_only_not_period_or_schema_matched",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak-pre-scan",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.303,
+      "table4_key": "1993:peak-pre-scan",
+      "year": 1993
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 62981,
+        "max_abs_energy_residual_gev": 0.054001999999997,
+        "status": "local_offpeak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 1.7679969482421853,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak-2",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 89.432,
+      "table4_key": "1993:peak-2",
+      "year": 1993
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": false,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 218880,
+        "max_abs_energy_residual_gev": 0.04300299999999879,
+        "status": "local_peak_or_near_peak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.012996948242189887,
+        "coverage_assessment": "near_peak_detector_mc_candidate_only_not_period_or_schema_matched",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.187,
+      "table4_key": "1993:peak",
+      "year": 1993
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 92576,
+        "max_abs_energy_residual_gev": 0.05100299999999436,
+        "status": "local_offpeak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 1.815003051757813,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak+2",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 93.015,
+      "table4_key": "1993:peak+2",
+      "year": 1993
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": false,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1994P1_recons_aftercut-MERGED.root",
+          "LEP1Data1994P2_recons_aftercut-MERGED.root",
+          "LEP1Data1994P3_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 360292,
+        "max_abs_energy_residual_gev": 0.20900100000000066,
+        "status": "local_peak_or_near_peak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.01900305175780659,
+        "coverage_assessment": "near_peak_detector_mc_candidate_only_not_period_or_schema_matched",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "indicative_from_selected_hadrons",
+      "name": "peak-no-sical",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.219,
+      "table4_key": "1994:peak-no-sical",
+      "year": 1994
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": false,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1994P1_recons_aftercut-MERGED.root",
+          "LEP1Data1994P2_recons_aftercut-MERGED.root",
+          "LEP1Data1994P3_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 932875,
+        "max_abs_energy_residual_gev": 0.05300300000000391,
+        "status": "local_peak_or_near_peak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.0029969482421847715,
+        "coverage_assessment": "near_peak_detector_mc_candidate_only_not_period_or_schema_matched",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.197,
+      "table4_key": "1994:peak",
+      "year": 1994
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": false,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 209082,
+        "max_abs_energy_residual_gev": 0.48999699999998825,
+        "status": "local_peak_or_near_peak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.09300305175781887,
+        "coverage_assessment": "near_peak_detector_mc_candidate_only_not_period_or_schema_matched",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "indicative_from_selected_hadrons",
+      "name": "peak-pre-scan",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.293,
+      "table4_key": "1995:peak-pre-scan",
+      "year": 1995
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 60632,
+        "max_abs_energy_residual_gev": 0.022001000000003046,
+        "status": "local_offpeak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 1.7599969482421898,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak-2",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 89.44,
+      "table4_key": "1995:peak-2",
+      "year": 1995
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": false,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 196355,
+        "max_abs_energy_residual_gev": 0.12199599999999577,
+        "status": "local_peak_or_near_peak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 0.08200305175780898,
+        "coverage_assessment": "near_peak_detector_mc_candidate_only_not_period_or_schema_matched",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 91.282,
+      "table4_key": "1995:peak",
+      "year": 1995
+    },
+    {
+      "fit_input_status": "blocked_for_final_cross_sections",
+      "is_scan_offpeak": true,
+      "local_data": {
+        "candidate_assignment_status": "nearest_energy_candidate_only_missing_official_run_boundaries",
+        "candidate_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "candidate_selected_count": 97725,
+        "max_abs_energy_residual_gev": 0.019002999999997883,
+        "status": "local_offpeak_data_candidate_assignment"
+      },
+      "local_detector_mc": {
+        "abs_delta_to_mc_peak_gev": 1.768003051757816,
+        "coverage_assessment": "missing_local_offpeak_mc",
+        "energy_metadata_max_gev": 91.19999694824219,
+        "energy_metadata_min_gev": 91.19999694824219,
+        "status": "local_detector_mc_peak_only"
+      },
+      "luminosity_status": "measured",
+      "name": "peak+2",
+      "offpeak_acceptance": {
+        "active_correction": false,
+        "reason": "No local off-peak detector-level MC or acceptance-versus-energy model matched to the compact aftercut schema with uncertainties and covariance was recovered.",
+        "status": "missing_schema_matched_acceptance_model"
+      },
+      "sqrt_s_gev": 92.968,
+      "table4_key": "1995:peak+2",
+      "year": 1995
+    }
+  ],
+  "created_utc": "2026-05-24T12:19:38.857450+00:00",
+  "executive_status": {
+    "blocked_for_final_cross_sections": true,
+    "local_detector_mc_peak_only": true,
+    "missing_local_offpeak_mc": true,
+    "missing_schema_matched_acceptance_model": true,
+    "preparation_component_source_traced": true,
+    "published_offpeak_context_candidate": true
+  },
+  "external_source_request": "Please provide off-peak detector-level ALEPH hadronic MC samples or schema-matched acceptance-versus-energy corrections for the 1990-1995 Z-scan hadronic selection, explicitly applicable to the local compact `recons_aftercut` ROOT archive. The package must include the local schema/file mapping, generated-to-selected denominator definition, period/run mapping to ALEPH Table 4 rows, selection-equivalence or closure evidence for the local aftercut flags, correction central values by scan point or validated energy parameterization, statistical and systematic uncertainties, and the covariance/correlation treatment across scan points. If the official EP-99-104 off-peak MC or weighted peak-MC correction is intended to apply, provide the exact source or preservation package that connects those samples/corrections to the local compact aftercut archive.",
+  "local_coverage_summary": {
+    "coverage_use": "diagnostic_only_not_a_correction",
+    "data_energy_max_gev": 93.04399871826172,
+    "data_energy_min_gev": 89.37799835205078,
+    "data_energy_unique_rounded": 301,
+    "data_t_entries": 3050610,
+    "local_offpeak_table4_candidate_rows": 4,
+    "local_table4_candidate_rows": 12,
+    "mc_energy_max_gev": 91.19999694824219,
+    "mc_energy_min_gev": 91.19999694824219,
+    "mc_energy_unique_rounded": 1,
+    "mc_t_entries": 771597,
+    "published_table4_rows": 27
+  },
+  "process_limitation": "Repository instructions request subagents with model: \"opus\", but this spawn interface exposes no opus model override.",
+  "scope": {
+    "final_corrected_cross_sections_quoted": false,
+    "final_lineshape_parameters_quoted": false,
+    "offpeak_correction_activated": false,
+    "table21_or_archive_fraction_used_for_correction": false
+  },
+  "source_context": {
+    "ep_99_104_offpeak_claims": {
+      "detector_simulation_scope": "Several large MC samples were generated and processed through the complete detector simulation and event reconstruction chain, with detector-response variations by year included.",
+      "hadronic_generation": {
+        "alternative_hadronisation_generators": [
+          {
+            "events_approx": 200000,
+            "generator": "HERWIG",
+            "version": "5.8"
+          },
+          {
+            "events_approx": 200000,
+            "generator": "ARIADNE",
+            "version": "4.08"
+          }
+        ],
+        "offpeak_events_approx": 300000,
+        "peak_events_approx": 1000000,
+        "primary_generator_chain": "DYMU initial qqbar and ISR, then JETSET 7.3 Lund parton shower model",
+        "source_location": "CERN-EP-99-104 Section 6.2, paper pages 12-13."
+      },
+      "local_applicability_limitation": "This is evidence that ALEPH used off-peak MC/acceptance treatment in the official analysis. It is not an activated correction for the local compact aftercut archive because matching off-peak detector MC or selection-equivalence closure is not available locally.",
+      "status": "published_offpeak_context_candidate",
+      "track_selection_energy_dependence": {
+        "efficiency_decrease_offpeak_less_than_percent": 0.1,
+        "method": "Peak fully simulated MC weighted with off-peak kinematic-level MC and checked with fully simulated peak+2 and peak-2 samples.",
+        "physical_origin": "ISR events with small invariant mass of the fermion-pair system have lower detection efficiency.",
+        "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24."
+      }
+    },
+    "isr_contract_status": {
+      "blocked_for_final_fit": true,
+      "contract_recovered": true,
+      "final_results_quoted": false,
+      "fit_performed": false,
+      "missing_full_covariance": true,
+      "missing_zfitter_equivalent": true,
+      "toy_sanity_only": true
+    },
+    "primary_source": {
+      "collaboration": "ALEPH Collaboration",
+      "doi": "10.1007/s100520000319",
+      "extraction_date_utc": "2026-05-22",
+      "extraction_method": "Manual transcription from the PDF text extracted with pixi exec --spec poppler pdftotext -layout.",
+      "key": "ALEPHZedometry1999",
+      "notes": [
+        "No Z-lineshape fit is performed from these inputs in Phase 4a.",
+        "The transcribed inputs are source-recovery evidence and mapping-test inputs only.",
+        "Table 2 entries are stored with the printed superscript-square convention preserved; no covariance algebra is applied in Phase 4a."
+      ],
+      "report_number": "CERN-EP-99-104",
+      "title": "Measurement of the Z Resonance Parameters at LEP",
+      "url": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf"
+    },
+    "public_source_negative_evidence": [
+      {
+        "claim_checked": "Complementary systematic errors, correlation matrices, and possible period/source metadata.",
+        "result": "Not recovered; 2026-05-24 URL checks redirect to aleph.web.cern.ch and return HTTP 403 for encoded-space and no-space variants.",
+        "source": "ALEPH Ref. 41 complementary information, ALEPH 99-086 / PHYSIC 99-033",
+        "strength": "negative_evidence",
+        "url": "http://alephwww.cern.ch/ALPUB/paper/paper 99.html"
+      },
+      {
+        "claim_checked": "Machine-readable final ALEPH 1999 Zedometry period/covariance package.",
+        "result": "No final ALEPH 1999 Zedometry period/covariance package recovered.",
+        "source": "HEPData and public indexed searches",
+        "strength": "negative_evidence",
+        "url": "https://www.hepdata.net/search/?collaboration=ALEPH&observables=SIG&page=1&q=&sort_by=title&sort_order=&subject_areas=hep-ex"
+      }
+    ],
+    "source_recovery_status": "partial_source_found"
+  }
+}

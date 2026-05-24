@@ -164,3 +164,24 @@
   `phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json`.
 - No new numerical constants were taken from memory. No final lineshape,
   `R_l`, `N_nu`, or `alpha_s` values were recorded for this task.
+
+## 2026-05-24 UTC - Hadronic off-peak acceptance coverage contract
+
+- Rechecked the public CERN CDS record for ALEPH CERN-EP-99-104:
+  https://cds.cern.ch/record/396345 and
+  https://cds.cern.ch/record/396345/files/ep-99-104.pdf.
+- Used the already-transcribed EP-99-104 source claims in
+  `phase4_inference/src/aleph_ep_99_104_inputs.py` for official-analysis
+  off-peak context: Section 6.2 MC generation/simulation scope and Section
+  8.1/Fig. 5 energy-dependent charged-track efficiency context.
+- Performed focused public searches for ALEPH Ref. 41 / ALEPH 99-086 /
+  PHYSIC 99-033 complementary information, HEPData ALEPH Z-resonance records,
+  and public ALEPH/open-data documentation for `recons_aftercut` off-peak
+  detector MC or schema-matched acceptance-vs-energy corrections. No public
+  source was recovered that connects off-peak detector-level MC or an
+  acceptance-vs-energy correction to the local compact aftercut ROOT schema
+  with uncertainties and covariance.
+- Classification remains source context only:
+  `published_offpeak_context_candidate`, `missing_local_offpeak_mc`,
+  `missing_schema_matched_acceptance_model`, and
+  `blocked_for_final_cross_sections`.
