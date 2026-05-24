@@ -905,11 +905,11 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 
 ] [2]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 320.
+(Font)              scaled to size 9.0pt on input line 364.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 9.00082pt on input line 320.
+(Font)              scaled to size 9.00082pt on input line 364.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.99904pt on input line 320.
+(Font)              scaled to size 8.99904pt on input line 364.
  [3] [4]
 File: figures/energy_coverage.pdf Graphic file (type pdf)
 <use figures/energy_coverage.pdf>
@@ -1008,4 +1008,4 @@ File: figures/selected_sphericity.pdf Graphic file (type pdf)
 <use figures/selected_sphericity.pdf>
  [39] [40] [41]
 [42] (ANALYSIS_NOTE_4a_v5.aux) )
-Output written on ANALYSIS_NOTE_4a_v5.xdv (42 pages, 882572 bytes).
+Output written on ANALYSIS_NOTE_4a_v5.xdv (42 pages, 887512 bytes).

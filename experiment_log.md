@@ -1,5 +1,41 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 4a v5 provenance-label fixer start
+
+- Started from `/sandbox/work/jfc/src/agents/fixer.md` for Phase 4a v5
+  physics review Category A A1.
+- Process limitation: repository instructions require subagents with
+  `model: "opus"`, but this execution interface exposes no opus/model
+  override. This fixer uses the inherited available model, as requested by the
+  user.
+- Tooling limitation: this interface exposes no dedicated Read tool, and `rg`
+  is not installed locally. Required context was read with non-mutating
+  full-file shell fallbacks.
+- Restated finding: the machine-readable status JSON already uses the exact
+  Phase 1 scope-reopen provenance labels, but the v5 analysis-note markdown,
+  TeX, and PDF still carried stale prose labels in provenance ledgers.
+- Minimum fix scope: update only the v5 analysis-note provenance ledger/table
+  labels and adjacent provenance-policy prose, then rebuild the v5 TeX/PDF
+  package without changing physics conclusions or numerical results.
+
+## 2026-05-24 UTC - Phase 4a v5 provenance-label fixer verification
+
+- Updated `phase4_inference/4a_expected/outputs/ANALYSIS_NOTE_4a_v5.md` so
+  the data inventory, input-provenance contract, scan-group provenance table,
+  published-input reference rows, and adjacent provenance-policy prose use only
+  `measured_from_archived_data`, `measured_from_MC`,
+  `published_external_input`, or `theory_input`.
+- Rebuilt `ANALYSIS_NOTE_4a_v5.tex` and `ANALYSIS_NOTE_4a_v5.pdf` from the
+  fixed markdown through the Phase 4a pandoc/postprocess/tectonic path,
+  preserving the v5 filenames.
+- No physics numbers, conclusions, status JSON values, or authorization guards
+  were changed.
+- Verification passed: provenance label check for markdown and normalized TeX,
+  `pixi run p4a-scope-reopen-check`, `pixi run p4a-check`,
+  `pixi run lint-plots`, TeX log check for unresolved refs/citations, literal
+  `??`, overfull hboxes, and fatal errors, PDF header check, `git diff
+  --check`, and `git diff --cached --check`.
+
 ## 2026-05-24 UTC - Phase 4a scope-reopen status extension start
 
 - Executor role started from `/sandbox/work/jfc/src/agents/executor.md` for a

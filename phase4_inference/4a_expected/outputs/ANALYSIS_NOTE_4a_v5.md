@@ -49,13 +49,13 @@ The data sample is the archived ALEPH reconstructed aftercut sample. The selecte
 
 | Data file | Entries | Selected | Unselected | Local energy [GeV] | Published-input status | Provenance |
 |---|---:|---:|---:|---:|---|---|
-| 1992 merged | 551474 | 522526 | 28948 | 91.269997-91.276001 | Table 4 rows mapped; active luminosity not assigned | archived data |
-| 1993 merged | 538601 | 510056 | 28545 | 89.377998-93.043999 | Table 4 rows mapped; exact period labels incomplete | archived data |
-| 1994 P1 | 433947 | 411001 | 22946 | 91.143997-91.233002 | peak rows mapped; P-file labels incomplete | archived data |
-| 1994 P2 | 447844 | 424139 | 23705 | 91.169998-91.217003 | peak rows mapped; P-file labels incomplete | archived data |
-| 1994 P3 | 483649 | 458027 | 25622 | 91.143997-91.428001 | high-energy tail not resolved by period label | archived data |
-| 1995 merged | 595095 | 563794 | 31301 | 89.417999-92.985001 | Table 4 rows mapped; exact period labels incomplete | archived data |
-| Total | 3050610 | 2889543 | 161067 | 89.377998-93.043999 | preparation only | archived data |
+| 1992 merged | 551474 | 522526 | 28948 | 91.269997-91.276001 | Table 4 rows mapped; active luminosity not assigned | measured_from_archived_data |
+| 1993 merged | 538601 | 510056 | 28545 | 89.377998-93.043999 | Table 4 rows mapped; exact period labels incomplete | measured_from_archived_data |
+| 1994 P1 | 433947 | 411001 | 22946 | 91.143997-91.233002 | peak rows mapped; P-file labels incomplete | measured_from_archived_data |
+| 1994 P2 | 447844 | 424139 | 23705 | 91.169998-91.217003 | peak rows mapped; P-file labels incomplete | measured_from_archived_data |
+| 1994 P3 | 483649 | 458027 | 25622 | 91.143997-91.428001 | high-energy tail not resolved by period label | measured_from_archived_data |
+| 1995 merged | 595095 | 563794 | 31301 | 89.417999-92.985001 | Table 4 rows mapped; exact period labels incomplete | measured_from_archived_data |
+| Total | 3050610 | 2889543 | 161067 | 89.377998-93.043999 | preparation only | measured_from_archived_data |
 
 : Data sample inventory and selected hadronic counts. The luminosity information is not used as an active normalization input at Phase 4a because the exact local period mapping, covariance activation, background inputs, and off-peak detector corrections are not complete. {#tbl:data-inventory}
 
@@ -71,27 +71,27 @@ The Phase 4a input provenance table is short because this subphase is intentiona
 
 | Input | Provenance | Machine-readable source |
 |---|---|---|
-| hadronic selected yields | archived data | `phase3_selection/outputs/hadronic_yields_corrected_scope.json` |
-| hadronic efficiency candidates | MC | `phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json` |
-| thrust response and correction | MC | `phase4_inference/4a_expected/outputs/results/thrust_expected_result.json` |
-| ALEPH luminosity and beam-energy tables | published input | `phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json` |
-| published cross-section ratio references | published ref | `phase4_inference/4a_expected/outputs/results/published_reference_quantities.json` |
-| ALEPH Table 9 correction/background candidates | published external input | `phase4_inference/4a_expected/outputs/hadronic_correction_contract.json` |
-| ALEPH off-peak MC/acceptance context | published external input | `phase4_inference/4a_expected/outputs/hadronic_offpeak_acceptance.json` |
-| ISR-convoluted Breit-Wigner contract | theory input | `phase4_inference/4a_expected/outputs/hadronic_isr_model_contract.json` |
+| hadronic selected yields | measured_from_archived_data | `phase3_selection/outputs/hadronic_yields_corrected_scope.json` |
+| hadronic efficiency candidates | measured_from_MC | `phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json` |
+| thrust response and correction | measured_from_MC | `phase4_inference/4a_expected/outputs/results/thrust_expected_result.json` |
+| ALEPH luminosity and beam-energy tables | published_external_input | `phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json` |
+| published cross-section ratio references | published_external_input | `phase4_inference/4a_expected/outputs/results/published_reference_quantities.json` |
+| ALEPH Table 9 correction/background candidates | published_external_input | `phase4_inference/4a_expected/outputs/hadronic_correction_contract.json` |
+| ALEPH off-peak MC/acceptance context | published_external_input | `phase4_inference/4a_expected/outputs/hadronic_offpeak_acceptance.json` |
+| ISR-convoluted Breit-Wigner contract | theory_input | `phase4_inference/4a_expected/outputs/hadronic_isr_model_contract.json` |
 
 : Input-provenance contract from `input_provenance.json`. The labels are part of the corrected-scope guard against treating published inputs as local measurements. {#tbl:input-provenance}
 
-The new hadronic contracts do not change the provenance policy. Archived selected hadronic yields remain measured from archived data, the local efficiency candidates remain measured from MC, ALEPH luminosities, correction candidates, and off-peak context remain published external inputs, and the ISR-convoluted lineshape requirement is a theory/model input. No entry in @tbl:input-provenance derives a luminosity, efficiency, correction, or background from agreement with a published final cross section.
+The new hadronic contracts do not change the provenance policy. Archived selected hadronic yields remain `measured_from_archived_data`, the local efficiency candidates remain `measured_from_MC`, ALEPH luminosities, correction candidates, and off-peak context remain `published_external_input`, and the ISR-convoluted lineshape requirement is `theory_input`. No entry in @tbl:input-provenance derives a luminosity, efficiency, correction, or background from agreement with a published final cross section.
 
 The scan-group inventory is preparation material for later hadronic lineshape work. It is not a final binning because the local energy metadata must still be matched to a reviewed luminosity/energy/covariance package.
 
 | Local scan group | Selected | Unselected | Total | Provenance |
 |---|---:|---:|---:|---|
-| high_scan | 190301 | 11234 | 201535 | archived data |
-| low_scan | 123613 | 6917 | 130530 | archived data |
-| near_peak_side | 131391 | 7360 | 138751 | archived data |
-| peak | 2444238 | 135556 | 2579794 | archived data |
+| high_scan | 190301 | 11234 | 201535 | measured_from_archived_data |
+| low_scan | 123613 | 6917 | 130530 | measured_from_archived_data |
+| near_peak_side | 131391 | 7360 | 138751 | measured_from_archived_data |
+| peak | 2444238 | 135556 | 2579794 | measured_from_archived_data |
 
 : Coarse local scan-group selected-yield inventory from `hadronic_lineshape_status.json`. These counts are not luminosity-normalized and are not cross sections. {#tbl:scan-groups}
 
@@ -518,18 +518,18 @@ Published-input-derived `R_l` rows may appear only as external reference context
 
 | Year | sqrt(s) [GeV] | sigma_had [nb] | Mean sigma_lep [nb] | Published row ratio | D21 classification |
 |---:|---:|---:|---:|---:|---|
-| 1992 | 91.276 | 30.734 | 1.492333 | 20.594595 | external published ref |
-| 1992 | 91.270 | 30.632 | 1.495667 | 20.480499 | external published ref |
-| 1993 | 91.303 | 30.645 | 1.484667 | 20.640997 | external published ref |
-| 1993 | 89.432 | 9.891 | 0.489467 | 20.207709 | external published ref |
-| 1993 | 91.187 | 30.468 | 1.477333 | 20.623646 | external published ref |
-| 1993 | 93.015 | 14.032 | 0.691467 | 20.293097 | external published ref |
-| 1994 | 91.219 | 30.454 | 1.483333 | 20.530787 | external published ref |
-| 1994 | 91.197 | 30.390 | 1.483900 | 20.479817 | external published ref |
-| 1995 | 91.293 | 30.669 | 1.491667 | 20.560223 | external published ref |
-| 1995 | 89.440 | 9.978 | 0.492467 | 20.261270 | external published ref |
-| 1995 | 91.282 | 30.530 | 1.476333 | 20.679612 | external published ref |
-| 1995 | 92.968 | 14.297 | 0.703800 | 20.314010 | external published ref |
+| 1992 | 91.276 | 30.734 | 1.492333 | 20.594595 | published_external_input |
+| 1992 | 91.270 | 30.632 | 1.495667 | 20.480499 | published_external_input |
+| 1993 | 91.303 | 30.645 | 1.484667 | 20.640997 | published_external_input |
+| 1993 | 89.432 | 9.891 | 0.489467 | 20.207709 | published_external_input |
+| 1993 | 91.187 | 30.468 | 1.477333 | 20.623646 | published_external_input |
+| 1993 | 93.015 | 14.032 | 0.691467 | 20.293097 | published_external_input |
+| 1994 | 91.219 | 30.454 | 1.483333 | 20.530787 | published_external_input |
+| 1994 | 91.197 | 30.390 | 1.483900 | 20.479817 | published_external_input |
+| 1995 | 91.293 | 30.669 | 1.491667 | 20.560223 | published_external_input |
+| 1995 | 89.440 | 9.978 | 0.492467 | 20.261270 | published_external_input |
+| 1995 | 91.282 | 30.530 | 1.476333 | 20.679612 | published_external_input |
+| 1995 | 92.968 | 14.297 | 0.703800 | 20.314010 | published_external_input |
 
 : Published-input reference rows from `published_reference_quantities.json`. The uncertainty status in the JSON is `not propagated here because full published covariance is not activated`. {#tbl:published-rl}
 

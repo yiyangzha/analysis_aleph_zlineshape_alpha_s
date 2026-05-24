@@ -317,6 +317,7 @@ luminosity information is not used as an active normalization input at
 Phase 4a because the exact local period mapping, covariance activation,
 background inputs, and off-peak detector corrections are not
 complete.}\label{tbl:data-inventory}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1200}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1600}}
@@ -343,20 +344,24 @@ Provenance
 \end{minipage} \\
 \midrule\noalign{}
 1992 merged & 551474 & 522526 & 28948 & 91.269997-91.276001 & Table 4
-rows mapped; active luminosity not assigned & archived data \\
+rows mapped; active luminosity not assigned &
+measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data \\
 1993 merged & 538601 & 510056 & 28545 & 89.377998-93.043999 & Table 4
-rows mapped; exact period labels incomplete & archived data \\
+rows mapped; exact period labels incomplete &
+measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data \\
 1994 P1 & 433947 & 411001 & 22946 & 91.143997-91.233002 & peak rows
-mapped; P-file labels incomplete & archived data \\
+mapped; P-file labels incomplete & measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data \\
 1994 P2 & 447844 & 424139 & 23705 & 91.169998-91.217003 & peak rows
-mapped; P-file labels incomplete & archived data \\
+mapped; P-file labels incomplete & measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data \\
 1994 P3 & 483649 & 458027 & 25622 & 91.143997-91.428001 & high-energy
-tail not resolved by period label & archived data \\
+tail not resolved by period label & measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data \\
 1995 merged & 595095 & 563794 & 31301 & 89.417999-92.985001 & Table 4
-rows mapped; exact period labels incomplete & archived data \\
+rows mapped; exact period labels incomplete &
+measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data \\
 Total & 3050610 & 2889543 & 161067 & 89.377998-93.043999 & preparation
-only & archived data \\
+only & measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data \\
 \end{tabular}
+}
 \end{table}
 
 The local MC is a 1994 detector-level sample at one reconstructed
@@ -375,6 +380,7 @@ split and selected-pair counts come from
 \protect\texttt{thrust\_\allowbreak{}expected\_\allowbreak{}result.json.split\_\allowbreak{}summary}; the D19
 path is not an active downstream result path in
 v4.}\label{tbl:mc-inventory}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1333}}
@@ -406,6 +412,7 @@ Intended use
 1994 MC aftercut & 40 & 771597 & 731006 & 365634 & 365372 & 91.199997 &
 near-peak thrust response and closure \\
 \end{tabular}
+}
 \end{table}
 
 The Phase 4a input provenance table is short because this subphase is
@@ -420,6 +427,7 @@ and keeps published-input context distinct from local measurements.
 \protect\texttt{input\_\allowbreak{}provenance.json}. The labels are part of the
 corrected-scope guard against treating published inputs as local
 measurements.}\label{tbl:input-provenance}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -433,34 +441,36 @@ Provenance
 Machine-readable source
 \end{minipage} \\
 \midrule\noalign{}
-hadronic selected yields & archived data &
+hadronic selected yields & measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data &
 \texttt{phase3\_\allowbreak{}selection/outputs/hadronic\_\allowbreak{}yields\_\allowbreak{}corrected\_\allowbreak{}scope.json} \\
-hadronic efficiency candidates & MC &
+hadronic efficiency candidates & measured\_\allowbreak{}from\_\allowbreak{}MC &
 \texttt{phase3\_\allowbreak{}selection/outputs/hadronic\_\allowbreak{}efficiency\_\allowbreak{}inputs\_\allowbreak{}corrected\_\allowbreak{}scope.json} \\
-thrust response and correction & MC &
+thrust response and correction & measured\_\allowbreak{}from\_\allowbreak{}MC &
 \texttt{phase4\_\allowbreak{}inference/4a\_\allowbreak{}expected/outputs/results/thrust\_\allowbreak{}expected\_\allowbreak{}result.json} \\
-ALEPH luminosity and beam-energy tables & published input &
+ALEPH luminosity and beam-energy tables & published\_\allowbreak{}external\_\allowbreak{}input &
 \texttt{phase4\_\allowbreak{}inference/4a\_\allowbreak{}expected/outputs/aleph\_\allowbreak{}ep\_\allowbreak{}99\_\allowbreak{}104\_\allowbreak{}inputs.json} \\
-published cross-section ratio references & published ref &
+published cross-section ratio references & published\_\allowbreak{}external\_\allowbreak{}input &
 \texttt{phase4\_\allowbreak{}inference/4a\_\allowbreak{}expected/outputs/results/published\_\allowbreak{}reference\_\allowbreak{}quantities.json} \\
-ALEPH Table 9 correction/\allowbreak{}background candidates & published external
-input &
+ALEPH Table 9 correction/background candidates &
+published\_\allowbreak{}external\_\allowbreak{}input &
 \texttt{phase4\_\allowbreak{}inference/4a\_\allowbreak{}expected/outputs/hadronic\_\allowbreak{}correction\_\allowbreak{}contract.json} \\
-ALEPH off-peak MC/acceptance context & published external input &
+ALEPH off-peak MC/acceptance context & published\_\allowbreak{}external\_\allowbreak{}input &
 \texttt{phase4\_\allowbreak{}inference/4a\_\allowbreak{}expected/outputs/hadronic\_\allowbreak{}offpeak\_\allowbreak{}acceptance.json} \\
-ISR-convoluted Breit-Wigner contract & theory input &
+ISR-convoluted Breit-Wigner contract & theory\_\allowbreak{}input &
 \texttt{phase4\_\allowbreak{}inference/4a\_\allowbreak{}expected/outputs/hadronic\_\allowbreak{}isr\_\allowbreak{}model\_\allowbreak{}contract.json} \\
 \end{tabular}
+}
 \end{table}
 
 The new hadronic contracts do not change the provenance policy. Archived
-selected hadronic yields remain measured from archived data, the local
-efficiency candidates remain measured from MC, ALEPH luminosities,
-correction candidates, and off-peak context remain published external
-inputs, and the ISR-convoluted lineshape requirement is a theory/model
-input. No entry in Table~\ref{tbl:input-provenance} derives a luminosity,
-efficiency, correction, or background from agreement with a published
-final cross section.
+selected hadronic yields remain \texttt{measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data},
+the local efficiency candidates remain \texttt{measured\_\allowbreak{}from\_\allowbreak{}MC},
+ALEPH luminosities, correction candidates, and off-peak context remain
+\texttt{published\_\allowbreak{}external\_\allowbreak{}input}, and the ISR-convoluted lineshape
+requirement is \texttt{theory\_\allowbreak{}input}. No entry in
+Table~\ref{tbl:input-provenance} derives a luminosity, efficiency,
+correction, or background from agreement with a published final cross
+section.
 
 The scan-group inventory is preparation material for later hadronic
 lineshape work. It is not a final binning because the local energy
@@ -475,16 +485,33 @@ luminosity/energy/covariance package.
 \protect\texttt{hadronic\_\allowbreak{}lineshape\_\allowbreak{}status.json}. These counts are not
 luminosity-normalized and are not cross
 sections.}\label{tbl:scan-groups}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
-lrrrl@{}}
+>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1667}}@{}}
 \toprule\noalign{}
-Local scan group & Selected & Unselected & Total & Provenance \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Local scan group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Unselected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Total
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Provenance
+\end{minipage} \\
 \midrule\noalign{}
-high\_\allowbreak{}scan & 190301 & 11234 & 201535 & archived data \\
-low\_\allowbreak{}scan & 123613 & 6917 & 130530 & archived data \\
-near\_\allowbreak{}peak\_\allowbreak{}side & 131391 & 7360 & 138751 & archived data \\
-peak & 2444238 & 135556 & 2579794 & archived data \\
+high\_\allowbreak{}scan & 190301 & 11234 & 201535 & measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data \\
+low\_\allowbreak{}scan & 123613 & 6917 & 130530 & measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data \\
+near\_\allowbreak{}peak\_\allowbreak{}side & 131391 & 7360 & 138751 &
+measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data \\
+peak & 2444238 & 135556 & 2579794 & measured\_\allowbreak{}from\_\allowbreak{}archived\_\allowbreak{}data \\
 \end{tabular}
+}
 \end{table}
 
 \needspace{0.4\textheight}
@@ -524,6 +551,7 @@ independent e+e-, mu+mu-, tau+tau-, local \texttt{R\_\allowbreak{}l}, local
 \protect\texttt{published\_\allowbreak{}reference\_\allowbreak{}quantities.json.blocked\_\allowbreak{}local\_\allowbreak{}branch\_\allowbreak{}evidence}.
 The counts are evidence for scope, not final channel
 yields.}\label{tbl:blocked-lepton-evidence}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
@@ -550,6 +578,7 @@ estimate \\
 hadronic seed & 2889543 & 731006 & active hadronic selected-yield
 preparation \\
 \end{tabular}
+}
 \end{table}
 
 \needspace{0.4\textheight}
@@ -599,6 +628,7 @@ in the Phase 4a readiness summaries.
 \protect\texttt{phase3\_\allowbreak{}selection/outputs/hadronic\_\allowbreak{}cutflows.json}. The
 final row is the local hadronic selected-yield definition used
 downstream.}\label{tbl:archive-cutflow}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 lrr@{}}
 \toprule\noalign{}
@@ -614,6 +644,7 @@ ISR flag & 2889824 & 731029 \\
 WW flag & 2889543 & 731006 \\
 stored passesAll + finite diagnostics & 2889543 & 731006 \\
 \end{tabular}
+}
 \end{table}
 
 \needspace{0.4\textheight}
@@ -642,6 +673,7 @@ data/MC shape metric.
 summarize normalized-shape disagreement across diagnostics and are not a
 physics-model
 goodness-of-fit.}\label{tbl:selection-comparison}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1154}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1538}}
@@ -674,6 +706,7 @@ Explicit loose hadronic diagnostic selection & 2855325 & 0.935985 &
 Explicit tight hadronic diagnostic selection & 2179204 & 0.714350 &
 557772 & 0.722880 & 7.815 & comparison only \\
 \end{tabular}
+}
 \end{table}
 
 \needspace{0.4\textheight}
@@ -936,6 +969,7 @@ is not added to the total covariance.
 \protect\texttt{thrust\_\allowbreak{}systematics.json}. The values are density
 impacts in the normalized \(\tau\)
 spectrum.}\label{tbl:systematics-summary}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}
@@ -966,6 +1000,7 @@ Stress non-closure & validation only; not in total covariance & graded
 deformation closure residuals & 0.043369 & resolving-power diagnostic
 only \\
 \end{tabular}
+}
 \end{table}
 
 \needspace{0.4\textheight}
@@ -1100,7 +1135,7 @@ no final extraction is quoted at Phase 4a.
 alpha-s and lineshape sources are recorded as limitations rather than
 replaced with arbitrary
 variations.}\label{tbl:conventions}
-\resizebox{0.96\linewidth}{!}{%
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -1133,12 +1168,12 @@ NNLS cross-check implemented \\
 hadronization/\allowbreak{}nonperturbative model & required before alpha-s & OPAL
 uses generator alternatives & not implemented; alpha-s unquoted \\
 perturbative theory and fit range & required before alpha-s & OPAL 2011
-uses NNLO/NNLO+NLLA fit policy & not implemented; alpha-s unquoted \\
+uses NNLO/\allowbreak{}NNLO+NLLA fit policy & not implemented; alpha-s unquoted \\
 local \texttt{R\_\allowbreak{}l} extraction & extraction convention if recovered &
 ALEPH/LEP use channel-corrected ratios & blocked locally \\
 count-derived luminosity & forbidden by anti-tautology guard & ALEPH
 uses independent luminosity system & not used \\
-\end{tabular}%
+\end{tabular}
 }
 \end{table}
 
@@ -1230,6 +1265,7 @@ comparison.
 \protect\texttt{thrust\_\allowbreak{}validation.json}. The p-values use the reduced
 full covariance; diagonal chi2 values are serialized as diagnostic-only
 quantities.}\label{tbl:stress-tests}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1290}}
@@ -1263,6 +1299,7 @@ Verdict
 0.20 & 3.465 & 9 & 0.385 & 0.943 & 0.602 & 1.109 & pass \\
 0.50 & 3.847 & 9 & 0.427 & 0.921 & 0.615 & 1.030 & pass \\
 \end{tabular}
+}
 \end{table}
 
 The pull RMS values are all below 0.7, so the stress tests are
@@ -1285,6 +1322,7 @@ validation covariance is included.
 \caption{Stress-test diagnostic decomposition. These diagonal p-values
 are not used for pass/fail; they remain in the note to make the
 overcoverage source auditable.}\label{tbl:stress-diag}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2222}}
@@ -1313,6 +1351,7 @@ overcoverage check \\
 0.50 & 3.406 & 0.946 & correction factor uncertainty & diagnostic-only
 overcoverage check \\
 \end{tabular}
+}
 \end{table}
 
 \needspace{0.4\textheight}
@@ -1344,6 +1383,7 @@ active D19 continuation result.
 \protect\texttt{thrust\_\allowbreak{}expected\_\allowbreak{}result.json}. The total uncertainty is
 the square root of the diagonal of
 \protect\texttt{total\_\allowbreak{}covariance\_\allowbreak{}density}.}\label{tbl:thrust-results}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1111}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1481}}
@@ -1390,6 +1430,7 @@ Validation truth density
 0.30-0.50 & 0.400 & 1.278517 & 0.037210 & 0.037503 & 0.001018 &
 0.038276 \\
 \end{tabular}
+}
 \end{table}
 
 \needspace{0.4\textheight}
@@ -1425,6 +1466,7 @@ blocked for fitted values. The result fields for \texttt{M\_\allowbreak{}Z},
 \protect\texttt{hadronic\_\allowbreak{}lineshape\_\allowbreak{}status.json}. The table
 deliberately does not quote Z-pole fitted
 values.}\label{tbl:lineshape-readiness}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -1466,6 +1508,7 @@ full fit covariance & blocked & beam-energy, luminosity, background,
 efficiency, and statistical covariance are not activated in one reviewed
 fit covariance. \\
 \end{tabular}
+}
 \end{table}
 
 \needspace{0.4\textheight}
@@ -1495,7 +1538,7 @@ corrected cross sections and fitted Z-pole values remain unauthorized.
 \protect\texttt{phase4c\_\allowbreak{}hadronic\_\allowbreak{}status.json}. The table is a
 source/readiness contract and deliberately contains no final Z-pole fit
 values.}\label{tbl:hadronic-contract-readiness-v4}
-\resizebox{0.96\linewidth}{!}{%
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -1528,7 +1571,7 @@ external/reference-derived only & source-labelled context only & not a
 local measurement \\
 Phase 4c hadronic & not\_\allowbreak{}authorized\_\allowbreak{}until\_\allowbreak{}phase4b\_\allowbreak{}hadronic\_\allowbreak{}gate & no
 full-data result quoted & blocked until Phase 4b hadronic gate \\
-\end{tabular}%
+\end{tabular}
 }
 \end{table}
 
@@ -1547,7 +1590,7 @@ and
 \protect\texttt{hadronic\_\allowbreak{}offpeak\_\allowbreak{}acceptance.json.phase\_\allowbreak{}transition\_\allowbreak{}guards}.
 These guards are binding for this v4 note: Phase 4b remains
 unauthorized.}\label{tbl:phase-transition-guards-v4}
-\resizebox{0.96\linewidth}{!}{%
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
@@ -1577,7 +1620,7 @@ correction/\allowbreak{}background applicability & true & false & false & false 
 false & false \\
 off-peak acceptance coverage & true & false & false & false & false &
 false \\
-\end{tabular}%
+\end{tabular}
 }
 \end{table}
 
@@ -1603,6 +1646,7 @@ final result.
 \protect\texttt{phase4a\_\allowbreak{}scope\_\allowbreak{}reopen\_\allowbreak{}status\_\allowbreak{}20260524T.json.authorization}.
 These are guard fields, not fit
 outputs.}\label{tbl:scope-reopen-authorization-v5}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -1627,6 +1671,7 @@ result is authorized \\
 \texttt{full\_\allowbreak{}unblinding\_\allowbreak{}performed} & \texttt{false} & no full
 unblinding has been performed \\
 \end{tabular}
+}
 \end{table}
 
 The hadronic lineshape branch remains active only as a
@@ -1649,7 +1694,7 @@ The table is an authorization map; it deliberately contains no final
 \protect\texttt{M\_\allowbreak{}Z}, \protect\texttt{Gamma\_\allowbreak{}Z}, or
 \protect\texttt{sigma0\_\allowbreak{}had}
 values.}\label{tbl:scope-reopen-blockers-v5}
-\resizebox{0.96\linewidth}{!}{%
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -1686,7 +1731,7 @@ isr\_\allowbreak{}convoluted\_\allowbreak{}fit\_\allowbreak{}implementation &
 \texttt{isr\_\allowbreak{}fit\_\allowbreak{}contract\_\allowbreak{}blocked} &
 \texttt{reduced\_\allowbreak{}toy\_\allowbreak{}diagnostic\_\allowbreak{}not\_\allowbreak{}zfitter\_\allowbreak{}equivalent} &
 \texttt{blocked} \\
-\end{tabular}%
+\end{tabular}
 }
 \end{table}
 
@@ -1730,7 +1775,7 @@ and
 The contract activates no final fit covariance and quotes no final
 lineshape
 result.}\label{tbl:hadronic-covariance-components-v4}
-\resizebox{0.96\linewidth}{!}{%
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1875}}
@@ -1762,7 +1807,7 @@ luminosity systematic preparation input only \\
 Table 2 beam-energy printed-base matrix &
 inactive\_\allowbreak{}ambiguous\_\allowbreak{}source\_\allowbreak{}convention & 7x7 & PSD not evaluated &
 inactive until printed convention is resolved \\
-hadronic correction/\allowbreak{}background covariance & missing\_\allowbreak{}required\_\allowbreak{}source &
+hadronic correction/background covariance & missing\_\allowbreak{}required\_\allowbreak{}source &
 not constructed & missing source & blocks corrected cross sections and
 final fitting \\
 ALEPH Ref. 41 full covariance package & missing\_\allowbreak{}required\_\allowbreak{}source & not
@@ -1772,7 +1817,7 @@ final corrected cross-section covariance & missing\_\allowbreak{}required\_\allo
 not constructed & missing active ingredients & requires corrections,
 backgrounds, beam-energy convention, luminosity propagation, and Ref. 41
 or equivalent \\
-\end{tabular}%
+\end{tabular}
 }
 \end{table}
 
@@ -1793,7 +1838,7 @@ published candidates to the local selected counts.
 \protect\texttt{hadronic\_\allowbreak{}isr\_\allowbreak{}model\_\allowbreak{}contract.json}. No component in
 this table is applied as a final local
 correction.}\label{tbl:correction-offpeak-blockers-v4}
-\resizebox{0.96\linewidth}{!}{%
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -1829,7 +1874,7 @@ blocked\_\allowbreak{}for\_\allowbreak{}final\_\allowbreak{}cross\_\allowbreak{}
 ISR-convoluted Breit-Wigner fit contract & future\_\allowbreak{}model\_\allowbreak{}contract\_\allowbreak{}only
 & missing\_\allowbreak{}zfitter\_\allowbreak{}equivalent; missing\_\allowbreak{}full\_\allowbreak{}covariance; missing
 non-circular corrected inputs & blocked\_\allowbreak{}for\_\allowbreak{}final\_\allowbreak{}fit \\
-\end{tabular}%
+\end{tabular}
 }
 \end{table}
 
@@ -1877,6 +1922,7 @@ the archive-retention candidate is also repeated in row-level
 \protect\texttt{phase4\_\allowbreak{}inference/4a\_\allowbreak{}expected/outputs/hadronic\_\allowbreak{}lineshape\_\allowbreak{}input\_\allowbreak{}table.json}.
 These are readiness inputs, not final cross-section
 corrections.}\label{tbl:efficiency-options}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1818}}
@@ -1908,6 +1954,7 @@ not generated-before-selection efficiency \\
 ISR-selected reconstructed candidate & 731006 & 771597 & 0.947394 &
 0.000254 & flag accounting only, not a radiative model \\
 \end{tabular}
+}
 \end{table}
 
 \needspace{4\baselineskip}
@@ -1943,6 +1990,7 @@ comparison from being misread as validation.
 \protect\texttt{published\_\allowbreak{}reference\_\allowbreak{}quantities.json}. The uncertainty
 status in the JSON is
 \protect\texttt{not\ propagated\ here\ because\ full\ published\ covariance\ is\ not\ activated}.}\label{tbl:published-rl}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
@@ -1965,29 +2013,32 @@ Published row ratio
 D21 classification
 \end{minipage} \\
 \midrule\noalign{}
-1992 & 91.276 & 30.734 & 1.492333 & 20.594595 & external published
-ref \\
-1992 & 91.270 & 30.632 & 1.495667 & 20.480499 & external published
-ref \\
-1993 & 91.303 & 30.645 & 1.484667 & 20.640997 & external published
-ref \\
-1993 & 89.432 & 9.891 & 0.489467 & 20.207709 & external published ref \\
-1993 & 91.187 & 30.468 & 1.477333 & 20.623646 & external published
-ref \\
-1993 & 93.015 & 14.032 & 0.691467 & 20.293097 & external published
-ref \\
-1994 & 91.219 & 30.454 & 1.483333 & 20.530787 & external published
-ref \\
-1994 & 91.197 & 30.390 & 1.483900 & 20.479817 & external published
-ref \\
-1995 & 91.293 & 30.669 & 1.491667 & 20.560223 & external published
-ref \\
-1995 & 89.440 & 9.978 & 0.492467 & 20.261270 & external published ref \\
-1995 & 91.282 & 30.530 & 1.476333 & 20.679612 & external published
-ref \\
-1995 & 92.968 & 14.297 & 0.703800 & 20.314010 & external published
-ref \\
+1992 & 91.276 & 30.734 & 1.492333 & 20.594595 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
+1992 & 91.270 & 30.632 & 1.495667 & 20.480499 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
+1993 & 91.303 & 30.645 & 1.484667 & 20.640997 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
+1993 & 89.432 & 9.891 & 0.489467 & 20.207709 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
+1993 & 91.187 & 30.468 & 1.477333 & 20.623646 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
+1993 & 93.015 & 14.032 & 0.691467 & 20.293097 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
+1994 & 91.219 & 30.454 & 1.483333 & 20.530787 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
+1994 & 91.197 & 30.390 & 1.483900 & 20.479817 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
+1995 & 91.293 & 30.669 & 1.491667 & 20.560223 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
+1995 & 89.440 & 9.978 & 0.492467 & 20.261270 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
+1995 & 91.282 & 30.530 & 1.476333 & 20.679612 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
+1995 & 92.968 & 14.297 & 0.703800 & 20.314010 &
+published\_\allowbreak{}external\_\allowbreak{}input \\
 \end{tabular}
+}
 \end{table}
 
 \texttt{published\_\allowbreak{}reference\_\allowbreak{}quantities.json} keeps \texttt{N\_\allowbreak{}nu} at
@@ -2018,6 +2069,7 @@ comparison.
 failure mode is retrieval of metadata without a machine-readable binned
 table suitable for a chi2
 overlay.}\label{tbl:thrust-reference-recovery}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -2050,6 +2102,7 @@ Public web/arXiv search & search terms
 references and metadata, not a usable binned table with
 uncertainties. \\
 \end{tabular}
+}
 \end{table}
 
 The corrected validation-half truth distribution is not a substitute for
@@ -2221,6 +2274,7 @@ cross sections.
 contracts. Each row is a blocker for final corrected hadronic cross
 sections or a final ISR-convoluted lineshape
 fit.}\label{tbl:external-source-requests-v4}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -2252,7 +2306,7 @@ documentation establishing whether EP-99-104 Table 9 corrections apply
 to the local aftercut ROOT files, with uncertainty and covariance
 treatment. &
 \texttt{hadronic\_\allowbreak{}covariance\_\allowbreak{}contract.json.external\_\allowbreak{}request\_\allowbreak{}deltas} \\
-combined correction/\allowbreak{}background package & Please provide the official
+combined correction/background package & Please provide the official
 ALEPH 1990-1995 Z-scan run-period mapping and local archive metadata
 needed to connect \texttt{RunNo}, file names, and energy metadata in the
 archived selected hadronic ROOT files to ALEPH Table 4 period labels and
@@ -2275,6 +2329,7 @@ samples or schema-matched acceptance-versus-energy corrections for the
 compact \texttt{recons\_\allowbreak{}aftercut} ROOT archive. &
 \texttt{hadronic\_\allowbreak{}offpeak\_\allowbreak{}acceptance.json.external\_\allowbreak{}source\_\allowbreak{}request} \\
 \end{tabular}
+}
 \end{table}
 
 Phase 4b preconditions are therefore narrow. D19 thrust has no
@@ -2303,6 +2358,7 @@ files are the source of truth for Phase 4a numbers.
 \caption{Reproduction contract at Phase 4a corrected-scope depth. The
 note itself is prepared for the typesetter, which will handle
 markdown-to-PDF compilation.}\label{tbl:reproduction}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -2345,6 +2401,7 @@ corrected-scope Phase 4a executor chain \\
 Current full chain & \texttt{pixi\ run\ all} & implemented chain through
 corrected-scope Phase 4a \\
 \end{tabular}
+}
 \end{table}
 
 \vspace{1em}
@@ -2382,7 +2439,7 @@ four-channel, and Phase 4c authorization status \\
 downstream paths \\
 \texttt{hadronic\_\allowbreak{}covariance\_\allowbreak{}contract.json} & preparation-level
 covariance components and missing final-fit covariance sources \\
-\texttt{hadronic\_\allowbreak{}correction\_\allowbreak{}contract.json} & correction/\allowbreak{}background
+\texttt{hadronic\_\allowbreak{}correction\_\allowbreak{}contract.json} & correction/background
 applicability and phase-transition guards \\
 \texttt{hadronic\_\allowbreak{}offpeak\_\allowbreak{}acceptance.json} & off-peak acceptance
 coverage and blocker status \\
@@ -2445,6 +2502,7 @@ uncertainties.
 \caption{Per-bin correction diagnostic metadata. These values define the
 MC split and reproducibility state of the expected thrust
 correction.}\label{tbl:thrust-metadata}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4000}}
@@ -2471,6 +2529,7 @@ response diagonal fraction & 0.588961 &
 \texttt{thrust\_\allowbreak{}expected\_\allowbreak{}result.json.split\_\allowbreak{}summary} \\
 random seed & 4202304 & \texttt{thrust\_\allowbreak{}expected\_\allowbreak{}result.json} \\
 \end{tabular}
+}
 \end{table}
 
 \needspace{4\baselineskip}
@@ -2654,6 +2713,7 @@ Registry}\label{appendix-d-open-issue-registry}
 These are not optional polish items; they define what must be solved
 before a final measurement can be
 quoted.}\label{tbl:open-issues}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -2683,6 +2743,7 @@ thrust semantics & blocks final thrust alpha-s & document
 event-shape theory & blocks final thrust alpha-s & implement cited
 perturbative prediction, fit range, and hadronization correction \\
 \end{tabular}
+}
 \end{table}
 
 \protect\phantomsection\label{refs}
