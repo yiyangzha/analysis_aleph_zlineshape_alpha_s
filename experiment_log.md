@@ -1,5 +1,35 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 4b v3 plot-label fixer
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the
+  three Category A plot-label findings in
+  `phase4_inference/4b_partial/review/validation/phase4b_plot_validation_v3_20260524T.md`.
+- Process limitation: repository instructions require analysis subagents to
+  run as `model: "opus"`, but this execution tool exposes no opus selector.
+  This fixer proceeded under the inherited model and records the limitation in
+  `phase4_inference/logs/fixer_phase4b_v3_plot_labels_20260524T073224Z.md`.
+- Tooling limitation: no dedicated Read tool is exposed in this session, so
+  complete-file shell reads used a non-mutating fallback without `cat`, `sed`,
+  `head`, or `tail`.
+- Addressed only plot-label display issues in
+  `phase3_selection/src/plot_phase3_regression_from_4a.py`: replaced visible
+  code/archive categorical labels in the selection, branch, and diagnostic
+  observable figures with publication-quality labels, and added categorical
+  x-axis labels for `Selection definition`, `Reconstructed thrust branch`, and
+  `Diagnostic observable`.
+- Regenerated Phase 3 regression figures with `pixi run
+  p3-regression-plots-from-4a`. Numerical JSON inputs, analysis methods,
+  selection logic, D19 status, Phase 4b note prose, and full-data artifacts
+  were not changed.
+- Verification passed: `pixi run p3-regression-plots-from-4a`, `pixi run
+  p3-regression-check-from-4a`, `pixi run lint-plots`, `pixi run p4b-check`,
+  and `git diff --check`.
+- Intentional downstream block verified: `pixi run py
+  phase3_selection/src/check_phase3_regression_from_4a.py --downstream-gate`
+  exited nonzero with `D19 unsupported_downscope_required: downstream Phase 4
+  rerun is blocked by the Phase 3 gate`.
+
 ## 2026-05-24 UTC - Downstream D19 status propagation
 
 - Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the

@@ -24,20 +24,20 @@ OUT = PHASE / "outputs"
 FIG = OUT / "figures"
 
 SELECTION_LABELS = {
-    "archive_passes_all": "Stored archive",
-    "components_excluding_neu_nch": "Components excl. NeuNch",
-    "components_including_neu_nch": "Components incl. NeuNch",
-    "explicit_loose": "Explicit loose",
-    "explicit_tight": "Explicit tight",
+    "archive_passes_all": "Stored archive selection",
+    "components_excluding_neu_nch": "Excluding neutral-multiplicity requirement",
+    "components_including_neu_nch": "Including neutral-multiplicity requirement",
+    "explicit_loose": "Explicit loose selection",
+    "explicit_tight": "Explicit tight selection",
 }
 BRANCH_LABELS = {
-    "Thrust": "Thrust",
-    "ThrustCorr": "ThrustCorr",
-    "ThrustCorrInverse": "ThrustCorrInv",
-    "ThrustWithMissP": "WithMissP",
-    "Thrust_charged": "Charged",
-    "Thrust_neutral": "Neutral",
-    "nChargedHadrons_GT0p4Thrust": "nCh > 0.4T",
+    "Thrust": "Nominal thrust",
+    "ThrustCorr": "Corrected thrust",
+    "ThrustCorrInverse": "Inverse-corrected thrust",
+    "ThrustWithMissP": "Thrust with missing momentum",
+    "Thrust_charged": "Charged component",
+    "Thrust_neutral": "Neutral component",
+    "nChargedHadrons_GT0p4Thrust": "Charged multiplicity threshold",
 }
 TAIL_RATIO_BIN_INDICES = {
     "0.16-0.20": 7,
@@ -187,6 +187,7 @@ def plot_selection_tail_ratios(detector_tau: dict[str, Any]) -> dict[str, str]:
     )
     ax.axhline(1.0, color="#d62728", linestyle="--", linewidth=1.5)
     ax.set_xticks(x, [SELECTION_LABELS[item] for item in selections], rotation=30, ha="right")
+    ax.set_xlabel("Selection definition")
     ax.set_ylabel("Peak detector-level Data/MC")
     y_limits = finite_range(
         extend_with_yerr(values_by_tail["0.16-0.20"], errors_by_tail["0.16-0.20"])
@@ -235,6 +236,7 @@ def plot_branch_tail_ratios(detector_tau: dict[str, Any]) -> dict[str, str]:
     )
     ax.axhline(1.0, color="#d62728", linestyle="--", linewidth=1.5)
     ax.set_xticks(x, [BRANCH_LABELS[item] for item in branch_items], rotation=35, ha="right")
+    ax.set_xlabel("Reconstructed thrust branch")
     ax.set_ylabel("Peak detector-level Data/MC")
     finite_values = [
         extent
@@ -289,18 +291,18 @@ def plot_variable_quality(event_shape: dict[str, Any]) -> dict[str, str]:
     values = []
     colors = []
     short_labels = {
-        "Thrust": "Thrust",
-        "ThrustCorr": "ThrustCorr",
-        "ThrustCorrInverse": "ThrustCorrInv",
-        "ThrustWithMissP": "ThrustMissP",
-        "Thrust_charged": "Charged T",
-        "Thrust_neutral": "Neutral T",
-        "nChargedHadrons_GT0p4Thrust": "nCh > 0.4T",
-        "n_particle": "Particle mult.",
-        "n_charged": "Charged mult.",
-        "visible_p": "Visible p",
-        "miss_p": "Missing p",
-        "miss_pt": "Missing pt",
+        "Thrust": "Nominal thrust",
+        "ThrustCorr": "Corrected thrust",
+        "ThrustCorrInverse": "Inverse-corrected thrust",
+        "ThrustWithMissP": "Thrust with missing momentum",
+        "Thrust_charged": "Charged thrust component",
+        "Thrust_neutral": "Neutral thrust component",
+        "nChargedHadrons_GT0p4Thrust": "Charged multiplicity threshold",
+        "n_particle": "Particle multiplicity",
+        "n_charged": "Charged multiplicity",
+        "visible_p": "Visible momentum",
+        "miss_p": "Missing momentum",
+        "miss_pt": "Missing transverse momentum",
         "sphericity": "Sphericity",
         "aplanarity": "Aplanarity",
     }
@@ -316,6 +318,7 @@ def plot_variable_quality(event_shape: dict[str, Any]) -> dict[str, str]:
     ax.scatter(x, values, c=colors, marker="o")
     ax.axhline(3.0, color="black", linestyle="--", linewidth=1.5, label="Phase 3 alarm")
     ax.set_xticks(x, labels, rotation=40, ha="right")
+    ax.set_xlabel("Diagnostic observable")
     ax.set_ylabel("Peak normalized-shape chi2 / ndf")
     ax.set_ylim(0.0, max(values) * 1.22 if values else 1.0)
     ax.legend(loc="upper right", fontsize="x-small")
