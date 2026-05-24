@@ -1596,3 +1596,10 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Switched the primary toy diagnostic scenario to the generated-before scan aggregate and added `fit_triviality_alarm=true` because three scan points with three toy parameters are algebraically underconstrained. No final local `M_Z`, `Gamma_Z`, or `sigma0_had` is authorized.
 - Current generated-before scan aggregate candidates are 10.237 nb (`low_scan`), 31.808 nb (`peak`), and 14.046 nb (`high_scan`) versus luminosity-weighted Table 21 references 9.935 nb, 30.514 nb, and 14.170 nb. This validates scale plausibility only; the human gate remains blocked by denominator semantics, correction/background applicability, off-peak acceptance, full covariance, and ISR-convoluted fit implementation.
 - Verification passed: `pixi run p4b-hadronic-lineshape-gate`, `pixi run p4b-hadronic-lineshape-plots`, `pixi run p4b`, `pixi run p4b-check`, `pixi run p4a-check`, `pixi run lint-plots`, and `git diff --check`.
+
+## 2026-05-24 UTC - Phase 4b v5 status/diagnostic note writer
+
+- Started from `/sandbox/work/jfc/src/agents/note_writer.md` and wrote the required plan in `phase4_inference/logs/note_writer_4b_v5_hadronic_gate_20260524T.md` before drafting the note.
+- Process limitation recorded: repository instructions require `model: "opus"` for subagents, but this spawn interface exposes no model override. The session proceeded under the inherited model.
+- Wrote `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v5.md` as a status/diagnostic update, not a human-gate approval package. The note incorporates the generated-before scan aggregate from commits `5d12f0e` and `d7deb40`, preserves all no-final-result guards, states Table 21 is validation-only with `table21_used_for_calibration=false`, and marks the three-scan-group toy fit as underconstrained with `fit_triviality_alarm=true`.
+- Verification passed: referenced figure PDFs exist, `pixi run p4b-check`, and `git diff --check`.
