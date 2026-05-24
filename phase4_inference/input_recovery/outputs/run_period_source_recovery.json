@@ -25,8 +25,8 @@
     {
       "source": "Jacopo Fanini, ALEPH DATA IN EDM4HEP, DPHEP Workshop, 2024-10-02",
       "url": "https://indico.cern.ch/event/1432766/contributions/6096160/attachments/2939068/5162972/ALEPH2EDM4hep_DPHEP.pdf",
-      "claim_checked": "ALEPH preservation context, MIT-format semantics, limited 1995 run ranges, and CLAS 16 cuts.",
-      "result": "Provides 1995 low/peak/high run ranges 41600-41750, 41751-41950, and 41951-42499, plus CLAS 16 hadronic-cut context. Does not define full Table 4 mapping, local archive denominator, sampling fraction, or covariance.",
+      "claim_checked": "ALEPH preservation context, MIT-format semantics, limited 1995 example context, and CLAS 16 cuts.",
+      "result": "Provides preservation context and limited 1995 example context, but this artifact does not claim DPHEP-supported 1995 run ranges or event counts. The checked CLAS 16 text supports track-count, track-quality, angular, and total-charged-energy hadronic-cut context. Does not define full Table 4 mapping, local archive denominator, sampling fraction, covariance, or a local ROOT RunNo namespace/conversion.",
       "strength": "confirmed_secondary_partial_context"
     },
     {
@@ -50,29 +50,10 @@
       "source": "ALEPH CERN-EP-99-104 Table 4",
       "local_applicability": "published_external_input_only"
     },
-    "limited_1995_run_ranges": [
-      {
-        "label_in_source": "low",
-        "energy_gev_in_source": 89.44,
-        "run_range": "41600-41750",
-        "event_count_in_source": 10440,
-        "strength": "partial_context"
-      },
-      {
-        "label_in_source": "peak",
-        "energy_gev_in_source": 91.22,
-        "run_range": "41751-41950",
-        "event_count_in_source": 53977,
-        "strength": "partial_context"
-      },
-      {
-        "label_in_source": "high",
-        "energy_gev_in_source": 92.97,
-        "run_range": "41951-42499",
-        "event_count_in_source": 13572,
-        "strength": "partial_context"
-      }
-    ],
+    "limited_1995_context": {
+      "status": "partial_context_nonfinal",
+      "notes": "The artifact no longer claims DPHEP-supported 1995 run ranges or event counts. Any DPHEP 1995 run context is not usable as a local ROOT RunNo cross-check unless an explicit run-number namespace/conversion or file-provenance mapping is recovered."
+    },
     "archive_sampling_fraction": {
       "status": "not_recovered",
       "notes": "No source defines a prescale, sampling, skim, retention, or archive fraction for the local selected hadronic ROOT files."
@@ -86,6 +67,6 @@
       "notes": "Old ALEPH ALPUB URLs remain inaccessible with HTTP 403 after redirect."
     }
   },
-  "unblocking_request": "Please provide the official ALEPH 1990-1995 Z-scan run-period mapping and local archive metadata needed to connect RunNo, file names, and energy metadata in the archived selected hadronic ROOT files to ALEPH Table 4 period labels and luminosity denominators. The needed package should include run-number ranges for each Table 4 row, any prescale/skim/archive sampling fraction or MIT-format subsample semantics, treatment of peak-no-sical and peak-pre-scan rows whose luminosities are indicative from selected hadrons, and the ALEPH Ref. 41 covariance/source package or equivalent correction and covariance metadata. If EP-99-104 Table 9 hadronic efficiency/background corrections are intended to apply to the archived aftercut ROOT files, please provide the selection-equivalence or closure documentation establishing that denominator match.",
+  "unblocking_request": "Please provide the official ALEPH 1990-1995 Z-scan run-period mapping and local archive metadata needed to connect RunNo, file names, and energy metadata in the archived selected hadronic ROOT files to ALEPH Table 4 period labels and luminosity denominators. The needed package should include run-number ranges for each Table 4 row, the run-number namespace or conversion needed to compare DPHEP run context with local ROOT RunNo values, any file-provenance mapping, any prescale/skim/archive sampling fraction or MIT-format subsample semantics, treatment of peak-no-sical and peak-pre-scan rows whose luminosities are indicative from selected hadrons, and the ALEPH Ref. 41 covariance/source package or equivalent correction and covariance metadata. If EP-99-104 Table 9 hadronic efficiency/background corrections are intended to apply to the archived aftercut ROOT files, please provide the selection-equivalence or closure documentation establishing that denominator match.",
   "impact": "Partial context only. The hadronic lineshape branch remains active_preparation_fit_not_quoted; final cross sections and final lineshape parameters remain blocked."
 }

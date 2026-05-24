@@ -187,6 +187,9 @@ Explicit access request:
   copy.
 - Provide mapping documentation from local ROOT files/RunNo values to ALEPH
   data-taking periods and luminosity rows.
+- Provide the run-number namespace or conversion needed to compare any DPHEP
+  run context with local ROOT `RunNo` values, or a file-provenance mapping that
+  proves whether the two use the same convention.
 
 ### P3: Off-peak detector correction model
 

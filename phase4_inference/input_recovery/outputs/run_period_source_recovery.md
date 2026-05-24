@@ -10,10 +10,10 @@ Access date for public links: 2026-05-24 UTC
 This pass recovered partial public source context for ALEPH hadronic
 run-period semantics, but it does not unblock the official local hadronic
 lineshape path. The strongest new item is a 2024 ALEPH-to-EDM4hep DPHEP slide
-deck that gives example 1995 run ranges for low, peak, and high samples and
-describes CLAS 16 hadronic cuts. It is useful context, but it does not define
-the full local ROOT archive mapping to ALEPH Table 4, luminosity denominator
-semantics, archive sampling fractions, or correction applicability.
+deck that gives limited preservation and CLAS 16 hadronic-selection context.
+It is useful context, but it does not define the full local ROOT archive
+mapping to ALEPH Table 4, luminosity denominator semantics, archive sampling
+fractions, a local `RunNo` namespace/conversion, or correction applicability.
 
 No final cross sections or final `M_Z`, `Gamma_Z`, or `sigma0_had` values are
 derived or quoted here. D19 thrust remains out of scope and is not revived.
@@ -24,7 +24,7 @@ derived or quoted here. D19 thrust remains out of scope and is not revived.
 | --- | --- | --- | --- | --- |
 | ALEPH Collaboration, "Measurement of the Z Resonance Parameters at LEP", CERN-EP-99-104 / EPJ C 14 (2000) 1-50 | `https://cds.cern.ch/record/396345` and `https://cds.cern.ch/record/396345/files/ep-99-104.pdf` | Official Table 4 period labels, luminosities, energy points, hadronic correction definitions, Table 21 reference cross sections, and Ref. 41 covariance pointer | Confirms official ALEPH publication inputs and correction candidates. Does not map local merged `RunNo`/file content to Table 4 rows or local archive sampling. Ref. 41 remains required for full covariance/source details. | `confirmed_primary` for published ALEPH inputs; `partial_context` for local archive mapping |
 | ALEPH Ref. 41 complementary information, ALEPH 99-086 / PHYSIC 99-033 | Printed URL in EP-99-104: `http://alephwww.cern.ch/ALPUB/paper/paper 99.html`; checked encoded and `paper99` variants through `aleph.web.cern.ch` | Complementary cross-section/asymmetry systematic errors, correlation matrices, and possible period/source details | Not recovered. `curl -L -I` on 2026-05-24 redirects to `https://aleph.web.cern.ch/...` and returns HTTP 403 for both encoded-space and no-space variants. | `negative_evidence` |
-| Jacopo Fanini, "ALEPH DATA IN EDM4HEP", DPHEP Workshop, 2024-10-02 | `https://indico.cern.ch/event/1432766/contributions/6096160/attachments/2939068/5162972/ALEPH2EDM4hep_DPHEP.pdf` | Mini-DST/DST preservation path, MIT-format semantics, 1995 run ranges, and CLAS 16 hadronic cuts | Confirms preservation context and gives limited 1995 run-band examples: low `41600-41750`, peak `41751-41950`, high `41951-42499`. It also describes CLAS 16 as a hadronic selection based on at least five charged particles, charged energy, and thrust-axis energy. It does not state that the local merged ROOT files use these exact bands, nor does it define Table 4 luminosity denominators or archive fractions. | `confirmed_secondary` / `partial_context` |
+| Jacopo Fanini, "ALEPH DATA IN EDM4HEP", DPHEP Workshop, 2024-10-02 | `https://indico.cern.ch/event/1432766/contributions/6096160/attachments/2939068/5162972/ALEPH2EDM4hep_DPHEP.pdf` | Mini-DST/DST preservation path, MIT-format semantics, limited 1995 example context, and CLAS 16 hadronic-selection context | Confirms preservation context and gives limited 1995 example context, but this artifact does not claim DPHEP-supported 1995 run ranges or event counts. The checked CLAS 16 text supports a hadronic-selection context based on track count, track quality, angular criteria, and total charged-energy criteria. It does not define Table 4 luminosity denominators, archive fractions, or a local ROOT `RunNo` namespace/conversion. | `confirmed_secondary` / `partial_context` |
 | Existing local period diagnostic | `phase4_inference/4a_expected/outputs/HADRONIC_PERIOD_MAPPING.md` | Whether local archive branches expose official period/subsample semantics | Confirms local files contain `RunNo`, `EventNo`, `year`, and `Energy`, but no branch proving official ALEPH Table 4 period label, luminosity denominator, prescale, or sampling fraction. | `confirmed_local_diagnostic` |
 | Existing local recoverability scan | `phase4_inference/input_recovery/outputs/local_recoverability.md` | Whether local archive or auxiliary files contain missing inclusive/leptonic/off-peak/source metadata | Confirms no additional local auxiliary mapping, PID/channel mapping, or off-peak detector-level MC was recovered under `/sandbox/work`. | `confirmed_local_diagnostic` |
 | HEPData / public search for final ALEPH 1999 Zedometry tables | `https://www.hepdata.net/search/?collaboration=ALEPH&observables=SIG&page=1&q=&sort_by=title&sort_order=&subject_areas=hep-ex` and public search results | Machine-readable final ALEPH Table 4/Ref. 41 covariance or run-period metadata | No final ALEPH 1999 Zedometry period/covariance package was recovered. Search results expose older or unrelated ALEPH records, not the needed complementary material. | `negative_evidence` |
@@ -58,27 +58,24 @@ These are valid published inputs and correction candidates. They do not by
 themselves prove that the local compact aftercut archive denominator equals
 the official ALEPH generated-to-selected denominator.
 
-### Limited 1995 Run-Range Context
+### Limited 1995 DPHEP Context
 
-The 2024 ALEPH-to-EDM4hep DPHEP slides provide limited run-range context for
-1995 examples:
+The 2024 ALEPH-to-EDM4hep DPHEP slides provide limited 1995 preservation
+context, but this artifact no longer claims DPHEP-supported low/peak/high run
+ranges or event counts. The public DPHEP PDF checked during validation does
+not support the previously transcribed 1995 range/count strings, so those
+strings are removed rather than replaced with new unreviewed numbers.
 
-| DPHEP label | Energy shown | Run range shown | Event count shown | Source status |
-| --- | --- | --- | --- | --- |
-| low | 89.44 GeV | 41600-41750 | 10440 | `partial_context` |
-| peak | 91.22 GeV | 41751-41950 | 53977 | `partial_context` |
-| high | 92.97 GeV | 41951-42499 | 13572 | `partial_context` |
-
-These run ranges plausibly correspond to low/peak/high 1995 Z-scan subsets,
-but the source does not state an exact mapping to ALEPH Table 4 row labels
-(`1995:peak-2`, `1995:peak`, `1995:peak+2`) or to the local merged ROOT file
-denominator. The event counts in the slides also do not match the local
-selected counts in `HADRONIC_PERIOD_MAPPING.md`, so they must not be treated
-as archive sampling fractions without further documentation.
+Any DPHEP 1995 run context is not usable as a cross-check against local ROOT
+`RunNo` values unless an explicit run-number namespace/conversion or
+file-provenance mapping is recovered. Without that source, the local `RunNo`
+column and the DPHEP example context may use different conventions and cannot
+validate official ALEPH Table 4 period membership, luminosity denominators, or
+archive sampling fractions.
 
 The same DPHEP slides describe CLAS 16 as a hadronic cut family using at
-least five charged particles, a charged-energy requirement, and an energy
-condition around the thrust axis. That is consistent with a hadronic sample,
+least five charged particles, track-quality and angular criteria, and a
+total charged-energy requirement. That is consistent with a hadronic sample,
 but not sufficient to activate official ALEPH Table 9 corrections on the
 local compact archive.
 
@@ -86,7 +83,7 @@ local compact archive.
 
 | Hypothesis | Why plausible | Why not usable |
 | --- | --- | --- |
-| DPHEP 1995 low/peak/high run ranges map to Table 4 `1995:peak-2`, `1995:peak`, and `1995:peak+2` | Energies and labels are close to those three Table 4 scan rows. | The source does not state Table 4 labels, luminosity denominators, local file coverage, or covariance mapping. The peak energy shown differs from the Table 4 local row energy, and the slide counts differ from local selected counts. |
+| DPHEP 1995 example context can validate local ROOT `RunNo` period grouping | DPHEP preservation material is relevant to ALEPH LEP1 data preservation. | No source establishes the DPHEP run-number namespace, any conversion to local ROOT `RunNo`, file provenance, Table 4 labels, luminosity denominators, local file coverage, or covariance mapping. |
 | Local diagnostic archive fractions represent a documented archive sampling fraction | Local `N_selected/(L_Table4*sigma_Table21)` has some scan-group stability in prior diagnostics. | No public or local source defines those fractions as sampling, prescale, retention, or correction factors. Treating Table 21 agreement as source evidence would be circular. |
 | Official ALEPH Table 9 charged-track/calorimeter corrections can be applied directly to local aftercut yields | The local files are hadronic aftercut samples and Table 9 is the official ALEPH hadronic correction source. | The local compact files are already selected aftercut ntuples. No source proves the local denominator matches the official generated-to-selected selection denominator. |
 
@@ -101,14 +98,17 @@ before the local archive can be used for a reviewed non-circular fit:
 2. Documentation for the local archived selected hadronic ROOT files mapping
    `RunNo`, file name, and `Energy` metadata to ALEPH Table 4 period labels,
    luminosity denominators, and any merge/split rules.
-3. A source defining archive sampling, prescale, skim, MIT-format, or
+3. An explicit run-number namespace/conversion or file-provenance mapping
+   proving whether DPHEP run context and local ROOT `RunNo` values use the same
+   convention, or defining the conversion between them.
+4. A source defining archive sampling, prescale, skim, MIT-format, or
    subsample semantics for the local selected hadronic files, including
    whether local event counts represent all selected events or a documented
    fraction.
-4. ALEPH Ref. 41: ALEPH 99-086 / PHYSIC 99-033 complementary information, or
+5. ALEPH Ref. 41: ALEPH 99-086 / PHYSIC 99-033 complementary information, or
    an equivalent official package containing cross-section/asymmetry
    systematic errors and correlation matrices.
-5. A citable correction-applicability document or closure study showing that
+6. A citable correction-applicability document or closure study showing that
    EP-99-104 Table 9 hadronic efficiency/background corrections apply to the
    local compact aftercut archive denominator, including uncertainty and
    covariance treatment.
@@ -119,7 +119,9 @@ Exact request text:
 > local archive metadata needed to connect `RunNo`, file names, and energy
 > metadata in the archived selected hadronic ROOT files to ALEPH Table 4
 > period labels and luminosity denominators. The needed package should include
-> run-number ranges for each Table 4 row, any prescale/skim/archive sampling
+> run-number ranges for each Table 4 row, the run-number namespace or
+> conversion needed to compare DPHEP run context with local ROOT `RunNo`
+> values, any file-provenance mapping, any prescale/skim/archive sampling
 > fraction or MIT-format subsample semantics, treatment of `peak-no-sical` and
 > `peak-pre-scan` rows whose luminosities are indicative from selected
 > hadrons, and the ALEPH Ref. 41 covariance/source package or equivalent
@@ -132,8 +134,9 @@ Exact request text:
 
 The result is a partial improvement, not an unblock:
 
-- The 1995 DPHEP run ranges can be used as a cross-check target in future
-  local metadata diagnostics, not as final period mapping.
+- DPHEP 1995 context is not usable as a local ROOT `RunNo` cross-check target
+  unless an explicit run-number namespace/conversion or file-provenance
+  mapping is recovered.
 - EP-99-104 remains the citable primary source for official Table 4 periods,
   luminosities, Table 9 correction candidates, and the Section 13 fit
   contract.

@@ -1150,3 +1150,27 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Verification passed: `pixi run p4-run-period-local`, `pixi run p4a-check`,
   `pixi run p4b-check`, `pixi run lint-plots`, and `git diff --check`.
   D19 thrust was not used or revived.
+
+## 2026-05-24 UTC - Run/period source recovery fixer
+
+- Started from `agents/fixer.md` for the targeted run-period recovery
+  validation and constructive findings. Process limitation: repository
+  instructions request subagents with `model: "opus"`, but this spawn
+  interface exposes no opus override, so this fixer proceeded under the
+  inherited model and recorded the limitation in
+  `phase4_inference/logs/fixer_run_period_recovery_20260524T.md`.
+- Resolved the Category A DPHEP source finding by removing unsupported 1995
+  run-range and event-count claims from
+  `run_period_source_recovery.md/json`; no replacement numeric claims were
+  introduced.
+- Resolved the coupled Category A CLAS 16 wording by limiting the source claim
+  to track count, track quality, angular, and total charged-energy context.
+- Addressed the Category B namespace issue by stating that DPHEP 1995 context
+  is not usable as a local ROOT `RunNo` cross-check unless an explicit
+  run-number namespace/conversion or file-provenance mapping is recovered, and
+  adding that request to `UNBLOCKING_REQUEST.md`.
+- Verification passed: scoped stale-string search for the unsupported DPHEP
+  range/count claims and unsupported CLAS 16 thrust wording in source/unblocking
+  artifacts, `pixi run py -m json.tool
+  phase4_inference/input_recovery/outputs/run_period_source_recovery.json`,
+  `pixi run p4a-check`, `pixi run p4b-check`, and `git diff --check`.
