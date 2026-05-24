@@ -1603,3 +1603,11 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Process limitation recorded: repository instructions require `model: "opus"` for subagents, but this spawn interface exposes no model override. The session proceeded under the inherited model.
 - Wrote `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v5.md` as a status/diagnostic update, not a human-gate approval package. The note incorporates the generated-before scan aggregate from commits `5d12f0e` and `d7deb40`, preserves all no-final-result guards, states Table 21 is validation-only with `table21_used_for_calibration=false`, and marks the three-scan-group toy fit as underconstrained with `fit_triviality_alarm=true`.
 - Verification passed: referenced figure PDFs exist, `pixi run p4b-check`, and `git diff --check`.
+
+## 2026-05-24 UTC - Phase 4b v5 status/diagnostic typesetting
+
+- Recorded spawn limitation in `phase4_inference/logs/typesetter_4b_v5_hadronic_gate_20260524T.md`: repository instructions require `model: "opus"` for subagents, but this spawn interface exposes no model override.
+- Generated `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v5.tex` from the v5 status/diagnostic markdown with pixi-managed pandoc, pandoc-crossref, citeproc, and the Phase 4 inference preamble.
+- Applied repository postprocessing plus TeX-only table-caption and wide-table layout repairs. Physics content, numbers, conclusions, scope, figures, and bibliography entries were not changed.
+- Compiled `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v5.pdf` with pixi-managed Tectonic. The log reports 10 pages, no unresolved refs/citations, and no overfull hboxes.
+- Verification passed: formatting/log checks, referenced figure existence checks, `pixi run p4b-check`, `pixi run lint-plots`, and `git diff --check`.
