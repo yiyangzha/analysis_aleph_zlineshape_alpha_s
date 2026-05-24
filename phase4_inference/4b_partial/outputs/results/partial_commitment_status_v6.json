@@ -1,0 +1,91 @@
+{
+  "D1": "Resolved guard remains active: no count-derived luminosity or absolute cross section is formed.",
+  "D10": "The 10 percent thrust diagnostic is retained as audit history only; thrust alpha_s is downscoped because D19 is unsupported for the current local archive.",
+  "D11": "No systematic is resized after seeing 10 percent data; Phase 4a covariance is carried forward.",
+  "D15": "Corrected four-channel and hadronic-readiness guards are preserved, but the prior active thrust branch is superseded by the Phase 3 D19 downscope.",
+  "D17": "Unfolding/correction conventions remain binding for any future thrust scope; current thrust diagnostics are audit-only after the D19 downscope.",
+  "D18": "Published R_l and N_nu remain external reference context only.",
+  "D19": "unsupported_downscope_required: reviewed Phase 3 nominal peak and 1994_near_peak detector-level thrust gates fail; this Phase 4b artifact is superseded for D19-based human-gate and Phase 4c thrust use.",
+  "D21": "Published-input anti-tautology rule preserved.",
+  "D5": "Resolved guard remains active: no local four-channel classification is attempted.",
+  "D7": "Blocked guard remains active: no local R_l is formed from archived aftercut files.",
+  "D8": "Hadronic lineshape final fit remains unauthorized. Phase 4b v6 adds a reduced non-final toy-fit diagnostic with fit_status=computed_reduced_diagnostic_not_final; this is not a final hadronic lineshape fit and does not authorize local resonance-parameter results.",
+  "D8_v6_fit_diagnostic": {
+    "final_results_authorized": false,
+    "fit_status": "computed_reduced_diagnostic_not_final",
+    "human_gate_package_ready": false,
+    "phase4c_authorized": false,
+    "quotes_final_mz_gamma_sigma0_had": false,
+    "reason_not_final": "The v6 fit, if present, is a non-final row-level diagnostic with candidate inputs, incomplete covariance, and a toy non-ISR model. It is not a local M_Z, Gamma_Z, or sigma0_had measurement.",
+    "validation_use": "nonfinal_row_level_scale_and_residual_diagnostic_only"
+  },
+  "base_status_source": "phase4_inference/4b_partial/outputs/results/partial_commitment_status.json",
+  "created_utc": "2026-05-24T17:58:43+00:00",
+  "downstream_d19_downscope": {
+    "d19_status": "unsupported_downscope_required",
+    "d19_status_source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+    "nominal_1994_near_peak_chi2_ndf": 22.45166577685869,
+    "nominal_1994_near_peak_p_value": 1.2225575164546584e-38,
+    "nominal_peak_chi2_ndf": 23.23012479024515,
+    "nominal_peak_p_value": 4.1419635703757814e-40,
+    "not_superseded_for": [
+      "hadronic selected-yield preparation",
+      "hadronic lineshape input preparation",
+      "published-input-derived external/reference quantities"
+    ],
+    "phase4_status": "d19_thrust_blocked_hadronic_lineshape_active",
+    "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
+    "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
+    "phase4c_thrust_status": "blocked_by_phase3_d19_downscope",
+    "superseded_for": [
+      "thrust_alpha_s",
+      "observed_thrust_result",
+      "D19-based phase4b_human_gate",
+      "phase4c_thrust"
+    ]
+  },
+  "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
+  "phase4b_validation_status": "review_required_chi2_alarm",
+  "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
+  "phase4c_thrust_status": "blocked_by_phase3_d19_downscope",
+  "remaining_hadronic_human_gate_blockers_v6": [
+    {
+      "criterion": "exact_local_period_and_luminosity_denominator_mapping",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "blocked_exact_mapping_not_recovered"
+    },
+    {
+      "criterion": "correction_background_applicability",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "candidate_only_not_activated"
+    },
+    {
+      "criterion": "full_generated_to_selected_efficiency",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "near_peak_generated_before_candidate_audited_not_scan_wide_final"
+    },
+    {
+      "criterion": "offpeak_acceptance_or_detector_mc",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "STILL BLOCKED"
+    },
+    {
+      "criterion": "full_fit_covariance",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "row_level_candidate_covariance_not_final_fit_covariance"
+    },
+    {
+      "criterion": "isr_convoluted_fit_implementation",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "reduced_toy_diagnostic_not_zfitter_equivalent"
+    }
+  ],
+  "status_generation_scope": "v6_overlay_on_base_phase4b_partial_commitment_status",
+  "v6_status_source": "phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_v6_status.json"
+}

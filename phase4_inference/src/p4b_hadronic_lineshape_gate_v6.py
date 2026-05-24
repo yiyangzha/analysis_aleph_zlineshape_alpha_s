@@ -653,6 +653,40 @@ def gate_status(
     }
 
 
+def commitment_status_v6(
+    fit: dict[str, Any],
+    status: dict[str, Any],
+) -> dict[str, Any]:
+    base = read_json(RESULTS / "partial_commitment_status.json")
+    payload = dict(base)
+    payload.update(
+        {
+            "created_utc": created_utc(),
+            "status_generation_scope": "v6_overlay_on_base_phase4b_partial_commitment_status",
+            "base_status_source": "phase4_inference/4b_partial/outputs/results/partial_commitment_status.json",
+            "v6_status_source": "phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_v6_status.json",
+            "D8": (
+                "Hadronic lineshape final fit remains unauthorized. Phase 4b v6 adds a reduced non-final "
+                f"toy-fit diagnostic with fit_status={fit['fit_status']}; this is not a final hadronic "
+                "lineshape fit and does not authorize local resonance-parameter results."
+            ),
+            "D8_v6_fit_diagnostic": {
+                "fit_status": fit["fit_status"],
+                "validation_use": fit.get("validation_use"),
+                "final_results_authorized": fit["final_result_authorization"]["final_results_authorized"],
+                "human_gate_package_ready": fit["final_result_authorization"]["human_gate_package_ready"],
+                "phase4c_authorized": fit["final_result_authorization"]["phase4c_authorized"],
+                "quotes_final_mz_gamma_sigma0_had": fit["final_result_authorization"][
+                    "quotes_final_mz_gamma_sigma0_had"
+                ],
+                "reason_not_final": fit["final_result_authorization"]["reason_not_final"],
+            },
+            "remaining_hadronic_human_gate_blockers_v6": status["remaining_blockers"],
+        }
+    )
+    return payload
+
+
 def write_row_csv(row_inputs: dict[str, Any]) -> None:
     path = RESULTS / "hadronic_lineshape_row_inputs_v6.csv"
     fields = [
@@ -820,6 +854,7 @@ def main() -> None:
     fit = reduced_fit(row_inputs, covariance, refs)
     unblockability = unblockability_matrix(period, correction_contract, generated, offpeak, covariance, fit)
     status = gate_status(row_inputs, period, generated, covariance, fit, unblockability)
+    commitments_v6 = commitment_status_v6(fit, status)
 
     write_json(RESULTS / "hadronic_lineshape_row_inputs_v6.json", row_inputs)
     write_row_csv(row_inputs)
@@ -829,6 +864,7 @@ def main() -> None:
     write_json(RESULTS / "hadronic_lineshape_reduced_fit_v6.json", fit)
     write_json(RESULTS / "hadronic_lineshape_unblockability_matrix_v6.json", unblockability)
     write_json(RESULTS / "hadronic_lineshape_gate_v6_status.json", status)
+    write_json(RESULTS / "partial_commitment_status_v6.json", commitments_v6)
     write_artifact(row_inputs, period, generated, covariance, fit, unblockability, status)
 
 

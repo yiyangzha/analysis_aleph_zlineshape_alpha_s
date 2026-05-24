@@ -93,6 +93,39 @@
 % Set default figure placement to htbp
 \def\fps@figure{htbp}
 \makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -210,7 +243,8 @@ matrix. These objects are diagnostic only. No final local \(M_Z\),
 \texttt{R\_l}, local \texttt{Gamma\_l}, local \texttt{N\_nu}, alpha-s,
 or D19 thrust result is quoted. Table 21 is used only as a validation
 overlay and is not used for calibration, tuning, luminosity,
-corrections, efficiency, or fit choices.
+corrections, efficiency, or fit choices
+(\citeproc{ref-ALEPHZedometry1999}{ALEPH Collaboration 2000}).
 
 \needspace{4\baselineskip}
 \section*{Change Log}\label{change-log}
@@ -254,19 +288,21 @@ candidate covariance, and a reduced toy-fit diagnostic. None of those
 artifacts resolves the physics inputs required for a Phase 4b human-gate
 package.
 
-The controlling status is serialized in
-\texttt{phase4\_inference/4b\_partial/outputs/results/hadronic\_lineshape\_gate\_v6\_status.json}
-and
-\texttt{phase4\_inference/4b\_partial/outputs/results/hadronic\_phase4b\_scope\_status.json}.
-The guard values in Table~\ref{tbl:v6-global-guards} are binding for this
-note.
+The v6 blocker status is controlled by
+\texttt{phase4\_inference/4b\_partial/outputs/results/hadronic\_lineshape\_gate\_v6\_status.json}.
+The inherited
+\texttt{phase4\_inference/4b\_partial/outputs/results/hadronic\_phase4b\_scope\_status.json}
+remains a scope-guard and split/yield-mechanics source, but it is not
+the v6 blocker authority. The guard values in
+Table~\ref{tbl:v6-global-guards} are binding for this note.
 
 \vspace{1em}
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4286}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5714}}@{}}
 \caption{Global status guards from
-\protect\texttt{hadronic\_lineshape\_gate\_v6\_status.json} and
+\protect\texttt{hadronic\_lineshape\_gate\_v6\_status.json}, with
+scope-guard continuity from
 \protect\texttt{hadronic\_phase4b\_scope\_status.json}. These values
 define v6 as a diagnostic status/downscope note and prevent use as
 approval material.}\label{tbl:v6-global-guards}\tabularnewline
@@ -297,7 +333,7 @@ human\_gate\_package\_ready & false \\
 phase4c\_authorized & false \\
 fixed\_seed\_10\_percent\_only & true \\
 derives\_luminosity\_from\_counts & false \\
-uses\_\allowbreak{}table21\_\allowbreak{}or\_\allowbreak{}archive\_\allowbreak{}fraction\_\allowbreak{}for\_\allowbreak{}correction & false \\
+uses Table 21 or archive fraction for correction & false \\
 quotes\_final\_mz\_gamma\_sigma0\_had & false \\
 quotes\_local\_leptonic\_results & false \\
 quotes\_local\_r\_l & false \\
@@ -315,13 +351,13 @@ hadronic-aftercut archive and missing local lepton-channel inputs.
 \vspace{1em}
 \begin{table}[htbp]
 \centering
+\small
 \caption{Branch status summary from
 \protect\texttt{hadronic\_phase4b\_scope\_status.json}, with the local
 \protect\texttt{Gamma\_l} guard stated explicitly from the same blocked
 lepton-width scope. The D19 row is retained only to prevent accidental
 revival of the unsupported thrust
 path.}\label{tbl:v6-branch-status}
-\small
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
@@ -376,11 +412,11 @@ route to Phase 4c or full unblinding.
 \vspace{1em}
 \begin{table}[htbp]
 \centering
+\small
 \caption{Fixed-seed split summary from
 \protect\texttt{hadronic\_phase4b\_scope\_status.json}. The digest is
 the reproducibility contract for rerunning the same partial
 split.}\label{tbl:v6-split-summary}
-\small
 \begin{tabular}{@{}
 lr@{}}
 \toprule\noalign{}
@@ -420,12 +456,12 @@ normalization, or lineshape fitting.
 \vspace{1em}
 \begin{table}[htbp]
 \centering
+\small
 \caption{Fixed-seed 10 percent selected-yield rows from
 \protect\texttt{hadronic\_phase4b\_scope\_status.json.hadronic\_10\_percent\_validation.scan\_group\_rows}.
 The expected selected column is the Phase 3 selected-yield handoff
 multiplied by the predeclared split
 fraction.}\label{tbl:v6-scan-groups}
-\small
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
@@ -472,26 +508,27 @@ Inputs}\label{v6-row-level-candidate-inputs}
 The v6 executor serializes twelve row-level candidate inputs. The
 selected yields are the fixed-seed 10 percent archived hadronic split,
 and the luminosities are published ALEPH Table 4 external inputs scaled
-by the split fraction. The generated-before MC efficiency remains
+by the split fraction (\citeproc{ref-ALEPHZedometry1999}{ALEPH
+Collaboration 2000}). The generated-before MC efficiency remains
 candidate-only and is not promoted to a final scan-wide correction.
 
 The Table 21 columns in Table~\ref{tbl:v6-row-candidates} are
 validation-only. They are not calibration inputs, not luminosity inputs,
 not correction inputs, not efficiency inputs, and not fit targets. Large
 validation pulls therefore flag the diagnostic scale problem; they do
-not define a correction.
+not define a correction (\citeproc{ref-ALEPHZedometry1999}{ALEPH
+Collaboration 2000}).
 
 \vspace{1em}
 \begin{table}[htbp]
 \centering
+\tiny
 \caption{Row-level generated-before candidate inputs from
 \protect\texttt{hadronic\_lineshape\_row\_inputs\_v6.json}. Rows marked
 ``no'' in the fit-use column are excluded from the reduced toy
 diagnostic because their luminosity status is not an independent
 measured published
 luminosity.}\label{tbl:v6-row-candidates}
-\scriptsize
-\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1333}}
@@ -550,22 +587,26 @@ yes \\
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[width=0.44\linewidth,keepaspectratio,alt={V6 row-level candidate hadronic cross sections. The points use fixed-seed 10 percent selected archived hadronic yields, published ALEPH Table 4 luminosities, and the generated-before MC efficiency candidate. Published Table 21 cross sections are drawn only as validation references and are not used to choose, tune, or calibrate the candidate inputs. The spread of the row points is therefore a diagnostic blocker, not a local lineshape measurement.}]{figures/hadronic_lineshape_v6_row_cross_sections.pdf}}\hspace{0.02\linewidth}%
-\phantomsection\label{fig:v6-table21-ratios}%
-\pandocbounded{\includegraphics[width=0.44\linewidth,keepaspectratio,alt={V6 Table 21 validation ratios. The ratios localize which row-level candidate inputs differ most strongly from the published validation table. This diagnostic does not define any correction, scale factor, luminosity, efficiency, or fit target. The large excursions reinforce that the package is a downscope/unblockability artifact, not a human-gate approval package.}]{figures/hadronic_lineshape_v6_table21_ratios.pdf}}
-\caption{(a) V6 row-level candidate hadronic cross sections. The points use
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={V6 row-level candidate hadronic cross sections. The points use fixed-seed 10 percent selected archived hadronic yields, published ALEPH Table 4 luminosities, and the generated-before MC efficiency candidate. Published Table 21 cross sections are drawn only as validation references and are not used to choose, tune, or calibrate the candidate inputs. The spread of the row points is therefore a diagnostic blocker, not a local lineshape measurement.}]{figures/hadronic_lineshape_v6_row_cross_sections.pdf}}
+\caption{V6 row-level candidate hadronic cross sections. The points use
 fixed-seed 10 percent selected archived hadronic yields, published ALEPH
 Table 4 luminosities, and the generated-before MC efficiency candidate.
 Published Table 21 cross sections are drawn only as validation
 references and are not used to choose, tune, or calibrate the candidate
 inputs. The spread of the row points is therefore a diagnostic blocker,
-not a local lineshape measurement. (b) V6 Table 21 validation ratios.
-The ratios localize which
+not a local lineshape measurement.}\label{fig:v6-row-cross-sections}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={V6 Table 21 validation ratios. The ratios localize which row-level candidate inputs differ most strongly from the published validation table. This diagnostic does not define any correction, scale factor, luminosity, efficiency, or fit target. The large excursions reinforce that the package is a downscope/unblockability artifact, not a human-gate approval package.}]{figures/hadronic_lineshape_v6_table21_ratios.pdf}}
+\caption{V6 Table 21 validation ratios. The ratios localize which
 row-level candidate inputs differ most strongly from the published
 validation table. This diagnostic does not define any correction, scale
 factor, luminosity, efficiency, or fit target. The large excursions
 reinforce that the package is a downscope/unblockability artifact, not a
-human-gate approval package.}\label{fig:v6-row-cross-sections}
+human-gate approval package.}\label{fig:v6-table21-ratios}
 \end{figure}
 
 \needspace{4\baselineskip}
@@ -584,13 +625,13 @@ and the official selection-equivalence semantics remain unrecovered.
 \vspace{1em}
 \begin{table}[htbp]
 \centering
+\small
 \caption{Generated-before denominator semantics from
 \protect\texttt{hadronic\_lineshape\_generated\_before\_semantics\_v6.json}.
 The generated-before row is a candidate denominator audit, while the
 aftercut-retention row is conditional on events already present in the
 reconstructed aftercut
 ntuples.}\label{tbl:v6-generated-before-semantics}
-\small
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
@@ -602,7 +643,7 @@ Value
 \end{minipage} \\
 \midrule\noalign{}
 executive status &
-\texttt{near\_\allowbreak{}peak\_\allowbreak{}generated\_\allowbreak{}before\_\allowbreak{}candidate\_\allowbreak{}audited\_\allowbreak{}not\_\allowbreak{}scan\_\allowbreak{}wide\_\allowbreak{}final} \\
+\texttt{near\_peak\_generated\_before\_candidate\_audited\_not\_scan\_wide\_final} \\
 human gate blocker & true \\
 supports near-peak denominator candidate & true \\
 supports scan-wide final efficiency & false \\
@@ -633,18 +674,19 @@ The v6 covariance is row-level and positive semidefinite in the
 serialized diagnostic. It includes selected-count statistics, published
 luminosity statistical terms, a common generated-before MC-efficiency
 candidate term, and source-backed ALEPH Tables 5 and 7 luminosity
-systematic candidates where the luminosity row is measured. It is still
-not the final fit covariance.
+systematic candidates where the luminosity row is measured
+(\citeproc{ref-ALEPHZedometry1999}{ALEPH Collaboration 2000}). It is
+still not the final fit covariance.
 
 \vspace{1em}
 \begin{table}[htbp]
 \centering
+\small
 \caption{Candidate covariance diagnostics from
 \protect\texttt{hadronic\_lineshape\_covariance\_v6.json}. These checks
 support only the diagnostic gate status and do not make the covariance
 fit-ready for a final hadronic lineshape
 extraction.}\label{tbl:v6-covariance-diagnostics}
-\small
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4286}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5714}}@{}}
@@ -656,7 +698,7 @@ Value
 \end{minipage} \\
 \midrule\noalign{}
 covariance status &
-\texttt{row\_\allowbreak{}level\_\allowbreak{}candidate\_\allowbreak{}covariance\_\allowbreak{}not\_\allowbreak{}final\_\allowbreak{}fit\_\allowbreak{}covariance} \\
+\texttt{row\_level\_candidate\_covariance\_not\_final\_fit\_covariance} \\
 rank & 12 \\
 min eigenvalue & 0.010262 \\
 max eigenvalue & 0.172758 \\
@@ -677,7 +719,11 @@ denominator; off-peak acceptance covariance matched to the local
 archive; resolved ALEPH Table 2 beam-energy covariance convention; ALEPH
 Ref. 41 or equivalent full covariance package; and reviewed final
 corrected-cross-section covariance. These missing terms are not optional
-refinements for a final fit.
+refinements for a final fit. No separate BibTeX key for ALEPH Ref. 41 is
+present in this note's bibliography, so the Ref. 41-equivalent
+requirement is cited through the ALEPH zedometry paper and the upstream
+covariance artifact source trail
+(\citeproc{ref-ALEPHZedometry1999}{ALEPH Collaboration 2000}).
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
@@ -698,17 +744,21 @@ only a toy amplitude, and uses a non-ISR Lorentzian model. The
 diagnostic has positive degrees of freedom and clears the trivial-fit
 alarm that blocked the three-point v5 toy fit, but its goodness of fit
 is poor and it is not a ZFITTER-, TOPAZ0-, or MIZA-equivalent
-implementation.
+implementation (\citeproc{ref-ALEPHZedometry1999}{ALEPH Collaboration
+2000}; \citeproc{ref-LEPEWWG2006}{ALEPH Collaboration and DELPHI
+Collaboration and L3 Collaboration and OPAL Collaboration and SLD
+Collaboration and LEP Electroweak Working Group and SLD Electroweak
+Group and SLD Heavy Flavour Group 2006}).
 
 \vspace{1em}
 \begin{table}[htbp]
 \centering
+\small
 \caption{Reduced toy-fit diagnostic from
 \protect\texttt{hadronic\_lineshape\_reduced\_fit\_v6.json}. The table
 intentionally omits the toy fitted amplitude and any external
 resonance-parameter numbers because this note does not quote local or
 final lineshape parameters.}\label{tbl:v6-reduced-fit}
-\small
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4286}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5714}}@{}}
@@ -762,14 +812,13 @@ recovery of the external inputs, not Phase 4c authorization.
 \vspace{1em}
 \begin{table}[htbp]
 \centering
+\scriptsize
 \caption{Unblockability matrix from
 \protect\texttt{hadronic\_lineshape\_unblockability\_matrix\_v6.json}.
 The first six rows remain blockers before any Phase 4b human-gate
 package; the final row says only that the reduced diagnostic is no
 longer algebraically
 trivial.}\label{tbl:v6-blocker-matrix}
-\scriptsize
-\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1765}}
   >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1765}}
@@ -797,19 +846,19 @@ correction/background applicability &
 Selection-equivalence and source-specific correction/background
 applicability for local compact aftercut files \\
 full generated-to-selected efficiency &
-\texttt{near\_\allowbreak{}peak\_\allowbreak{}generated\_\allowbreak{}before\_\allowbreak{}candidate\_\allowbreak{}audited\_\allowbreak{}not\_\allowbreak{}scan\_\allowbreak{}wide\_\allowbreak{}final}
+\texttt{near\_peak\_generated\_before\_candidate\_audited\_not\_scan\_wide\_final}
 & false & true & Validate generated-before denominator semantics and
 scan-wide applicability, or formally downscope \\
 off-peak acceptance or detector MC & \texttt{STILL\ BLOCKED} & false &
 true & Off-peak detector-level MC or citable schema-matched
 acceptance-versus-energy correction with covariance \\
 full fit covariance &
-\texttt{row\_\allowbreak{}level\_\allowbreak{}candidate\_\allowbreak{}covariance\_\allowbreak{}not\_\allowbreak{}final\_\allowbreak{}fit\_\allowbreak{}covariance}
+\texttt{row\_level\_candidate\_covariance\_not\_final\_fit\_covariance}
 & false & true & ALEPH Ref. 41 or equivalent covariance package,
 resolved Table 2 beam-energy convention, and final
 corrected-cross-section covariance \\
 ISR-convoluted fit implementation &
-\texttt{reduced\_\allowbreak{}toy\_\allowbreak{}diagnostic\_\allowbreak{}not\_\allowbreak{}zfitter\_\allowbreak{}equivalent} & false &
+\texttt{reduced\_toy\_diagnostic\_not\_zfitter\_equivalent} & false &
 true & ZFITTER/TOPAZ0-equivalent ISR/EW model implementation or reviewed
 maintained equivalent \\
 fit triviality alarm for diagnostic &
@@ -861,9 +910,9 @@ in this note.
 \vspace{1em}
 \begin{table}[htbp]
 \centering
+\small
 \caption{Machine-readable and continuity source inventory for Phase 4b
 v6.}\label{tbl:v6-sources}
-\small
 \begin{tabular}{@{}
 >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
@@ -892,8 +941,12 @@ guards \\
 \texttt{hadronic\_lineshape\_unblockability\_matrix\_v6.json} & blocker
 matrix, required external inputs, formal-review-required downscope
 recommendation \\
-\texttt{hadronic\_phase4b\_scope\_status.json} & global scope guards,
-branch statuses, fixed-seed 10 percent split/yield mechanics \\
+\texttt{partial\_commitment\_status\_v6.json} & v6 D8 commitment overlay
+distinguishing the reduced non-final toy diagnostic from a final
+hadronic lineshape fit \\
+\texttt{hadronic\_phase4b\_scope\_status.json} & inherited global scope
+guards, branch statuses, and fixed-seed 10 percent split/yield
+mechanics; not the v6 blocker-status authority \\
 \texttt{HADRONIC\_LINESHAPE\_GATE\_v6.md} & focused prose artifact for
 the v6 hadronic gate \\
 \texttt{ANALYSIS\_NOTE\_4b\_v5.md} & source status-note structure and
@@ -922,5 +975,22 @@ note. Do not add approval language, unblinding language, final-result
 wording, or a human-gate checklist. A future approval package must first
 resolve the six remaining hadronic blockers with reviewed, non-circular
 inputs and then pass the required Phase 4b review and human gate.
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-ALEPHZedometry1999}
+ALEPH Collaboration. 2000. {``Measurement of the z Resonance Parameters
+at LEP.''} \emph{European Physical Journal C} 14: 1--50.
+\url{https://doi.org/10.1007/s100520000319}.
+
+\bibitem[\citeproctext]{ref-LEPEWWG2006}
+ALEPH Collaboration and DELPHI Collaboration and L3 Collaboration and
+OPAL Collaboration and SLD Collaboration and LEP Electroweak Working
+Group and SLD Electroweak Group and SLD Heavy Flavour Group. 2006.
+{``Precision Electroweak Measurements on the z Resonance.''}
+\emph{Physics Reports} 427: 257--454.
+\url{https://doi.org/10.1016/j.physrep.2005.12.006}.
+
+\end{CSLReferences}
 
 \end{document}

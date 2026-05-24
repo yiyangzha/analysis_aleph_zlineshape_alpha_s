@@ -31,6 +31,7 @@ REQUIRED_JSON = [
     "partial_thrust_partition_diagnostics.json",
     "partial_input_provenance.json",
     "partial_commitment_status.json",
+    "partial_commitment_status_v6.json",
     "blinding_guard.json",
     "hadronic_phase4b_scope_status.json",
     "hadronic_lineshape_gate_inputs.json",
@@ -120,6 +121,7 @@ def main() -> None:
     covariance = read_json(RESULTS / "partial_covariance_diagnostics.json")
     partitions = read_json(RESULTS / "partial_thrust_partition_diagnostics.json")
     commitments = read_json(RESULTS / "partial_commitment_status.json")
+    commitments_v6 = read_json(RESULTS / "partial_commitment_status_v6.json")
     hadronic_scope = read_json(RESULTS / "hadronic_phase4b_scope_status.json")
     gate_inputs = read_json(RESULTS / "hadronic_lineshape_gate_inputs.json")
     gate_covariance = read_json(RESULTS / "hadronic_lineshape_gate_covariance.json")
@@ -512,6 +514,26 @@ def main() -> None:
     require(
         commitments.get("phase4c_thrust_status") == "blocked_by_phase3_d19_downscope",
         "Phase 4c thrust is not blocked in partial commitment status",
+    )
+    require(
+        commitments_v6.get("status_generation_scope") == "v6_overlay_on_base_phase4b_partial_commitment_status",
+        "V6 commitment status is not marked as a v6 overlay",
+    )
+    require(
+        "non-final toy-fit diagnostic" in commitments_v6["D8"].lower(),
+        "V6 D8 status does not distinguish the reduced diagnostic from a final fit",
+    )
+    d8_v6 = commitments_v6["D8_v6_fit_diagnostic"]
+    require(
+        d8_v6["fit_status"] == "computed_reduced_diagnostic_not_final",
+        "V6 D8 status does not point to the reduced non-final diagnostic fit",
+    )
+    require(d8_v6["final_results_authorized"] is False, "V6 D8 status authorizes final results")
+    require(d8_v6["human_gate_package_ready"] is False, "V6 D8 status marks the human gate ready")
+    require(d8_v6["phase4c_authorized"] is False, "V6 D8 status authorizes Phase 4c")
+    require(
+        d8_v6["quotes_final_mz_gamma_sigma0_had"] is False,
+        "V6 D8 status quotes final hadronic parameters",
     )
     require(partitions["primary_partition"] == "peak", "Partition diagnostics primary partition is not peak")
     require(partitions["cross_check_partition"] == "all_scan", "Partition diagnostics cross-check partition is not all_scan")

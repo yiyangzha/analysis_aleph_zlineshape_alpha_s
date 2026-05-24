@@ -25,7 +25,7 @@ objects are diagnostic only. No final local $M_Z$, $\Gamma_Z$,
 $\sigma^0_{had}$, local e/mu/tau result, local `R_l`, local `Gamma_l`,
 local `N_nu`, alpha-s, or D19 thrust result is quoted. Table 21 is used only
 as a validation overlay and is not used for calibration, tuning, luminosity,
-corrections, efficiency, or fit choices.
+corrections, efficiency, or fit choices [@ALEPHZedometry1999].
 
 # Change Log {-}
 
@@ -64,10 +64,13 @@ cross-section inputs, a denominator semantics audit, a candidate covariance,
 and a reduced toy-fit diagnostic. None of those artifacts resolves the physics
 inputs required for a Phase 4b human-gate package.
 
-The controlling status is serialized in
-`phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_v6_status.json`
-and `phase4_inference/4b_partial/outputs/results/hadronic_phase4b_scope_status.json`.
-The guard values in @tbl:v6-global-guards are binding for this note.
+The v6 blocker status is controlled by
+`phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_v6_status.json`.
+The inherited
+`phase4_inference/4b_partial/outputs/results/hadronic_phase4b_scope_status.json`
+remains a scope-guard and split/yield-mechanics source, but it is not the
+v6 blocker authority. The guard values in @tbl:v6-global-guards are binding
+for this note.
 
 | Guard | Value |
 |---|---:|
@@ -79,7 +82,7 @@ The guard values in @tbl:v6-global-guards are binding for this note.
 | phase4c_authorized | false |
 | fixed_seed_10_percent_only | true |
 | derives_luminosity_from_counts | false |
-| uses_table21_or_archive_fraction_for_correction | false |
+| uses Table 21 or archive fraction for correction | false |
 | quotes_final_mz_gamma_sigma0_had | false |
 | quotes_local_leptonic_results | false |
 | quotes_local_r_l | false |
@@ -87,9 +90,10 @@ The guard values in @tbl:v6-global-guards are binding for this note.
 | quotes_alpha_s | false |
 | d19_thrust_revived | false |
 
-: Global status guards from `hadronic_lineshape_gate_v6_status.json` and
-`hadronic_phase4b_scope_status.json`. These values define v6 as a diagnostic
-status/downscope note and prevent use as approval material. {#tbl:v6-global-guards}
+: Global status guards from `hadronic_lineshape_gate_v6_status.json`, with
+scope-guard continuity from `hadronic_phase4b_scope_status.json`. These values
+define v6 as a diagnostic status/downscope note and prevent use as approval
+material. {#tbl:v6-global-guards}
 
 The active hadronic branch remains preparation-only. D19 thrust remains
 `unsupported_downscope_required` and legacy audit only. The local lepton,
@@ -176,13 +180,14 @@ lineshape parameters.](figures/partial_hadronic_yields_by_scan_group.pdf){#fig:v
 The v6 executor serializes twelve row-level candidate inputs. The selected
 yields are the fixed-seed 10 percent archived hadronic split, and the
 luminosities are published ALEPH Table 4 external inputs scaled by the split
-fraction. The generated-before MC efficiency remains candidate-only and is not
-promoted to a final scan-wide correction.
+fraction [@ALEPHZedometry1999]. The generated-before MC efficiency remains
+candidate-only and is not promoted to a final scan-wide correction.
 
 The Table 21 columns in @tbl:v6-row-candidates are validation-only. They are
 not calibration inputs, not luminosity inputs, not correction inputs, not
 efficiency inputs, and not fit targets. Large validation pulls therefore flag
-the diagnostic scale problem; they do not define a correction.
+the diagnostic scale problem; they do not define a correction
+[@ALEPHZedometry1999].
 
 | Row | sqrt(s) [GeV] | Selected | 10% lumi [nb^-1] | Candidate sigma [nb] | T21 ratio | T21 pull | Fit use |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -264,7 +269,8 @@ The v6 covariance is row-level and positive semidefinite in the serialized
 diagnostic. It includes selected-count statistics, published luminosity
 statistical terms, a common generated-before MC-efficiency candidate term, and
 source-backed ALEPH Tables 5 and 7 luminosity systematic candidates where the
-luminosity row is measured. It is still not the final fit covariance.
+luminosity row is measured [@ALEPHZedometry1999]. It is still not the final
+fit covariance.
 
 | Diagnostic | Value |
 |---|---:|
@@ -291,7 +297,10 @@ covariance for the local compact aftercut denominator; off-peak acceptance
 covariance matched to the local archive; resolved ALEPH Table 2 beam-energy
 covariance convention; ALEPH Ref. 41 or equivalent full covariance package;
 and reviewed final corrected-cross-section covariance. These missing terms
-are not optional refinements for a final fit.
+are not optional refinements for a final fit. No separate BibTeX key for
+ALEPH Ref. 41 is present in this note's bibliography, so the Ref. 41-equivalent
+requirement is cited through the ALEPH zedometry paper and the upstream
+covariance artifact source trail [@ALEPHZedometry1999].
 
 <!-- COMPOSE: side-by-side -->
 
@@ -307,7 +316,8 @@ reference resonance parameters from the strategy/source artifacts, fits only a
 toy amplitude, and uses a non-ISR Lorentzian model. The diagnostic has
 positive degrees of freedom and clears the trivial-fit alarm that blocked the
 three-point v5 toy fit, but its goodness of fit is poor and it is not a
-ZFITTER-, TOPAZ0-, or MIZA-equivalent implementation.
+ZFITTER-, TOPAZ0-, or MIZA-equivalent implementation [@ALEPHZedometry1999;
+@LEPEWWG2006].
 
 | Item | Value |
 |---|---:|
@@ -393,7 +403,8 @@ code. JSON files are the source of truth for the numbers in this note.
 | `hadronic_lineshape_covariance_v6.json` | row-level candidate covariance diagnostics, source basis, missing final covariance terms |
 | `hadronic_lineshape_reduced_fit_v6.json` | reduced full-covariance toy-fit diagnostic and final-result authorization guards |
 | `hadronic_lineshape_unblockability_matrix_v6.json` | blocker matrix, required external inputs, formal-review-required downscope recommendation |
-| `hadronic_phase4b_scope_status.json` | global scope guards, branch statuses, fixed-seed 10 percent split/yield mechanics |
+| `partial_commitment_status_v6.json` | v6 D8 commitment overlay distinguishing the reduced non-final toy diagnostic from a final hadronic lineshape fit |
+| `hadronic_phase4b_scope_status.json` | inherited global scope guards, branch statuses, and fixed-seed 10 percent split/yield mechanics; not the v6 blocker-status authority |
 | `HADRONIC_LINESHAPE_GATE_v6.md` | focused prose artifact for the v6 hadronic gate |
 | `ANALYSIS_NOTE_4b_v5.md` | source status-note structure and continuity |
 

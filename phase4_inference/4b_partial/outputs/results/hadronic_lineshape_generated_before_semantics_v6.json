@@ -17,7 +17,7 @@
   },
   "candidate_supports_near_peak_denominator": true,
   "candidate_supports_scan_wide_final_efficiency": false,
-  "created_utc": "2026-05-24T17:06:43+00:00",
+  "created_utc": "2026-05-24T17:58:43+00:00",
   "executive_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final",
   "generated_before_candidate": {
     "denominator": 973769,

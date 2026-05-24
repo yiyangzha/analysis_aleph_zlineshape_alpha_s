@@ -1,5 +1,46 @@
 # Experiment Log
 
+## 2026-05-24T17:54:53Z - Phase 4b v6 review-iteration fixer start
+
+- Started from `/sandbox/work/jfc/src/agents/fixer.md` for the Phase 4b v6
+  review findings A1, B1, and B2.
+- Process limitation: repository instructions require subagents to run with
+  `model: "opus"`, but this tool exposes no opus model override. This fixer
+  uses the inherited model and records the limitation in
+  `phase4_inference/logs/fixer_4b_v6_iterate_20260524T.md`.
+- Tooling limitation: this interface exposes no dedicated Read tool. Required
+  context was read with Pixi-managed complete-file reads as the fallback,
+  avoiding chunked `cat`, `sed`, `head`, and `tail` reads.
+- Scope guard: this iteration is limited to plot presentation, stale
+  status-source wording/fields, citations, regenerated v6 artifacts, and
+  checks. It does not promote any diagnostic to a result, authorize the human
+  gate, authorize Phase 4c, or revive D19.
+
+## 2026-05-24T18:05:00Z - Phase 4b v6 review-iteration fixer verification
+
+- Resolved A1 by mapping blocker criteria to explicit display labels and
+  moving the blocker-matrix legend outside the heatmap data region. Regenerated
+  `hadronic_lineshape_v6_blocker_matrix.{pdf,png}` through the v6 plot task and
+  visually inspected the PNG.
+- Resolved B1 by adding versioned
+  `phase4_inference/4b_partial/outputs/results/partial_commitment_status_v6.json`
+  and checker coverage. D8 now distinguishes the reduced non-final toy-fit
+  diagnostic from a final hadronic lineshape fit, while the v6 note now names
+  only `hadronic_lineshape_gate_v6_status.json` as the v6 blocker authority.
+- Resolved B2 by adding direct citations using existing bibliography keys only.
+  No exact separate BibTeX key for ALEPH Ref. 41 is present, so the note cites
+  the ALEPH zedometry source and upstream covariance artifact trail instead of
+  fabricating a source.
+- Rebuilt `ANALYSIS_NOTE_4b_v6.{tex,pdf,log}` with Pixi-managed pandoc,
+  postprocess, deterministic TeX table repairs, and Tectonic. Final log grep
+  found no undefined-reference, citation, warning, error, or overfull/underfull
+  diagnostics.
+- Verification passed: `pixi run p4b-hadronic-lineshape-gate-v6`, `pixi run
+  p4b-hadronic-lineshape-plots-v6`, `pixi run p4b-check`, `pixi run
+  p4a-check`, `pixi run lint-plots`, citation-key sanity, PDF/PNG smoke check,
+  and final log diagnostics.
+- Human gate remains blocked and Phase 4c remains unauthorized.
+
 ## 2026-05-24T16:49:46Z - Phase 4b v6 hadronic-lineshape gate plan
 
 - Started the next Phase 4b executor pass as a v6 hadronic-lineshape gate

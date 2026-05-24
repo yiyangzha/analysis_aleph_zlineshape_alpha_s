@@ -27,6 +27,16 @@ RESULTS = OUT / "results"
 FIG = OUT / "figures"
 CAPTIONS = OUT / "figure_captions.json"
 
+BLOCKER_LABELS = {
+    "exact_local_period_and_luminosity_denominator_mapping": "Exact local period and luminosity denominator mapping",
+    "correction_background_applicability": "Correction/background applicability",
+    "full_generated_to_selected_efficiency": "Full generated-to-selected efficiency",
+    "offpeak_acceptance_or_detector_mc": "Off-peak acceptance or detector MC",
+    "full_fit_covariance": "Full fit covariance",
+    "isr_convoluted_fit_implementation": "ISR-convoluted fit implementation",
+    "fit_triviality_alarm_for_diagnostic": "Diagnostic fit-triviality alarm",
+}
+
 
 def read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text())
@@ -152,7 +162,7 @@ def plot_reduced_fit_residuals(fit: dict[str, Any]) -> None:
 
 def plot_blocker_matrix(unblockability: dict[str, Any]) -> None:
     criteria = unblockability["criteria"]
-    labels = [item["criterion"].replace("_", " ") for item in criteria]
+    labels = [BLOCKER_LABELS[item["criterion"]] for item in criteria]
     values = np.asarray(
         [[1.0 if item["passes_human_gate"] else 0.0] for item in criteria],
         dtype=np.float64,
@@ -160,19 +170,22 @@ def plot_blocker_matrix(unblockability: dict[str, Any]) -> None:
     cmap = ListedColormap(["#b2182b", "#1b7837"])
 
     fig, ax = plt.subplots(figsize=(10, 10))
+    fig.subplots_adjust(right=0.74)
     ax.imshow(values, vmin=0.0, vmax=1.0, cmap=cmap, aspect="auto")
     ax.set_xticks([0])
-    ax.set_xticklabels(["Passes human gate"])
-    ax.set_yticks(np.arange(len(labels)))
+    ax.set_xticklabels(["Passes?"])
+    ax.set_yticks(np.arange(len(labels), dtype=np.float64))
     ax.set_yticklabels(labels)
-    ax.set_xlabel("Criterion status")
+    ax.set_xlabel("Human-gate status")
     ax.set_ylabel("Phase 4b v6 criterion")
     ax.legend(
         handles=[
             Patch(facecolor="#b2182b", label="Blocking"),
             Patch(facecolor="#1b7837", label="Diagnostic pass"),
         ],
-        loc="best",
+        loc="center left",
+        bbox_to_anchor=(1.02, 0.5),
+        borderaxespad=0.0,
         fontsize="x-small",
     )
     mh.label.exp_label(exp="ALEPH", data=True, llabel="Open Data", rlabel=r"$\sqrt{s} = 89$-93 GeV", loc=0, ax=ax)
