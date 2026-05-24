@@ -1,5 +1,39 @@
 # Regression Log
 
+## 2026-05-24T18:28:14Z - Scope-change investigation to reopen corrected hadronic-only scope
+
+Investigator: `investigator_scope_reopen_20260524T`.
+
+Process limitation: the analysis process requires subagents to use
+`model: "opus"`, but this execution interface exposes no model override. The
+investigator proceeded with the inherited model and recorded the limitation in
+the ticket and session log. The interface also exposes no dedicated Read tool;
+safe local full-file reads and targeted non-mutating inspections were used as
+fallbacks. `rg` is not installed locally.
+
+Trigger: the new user correction says the current blocked/downscope conclusion
+is too broad. Independent local e/mu/tau, local `R_l`, local `Gamma_l`, local
+`N_nu`, and local `R_l` alpha_s remain blocked, but hadronic lineshape,
+published-input-derived `N_nu`/`R_l`, and a reviewed replacement path for
+thrust unfolding/thrust alpha_s must be reopened under the corrected
+hadronic-only scope.
+
+Diagnosis: current D19 remains reviewed as `unsupported_downscope_required`
+for the nominal `passesAll` + `t/Thrust` path, and Phase 4b v6 remains a
+status/downscope PASS only with six hadronic-lineshape blockers. Those
+blockers are valid, but they must not be generalized into a permanent stop on
+all hadronic lineshape or all thrust/event-shape work. The conflict originates
+in Phase 1 scope/commitment surfaces and must be fixed non-destructively before
+downstream reruns.
+
+Ticket:
+`phase1_strategy/review/regression/REGRESSION_TICKET_SCOPE_REOPEN_20260524T.md`.
+
+Required cascade: Phase 1 strategy/commitments scope revision and review first;
+then Phase 3 hadronic/thrust processing revision; then Phase 4a expected
+model/AN/PDF rebuild and review; then a fresh Phase 4b 10 percent validation
+and full review before any human gate. Phase 4c remains unauthorized.
+
 ## 2026-05-24 UTC - Downstream status propagation for D19 downscope
 
 Fixer: `fixer_downstream_d19_status_20260524T062342Z`.
