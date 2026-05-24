@@ -117,7 +117,7 @@
     "implication": "Even if a correction candidate were accepted, final corrected cross sections would still require source-specific correction and background covariance.",
     "source": "phase4_inference/4a_expected/outputs/hadronic_covariance_contract.json"
   },
-  "created_utc": "2026-05-24T12:39:55+00:00",
+  "created_utc": "2026-05-24T12:48:15+00:00",
   "denominator_equivalence_checks": [
     {
       "can_perform_with_current_sources": "partial_semantic_inventory_only",

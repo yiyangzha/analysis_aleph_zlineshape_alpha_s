@@ -221,7 +221,7 @@
   },
   "anti_tautology_guard": "No luminosity is derived from local event counts and no local absolute cross-section or lineshape fit is quoted.",
   "branch": "hadronic_lineshape",
-  "created_utc": "2026-05-24T09:32:53+00:00",
+  "created_utc": "2026-05-24T12:47:53+00:00",
   "fit_quoted": false,
   "inactive_required_inputs": [
     "reviewed local applicability of source-specific hadronic background fractions and uncertainties",

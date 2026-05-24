@@ -1,7 +1,7 @@
 {
   "blocked_by_d19_thrust_status": true,
   "branch": "d19_thrust",
-  "created_utc": "2026-05-24T09:32:53+00:00",
+  "created_utc": "2026-05-24T12:47:53+00:00",
   "d19_status": "unsupported_downscope_required",
   "full_data_result_quoted": false,
   "phase4c_thrust_status": "blocked_by_phase3_d19_downscope"
