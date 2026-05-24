@@ -1,5 +1,35 @@
 # Regression Log
 
+## 2026-05-24 UTC - Phase 3 regression fix from Phase 4a audit
+
+Fixer: `fixer_phase3_regression_from_4a_20260524T0359Z`.
+
+Process limitation: the analysis process requires subagents to use
+`model: "opus"`, but this execution tool exposes no model override. The fixer
+proceeded with the inherited model and recorded the limitation in the Phase 3
+session log.
+
+Trigger: `phase3_selection/review/regression/REGRESSION_TICKET_PHASE3_FROM_PHASE4A_AUDIT.md`.
+The Phase 4a audit assigned the remaining Phase 4b validation failure upstream
+to selected detector-level thrust and selection-input modelling.
+
+Resolution: added a non-destructive Phase 3 regression package with
+machine-readable branch-semantics, `passesAll`/component-flag, composition,
+detector-level tau-ratio, selected event-shape/input, and D19 status outputs,
+plus figures and `SELECTION_PHASE3_REGRESSION_FROM_4A.md`.
+
+Diagnosis: D19 is `unsupported_downscope_required` for the current local
+archive. Nominal stored `passesAll` with `t/Thrust` fails the peak detector
+gate with chi2/ndf = 23.23012479024515 and p = 4.1419635703757814e-40, and
+the response-matched 1994 near-peak subset fails with chi2/ndf =
+22.45166577685869 and p = 1.2225575164546584e-38. Several selected support
+inputs remain poorly modelled.
+
+Required cascade: stop the narrow Phase 4a/4b rerun path. A separate approved
+scope must update the analysis note, typeset the changed story, and run the
+appropriate reviews for the D19 downscope before any Phase 4b human-gate
+package or Phase 4c unblinding.
+
 ## 2026-05-23T06:06:37Z - Corrected hadronic-only continuation scope
 
 Investigator: corrected-scope regression investigation.

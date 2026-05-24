@@ -1,0 +1,377 @@
+{
+  "branch_stats_after_archive_passes_all": {
+    "data": {
+      "Thrust": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 1.0,
+        "fraction_in_unit_interval": 1.0,
+        "max": 0.99998939037323,
+        "mean": 0.9392389428045903,
+        "min": 0.5568071007728577,
+        "rms": 0.05895381900879028,
+        "selected_entries": 2889543
+      },
+      "ThrustCorr": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 1.0,
+        "fraction_in_unit_interval": 1.0,
+        "max": 0.9999869465827942,
+        "mean": 0.9391882449330097,
+        "min": 0.5606893301010132,
+        "rms": 0.05887949058078447,
+        "selected_entries": 2889543
+      },
+      "ThrustCorrInverse": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 1.0,
+        "fraction_in_unit_interval": 1.0,
+        "max": 0.9999914169311523,
+        "mean": 0.9392616628466743,
+        "min": 0.553604006767273,
+        "rms": 0.05903805327719368,
+        "selected_entries": 2889543
+      },
+      "ThrustWithMissP": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 1.0,
+        "fraction_in_unit_interval": 1.0,
+        "max": 0.9999827146530151,
+        "mean": 0.9363740927310473,
+        "min": 0.5574093461036682,
+        "rms": 0.060000864292693926,
+        "selected_entries": 2889543
+      },
+      "Thrust_charged": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 1.0,
+        "fraction_in_unit_interval": 1.0,
+        "max": 0.9999966621398926,
+        "mean": 0.9381998555970488,
+        "min": 0.5717861652374268,
+        "rms": 0.05944527097027754,
+        "selected_entries": 2889543
+      },
+      "Thrust_neutral": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 0.9997051436853509,
+        "fraction_in_unit_interval": 1.0,
+        "max": 1.0,
+        "mean": 0.9428348841623925,
+        "min": 0.0,
+        "rms": 0.06375192571531102,
+        "selected_entries": 2889543
+      },
+      "nChargedHadrons_GT0p4Thrust": {
+        "candidate_thrust_scale": false,
+        "fraction_in_thrust_display_range": 0.00777943086501914,
+        "fraction_in_unit_interval": 0.009684922494664381,
+        "max": 40.0,
+        "mean": 8.909984727688773,
+        "min": 0.0,
+        "rms": 4.343426693429758,
+        "selected_entries": 2889543
+      }
+    },
+    "mc": {
+      "Thrust": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 1.0,
+        "fraction_in_unit_interval": 1.0,
+        "max": 0.999454140663147,
+        "mean": 0.9385303981159625,
+        "min": 0.567787766456604,
+        "rms": 0.05947933306668875,
+        "selected_entries": 731006
+      },
+      "ThrustCorr": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 1.0,
+        "fraction_in_unit_interval": 1.0,
+        "max": 0.9995149970054626,
+        "mean": 0.9384709157485007,
+        "min": 0.5669306516647339,
+        "rms": 0.05940689060089461,
+        "selected_entries": 731006
+      },
+      "ThrustCorrInverse": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 1.0,
+        "fraction_in_unit_interval": 1.0,
+        "max": 0.9997145533561707,
+        "mean": 0.9385645150273515,
+        "min": 0.5686894059181213,
+        "rms": 0.059563746042966784,
+        "selected_entries": 731006
+      },
+      "ThrustWithMissP": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 1.0,
+        "fraction_in_unit_interval": 1.0,
+        "max": 0.9994515776634216,
+        "mean": 0.9357986194444563,
+        "min": 0.5688261985778809,
+        "rms": 0.06050749515329043,
+        "selected_entries": 731006
+      },
+      "Thrust_charged": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 1.0,
+        "fraction_in_unit_interval": 1.0,
+        "max": 0.9998437762260437,
+        "mean": 0.938204540913277,
+        "min": 0.5531526207923889,
+        "rms": 0.05980370853307098,
+        "selected_entries": 731006
+      },
+      "Thrust_neutral": {
+        "candidate_thrust_scale": true,
+        "fraction_in_thrust_display_range": 0.999889193795947,
+        "fraction_in_unit_interval": 1.0,
+        "max": 1.0,
+        "mean": 0.9410932978932892,
+        "min": 0.0,
+        "rms": 0.06315373003926616,
+        "selected_entries": 731006
+      },
+      "nChargedHadrons_GT0p4Thrust": {
+        "candidate_thrust_scale": false,
+        "fraction_in_thrust_display_range": 0.006853568917354987,
+        "fraction_in_unit_interval": 0.008006774226203342,
+        "max": 37.0,
+        "mean": 9.035507232498775,
+        "min": 0.0,
+        "rms": 4.371141172253927,
+        "selected_entries": 731006
+      }
+    }
+  },
+  "branches_audited": [
+    "Thrust",
+    "ThrustCorr",
+    "ThrustCorrInverse",
+    "ThrustWithMissP",
+    "Thrust_charged",
+    "Thrust_neutral",
+    "nChargedHadrons_GT0p4Thrust"
+  ],
+  "created_utc": "2026-05-24T03:58:54+00:00",
+  "no_tuning_guard": "The Phase 4b 10 percent data are diagnostic origin evidence only and are not used to choose a branch.",
+  "observable": "tau = 1 - detector-level thrust branch",
+  "scope": "Phase 3 regression audit of detector-level thrust branch semantics after Phase 4a cascade",
+  "stratified_recompute": {
+    "algorithm": "iterative multi-start maximization of sum |p dot n| / sum |p| using reconstructed px/py/pz",
+    "data_events_per_file_scan_group_target": 25,
+    "elapsed_seconds": 8.939526936039329,
+    "mc_events_per_representative_file_target": 50,
+    "representative_mc_files": [
+      "LEP1MC1994_recons_aftercut-001.root",
+      "LEP1MC1994_recons_aftercut-010.root",
+      "LEP1MC1994_recons_aftercut-020.root",
+      "LEP1MC1994_recons_aftercut-030.root",
+      "LEP1MC1994_recons_aftercut-040.root"
+    ],
+    "rows": [
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1992_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "peak",
+        "max_abs_delta": 3.9792183996301134e-05,
+        "median_abs_delta": 9.184763914760197e-06,
+        "rms_delta": 1.6448866637756444e-05,
+        "sample_type": "data",
+        "year": 1992
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1993_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "high_scan",
+        "max_abs_delta": 3.8666439882484305e-05,
+        "median_abs_delta": 8.302711916541305e-06,
+        "rms_delta": 1.3800809815319786e-05,
+        "sample_type": "data",
+        "year": 1993
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1993_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "low_scan",
+        "max_abs_delta": 5.831948485623961e-05,
+        "median_abs_delta": 1.4513466350063453e-05,
+        "rms_delta": 2.1198010720390612e-05,
+        "sample_type": "data",
+        "year": 1993
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1993_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "near_peak_side",
+        "max_abs_delta": 5.617446940564541e-05,
+        "median_abs_delta": 1.2463123875150472e-05,
+        "rms_delta": 1.9941119857097596e-05,
+        "sample_type": "data",
+        "year": 1993
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1993_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "peak",
+        "max_abs_delta": 5.442804907929144e-05,
+        "median_abs_delta": 8.62074136109836e-06,
+        "rms_delta": 1.5613072353112143e-05,
+        "sample_type": "data",
+        "year": 1993
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1994P1_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "peak",
+        "max_abs_delta": 3.0755531403081626e-05,
+        "median_abs_delta": 7.61550754202478e-06,
+        "rms_delta": 1.4101407664036598e-05,
+        "sample_type": "data",
+        "year": 1994
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1994P2_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "peak",
+        "max_abs_delta": 8.018821146871247e-05,
+        "median_abs_delta": 7.548928189216042e-06,
+        "rms_delta": 2.195498390096081e-05,
+        "sample_type": "data",
+        "year": 1994
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1994P3_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "near_peak_side",
+        "max_abs_delta": 6.66174331102054e-05,
+        "median_abs_delta": 1.479654128122565e-05,
+        "rms_delta": 2.2318416146962683e-05,
+        "sample_type": "data",
+        "year": 1994
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1994P3_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "peak",
+        "max_abs_delta": 3.5896191728279625e-05,
+        "median_abs_delta": 9.870593932093108e-06,
+        "rms_delta": 1.6016041175226847e-05,
+        "sample_type": "data",
+        "year": 1994
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1995_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "high_scan",
+        "max_abs_delta": 0.0007993817153841842,
+        "median_abs_delta": 6.466559245410508e-06,
+        "rms_delta": 0.00016054456969273161,
+        "sample_type": "data",
+        "year": 1995
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1995_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "low_scan",
+        "max_abs_delta": 4.146855102837854e-05,
+        "median_abs_delta": 7.635737446332058e-06,
+        "rms_delta": 1.2745742477293952e-05,
+        "sample_type": "data",
+        "year": 1995
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1995_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "near_peak_side",
+        "max_abs_delta": 2.7009516809228806e-05,
+        "median_abs_delta": 7.506347303509742e-06,
+        "rms_delta": 1.3952531241257816e-05,
+        "sample_type": "data",
+        "year": 1995
+      },
+      {
+        "entries_compared": 25,
+        "file": "LEP1Data1995_recons_aftercut-MERGED.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "peak",
+        "max_abs_delta": 3.3298316109875437e-05,
+        "median_abs_delta": 1.0719370477585421e-05,
+        "rms_delta": 1.5172576374692277e-05,
+        "sample_type": "data",
+        "year": 1995
+      },
+      {
+        "entries_compared": 50,
+        "file": "LEP1MC1994_recons_aftercut-001.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "peak",
+        "max_abs_delta": 6.843802455280823e-05,
+        "median_abs_delta": 1.2328946288331366e-05,
+        "rms_delta": 2.2017699165569535e-05,
+        "sample_type": "mc",
+        "year": 1994
+      },
+      {
+        "entries_compared": 50,
+        "file": "LEP1MC1994_recons_aftercut-010.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "peak",
+        "max_abs_delta": 5.022500261187002e-05,
+        "median_abs_delta": 1.5364040594489925e-05,
+        "rms_delta": 1.9859562688252154e-05,
+        "sample_type": "mc",
+        "year": 1994
+      },
+      {
+        "entries_compared": 50,
+        "file": "LEP1MC1994_recons_aftercut-020.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "peak",
+        "max_abs_delta": 9.585578423176866e-05,
+        "median_abs_delta": 9.182556626463612e-06,
+        "rms_delta": 2.2508703190400967e-05,
+        "sample_type": "mc",
+        "year": 1994
+      },
+      {
+        "entries_compared": 50,
+        "file": "LEP1MC1994_recons_aftercut-030.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "peak",
+        "max_abs_delta": 5.352822057136386e-05,
+        "median_abs_delta": 1.0384649685279967e-05,
+        "rms_delta": 1.8803131501587556e-05,
+        "sample_type": "mc",
+        "year": 1994
+      },
+      {
+        "entries_compared": 50,
+        "file": "LEP1MC1994_recons_aftercut-040.root",
+        "fraction_abs_delta_lt_1e_minus_3": 1.0,
+        "local_scan_group": "peak",
+        "max_abs_delta": 4.613593960811624e-05,
+        "median_abs_delta": 8.03028210971668e-06,
+        "rms_delta": 1.83304295974774e-05,
+        "sample_type": "mc",
+        "year": 1994
+      }
+    ],
+    "scope": "stratified detector-level thrust recomputation by data file/scan group and representative MC files",
+    "status": "pass_mechanical_recompute"
+  },
+  "truth_branch_caution": "`tgen` and `tgenBefore` truth semantics remain separate from detector-level branch mechanics; this regression does not promote `tgenBefore` to nominal based on Phase 4b data."
+}

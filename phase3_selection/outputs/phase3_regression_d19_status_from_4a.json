@@ -1,0 +1,170 @@
+{
+  "created_utc": "2026-05-24T03:59:04+00:00",
+  "d19_status": "unsupported_downscope_required",
+  "no_tuning_guard": "The Phase 4b 10 percent data are used only to diagnose the failure origin. They are not used to tune Phase 3 selection, branch choice, binning, correction factors, covariance sizes, systematic magnitudes, fit ranges, or method choice.",
+  "nominal_1994_near_peak_status": {
+    "chi2": 202.0649919917282,
+    "chi2_ndf": 22.45166577685869,
+    "data_entries_in_bins": 1286773.0,
+    "data_mc_ratio": [
+      0.9980149017902835,
+      1.0222200565423494,
+      1.0068906046175103,
+      1.0020527409171665,
+      0.9888754859319062,
+      0.966311965587607,
+      0.9682984808372275,
+      0.9490275694148049,
+      0.9605463774498042,
+      1.0418817835358845
+    ],
+    "data_mc_ratio_uncertainty": [
+      0.003105838563069572,
+      0.0027846801687263344,
+      0.0037721000447696737,
+      0.004822422365657411,
+      0.00579413856356384,
+      0.006716585741779664,
+      0.005907488941438799,
+      0.0074662751778728585,
+      0.007141149924812373,
+      0.019873646103361363
+    ],
+    "data_normalized": [
+      0.22121617410374636,
+      0.2931566018248751,
+      0.1535158104809473,
+      0.09274052222109105,
+      0.062038914400597465,
+      0.043446668526616584,
+      0.056466836030908324,
+      0.03353116672482248,
+      0.03783417898883486,
+      0.006053126697560487
+    ],
+    "max_abs_pull": 8.09201014318464,
+    "mc_entries_in_bins": 731006.0,
+    "mc_normalized": [
+      0.2216561833965795,
+      0.2867842398010413,
+      0.15246523284350608,
+      0.09255053994084864,
+      0.06273683116144053,
+      0.04496132726680766,
+      0.05831552682194127,
+      0.035332131336815294,
+      0.03938818559628786,
+      0.0058098018347318625
+    ],
+    "ndf": 9,
+    "p_value": 1.2225575164546584e-38,
+    "predeclared_gate": "fail if chi2/ndf > 3, p < 0.05, or any single pull > 5",
+    "pulls": [
+      -0.6383410682975966,
+      8.09201014318464,
+      1.8347461463647559,
+      0.4262229522864366,
+      -1.9063116384379786,
+      -4.907229533282663,
+      -5.257208061398883,
+      -6.603015573955406,
+      -5.384813584255543,
+      2.16326852820216
+    ],
+    "status": "fail_chi2_alarm",
+    "tail_0p16_0p30_ratios": {
+      "0.16-0.20": 0.9490275694148049,
+      "0.20-0.30": 0.9605463774498042
+    }
+  },
+  "nominal_peak_status": {
+    "chi2": 209.07112311220635,
+    "chi2_ndf": 23.23012479024515,
+    "data_entries_in_bins": 2444238.0,
+    "data_mc_ratio": [
+      0.9940871504389648,
+      1.021655828784871,
+      1.0081888945155058,
+      1.0027339118165624,
+      0.9882046267747183,
+      0.9752203896341988,
+      0.9727297058202178,
+      0.9507974612923793,
+      0.965129770249682,
+      1.0266512136348076
+    ],
+    "data_mc_ratio_uncertainty": [
+      0.00281668329673863,
+      0.002537003425192617,
+      0.003438795913392176,
+      0.00439254497191644,
+      0.005266690773433142,
+      0.006149022718300763,
+      0.005387079910193502,
+      0.006783145752805935,
+      0.006509652340640492,
+      0.017901810417527992
+    ],
+    "data_normalized": [
+      0.2203455637298823,
+      0.29299479019637203,
+      0.15371375455254357,
+      0.09280356495562216,
+      0.06199682682291986,
+      0.04384720309560689,
+      0.056725245250257954,
+      0.0335937007770929,
+      0.03801471051509714,
+      0.005964640104605198
+    ],
+    "max_abs_pull": 8.677930983137099,
+    "mc_entries_in_bins": 731006.0,
+    "mc_normalized": [
+      0.2216561833965795,
+      0.2867842398010413,
+      0.15246523284350608,
+      0.09255053994084864,
+      0.06273683116144053,
+      0.04496132726680766,
+      0.05831552682194127,
+      0.035332131336815294,
+      0.03938818559628786,
+      0.0058098018347318625
+    ],
+    "ndf": 9,
+    "p_value": 4.1419635703757814e-40,
+    "predeclared_gate": "fail if chi2/ndf > 3, p < 0.05, or any single pull > 5",
+    "pulls": [
+      -2.089662814812196,
+      8.677930983137099,
+      2.3963230242210116,
+      0.6237075699735743,
+      -2.2192545266751664,
+      -3.9527561404015685,
+      -4.955564987726648,
+      -6.977339442066486,
+      -5.212327785126904,
+      1.5191933315405497
+    ],
+    "status": "fail_chi2_alarm",
+    "tail_0p16_0p30_ratios": {
+      "0.16-0.20": 0.9507974612923793,
+      "0.20-0.30": 0.965129770249682
+    }
+  },
+  "phase4_status": "blocked_pending_separate_downstream_scope_and_review",
+  "poor_peak_support_inputs": [
+    "n_particle",
+    "n_charged",
+    "visible_p",
+    "miss_p",
+    "sphericity",
+    "aplanarity"
+  ],
+  "rationale": "The nominal stored `passesAll` detector-level `Thrust` comparison fails the predeclared peak and/or response-matched 1994 near-peak detector gate. Alternative branches or selection intersections are not promoted without archive semantic documentation because that would tune the analysis to the 10 percent validation failure.",
+  "support_determination_policy": {
+    "supported_for_phase4a": "Requires nominal `t/Thrust` with stored `passesAll` to pass peak and 1994_near_peak detector-level gates and no poor modelling in selected support inputs.",
+    "supported_only_with_restricted_conditions": "Allowed only for a predeclared restriction traceable to archive semantics, MC-only closure/response evidence, or Phase 3 detector-level diagnostics before any revised Phase 4b p-value is examined.",
+    "unsupported_downscope_required": "Required when the local archive cannot validate selected detector-level thrust under the nominal branch/selection contract without choosing alternatives based on the 10 percent validation residual."
+  }
+}

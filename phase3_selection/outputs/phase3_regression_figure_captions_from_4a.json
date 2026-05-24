@@ -1,0 +1,27 @@
+{
+  "phase3_regression_branch_tail_ratios": {
+    "caption": "Tail-bin detector-level ratios for available reconstructed thrust-like branches. Alternative branches are shown to localize branch semantics and modelling effects, but none is promoted without archive documentation matching the D19 particle-level definition. The nominal branch remains `t/Thrust` until a formal strategy/regression revision changes it.",
+    "pdf": "figures/phase3_regression_branch_tail_ratios.pdf",
+    "png": "figures/phase3_regression_branch_tail_ratios.png"
+  },
+  "phase3_regression_composition_tail_ratios": {
+    "caption": "File-year and scan-group composition of the nominal detector-level thrust tail. The tail deficit is compared to the same local 1994 MC reference used by the corrected-scope handoff. This figure diagnoses whether the deficit is localized in period or energy composition rather than applying an off-peak response correction.",
+    "pdf": "figures/phase3_regression_composition_tail_ratios.pdf",
+    "png": "figures/phase3_regression_composition_tail_ratios.png"
+  },
+  "phase3_regression_nominal_tau_ratio": {
+    "caption": "Nominal detector-level thrust tau ratio in Phase 4 tau bins. The stored archive selection and `t/Thrust` branch fail the predeclared detector-level gate in both the full peak and 1994 near-peak partitions. The comparison is a Phase 3 modelling diagnostic and is not used to tune the Phase 4 correction.",
+    "pdf": "figures/phase3_regression_nominal_tau_ratio.pdf",
+    "png": "figures/phase3_regression_nominal_tau_ratio.png"
+  },
+  "phase3_regression_selection_tail_ratios": {
+    "caption": "Tail-bin detector-level thrust ratios for audited selection definitions. Including `passesNeuNch` or switching to the explicit diagnostic selections does not provide a documented nominal support path. These rows audit selection semantics only and do not select a new operating point from the 10 percent validation residual.",
+    "pdf": "figures/phase3_regression_selection_tail_ratios.pdf",
+    "png": "figures/phase3_regression_selection_tail_ratios.png"
+  },
+  "phase3_regression_variable_quality": {
+    "caption": "Selected event-shape and selection-input modelling quality for the peak partition. Variables above the chi2/ndf alarm line are poor detector-level support inputs for an unrestricted D19 thrust correction. The decisions are support/downscope diagnostics, not a retuning of the selected sample.",
+    "pdf": "figures/phase3_regression_variable_quality.pdf",
+    "png": "figures/phase3_regression_variable_quality.png"
+  }
+}

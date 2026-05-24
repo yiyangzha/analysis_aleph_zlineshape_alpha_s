@@ -1,5 +1,35 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 3 regression fixer from Phase 4a audit
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for
+  `phase3_selection/review/regression/REGRESSION_TICKET_PHASE3_FROM_PHASE4A_AUDIT.md`.
+- Process limitation: repository instructions require subagents to run as
+  `model: "opus"`, but this execution tool exposes no `opus` selector. This
+  fixer proceeded with the inherited model and recorded the limitation in
+  `phase3_selection/logs/fixer_phase3_regression_from_4a_20260524T0359Z.md`.
+- Added a non-destructive Phase 3 regression package: focused diagnostics,
+  plot generation, artifact writing, and checking scripts for the Phase 4a
+  cascade. Existing `SELECTION.md` and `SELECTION_CORRECTED_SCOPE.md` were not
+  overwritten.
+- New Phase 3 outputs include branch-semantics, selection-flag,
+  file/year/energy composition, detector-level tau-ratio, event-shape support,
+  D19 status, figure-caption JSONs, five PDF/PNG figure pairs, and
+  `phase3_selection/outputs/SELECTION_PHASE3_REGRESSION_FROM_4A.md`.
+- Result: D19 status is `unsupported_downscope_required`. The nominal peak
+  detector-level `t/Thrust` comparison has chi2/ndf = 23.23012479024515 and p
+  = 4.1419635703757814e-40; the 1994 near-peak comparison has chi2/ndf =
+  22.45166577685869 and p = 1.2225575164546584e-38. Poor selected support
+  inputs include `nParticle`, `nChargedHadrons`, scalar visible momentum,
+  missing momentum, sphericity, and aplanarity.
+- No-tuning guard preserved: the Phase 4b 10 percent data were used only as
+  origin-localization context. Selection, branch choice, binning, correction
+  factors, covariance sizes, systematic magnitudes, fit ranges, and method
+  choice were not tuned.
+- Verification: `pixi run p3-regression`, `pixi run p3-regression-check-from-4a`,
+  `pixi run lint-plots`, pixi-backed `py_compile` for the new scripts, and
+  `git diff --check` passed. No Phase 4a/4b/4c rerun was attempted.
+
 ## 2026-05-24 UTC - Phase 4a regression fixer start
 
 - Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for

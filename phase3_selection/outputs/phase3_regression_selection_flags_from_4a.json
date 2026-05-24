@@ -1,0 +1,71 @@
+{
+  "component_flags_excluding_passesNeuNch": [
+    "passesNTupleAfterCut",
+    "passesTotalChgEnergyMin",
+    "passesNTrkMin",
+    "passesSTheta",
+    "passesMissP",
+    "passesISR",
+    "passesWW"
+  ],
+  "component_flags_including_passesNeuNch": [
+    "passesNTupleAfterCut",
+    "passesTotalChgEnergyMin",
+    "passesNTrkMin",
+    "passesSTheta",
+    "passesMissP",
+    "passesISR",
+    "passesWW",
+    "passesNeuNch"
+  ],
+  "created_utc": "2026-05-24T03:59:03+00:00",
+  "flag_combo_counts": {
+    "data": {
+      "0": 3181,
+      "15": 2876187,
+      "3": 13356,
+      "8": 157886
+    },
+    "mc": {
+      "0": 152,
+      "15": 729216,
+      "3": 1790,
+      "8": 40439
+    }
+  },
+  "flag_combo_encoding": {
+    "bit_0": "passesAll",
+    "bit_1": "component intersection excluding passesNeuNch",
+    "bit_2": "component intersection including passesNeuNch",
+    "bit_3": "passesNeuNch"
+  },
+  "no_tuning_guard": "Component-flag rows are diagnostic semantics checks, not selection tuning from Phase 4b.",
+  "scope": "Relationship of stored `passesAll` to component flags and explicit diagnostic selections",
+  "selected_counts": {
+    "data": {
+      "archive_passes_all": 2889543,
+      "components_excluding_neu_nch": 2889543,
+      "components_including_neu_nch": 2876187,
+      "explicit_loose": 2855325,
+      "explicit_tight": 2179204
+    },
+    "mc": {
+      "archive_passes_all": 731006,
+      "components_excluding_neu_nch": 731006,
+      "components_including_neu_nch": 729216,
+      "explicit_loose": 724091,
+      "explicit_tight": 557772
+    }
+  },
+  "selection_definitions": {
+    "archive_passes_all": "stored `passesAll` plus finite Energy/Thrust/nParticle/nChargedHadrons",
+    "components_excluding_neu_nch": "intersection of component flags excluding passesNeuNch plus finite core",
+    "components_including_neu_nch": "intersection of component flags including passesNeuNch plus finite core",
+    "explicit_loose": "existing explicit loose diagnostic selection from Phase 3 quantiles",
+    "explicit_tight": "existing explicit tight diagnostic selection from Phase 3 quantiles"
+  },
+  "total_entries": {
+    "data": 3050610,
+    "mc": 771597
+  }
+}
