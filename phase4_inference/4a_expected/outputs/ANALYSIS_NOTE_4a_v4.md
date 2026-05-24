@@ -58,7 +58,7 @@ The local MC is a 1994 detector-level sample at one reconstructed energy. It is 
 
 | MC sample | Files | `t` entries | Selected finite pairs | Derivation pairs | Validation pairs | Energy [GeV] | Intended use |
 |---|---:|---:|---:|---:|---:|---:|---|
-| LEP1MC1994 aftercut | 40 | 771597 | 731006 | 365634 | 365372 | 91.199997 | near-peak thrust response and closure |
+| 1994 MC aftercut | 40 | 771597 | 731006 | 365634 | 365372 | 91.199997 | near-peak thrust response and closure |
 
 : MC sample inventory for the Phase 4a thrust audit history. The split and selected-pair counts come from `thrust_expected_result.json.split_summary`; the D19 path is not an active downstream result path in v4. {#tbl:mc-inventory}
 
@@ -393,17 +393,16 @@ The Phase 4a alpha-s status is `quoted = false`. The serialized reason is that c
 
 The hadronic lineshape branch is active as a preparation branch but blocked for fitted values. The result fields for `M_Z`, `Gamma_Z`, and `sigma0_had` are null in `hadronic_lineshape_status.json.physics_results`, and `fit_quoted` is false. The readiness table records the reason.
 
-| Required input | Status | Evidence |
+| Required input | JSON status | Evidence |
 |---|---|---|
-| published luminosity | partial | ALEPH Table 4 transcribed; exact local period assignment still preparation-only |
-| published beam energy | partial | ALEPH Tables 2 and 4 transcribed; covariance convention unresolved |
-| luminosity covariance | partial | ALEPH Tables 5-7 transcribed; active covariance not yet built |
-| exact local period mapping | blocked | local files are merged and lack paper period labels |
-| hadronic backgrounds | blocked | no source-specific published/control uncertainties activated |
-| hadronic efficiency and acceptance | partial | near-peak local MC conditional efficiency exists; off-peak acceptance absent |
-| off-peak detector modelling | blocked | conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency |
-| ISR-convoluted fit model | blocked | not implemented until non-circular corrected cross-section inputs exist |
-| full fit covariance | blocked | Ref. 41 or equivalent covariance package not recovered and activated |
+| published luminosity | partial | ALEPH Table 4 rows are transcribed; rows marked indicative_from_selected_hadrons are not independent luminosity inputs. |
+| published beam energy | partial | ALEPH Table 4 energies are transcribed; Table 2 covariance is not activated numerically. |
+| archived selected hadronic yields | active | Phase 3 corrected-scope selected yields are assigned to Table 4 rows by same-year nearest energy. |
+| hadronic backgrounds | partial_candidate_not_activated | ALEPH Section 8 and Table 9 provide published background candidates, but local aftercut applicability and covariance are not reviewed. |
+| hadronic efficiency and acceptance | partial | local MC provides candidate aftercut-retention efficiency only; ALEPH Table 9 and Section 8.1 provide published selection-efficiency and off-peak acceptance evidence, but neither is activated as a local compact-aftercut correction. |
+| off-peak detector modelling | partial_candidate_not_activated | ALEPH Section 6.2 documents full detector-simulation samples at peak and off-peak, but accessible local detector MC remains single-energy near-peak MC and no matched off-peak local correction is activated. |
+| ISR-convoluted fit model | contract_recovered_not_implemented | ALEPH Section 13 gives the ISR-convoluted Breit-Wigner and fit-covariance contract; implementation remains blocked until non-circular corrected cross-section inputs exist. |
+| full fit covariance | blocked | beam-energy, luminosity, background, efficiency, and statistical covariance are not activated in one reviewed fit covariance. |
 
 : Hadronic lineshape readiness table from `hadronic_lineshape_status.json`. The table deliberately does not quote Z-pole fitted values. {#tbl:lineshape-readiness}
 
@@ -473,7 +472,7 @@ The hadronic efficiency candidates are retained as preparation inputs. The entri
 | paired `tgen` candidate | 731006 | 771597 | 0.947394 | 0.000254 | not generated-before-selection efficiency |
 | ISR-selected reconstructed candidate | 731006 | 771597 | 0.947394 | 0.000254 | flag accounting only, not a radiative model |
 
-: Hadronic MC efficiency candidates from `hadronic_lineshape_status.json.phase3_efficiency_options`. These are readiness inputs, not final cross-section corrections. {#tbl:efficiency-options}
+: Hadronic MC efficiency candidates from `phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json`; the archive-retention candidate is also repeated in row-level `mc_efficiency` blocks in `phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.json`. These are readiness inputs, not final cross-section corrections. {#tbl:efficiency-options}
 
 # Comparisons
 

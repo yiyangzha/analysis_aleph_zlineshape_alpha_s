@@ -203,7 +203,7 @@ luminosity, or local lepton-channel yield is presented.
 \textbf{Phase 4a v4 (hadronic preparation contracts, 2026-05-24)} -
 Integrates reviewed hadronic-only preparation contracts for
 run-period/source recovery, covariance readiness, ISR model
-requirements, correction/background applicability, off-peak acceptance,
+requirements, correction/\newline{}background applicability, off-peak acceptance,
 exact external-source requests, and phase-transition guards. - Preserves
 the corrected scope after D19: independent four-channel reproduction,
 local e/mu/tau channels, local \texttt{R\_\allowbreak{}l}, local \texttt{Gamma\_\allowbreak{}l},
@@ -294,7 +294,7 @@ Collaboration 2000}).
 \vspace{1em}
 \begin{table}[htbp]
 \centering
-\small
+\scriptsize
 \caption{Data sample inventory and selected hadronic counts. The
 luminosity information is not used as an active normalization input at
 Phase 4a because the exact local period mapping, covariance activation,
@@ -352,7 +352,7 @@ Phase 4a thrust response.
 \vspace{1em}
 \begin{table}[htbp]
 \centering
-\small
+\scriptsize
 \caption{MC sample inventory for the Phase 4a thrust audit history. The
 split and selected-pair counts come from
 \protect\texttt{thrust\_\allowbreak{}expected\_\allowbreak{}result.json.split\_\allowbreak{}summary}; the D19
@@ -386,8 +386,8 @@ Energy {[}GeV{]}
 Intended use
 \end{minipage} \\
 \midrule\noalign{}
-LEP1MC\allowbreak{}1994 aftercut & 40 & 771597 & 731006 & 365634 & 365372 & 91.199997
-& near-peak thrust response and closure \\
+1994 MC aftercut & 40 & 771597 & 731006 & 365634 & 365372 & 91.199997 &
+near-peak thrust response and closure \\
 \end{tabular}
 \end{table}
 
@@ -398,7 +398,7 @@ and keeps published-input context distinct from local measurements.
 \vspace{1em}
 \begin{table}[htbp]
 \centering
-\small
+\scriptsize
 \caption{Input-provenance contract from
 \protect\texttt{input\_\allowbreak{}provenance.json}. The labels are part of the
 corrected-scope guard against treating published inputs as local
@@ -1112,7 +1112,7 @@ covariance matrix & required & normalized event-shape covariance used in
 OPAL fits & covariance serialized and PSD-checked \\
 alternative method & required & response/matrix cross-check expected &
 NNLS cross-check implemented \\
-hadronization/\allowbreak{}nonperturbative model & required before alpha-s & OPAL
+hadronization/\newline{}nonperturbative model & required before alpha-s & OPAL
 uses generator alternatives & not implemented; alpha-s unquoted \\
 perturbative theory and fit range & required before alpha-s & OPAL 2011
 uses NNLO/NNLO+NLLA fit policy & not implemented; alpha-s unquoted \\
@@ -1414,30 +1414,38 @@ values.}\label{tbl:lineshape-readiness}
 \begin{minipage}[b]{\linewidth}\raggedright
 Required input
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Status
+JSON status
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Evidence
 \end{minipage} \\
 \midrule\noalign{}
-published luminosity & partial & ALEPH Table 4 transcribed; exact local
-period assignment still preparation-only \\
-published beam energy & partial & ALEPH Tables 2 and 4 transcribed;
-covariance convention unresolved \\
-luminosity covariance & partial & ALEPH Tables 5-7 transcribed; active
-covariance not yet built \\
-exact local period mapping & blocked & local files are merged and lack
-paper period labels \\
-hadronic backgrounds & blocked & no source-specific published/control
-uncertainties activated \\
-hadronic efficiency and acceptance & partial & near-peak local MC
-conditional efficiency exists; off-peak acceptance absent \\
-off-peak detector modelling & blocked & conditional on events already
-present in reconstructed aftercut ntuples; not a full
-generated-to-selected efficiency \\
-ISR-convoluted fit model & blocked & not implemented until non-circular
-corrected cross-section inputs exist \\
-full fit covariance & blocked & Ref. 41 or equivalent covariance package
-not recovered and activated \\
+published luminosity & partial & ALEPH Table 4 rows are transcribed;
+rows marked indicative\_\allowbreak{}from\_\allowbreak{}selected\_\allowbreak{}hadrons are not independent
+luminosity inputs. \\
+published beam energy & partial & ALEPH Table 4 energies are
+transcribed; Table 2 covariance is not activated numerically. \\
+archived selected hadronic yields & active & Phase 3 corrected-scope
+selected yields are assigned to Table 4 rows by same-year nearest
+energy. \\
+hadronic backgrounds & partial\_\allowbreak{}candidate\_\allowbreak{}not\_\allowbreak{}activated & ALEPH
+Section 8 and Table 9 provide published background candidates, but local
+aftercut applicability and covariance are not reviewed. \\
+hadronic efficiency and acceptance & partial & local MC provides
+candidate aftercut-retention efficiency only; ALEPH Table 9 and Section
+8.1 provide published selection-efficiency and off-peak acceptance
+evidence, but neither is activated as a local compact-aftercut
+correction. \\
+off-peak detector modelling & partial\_\allowbreak{}candidate\_\allowbreak{}not\_\allowbreak{}activated & ALEPH
+Section 6.2 documents full detector-simulation samples at peak and
+off-peak, but accessible local detector MC remains single-energy
+near-peak MC and no matched off-peak local correction is activated. \\
+ISR-convoluted fit model & contract\_\allowbreak{}recovered\_\allowbreak{}not\_\allowbreak{}implemented & ALEPH
+Section 13 gives the ISR-convoluted Breit-Wigner and fit-covariance
+contract; implementation remains blocked until non-circular corrected
+cross-section inputs exist. \\
+full fit covariance & blocked & beam-energy, luminosity, background,
+efficiency, and statistical covariance are not activated in one reviewed
+fit covariance. \\
 \end{tabular}
 \end{table}
 
@@ -1543,7 +1551,7 @@ unblinding\_\allowbreak{}authorized
 final\_\allowbreak{}results\_\allowbreak{}authorized
 \end{minipage} \\
 \midrule\noalign{}
-correction/\allowbreak{}background applicability & true & false & false & false &
+correction/\newline{}background applicability & true & false & false & false &
 false & false \\
 off-peak acceptance coverage & true & false & false & false & false &
 false \\
@@ -1703,7 +1711,10 @@ efficiencies. The \texttt{tgenBefore} denominator candidate gives
 \centering
 \small
 \caption{Hadronic MC efficiency candidates from
-\protect\texttt{hadronic\_\allowbreak{}lineshape\_\allowbreak{}status.json.phase3\_\allowbreak{}efficiency\_\allowbreak{}options}.
+\protect\texttt{phase3\_\allowbreak{}selection/outputs/hadronic\_\allowbreak{}efficiency\_\allowbreak{}inputs\_\allowbreak{}corrected\_\allowbreak{}scope.json};
+the archive-retention candidate is also repeated in row-level
+\protect\texttt{mc\_\allowbreak{}efficiency} blocks in
+\protect\texttt{phase4\_\allowbreak{}inference/4a\_\allowbreak{}expected/outputs/hadronic\_\allowbreak{}lineshape\_\allowbreak{}input\_\allowbreak{}table.json}.
 These are readiness inputs, not final cross-section
 corrections.}\label{tbl:efficiency-options}
 \begin{tabular}{@{}
@@ -2159,7 +2170,7 @@ Phase 4a hadronic covariance contract &
 contract markdown and JSON \\
 Phase 4a hadronic correction contract &
 \texttt{pixi\ run\ py\ phase4\_\allowbreak{}inference/src/p4a\_\allowbreak{}hadronic\_\allowbreak{}correction\_\allowbreak{}contract.py}
-& correction/background applicability contract \\
+& correction/\newline{}background applicability contract \\
 Phase 4a hadronic off-peak contract &
 \texttt{pixi\ run\ py\ phase4\_\allowbreak{}inference/src/p4a\_\allowbreak{}hadronic\_\allowbreak{}offpeak\_\allowbreak{}acceptance.py}
 & off-peak acceptance coverage contract \\

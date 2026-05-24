@@ -1415,3 +1415,11 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Applied repository postprocessing and TeX-only layout fixes for converted table captions and long machine-readable identifiers.
 - Compiled `phase4_inference/4a_expected/outputs/ANALYSIS_NOTE_4a_v4.pdf` with tectonic through Pixi; log checks found no unresolved references/citations and no overfull hboxes.
 - Process limitation recorded: repository instructions request `model: "opus"` for subagents, but this spawn interface exposes no model override.
+
+## 2026-05-24 UTC - Phase 4a v4 review-iteration fixer
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the Phase 4a v4 plot-validation and critical-review blocking findings. Process limitation: repository instructions request subagents with `model: "opus"`, but this spawn interface exposes no opus/model override; the limitation is recorded in `phase4_inference/logs/fixer_4a_v4_review_iteration_20260524T.md`.
+- Resolved the plot-validation Category A finding by moving the `thrust_response_matrix` experiment label to the reserved top label band (`loc=0`) and regenerating `thrust_response_matrix.{pdf,png}`. Visual inspection confirms `ALEPH Open Simulation` is readable on the white margin, not over the dark colormap.
+- Resolved the critical-review readiness-table Category B finding by aligning `@tbl:lineshape-readiness` in `ANALYSIS_NOTE_4a_v4.md` with `hadronic_lineshape_status.json.requirements`, including the active archived selected-yield row, exact JSON status strings, and the correct off-peak detector-modelling evidence.
+- Resolved the efficiency-options provenance Category B finding by replacing the nonexistent `hadronic_lineshape_status.json.phase3_efficiency_options` source text with `phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json` and the row-level `mc_efficiency` blocks in `phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.json`.
+- Rebuilt `ANALYSIS_NOTE_4a_v4.{tex,pdf,log}` through Pixi-managed pandoc, postprocess, deterministic table-layout repair, and tectonic. Verification passed: `pixi run p4a-check`, `pixi run lint-plots`, no remaining `phase3_efficiency_options` references in the v4 note markdown or generated TeX, no overfull/undefined-reference/citation diagnostics in the final log, and `git diff --check`.

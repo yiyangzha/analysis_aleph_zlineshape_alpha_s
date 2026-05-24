@@ -905,15 +905,15 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 
 ] [2]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 303.
+(Font)              scaled to size 9.0pt on input line 461.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 9.00082pt on input line 303.
+(Font)              scaled to size 9.00082pt on input line 461.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.99904pt on input line 303.
- [3] [4]
+(Font)              scaled to size 8.99904pt on input line 461.
+ [3]
 File: figures/energy_coverage.pdf Graphic file (type pdf)
 <use figures/energy_coverage.pdf>
- [5]
+ [4] [5]
 File: figures/charged_multiplicity.pdf Graphic file (type pdf)
 <use figures/charged_multiplicity.pdf>
 File: figures/particle_multiplicity.pdf Graphic file (type pdf)
@@ -967,46 +967,46 @@ File: figures/thrust_stress_tests.pdf Graphic file (type pdf)
  [21]
 File: figures/thrust_expected_distribution.pdf Graphic file (type pdf)
 <use figures/thrust_expected_distribution.pdf>
- [22]
+ [22] [23]
 File: figures/hadronic_lineshape_readiness.pdf Graphic file (type pdf)
 <use figures/hadronic_lineshape_readiness.pdf>
- [23] [24] [25]
+ [24] [25]
 File: figures/hadronic_applicability_cross_sections.pdf Graphic file (type pdf)
 
 <use figures/hadronic_applicability_cross_sections.pdf>
+ [26]
 File: figures/hadronic_period_mapping_archive_fraction.pdf Graphic file (type p
 df)
 <use figures/hadronic_period_mapping_archive_fraction.pdf>
- [26]
-[27] [28]
+
+[27] [28] [29]
 File: figures/aplanarity.pdf Graphic file (type pdf)
 <use figures/aplanarity.pdf>
- [29]
 File: figures/missing_momentum.pdf Graphic file (type pdf)
 <use figures/missing_momentum.pdf>
+ [30]
 File: figures/missing_transverse_momentum.pdf Graphic file (type pdf)
 <use figures/missing_transverse_momentum.pdf>
- [30]
 File: figures/sphericity.pdf Graphic file (type pdf)
 <use figures/sphericity.pdf>
+ [31]
 File: figures/thrust.pdf Graphic file (type pdf)
 <use figures/thrust.pdf>
- [31]
 File: figures/visible_momentum.pdf Graphic file (type pdf)
 <use figures/visible_momentum.pdf>
- [32] [33] [34] [35] [36]
+ [32] [33] [34] [35] [36] [37]
 File: figures/selected_missing_momentum.pdf Graphic file (type pdf)
 <use figures/selected_missing_momentum.pdf>
 File: figures/selected_charged_multiplicity.pdf Graphic file (type pdf)
 <use figures/selected_charged_multiplicity.pdf>
- [37]
+ [38]
 File: figures/selected_thrust.pdf Graphic file (type pdf)
 <use figures/selected_thrust.pdf>
 File: figures/selected_visible_momentum.pdf Graphic file (type pdf)
 <use figures/selected_visible_momentum.pdf>
- [38]
+ [39]
 File: figures/selected_sphericity.pdf Graphic file (type pdf)
 <use figures/selected_sphericity.pdf>
- [39] [40]
+ [40] [41]
 (ANALYSIS_NOTE_4a_v4.aux) )
-Output written on ANALYSIS_NOTE_4a_v4.xdv (40 pages, 803364 bytes).
+Output written on ANALYSIS_NOTE_4a_v4.xdv (41 pages, 811952 bytes).

@@ -96,7 +96,7 @@ def plot_response(result: dict[str, Any]) -> None:
     ax.set_xlabel(r"Particle-level $\tau = 1 - T$")
     ax.set_ylabel(r"Detector-level $\tau = 1 - T$")
     ax.set_aspect("equal")
-    label(ax)
+    label(ax, loc=0)
     save(fig, "thrust_response_matrix")
 
 
