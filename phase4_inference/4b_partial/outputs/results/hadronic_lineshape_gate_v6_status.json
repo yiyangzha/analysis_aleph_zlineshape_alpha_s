@@ -1,0 +1,74 @@
+{
+  "created_utc": "2026-05-24T17:06:43+00:00",
+  "downscope_recommendation": "formal_review_required",
+  "final_results_authorized": false,
+  "full_unblinding_performed": false,
+  "global_guards": {
+    "d19_thrust_revived": false,
+    "derives_luminosity_from_counts": false,
+    "fixed_seed_10_percent_only": true,
+    "quotes_alpha_s": false,
+    "quotes_final_mz_gamma_sigma0_had": false,
+    "quotes_local_leptonic_results": false,
+    "quotes_local_n_nu": false,
+    "quotes_local_r_l": false,
+    "uses_table21_or_archive_fraction_for_correction": false
+  },
+  "human_gate_package_ready": false,
+  "implemented": [
+    "row-level twelve-point generated-before candidate diagnostics",
+    "period/luminosity mapping blocker ledger",
+    "generated-before denominator semantics audit",
+    "row-level candidate covariance with full-covariance reduced diagnostic fit",
+    "explicit unblockability/downscope matrix"
+  ],
+  "phase4b_gate_attempt_status": "v6_row_level_diagnostics_downscope_package",
+  "phase4c_authorized": false,
+  "remaining_blockers": [
+    {
+      "criterion": "exact_local_period_and_luminosity_denominator_mapping",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "blocked_exact_mapping_not_recovered"
+    },
+    {
+      "criterion": "correction_background_applicability",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "candidate_only_not_activated"
+    },
+    {
+      "criterion": "full_generated_to_selected_efficiency",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "near_peak_generated_before_candidate_audited_not_scan_wide_final"
+    },
+    {
+      "criterion": "offpeak_acceptance_or_detector_mc",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "STILL BLOCKED"
+    },
+    {
+      "criterion": "full_fit_covariance",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "row_level_candidate_covariance_not_final_fit_covariance"
+    },
+    {
+      "criterion": "isr_convoluted_fit_implementation",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "reduced_toy_diagnostic_not_zfitter_equivalent"
+    }
+  ],
+  "validation": {
+    "covariance_psd_with_tolerance": true,
+    "fit_ndf": 9,
+    "fit_status": "computed_reduced_diagnostic_not_final",
+    "fit_triviality_alarm": false,
+    "full_covariance_used_in_reduced_fit": true,
+    "row_count": 12,
+    "table21_used_for_calibration": false
+  }
+}

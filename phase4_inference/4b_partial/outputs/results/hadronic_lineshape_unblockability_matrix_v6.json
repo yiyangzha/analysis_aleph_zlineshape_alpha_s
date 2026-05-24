@@ -1,0 +1,59 @@
+{
+  "created_utc": "2026-05-24T17:06:43+00:00",
+  "criteria": [
+    {
+      "criterion": "exact_local_period_and_luminosity_denominator_mapping",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "blocked_exact_mapping_not_recovered"
+    },
+    {
+      "criterion": "correction_background_applicability",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "candidate_only_not_activated"
+    },
+    {
+      "criterion": "full_generated_to_selected_efficiency",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "near_peak_generated_before_candidate_audited_not_scan_wide_final"
+    },
+    {
+      "criterion": "offpeak_acceptance_or_detector_mc",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "STILL BLOCKED"
+    },
+    {
+      "criterion": "full_fit_covariance",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "row_level_candidate_covariance_not_final_fit_covariance"
+    },
+    {
+      "criterion": "isr_convoluted_fit_implementation",
+      "needed_before_human_gate": true,
+      "passes_human_gate": false,
+      "status": "reduced_toy_diagnostic_not_zfitter_equivalent"
+    },
+    {
+      "criterion": "fit_triviality_alarm_for_diagnostic",
+      "needed_before_human_gate": false,
+      "passes_human_gate": true,
+      "status": "cleared_for_reduced_diagnostic"
+    }
+  ],
+  "downscope_recommendation": "formal_review_required",
+  "final_results_authorized": false,
+  "human_gate_package_ready": false,
+  "phase4c_authorized": false,
+  "recommended_action": "reviewed_downscope_or_pause_for_external_inputs",
+  "required_external_inputs": [
+    "Official ALEPH run-period and local archive denominator mapping.",
+    "Selection-equivalence and source-specific correction/background applicability for local compact aftercut files.",
+    "Off-peak detector-level MC or citable schema-matched acceptance-versus-energy correction with covariance.",
+    "ALEPH Ref. 41 or equivalent full covariance package, plus resolved Table 2 beam-energy covariance convention.",
+    "ZFITTER/TOPAZ0-equivalent ISR/EW model implementation or a reviewed maintained equivalent."
+  ]
+}

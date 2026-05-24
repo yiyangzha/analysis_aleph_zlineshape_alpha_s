@@ -1,0 +1,846 @@
+{
+  "anti_tautology_guards": {
+    "derive_correction_from_archive_fraction": false,
+    "derive_correction_from_table21_agreement": false,
+    "derive_luminosity_from_counts": false,
+    "fit_or_quote_final_mz_gamma_sigma0_had": false,
+    "table21_used_for_calibration": false
+  },
+  "created_utc": "2026-05-24T17:06:43+00:00",
+  "description": "Phase 4b v6 row-level fixed-seed 10 percent hadronic candidate inputs.",
+  "rows": [
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.020482568140931204,
+        "luminosity_stat_uncertainty_nb": 0.06313266299824163,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": 0.0018,
+          "selected_count_statistical": 0.005557356842751219,
+          "total_candidate": 0.005870711652372186
+        },
+        "sigma_nb": 35.073701665689796,
+        "stat_count_uncertainty_nb": 0.19491707595243601,
+        "total_candidate_uncertainty_nb": 0.2059075890605908
+      },
+      "excluded_from_reduced_fit": false,
+      "exclusion_reason": null,
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 32413.5,
+        "full_selected_count_from_rescan": 324135,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 32379,
+        "partial_total_count": 34198,
+        "phase4a_assigned_selected_count": 324135,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 1,
+        "local_files": [
+          "LEP1Data1992_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 9.999999974752427e-07,
+        "mean_assignment_residual_gev": 9.999999974752427e-07,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 12297.5,
+        "luminosity_nb_inv_partial": 1229.75,
+        "luminosity_status": "measured",
+        "name": "lcal",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.276,
+        "stat_error_per_mil": 1.8,
+        "year": 1992
+      },
+      "row_id": "1992:lcal",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 35.073701665689796,
+        "candidate_uncertainty_nb": 0.2059075890605908,
+        "pull_diagonal_validation_only": 19.823857612225694,
+        "ratio_candidate_to_table21": 1.141201980402479,
+        "ratio_only_due_luminosity": false,
+        "row_id": "1992:lcal",
+        "table21_sigma_had_nb": 30.734,
+        "table21_sqrt_s_gev": 91.276,
+        "table21_uncertainty_nb": 0.07433034373659253,
+        "table21_used_for_calibration": false,
+        "table21_year": 1992,
+        "validation_category": "independent_absolute_validation",
+        "validation_only_not_correction": true
+      }
+    },
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.017517319946993425,
+        "luminosity_stat_uncertainty_nb": 0.035995325365993,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": 0.0012,
+          "selected_count_statistical": 0.007124524175598956,
+          "total_candidate": 0.007248440174018045
+        },
+        "sigma_nb": 29.99610447166084,
+        "stat_count_uncertainty_nb": 0.21370797148213957,
+        "total_candidate_uncertainty_nb": 0.21742496871642875
+      },
+      "excluded_from_reduced_fit": false,
+      "exclusion_reason": null,
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 19839.100000000002,
+        "full_selected_count_from_rescan": 198391,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 19701,
+        "partial_total_count": 20783,
+        "phase4a_assigned_selected_count": 198391,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 1,
+        "local_files": [
+          "LEP1Data1992_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 2.999999992425728e-06,
+        "mean_assignment_residual_gev": 2.999999992425728e-06,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 8749.0,
+        "luminosity_nb_inv_partial": 874.9000000000001,
+        "luminosity_status": "measured",
+        "name": "sical",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.27,
+        "stat_error_per_mil": 1.2,
+        "year": 1992
+      },
+      "row_id": "1992:sical",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 29.99610447166084,
+        "candidate_uncertainty_nb": 0.21742496871642875,
+        "pull_diagonal_validation_only": -2.771118962733112,
+        "ratio_candidate_to_table21": 0.9792408093386276,
+        "ratio_only_due_luminosity": false,
+        "row_id": "1992:sical",
+        "table21_sigma_had_nb": 30.632,
+        "table21_sqrt_s_gev": 91.27,
+        "table21_uncertainty_nb": 0.07337574531137657,
+        "table21_used_for_calibration": false,
+        "table21_year": 1992,
+        "validation_category": "independent_absolute_validation",
+        "validation_only_not_correction": true
+      }
+    },
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.019847807794080595,
+        "luminosity_stat_uncertainty_nb": 0.0509801371950339,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": 0.0015,
+          "selected_count_statistical": 0.00858851744195146,
+          "total_candidate": 0.008738058827813488
+        },
+        "sigma_nb": 33.9867581300226,
+        "stat_count_uncertainty_nb": 0.2918958649950847,
+        "total_candidate_uncertainty_nb": 0.2969782919068058
+      },
+      "excluded_from_reduced_fit": false,
+      "exclusion_reason": null,
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 13561.900000000001,
+        "full_selected_count_from_rescan": 135619,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 13557,
+        "partial_total_count": 14312,
+        "phase4a_assigned_selected_count": 135619,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 44,
+        "local_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.027001999999995974,
+        "mean_assignment_residual_gev": 0.011817954545455029,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 5313.6,
+        "luminosity_nb_inv_partial": 531.36,
+        "luminosity_status": "measured",
+        "name": "peak-pre-scan",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.303,
+        "stat_error_per_mil": 1.5,
+        "year": 1993
+      },
+      "row_id": "1993:peak-pre-scan",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 33.9867581300226,
+        "candidate_uncertainty_nb": 0.2969782919068058,
+        "pull_diagonal_validation_only": 10.751868997687541,
+        "ratio_candidate_to_table21": 1.1090474181766226,
+        "ratio_only_due_luminosity": false,
+        "row_id": "1993:peak-pre-scan",
+        "table21_sigma_had_nb": 30.645,
+        "table21_sqrt_s_gev": 91.303,
+        "table21_uncertainty_nb": 0.09167878707749137,
+        "table21_used_for_calibration": false,
+        "table21_year": 1993,
+        "validation_category": "independent_absolute_validation",
+        "validation_only_not_correction": true
+      }
+    },
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.006156228259783151,
+        "luminosity_stat_uncertainty_nb": 0.012650076604683404,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": 0.0012,
+          "selected_count_statistical": 0.012513694346387126,
+          "total_candidate": 0.01258465678604013
+        },
+        "sigma_nb": 10.541730503902837,
+        "stat_count_uncertainty_nb": 0.13191599340782564,
+        "total_candidate_uncertainty_nb": 0.13266406032254707
+      },
+      "excluded_from_reduced_fit": false,
+      "exclusion_reason": null,
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 6298.1,
+        "full_selected_count_from_rescan": 62981,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 6386,
+        "partial_total_count": 6739,
+        "phase4a_assigned_selected_count": 62981,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 54,
+        "local_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.054001999999997,
+        "mean_assignment_residual_gev": 0.014722074074074217,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 8069.6,
+        "luminosity_nb_inv_partial": 806.96,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 89.432,
+        "stat_error_per_mil": 1.2,
+        "year": 1993
+      },
+      "row_id": "1993:peak-2",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 10.541730503902837,
+        "candidate_uncertainty_nb": 0.13266406032254707,
+        "pull_diagonal_validation_only": 4.709784237930882,
+        "ratio_candidate_to_table21": 1.0657901631688238,
+        "ratio_only_due_luminosity": false,
+        "row_id": "1993:peak-2",
+        "table21_sigma_had_nb": 9.891,
+        "table21_sqrt_s_gev": 89.432,
+        "table21_uncertainty_nb": 0.03860051813123756,
+        "table21_used_for_calibration": false,
+        "table21_year": 1993,
+        "validation_category": "independent_absolute_validation",
+        "validation_only_not_correction": true
+      }
+    },
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.01874347078347634,
+        "luminosity_stat_uncertainty_nb": 0.03530529900877302,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": 0.0011,
+          "selected_count_statistical": 0.006740313756775389,
+          "total_candidate": 0.006854405135925387
+        },
+        "sigma_nb": 32.09572637161184,
+        "stat_count_uncertainty_nb": 0.21633526599627392,
+        "total_candidate_uncertainty_nb": 0.2199971116828321
+      },
+      "excluded_from_reduced_fit": false,
+      "exclusion_reason": null,
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 21888.0,
+        "full_selected_count_from_rescan": 218880,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 22011,
+        "partial_total_count": 23239,
+        "phase4a_assigned_selected_count": 218880,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 61,
+        "local_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.04300299999999879,
+        "mean_assignment_residual_gev": 0.015819868852459975,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 9135.4,
+        "luminosity_nb_inv_partial": 913.54,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.187,
+        "stat_error_per_mil": 1.1,
+        "year": 1993
+      },
+      "row_id": "1993:peak",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 32.09572637161184,
+        "candidate_uncertainty_nb": 0.2199971116828321,
+        "pull_diagonal_validation_only": 7.039661484781159,
+        "ratio_candidate_to_table21": 1.0534241293032638,
+        "ratio_only_due_luminosity": false,
+        "row_id": "1993:peak",
+        "table21_sigma_had_nb": 30.468,
+        "table21_sqrt_s_gev": 91.187,
+        "table21_uncertainty_nb": 0.07116881339463235,
+        "table21_used_for_calibration": false,
+        "table21_year": 1993,
+        "validation_category": "independent_absolute_validation",
+        "validation_only_not_correction": true
+      }
+    },
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.008397541807147206,
+        "luminosity_stat_uncertainty_nb": 0.017255621895213083,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": 0.0012,
+          "selected_count_statistical": 0.010324652229626068,
+          "total_candidate": 0.010410546762314999
+        },
+        "sigma_nb": 14.37968491267757,
+        "stat_count_uncertainty_nb": 0.14846524589499682,
+        "total_candidate_uncertainty_nb": 0.14970038221078533
+      },
+      "excluded_from_reduced_fit": false,
+      "exclusion_reason": null,
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 9257.6,
+        "full_selected_count_from_rescan": 92576,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 9381,
+        "partial_total_count": 9926,
+        "phase4a_assigned_selected_count": 92576,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 54,
+        "local_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.05100299999999436,
+        "mean_assignment_residual_gev": 0.014148296296296107,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 8690.3,
+        "luminosity_nb_inv_partial": 869.03,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 93.015,
+        "stat_error_per_mil": 1.2,
+        "year": 1993
+      },
+      "row_id": "1993:peak+2",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 14.37968491267757,
+        "candidate_uncertainty_nb": 0.14970038221078533,
+        "pull_diagonal_validation_only": 2.2245392482057587,
+        "ratio_candidate_to_table21": 1.0247780011885383,
+        "ratio_only_due_luminosity": false,
+        "row_id": "1993:peak+2",
+        "table21_sigma_had_nb": 14.032,
+        "table21_sqrt_s_gev": 93.015,
+        "table21_uncertainty_nb": 0.0449221548904324,
+        "table21_used_for_calibration": false,
+        "table21_year": 1993,
+        "validation_category": "independent_absolute_validation",
+        "validation_only_not_correction": true
+      }
+    },
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.022670175104267724,
+        "luminosity_stat_uncertainty_nb": null,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": null,
+          "selected_count_statistical": 0.0052521848709592535,
+          "total_candidate": 0.005284551650457969
+        },
+        "sigma_nb": 38.819690619122,
+        "stat_count_uncertainty_nb": 0.20388819176507142,
+        "total_candidate_uncertainty_nb": 0.2051446601315489
+      },
+      "excluded_from_reduced_fit": true,
+      "exclusion_reason": "published_luminosity_status_not_independent_measured",
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 36029.200000000004,
+        "full_selected_count_from_rescan": 360292,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 36251,
+        "partial_total_count": 38333,
+        "phase4a_assigned_selected_count": 360292,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 41,
+        "local_files": [
+          "LEP1Data1994P1_recons_aftercut-MERGED.root",
+          "LEP1Data1994P2_recons_aftercut-MERGED.root",
+          "LEP1Data1994P3_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.20900100000000066,
+        "mean_assignment_residual_gev": 0.05310793846153803,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 12439.5,
+        "luminosity_nb_inv_partial": 1243.95,
+        "luminosity_status": "indicative_from_selected_hadrons",
+        "name": "peak-no-sical",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.219,
+        "stat_error_per_mil": null,
+        "year": 1994
+      },
+      "row_id": "1994:peak-no-sical",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 38.819690619122,
+        "candidate_uncertainty_nb": 0.2051446601315489,
+        "pull_diagonal_validation_only": 38.34032212075215,
+        "ratio_candidate_to_table21": 1.2746992388232088,
+        "ratio_only_due_luminosity": true,
+        "row_id": "1994:peak-no-sical",
+        "table21_sigma_had_nb": 30.454,
+        "table21_sqrt_s_gev": 91.219,
+        "table21_uncertainty_nb": 0.07433034373659253,
+        "table21_used_for_calibration": false,
+        "table21_year": 1994,
+        "validation_category": "diagnostic_only_table21_ratio_only_due_luminosity",
+        "validation_only_not_correction": true
+      }
+    },
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.01701697582696432,
+        "luminosity_stat_uncertainty_nb": 0.014569665515099486,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": 0.0005,
+          "selected_count_statistical": 0.0032721875415102878,
+          "total_candidate": 0.003361287184166195
+        },
+        "sigma_nb": 29.13933103019897,
+        "stat_count_uncertainty_nb": 0.0953493559649612,
+        "total_candidate_uncertainty_nb": 0.09794565994698413
+      },
+      "excluded_from_reduced_fit": false,
+      "exclusion_reason": null,
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 93287.5,
+        "full_selected_count_from_rescan": 932875,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 93395,
+        "partial_total_count": 98601,
+        "phase4a_assigned_selected_count": 932875,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 39,
+        "local_files": [
+          "LEP1Data1994P1_recons_aftercut-MERGED.root",
+          "LEP1Data1994P2_recons_aftercut-MERGED.root",
+          "LEP1Data1994P3_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.05300300000000391,
+        "mean_assignment_residual_gev": 0.010725490196079766,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 42695.2,
+        "luminosity_nb_inv_partial": 4269.5199999999995,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.197,
+        "stat_error_per_mil": 0.5,
+        "year": 1994
+      },
+      "row_id": "1994:peak",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 29.13933103019897,
+        "candidate_uncertainty_nb": 0.09794565994698413,
+        "pull_diagonal_validation_only": -11.903926844524895,
+        "ratio_candidate_to_table21": 0.9588460358736087,
+        "ratio_only_due_luminosity": false,
+        "row_id": "1994:peak",
+        "table21_sigma_had_nb": 30.39,
+        "table21_sqrt_s_gev": 91.197,
+        "table21_uncertainty_nb": 0.03801315561749642,
+        "table21_used_for_calibration": false,
+        "table21_year": 1994,
+        "validation_category": "independent_absolute_validation",
+        "validation_only_not_correction": true
+      }
+    },
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.012938433891298716,
+        "luminosity_stat_uncertainty_nb": null,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": null,
+          "selected_count_statistical": 0.006964457051808346,
+          "total_candidate": 0.006988898500773048
+        },
+        "sigma_nb": 22.15536485475253,
+        "stat_count_uncertainty_nb": 0.15430008699806805,
+        "total_candidate_uncertainty_nb": 0.15484159621745985
+      },
+      "excluded_from_reduced_fit": true,
+      "exclusion_reason": "published_luminosity_status_not_independent_measured",
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 20908.2,
+        "full_selected_count_from_rescan": 209082,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 20617,
+        "partial_total_count": 21807,
+        "phase4a_assigned_selected_count": 209082,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 37,
+        "local_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.48999699999998825,
+        "mean_assignment_residual_gev": 0.06862167567567136,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 12396.0,
+        "luminosity_nb_inv_partial": 1239.6000000000001,
+        "luminosity_status": "indicative_from_selected_hadrons",
+        "name": "peak-pre-scan",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.293,
+        "stat_error_per_mil": null,
+        "year": 1995
+      },
+      "row_id": "1995:peak-pre-scan",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 22.15536485475253,
+        "candidate_uncertainty_nb": 0.15484159621745985,
+        "pull_diagonal_validation_only": -49.56752736928675,
+        "ratio_candidate_to_table21": 0.7224025841974805,
+        "ratio_only_due_luminosity": true,
+        "row_id": "1995:peak-pre-scan",
+        "table21_sigma_had_nb": 30.669,
+        "table21_sqrt_s_gev": 91.293,
+        "table21_uncertainty_nb": 0.07433034373659253,
+        "table21_used_for_calibration": false,
+        "table21_year": 1995,
+        "validation_category": "diagnostic_only_table21_ratio_only_due_luminosity",
+        "validation_only_not_correction": true
+      }
+    },
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.00580182306598854,
+        "luminosity_stat_uncertainty_nb": 0.019869716525141596,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": 0.002,
+          "selected_count_statistical": 0.012849055741528328,
+          "total_candidate": 0.013016884176965195
+        },
+        "sigma_nb": 9.934858262570797,
+        "stat_count_uncertainty_nb": 0.12765354759995545,
+        "total_candidate_uncertainty_nb": 0.12932089931844976
+      },
+      "excluded_from_reduced_fit": false,
+      "exclusion_reason": null,
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 6063.200000000001,
+        "full_selected_count_from_rescan": 60632,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 6057,
+        "partial_total_count": 6400,
+        "phase4a_assigned_selected_count": 60632,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 30,
+        "local_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.022001000000003046,
+        "mean_assignment_residual_gev": 0.008100133333334252,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 8121.4,
+        "luminosity_nb_inv_partial": 812.14,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 89.44,
+        "stat_error_per_mil": 2.0,
+        "year": 1995
+      },
+      "row_id": "1995:peak-2",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 9.934858262570797,
+        "candidate_uncertainty_nb": 0.12932089931844976,
+        "pull_diagonal_validation_only": -0.31676603598788555,
+        "ratio_candidate_to_table21": 0.9956763141482058,
+        "ratio_only_due_luminosity": false,
+        "row_id": "1995:peak-2",
+        "table21_sigma_had_nb": 9.978,
+        "table21_sqrt_s_gev": 89.44,
+        "table21_uncertainty_nb": 0.04272001872658766,
+        "table21_used_for_calibration": false,
+        "table21_year": 1995,
+        "validation_category": "independent_absolute_validation",
+        "validation_only_not_correction": true
+      }
+    },
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.0315017772722076,
+        "luminosity_stat_uncertainty_nb": 0.14564514625470687,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": 0.0027,
+          "selected_count_statistical": 0.007119105873670166,
+          "total_candidate": 0.007636275837615469
+        },
+        "sigma_nb": 53.94264676100254,
+        "stat_count_uncertainty_nb": 0.3840234133975682,
+        "total_candidate_uncertainty_nb": 0.41192093007807007
+      },
+      "excluded_from_reduced_fit": false,
+      "exclusion_reason": null,
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 19635.5,
+        "full_selected_count_from_rescan": 196355,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 19731,
+        "partial_total_count": 20858,
+        "phase4a_assigned_selected_count": 196355,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 24,
+        "local_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.12199599999999577,
+        "mean_assignment_residual_gev": 0.01520833333333016,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 4872.5,
+        "luminosity_nb_inv_partial": 487.25,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.282,
+        "stat_error_per_mil": 2.7,
+        "year": 1995
+      },
+      "row_id": "1995:peak",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 53.94264676100254,
+        "candidate_uncertainty_nb": 0.41192093007807007,
+        "pull_diagonal_validation_only": 54.510130067964866,
+        "ratio_candidate_to_table21": 1.7668734608910102,
+        "ratio_only_due_luminosity": false,
+        "row_id": "1995:peak",
+        "table21_sigma_had_nb": 30.53,
+        "table21_sqrt_s_gev": 91.282,
+        "table21_uncertainty_nb": 0.1216552506059644,
+        "table21_used_for_calibration": false,
+        "table21_year": 1995,
+        "validation_category": "independent_absolute_validation",
+        "validation_only_not_correction": true
+      }
+    },
+    {
+      "cross_section_candidate": {
+        "candidate_correction_background_uncertainty_nb": 0.008022028804459761,
+        "luminosity_stat_uncertainty_nb": 0.02747333665439477,
+        "relative_uncertainties": {
+          "candidate_correction_background": 0.0005839864960979553,
+          "published_luminosity_statistical": 0.002,
+          "selected_count_statistical": 0.01017182947396325,
+          "total_candidate": 0.01038302244411579
+        },
+        "sigma_nb": 13.736668327197384,
+        "stat_count_uncertainty_nb": 0.13972704776464379,
+        "total_candidate_uncertainty_nb": 0.14262813554866494
+      },
+      "excluded_from_reduced_fit": false,
+      "exclusion_reason": null,
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 9772.5,
+        "full_selected_count_from_rescan": 97725,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 9665,
+        "partial_total_count": 10217,
+        "phase4a_assigned_selected_count": 97725,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "mapping_diagnostic": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 33,
+        "local_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.019002999999997883,
+        "mean_assignment_residual_gev": 0.008424575757574661,
+        "official_run_boundary_mapping_recovered": false,
+        "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries"
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 9372.5,
+        "luminosity_nb_inv_partial": 937.25,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 92.968,
+        "stat_error_per_mil": 2.0,
+        "year": 1995
+      },
+      "row_id": "1995:peak+2",
+      "row_status": "row_level_candidate_input_not_final_measurement",
+      "table21_validation": {
+        "available": true,
+        "candidate_sigma_nb": 13.736668327197384,
+        "candidate_uncertainty_nb": 0.14262813554866494,
+        "pull_diagonal_validation_only": -3.7017427224371597,
+        "ratio_candidate_to_table21": 0.9608077447854363,
+        "ratio_only_due_luminosity": false,
+        "row_id": "1995:peak+2",
+        "table21_sigma_had_nb": 14.297,
+        "table21_sqrt_s_gev": 92.968,
+        "table21_uncertainty_nb": 0.0506951674225463,
+        "table21_used_for_calibration": false,
+        "table21_year": 1995,
+        "validation_category": "independent_absolute_validation",
+        "validation_only_not_correction": true
+      }
+    }
+  ],
+  "scenario": {
+    "background_fraction": 0.0,
+    "candidate_limitation": "Semantically candidate-only until review validates `tgenBefore` as a generated-before denominator for the local reconstructed selected numerator; not automatically final.",
+    "candidate_relative_systematic": 0.0005839864960979553,
+    "denominator_semantics": "`tgenBefore` has more entries than `t` and must be semantically validated before use as a nominal denominator",
+    "efficiency": 0.7506975473649294,
+    "efficiency_uncertainty": 0.000438397230314974,
+    "label": "Generated-before MC candidate",
+    "provenance": "measured_from_MC",
+    "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+    "status": "candidate_only_semantics_require_review_not_final"
+  },
+  "scenario_id": "generated_before_to_reconstructed_selected_efficiency_candidate"
+}

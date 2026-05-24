@@ -1,0 +1,195 @@
+{
+  "anti_tautology_guard": {
+    "derive_luminosity_from_counts": false,
+    "published_luminosity_use": "ALEPH Table 4 external input only",
+    "use_archive_fraction_for_mapping_or_correction": false,
+    "use_table21_for_mapping_or_correction": false
+  },
+  "created_utc": "2026-05-24T17:06:43+00:00",
+  "executive_status": "blocked_exact_mapping_not_recovered",
+  "human_gate_blocker": true,
+  "needed_to_unblock": [
+    "Official ALEPH run-period boundaries or file provenance mapping for each local row.",
+    "Luminosity denominator and any archive sampling/prescale semantics for local compact files.",
+    "Reviewed treatment of rows marked indicative from selected hadrons."
+  ],
+  "rows": [
+    {
+      "local_files": [
+        "LEP1Data1992_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "measured",
+      "max_assignment_residual_gev": 9.999999974752427e-07,
+      "mean_assignment_residual_gev": 9.999999974752427e-07,
+      "name": "lcal",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1992:lcal",
+      "sqrt_s_gev": 91.276,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1992
+    },
+    {
+      "local_files": [
+        "LEP1Data1992_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "measured",
+      "max_assignment_residual_gev": 2.999999992425728e-06,
+      "mean_assignment_residual_gev": 2.999999992425728e-06,
+      "name": "sical",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1992:sical",
+      "sqrt_s_gev": 91.27,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1992
+    },
+    {
+      "local_files": [
+        "LEP1Data1993_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "measured",
+      "max_assignment_residual_gev": 0.027001999999995974,
+      "mean_assignment_residual_gev": 0.011817954545455029,
+      "name": "peak-pre-scan",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1993:peak-pre-scan",
+      "sqrt_s_gev": 91.303,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1993
+    },
+    {
+      "local_files": [
+        "LEP1Data1993_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "measured",
+      "max_assignment_residual_gev": 0.054001999999997,
+      "mean_assignment_residual_gev": 0.014722074074074217,
+      "name": "peak-2",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1993:peak-2",
+      "sqrt_s_gev": 89.432,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1993
+    },
+    {
+      "local_files": [
+        "LEP1Data1993_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "measured",
+      "max_assignment_residual_gev": 0.04300299999999879,
+      "mean_assignment_residual_gev": 0.015819868852459975,
+      "name": "peak",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1993:peak",
+      "sqrt_s_gev": 91.187,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1993
+    },
+    {
+      "local_files": [
+        "LEP1Data1993_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "measured",
+      "max_assignment_residual_gev": 0.05100299999999436,
+      "mean_assignment_residual_gev": 0.014148296296296107,
+      "name": "peak+2",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1993:peak+2",
+      "sqrt_s_gev": 93.015,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1993
+    },
+    {
+      "local_files": [
+        "LEP1Data1994P1_recons_aftercut-MERGED.root",
+        "LEP1Data1994P2_recons_aftercut-MERGED.root",
+        "LEP1Data1994P3_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "indicative_from_selected_hadrons",
+      "max_assignment_residual_gev": 0.20900100000000066,
+      "mean_assignment_residual_gev": 0.05310793846153803,
+      "name": "peak-no-sical",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1994:peak-no-sical",
+      "sqrt_s_gev": 91.219,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1994
+    },
+    {
+      "local_files": [
+        "LEP1Data1994P1_recons_aftercut-MERGED.root",
+        "LEP1Data1994P2_recons_aftercut-MERGED.root",
+        "LEP1Data1994P3_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "measured",
+      "max_assignment_residual_gev": 0.05300300000000391,
+      "mean_assignment_residual_gev": 0.010725490196079766,
+      "name": "peak",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1994:peak",
+      "sqrt_s_gev": 91.197,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1994
+    },
+    {
+      "local_files": [
+        "LEP1Data1995_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "indicative_from_selected_hadrons",
+      "max_assignment_residual_gev": 0.48999699999998825,
+      "mean_assignment_residual_gev": 0.06862167567567136,
+      "name": "peak-pre-scan",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1995:peak-pre-scan",
+      "sqrt_s_gev": 91.293,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1995
+    },
+    {
+      "local_files": [
+        "LEP1Data1995_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "measured",
+      "max_assignment_residual_gev": 0.022001000000003046,
+      "mean_assignment_residual_gev": 0.008100133333334252,
+      "name": "peak-2",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1995:peak-2",
+      "sqrt_s_gev": 89.44,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1995
+    },
+    {
+      "local_files": [
+        "LEP1Data1995_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "measured",
+      "max_assignment_residual_gev": 0.12199599999999577,
+      "mean_assignment_residual_gev": 0.01520833333333016,
+      "name": "peak",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1995:peak",
+      "sqrt_s_gev": 91.282,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1995
+    },
+    {
+      "local_files": [
+        "LEP1Data1995_recons_aftercut-MERGED.root"
+      ],
+      "luminosity_status": "measured",
+      "max_assignment_residual_gev": 0.019002999999997883,
+      "mean_assignment_residual_gev": 0.008424575757574661,
+      "name": "peak+2",
+      "official_run_boundary_mapping_recovered": false,
+      "row_id": "1995:peak+2",
+      "sqrt_s_gev": 92.968,
+      "status": "diagnostic_nearest_energy_mapping_missing_official_run_boundaries",
+      "year": 1995
+    }
+  ],
+  "source_basis": [
+    "phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.json",
+    "phase4_inference/4a_expected/outputs/hadronic_period_mapping_diagnostics.json",
+    "phase4_inference/input_recovery/outputs/run_period_source_recovery.json"
+  ]
+}

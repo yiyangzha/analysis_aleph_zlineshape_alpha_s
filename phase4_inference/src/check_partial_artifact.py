@@ -38,6 +38,13 @@ REQUIRED_JSON = [
     "hadronic_lineshape_gate_covariance.json",
     "hadronic_lineshape_fit_diagnostic.json",
     "hadronic_lineshape_gate_status.json",
+    "hadronic_lineshape_gate_v6_status.json",
+    "hadronic_lineshape_row_inputs_v6.json",
+    "hadronic_lineshape_period_mapping_v6.json",
+    "hadronic_lineshape_generated_before_semantics_v6.json",
+    "hadronic_lineshape_covariance_v6.json",
+    "hadronic_lineshape_reduced_fit_v6.json",
+    "hadronic_lineshape_unblockability_matrix_v6.json",
 ]
 REQUIRED_FIGURES = [
     "partial_split_fraction_by_file",
@@ -57,6 +64,11 @@ REQUIRED_FIGURES = [
     "candidate_hadronic_scan_group_cross_sections",
     "candidate_hadronic_fit_residuals",
     "candidate_hadronic_covariance_correlation",
+    "hadronic_lineshape_v6_row_cross_sections",
+    "hadronic_lineshape_v6_table21_ratios",
+    "hadronic_lineshape_v6_covariance_correlation",
+    "hadronic_lineshape_v6_reduced_fit_residuals",
+    "hadronic_lineshape_v6_blocker_matrix",
 ]
 FORBIDDEN_KEY_PARTS = [
     "inference_observed",
@@ -113,6 +125,13 @@ def main() -> None:
     gate_covariance = read_json(RESULTS / "hadronic_lineshape_gate_covariance.json")
     gate_fit = read_json(RESULTS / "hadronic_lineshape_fit_diagnostic.json")
     gate_status = read_json(RESULTS / "hadronic_lineshape_gate_status.json")
+    gate_v6_status = read_json(RESULTS / "hadronic_lineshape_gate_v6_status.json")
+    row_inputs_v6 = read_json(RESULTS / "hadronic_lineshape_row_inputs_v6.json")
+    period_mapping_v6 = read_json(RESULTS / "hadronic_lineshape_period_mapping_v6.json")
+    generated_before_v6 = read_json(RESULTS / "hadronic_lineshape_generated_before_semantics_v6.json")
+    covariance_v6 = read_json(RESULTS / "hadronic_lineshape_covariance_v6.json")
+    reduced_fit_v6 = read_json(RESULTS / "hadronic_lineshape_reduced_fit_v6.json")
+    unblockability_v6 = read_json(RESULTS / "hadronic_lineshape_unblockability_matrix_v6.json")
 
     require(split["partial_data_seed"] == 2026052304, "Unexpected Phase 4b split seed")
     require(abs(split["partial_fraction"] - 0.10) < 1e-12, "Unexpected Phase 4b split fraction")
@@ -286,6 +305,186 @@ def main() -> None:
         "not final" in gate_fit["final_result_authorization"]["reason_not_final"].lower(),
         "Gate fit diagnostic does not state why it is not final",
     )
+    require(
+        gate_v6_status["phase4b_gate_attempt_status"] == "v6_row_level_diagnostics_downscope_package",
+        "V6 gate status is not the row-level downscope package",
+    )
+    require(gate_v6_status["human_gate_package_ready"] is False, "V6 gate claims human-gate readiness")
+    require(gate_v6_status["phase4c_authorized"] is False, "V6 gate authorizes Phase 4c")
+    require(gate_v6_status["final_results_authorized"] is False, "V6 gate authorizes final results")
+    require(gate_v6_status["full_unblinding_performed"] is False, "V6 gate claims full unblinding")
+    require(
+        gate_v6_status["downscope_recommendation"] == "formal_review_required",
+        "V6 gate lacks the formal-review downscope recommendation",
+    )
+    gate_v6_guards = gate_v6_status["global_guards"]
+    require(gate_v6_guards["fixed_seed_10_percent_only"] is True, "V6 gate is not limited to fixed-seed 10 percent")
+    require(gate_v6_guards["derives_luminosity_from_counts"] is False, "V6 gate derives luminosity from counts")
+    require(
+        gate_v6_guards["uses_table21_or_archive_fraction_for_correction"] is False,
+        "V6 gate uses Table 21 or archive fractions for correction",
+    )
+    require(gate_v6_guards["quotes_final_mz_gamma_sigma0_had"] is False, "V6 gate quotes final hadronic parameters")
+    require(gate_v6_guards["quotes_local_leptonic_results"] is False, "V6 gate quotes local leptonic results")
+    require(gate_v6_guards["quotes_local_r_l"] is False, "V6 gate quotes local R_l")
+    require(gate_v6_guards["quotes_local_n_nu"] is False, "V6 gate quotes local N_nu")
+    require(gate_v6_guards["quotes_alpha_s"] is False, "V6 gate quotes alpha_s")
+    require(gate_v6_guards["d19_thrust_revived"] is False, "V6 gate revives D19 thrust")
+    require(gate_v6_status["validation"]["row_count"] == 12, "V6 gate does not serialize 12 row-level inputs")
+    require(
+        gate_v6_status["validation"]["table21_used_for_calibration"] is False,
+        "V6 gate marks Table 21 as calibration",
+    )
+    require(
+        gate_v6_status["validation"]["covariance_psd_with_tolerance"] is True,
+        "V6 candidate covariance is not PSD",
+    )
+    require(
+        gate_v6_status["validation"]["full_covariance_used_in_reduced_fit"] is True,
+        "V6 reduced fit does not use the full candidate covariance",
+    )
+    require(
+        gate_v6_status["validation"]["fit_status"] == "computed_reduced_diagnostic_not_final",
+        "V6 reduced fit did not run as a non-final diagnostic",
+    )
+    require(gate_v6_status["validation"]["fit_ndf"] > 0, "V6 reduced fit has non-positive degrees of freedom")
+    require(
+        gate_v6_status["validation"]["fit_triviality_alarm"] is False,
+        "V6 reduced fit still triggers the triviality alarm",
+    )
+    v6_blockers = {item["criterion"] for item in gate_v6_status["remaining_blockers"]}
+    required_v6_blockers = {
+        "exact_local_period_and_luminosity_denominator_mapping",
+        "correction_background_applicability",
+        "full_generated_to_selected_efficiency",
+        "offpeak_acceptance_or_detector_mc",
+        "full_fit_covariance",
+        "isr_convoluted_fit_implementation",
+    }
+    require(
+        required_v6_blockers.issubset(v6_blockers),
+        f"V6 gate does not preserve all human-gate blockers: {required_v6_blockers - v6_blockers}",
+    )
+    require(
+        row_inputs_v6["anti_tautology_guards"]["derive_luminosity_from_counts"] is False,
+        "V6 row inputs derive luminosity from counts",
+    )
+    require(
+        row_inputs_v6["anti_tautology_guards"]["derive_correction_from_table21_agreement"] is False,
+        "V6 row inputs derive corrections from Table 21 agreement",
+    )
+    require(
+        row_inputs_v6["anti_tautology_guards"]["derive_correction_from_archive_fraction"] is False,
+        "V6 row inputs derive corrections from archive fractions",
+    )
+    require(
+        row_inputs_v6["anti_tautology_guards"]["table21_used_for_calibration"] is False,
+        "V6 row inputs mark Table 21 as calibration",
+    )
+    require(len(row_inputs_v6["rows"]) == 12, "V6 row input table does not contain 12 rows")
+    require(
+        all(row["table21_validation"]["table21_used_for_calibration"] is False for row in row_inputs_v6["rows"]),
+        "At least one V6 row marks Table 21 as calibration",
+    )
+    require(
+        any(row["excluded_from_reduced_fit"] is True for row in row_inputs_v6["rows"]),
+        "V6 row inputs do not identify rows excluded from the reduced diagnostic fit",
+    )
+    require(
+        period_mapping_v6["executive_status"] == "blocked_exact_mapping_not_recovered",
+        "V6 period mapping does not preserve the exact-mapping blocker",
+    )
+    require(period_mapping_v6["human_gate_blocker"] is True, "V6 period mapping is not marked as a human-gate blocker")
+    require(
+        generated_before_v6["executive_status"]
+        == "near_peak_generated_before_candidate_audited_not_scan_wide_final",
+        "V6 generated-before audit has an unexpected status",
+    )
+    require(
+        generated_before_v6["candidate_supports_near_peak_denominator"] is True,
+        "V6 generated-before audit lost near-peak candidate support",
+    )
+    require(
+        generated_before_v6["candidate_supports_scan_wide_final_efficiency"] is False,
+        "V6 generated-before audit claims scan-wide final efficiency support",
+    )
+    require(
+        generated_before_v6["anti_tautology_guard"]["derive_efficiency_from_table21"] is False,
+        "V6 generated-before audit derives efficiency from Table 21",
+    )
+    require(len(covariance_v6["row_labels"]) == 12, "V6 covariance is not row-level over 12 rows")
+    require(
+        covariance_v6["diagnostics"]["is_psd_with_tolerance"] is True,
+        "V6 covariance diagnostics are not PSD",
+    )
+    require(
+        covariance_v6["diagnostics"]["full_covariance_used_in_reduced_fit"] is True,
+        "V6 covariance does not record full-covariance reduced-fit use",
+    )
+    require(
+        len(covariance_v6["missing_components_for_final_covariance"]) >= 5,
+        "V6 covariance does not serialize missing final-covariance components",
+    )
+    require(
+        reduced_fit_v6["fit_status"] == "computed_reduced_diagnostic_not_final",
+        "V6 reduced fit was not computed as a non-final diagnostic",
+    )
+    require(reduced_fit_v6["ndf"] > 0, "V6 reduced fit has non-positive degrees of freedom")
+    require(reduced_fit_v6["fit_triviality_alarm"] is False, "V6 reduced fit triggers the triviality alarm")
+    require(reduced_fit_v6["full_covariance_used"] is True, "V6 reduced fit does not use the full covariance")
+    require(
+        reduced_fit_v6["model"]["name"] == "toy_lorentzian_fixed_external_mz_gamma_not_isr_convoluted",
+        "V6 reduced fit is not labelled as a toy non-ISR model",
+    )
+    require(
+        reduced_fit_v6["fixed_external_parameters"]["fixed_external_reference_not_local_result"] is True,
+        "V6 reduced fit fixed references are not marked external",
+    )
+    require(
+        reduced_fit_v6["final_result_authorization"]["final_results_authorized"] is False,
+        "V6 reduced fit authorizes final results",
+    )
+    require(
+        reduced_fit_v6["final_result_authorization"]["quotes_final_mz_gamma_sigma0_had"] is False,
+        "V6 reduced fit quotes final hadronic parameters",
+    )
+    v6_reason = reduced_fit_v6["final_result_authorization"]["reason_not_final"].lower()
+    require(
+        "not final" in v6_reason or "non-final" in v6_reason,
+        "V6 reduced fit does not state why it is not final",
+    )
+    require(unblockability_v6["human_gate_package_ready"] is False, "V6 unblockability marks human gate ready")
+    require(unblockability_v6["phase4c_authorized"] is False, "V6 unblockability authorizes Phase 4c")
+    require(unblockability_v6["final_results_authorized"] is False, "V6 unblockability authorizes final results")
+    require(
+        unblockability_v6["downscope_recommendation"] == "formal_review_required",
+        "V6 unblockability lacks the formal-review downscope recommendation",
+    )
+    require(
+        required_v6_blockers.issubset(
+            {item["criterion"] for item in unblockability_v6["criteria"] if item["needed_before_human_gate"]}
+        ),
+        "V6 unblockability matrix omits at least one required human-gate blocker",
+    )
+    require(
+        all(
+            item["passes_human_gate"] is False
+            for item in unblockability_v6["criteria"]
+            if item["needed_before_human_gate"]
+        ),
+        "V6 unblockability matrix passes a required human-gate blocker",
+    )
+    require(
+        any(
+            item["criterion"] == "fit_triviality_alarm_for_diagnostic" and item["passes_human_gate"] is True
+            for item in unblockability_v6["criteria"]
+        ),
+        "V6 unblockability matrix does not document the cleared diagnostic triviality alarm",
+    )
+    require(
+        (RESULTS / "hadronic_lineshape_row_inputs_v6.csv").exists(),
+        "Missing V6 row-level CSV output",
+    )
 
     frac = split["totals"]["partial_entry_fraction"]
     require(0.095 <= frac <= 0.105, f"Partial entry fraction outside broad 10 percent check: {frac}")
@@ -369,6 +568,21 @@ def main() -> None:
     require("table21_used_for_calibration=false" in gate_text, "Gate artifact lacks Table 21 validation-only guard")
     require("toy Lorentzian" in gate_text, "Gate artifact does not label the fit as toy")
     require("must not be quoted as final" in gate_text, "Gate artifact does not block final parameter quoting")
+    gate_v6_artifact = OUT / "HADRONIC_LINESHAPE_GATE_v6.md"
+    require(gate_v6_artifact.exists(), f"Missing v6 hadronic lineshape gate artifact: {gate_v6_artifact}")
+    gate_v6_text = gate_v6_artifact.read_text()
+    gate_v6_lower = gate_v6_text.lower()
+    require("phase 4b v6 hadronic-lineshape gate continuation" in gate_v6_lower, "V6 artifact lacks v6 framing")
+    require("not a final result" in gate_v6_lower, "V6 artifact does not block final-result interpretation")
+    require("phase 4c" in gate_v6_lower, "V6 artifact does not preserve the Phase 4c guard")
+    require("Table 21" in gate_v6_text, "V6 artifact does not document Table 21")
+    require("not used for calibration" in gate_v6_lower, "V6 artifact lacks Table 21 calibration guard")
+    require("not used to tune" in gate_v6_lower, "V6 artifact lacks Table 21 tuning guard")
+    require("not ISR-convoluted" in gate_v6_text, "V6 artifact does not label the fit as non-ISR")
+    require("not ZFITTER-equivalent" in gate_v6_text, "V6 artifact does not block ZFITTER-equivalent claims")
+    require("not a measurement" in gate_v6_lower, "V6 artifact does not block resonance-parameter interpretation")
+    require("formal_review_required" in gate_v6_text, "V6 artifact lacks the formal-review downscope recommendation")
+    require("reviewed downscope or pause for external inputs" in gate_v6_lower, "V6 artifact lacks next-action framing")
     log.info("Phase 4b partial artifact checks passed")
 
 

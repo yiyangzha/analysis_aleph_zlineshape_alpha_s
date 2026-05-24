@@ -1,0 +1,161 @@
+{
+  "chi2": 5327.120088477479,
+  "created_utc": "2026-05-24T17:06:43+00:00",
+  "diagnostic_parameters_not_final_results": {
+    "toy_amplitude_nb_not_sigma0_had": 31.675442213725482,
+    "toy_amplitude_uncertainty_nb": 0.07665792383686304
+  },
+  "excluded_rows": [
+    {
+      "reason": "published_luminosity_status_not_independent_measured",
+      "row_id": "1994:peak-no-sical"
+    },
+    {
+      "reason": "published_luminosity_status_not_independent_measured",
+      "row_id": "1995:peak-pre-scan"
+    }
+  ],
+  "final_result_authorization": {
+    "final_results_authorized": false,
+    "human_gate_package_ready": false,
+    "phase4c_authorized": false,
+    "quotes_final_mz_gamma_sigma0_had": false,
+    "reason_not_final": "The v6 fit, if present, is a non-final row-level diagnostic with candidate inputs, incomplete covariance, and a toy non-ISR model. It is not a local M_Z, Gamma_Z, or sigma0_had measurement."
+  },
+  "fit_status": "computed_reduced_diagnostic_not_final",
+  "fit_triviality_alarm": false,
+  "fixed_external_parameters": {
+    "aleph_sigma0_had_reference_nb": {
+      "uncertainty": 0.058,
+      "value": 41.559
+    },
+    "fixed_external_reference_not_local_result": true,
+    "fixed_gamma_z_gev": {
+      "uncertainty": 0.0043,
+      "value": 2.4951
+    },
+    "fixed_m_z_gev": {
+      "uncertainty": 0.0031,
+      "value": 91.1885
+    },
+    "source": {
+      "doi": "10.1007/s100520000319",
+      "key": "ALEPHZedometry1999",
+      "strategy_path": "phase1_strategy/outputs/STRATEGY.md",
+      "title": "Measurement of the Z Resonance Parameters at LEP",
+      "url": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf"
+    },
+    "status": "recovered_from_strategy_reference"
+  },
+  "full_covariance_used": true,
+  "input_granularity": "row_level_10_percent_candidate",
+  "model": {
+    "formula": "sigma = A * (Gamma_Z^2 / 4) / ((sqrt_s - M_Z)^2 + Gamma_Z^2 / 4)",
+    "limitations": [
+      "No ISR convolution.",
+      "No photon exchange, gamma/Z interference, or electroweak corrections.",
+      "No beam-energy spread correction.",
+      "Not a ZFITTER, TOPAZ0, or MIZA equivalent."
+    ],
+    "name": "toy_lorentzian_fixed_external_mz_gamma_not_isr_convoluted",
+    "source_status": "diagnostic_only; fixed M_Z and Gamma_Z are external ALEPH reference values, not local results"
+  },
+  "n_parameters": 1,
+  "n_points": 10,
+  "ndf": 9,
+  "p_value": 0.0,
+  "row_residuals": [
+    {
+      "candidate_sigma_nb": 35.073701665689796,
+      "diagonal_uncertainty_nb": 0.25523259536182935,
+      "pull_diagonal": 13.921876091624906,
+      "residual_nb": 3.553316567171226,
+      "row_id": "1992:lcal",
+      "sqrt_s_gev": 91.276,
+      "toy_fit_sigma_nb": 31.52038509851857
+    },
+    {
+      "candidate_sigma_nb": 29.99610447166084,
+      "diagonal_uncertainty_nb": 0.22730632531115197,
+      "pull_diagonal": -6.795804058640868,
+      "residual_nb": -1.544729248104268,
+      "row_id": "1992:sical",
+      "sqrt_s_gev": 91.27,
+      "toy_fit_sigma_nb": 31.540833719765107
+    },
+    {
+      "candidate_sigma_nb": 33.9867581300226,
+      "diagonal_uncertainty_nb": 0.29858440004259595,
+      "pull_diagonal": 8.627064001983957,
+      "residual_nb": 2.5759067291614564,
+      "row_id": "1993:peak-pre-scan",
+      "sqrt_s_gev": 91.303,
+      "toy_fit_sigma_nb": 31.410851400861144
+    },
+    {
+      "candidate_sigma_nb": 10.541730503902837,
+      "diagonal_uncertainty_nb": 0.1330104434470565,
+      "pull_diagonal": -0.5957132217419454,
+      "residual_nb": -0.07923607979117087,
+      "row_id": "1993:peak-2",
+      "sqrt_s_gev": 89.432,
+      "toy_fit_sigma_nb": 10.620966583694008
+    },
+    {
+      "candidate_sigma_nb": 32.09572637161184,
+      "diagonal_uncertainty_nb": 0.22192743066517875,
+      "pull_diagonal": 1.893997278865841,
+      "residual_nb": 0.42032994978553617,
+      "row_id": "1993:peak",
+      "sqrt_s_gev": 91.187,
+      "toy_fit_sigma_nb": 31.675396421826303
+    },
+    {
+      "candidate_sigma_nb": 14.37968491267757,
+      "diagonal_uncertainty_nb": 0.15027120513128456,
+      "pull_diagonal": 28.636193676165718,
+      "residual_nb": 4.303195334090292,
+      "row_id": "1993:peak+2",
+      "sqrt_s_gev": 93.015,
+      "toy_fit_sigma_nb": 10.076489578587278
+    },
+    {
+      "candidate_sigma_nb": 29.13933103019897,
+      "diagonal_uncertainty_nb": 0.10178244252119927,
+      "pull_diagonal": -24.902534839122506,
+      "residual_nb": -2.5346408208951487,
+      "row_id": "1994:peak",
+      "sqrt_s_gev": 91.197,
+      "toy_fit_sigma_nb": 31.67397185109412
+    },
+    {
+      "candidate_sigma_nb": 9.934858262570797,
+      "diagonal_uncertainty_nb": 0.12970959990511421,
+      "pull_diagonal": -5.787225682711143,
+      "residual_nb": -0.7506587278650638,
+      "row_id": "1995:peak-2",
+      "sqrt_s_gev": 89.44,
+      "toy_fit_sigma_nb": 10.685516990435861
+    },
+    {
+      "candidate_sigma_nb": 53.94264676100254,
+      "diagonal_uncertainty_nb": 0.4155083018901911,
+      "pull_diagonal": 54.01608769228262,
+      "residual_nb": 22.444132871772002,
+      "row_id": "1995:peak",
+      "sqrt_s_gev": 91.282,
+      "toy_fit_sigma_nb": 31.49851388923054
+    },
+    {
+      "candidate_sigma_nb": 13.736668327197384,
+      "diagonal_uncertainty_nb": 0.14330133948278387,
+      "pull_diagonal": 23.018557391034715,
+      "residual_nb": 3.2985901070966097,
+      "row_id": "1995:peak+2",
+      "sqrt_s_gev": 92.968,
+      "toy_fit_sigma_nb": 10.438078220100774
+    }
+  ],
+  "scenario_id": "generated_before_to_reconstructed_selected_efficiency_candidate",
+  "validation_use": "nonfinal_row_level_scale_and_residual_diagnostic_only"
+}

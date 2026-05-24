@@ -1669,3 +1669,41 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Applied repository postprocessing plus TeX-only table-caption and wide-table layout repairs. Physics content, numbers, conclusions, scope, figures, and bibliography entries were not changed.
 - Compiled `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v5.pdf` with pixi-managed Tectonic. The log reports 10 pages, no unresolved refs/citations, and no overfull hboxes.
 - Verification passed: formatting/log checks, referenced figure existence checks, `pixi run p4b-check`, `pixi run lint-plots`, and `git diff --check`.
+
+## 2026-05-24T17:10:00Z - Phase 4b v6 hadronic-lineshape gate implementation start
+
+- Orchestrator approved the v6 executor plan with Phase 4b-only constraints:
+  no AN update, no Phase 4c authorization, no final local resonance/lepton/
+  `R_l`/`N_nu`/alpha-s/D19 thrust results, and no Table 21 calibration.
+- Process limitation remains recorded: repository instructions require
+  `model: "opus"` for subagents, but this interface exposes no model
+  override; this pass uses the inherited model.
+- Tooling limitation remains recorded: this interface exposes no dedicated
+  Read tool; implementation inspection used Pixi-backed full-file reads and
+  non-mutating shell discovery fallbacks.
+- Implementation scope is versioned/non-destructive v6 hadronic-lineshape
+  outputs, figures, checks, and Pixi tasks under the existing Phase 4b
+  executor boundary.
+
+## 2026-05-24T17:20:00Z - Phase 4b v6 hadronic-lineshape gate implementation verification
+
+- Generated `HADRONIC_LINESHAPE_GATE_v6.md`, row-level v6 JSON/CSV outputs,
+  the v6 unblockability matrix, and five v6 figure pairs under
+  `phase4_inference/4b_partial/outputs/`.
+- The v6 reduced diagnostic uses 12 row-level candidate inputs, excludes
+  non-independent/indicative luminosity rows from the reduced fit, uses the
+  row-level candidate covariance, and clears only the triviality alarm
+  (`ndf=9`, `fit_triviality_alarm=false`). It remains a non-final toy
+  diagnostic, not a local resonance-parameter result.
+- Human-gate readiness remains false. The explicit remaining blockers are
+  exact local period/luminosity denominator mapping, correction/background
+  applicability, full generated-to-selected efficiency semantics, off-peak
+  acceptance or detector MC, full fit covariance, and ISR-convoluted
+  ZFITTER-equivalent fit implementation.
+- Verification passed: `pixi run p4b-hadronic-lineshape-gate-v6`, `pixi run
+  p4b-hadronic-lineshape-plots-v6`, `pixi run p4b-check`, `pixi run
+  p4a-check`, `pixi run lint-plots`, `git diff --check`, Pixi-managed
+  `py_compile`, and Pixi-managed JSON validation for the key v6 payloads.
+- Final v6 status before commit: `human_gate_package_ready=false`,
+  `phase4c_authorized=false`, `final_results_authorized=false`, and
+  `downscope_recommendation=formal_review_required`.
