@@ -2070,3 +2070,27 @@ compliance.
   unblinding, final hadronic lineshape results, event-shape results, local
   lepton results, local `R_l`, local `Gamma_l`, local `N_nu`, and alpha-s
   remain unauthorized.
+
+## 2026-05-24 UTC - Period/luminosity mapping source extension
+
+- Executed a targeted Phase 4b input-recovery extension for the
+  `exact_local_period_and_luminosity_denominator_mapping` blocker. Process
+  limitation recorded: repository instructions require `model: "opus"`, but
+  this API exposes no opus option.
+- Added the 2nd FCC Italy & France Workshop ALEPH-to-EDM4hep deck as useful
+  subset-level source context. The deck supports specific 1995 run ranges,
+  CLAS 16 selected-count and luminosity examples, Mini-DST file examples, a
+  partial-ROOT-file caveat, and FCCAnalysis-vs-ALPHA validation counts, but it
+  does not map the local compact ROOT archive to EP-99-104 Table 4 rows or
+  luminosity denominators.
+- A local metadata-only `pixi run py` check found overlap between FCC-named
+  runs and local `LEP1Data1995_recons_aftercut-MERGED.root` `RunNo` values,
+  but the counts do not establish a global namespace conversion, archive
+  completeness, or sampling semantics.
+- Wrote
+  `phase4_inference/input_recovery/outputs/period_luminosity_mapping_source_extension_20260524T224955Z.md`
+  and matching JSON. The blocker verdict remains
+  `blocked_exact_mapping_not_recovered` with `current_passes=false`. No Phase
+  4b 10 percent validation, AN/PDF update, human gate, Phase 4c, full
+  unblinding, final hadronic lineshape result, local lepton result, local
+  `R_l`, local `N_nu`, or alpha-s result was produced or authorized.

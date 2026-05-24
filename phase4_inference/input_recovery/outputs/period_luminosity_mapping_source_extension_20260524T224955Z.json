@@ -1,0 +1,174 @@
+{
+  "artifact": "phase4_inference/input_recovery/outputs/period_luminosity_mapping_source_extension_20260524T224955Z.md",
+  "created_utc": "2026-05-24T22:49:55Z",
+  "scope": "targeted Phase 4b source recovery for exact local period and luminosity-denominator mapping",
+  "process_limitations": {
+    "opus_required_by_repo": true,
+    "opus_available_in_api": false,
+    "opus_compliance_claimed": false,
+    "read_tool_available": false,
+    "rg_available": false
+  },
+  "authorization": {
+    "phase4b_10_percent_validation_executed": false,
+    "analysis_note_modified": false,
+    "pdf_modified": false,
+    "human_gate_package_ready": false,
+    "phase4c_authorized": false,
+    "full_unblinding_performed": false,
+    "final_results_authorized": false,
+    "local_lepton_results_authorized": false,
+    "local_R_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "alpha_s_authorized": false
+  },
+  "exact_local_period_and_luminosity_denominator_mapping": {
+    "blocker_id": "exact_local_period_and_luminosity_denominator_mapping",
+    "current_status": "blocked_exact_mapping_not_recovered",
+    "current_passes": false,
+    "official_run_boundaries_for_all_local_table4_rows_recovered": false,
+    "local_compact_filename_to_table4_period_mapping_recovered": false,
+    "local_runno_to_luminosity_denominator_mapping_recovered": false,
+    "local_archive_sampling_or_prescale_semantics_recovered": false,
+    "dphep_fcc_to_local_runno_global_namespace_conversion_recovered": false,
+    "luminosity_derived_from_counts": false,
+    "table21_used_for_mapping_or_correction": false,
+    "archive_fraction_used_for_mapping_or_correction": false
+  },
+  "sources": [
+    {
+      "source_id": "aleph_ep_99_104_table4",
+      "title": "ALEPH CERN-EP-99-104 Table 4",
+      "url": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf",
+      "provenance": "published_external_input",
+      "status": "source_confirmed_but_not_blocker_resolving",
+      "evidence": [
+        "official period labels",
+        "luminosity-weighted centre-of-mass energies",
+        "integrated luminosities",
+        "luminosity status notes"
+      ],
+      "missing_for_blocker": [
+        "local compact ROOT RunNo boundaries",
+        "local compact ROOT file-name mapping",
+        "archive sampling or skim semantics"
+      ]
+    },
+    {
+      "source_id": "fcc_italy_france_2024_aleph2edm4hep",
+      "title": "ALEPH to EDM4hep, 2nd FCC Italy & France Workshop",
+      "url": "https://indico.cern.ch/event/1457081/contributions/6166116/attachments/2960576/5207373/Aleph2EDM4hep.pdf",
+      "provenance": "published_external_input",
+      "status": "source_confirmed_but_not_blocker_resolving",
+      "supported_values": {
+        "subset_year": 1995,
+        "subset_energy_context": "about 91 GeV",
+        "subset_run_ranges": [
+          [37223, 37230],
+          [37272, 37275]
+        ],
+        "subset_events_before_clas16": 34327,
+        "clas16_selected_events": 6230,
+        "subset_luminosity_context_nb_inv": 204.2,
+        "example_minidst_file": "/eos/experiment/aleph/LEP1/DATA/MINI/1995/Y15223.44.AL",
+        "root_file_partial_dump_caveat": true,
+        "validation_files": [
+          {
+            "file": "1992/Y15222.40.AL",
+            "fccanalysis_events": 22990,
+            "alpha_events": 22981,
+            "relative_difference_percent": 0.04
+          },
+          {
+            "file": "1993/Y15223.10.AL",
+            "fccanalysis_events": 21316,
+            "alpha_events": 21316,
+            "relative_difference_percent": 0.0
+          },
+          {
+            "file": "1994/ZD4007.1.AL",
+            "fccanalysis_events": 10525,
+            "alpha_events": 10524,
+            "relative_difference_percent": 0.01
+          },
+          {
+            "file": "1995/Y15223.28.AL",
+            "fccanalysis_events": 30320,
+            "alpha_events": 30314,
+            "relative_difference_percent": 0.02
+          },
+          {
+            "file": "1995/Y15223.44.AL",
+            "fccanalysis_events": 23189,
+            "alpha_events": 23187,
+            "relative_difference_percent": 0.01
+          }
+        ]
+      },
+      "not_used_as": [
+        "local compact ROOT to Table 4 mapping",
+        "archive sampling fraction",
+        "luminosity denominator for local compact ROOT",
+        "correction or calibration input",
+        "final physics result"
+      ]
+    },
+    {
+      "source_id": "dphep_2024_aleph2edm4hep",
+      "title": "ALEPH DATA IN EDM4HEP, DPHEP Workshop",
+      "url": "https://indico.cern.ch/event/1432766/contributions/6096160/attachments/2939068/5162972/ALEPH2EDM4hep_DPHEP.pdf",
+      "provenance": "published_external_input",
+      "status": "source_confirmed_but_not_blocker_resolving",
+      "unsupported_rejected_values_not_reused": [
+        "41600-41750",
+        "41751-41950",
+        "41951-42499",
+        "10440",
+        "53977",
+        "13572"
+      ],
+      "global_namespace_conversion_to_local_root_runno_proven": false
+    }
+  ],
+  "local_diagnostics": {
+    "provenance": "measured_from_archived_data",
+    "status": "candidate_only_not_activated",
+    "file": "/sandbox/work/data/LEP1Data1995_recons_aftercut-MERGED.root",
+    "checked_run_ranges": [
+      [37223, 37230],
+      [37272, 37275]
+    ],
+    "entries_in_ranges": 4722,
+    "passesAll_in_ranges": 4452,
+    "run_counts": {
+      "37223": 187,
+      "37226": 115,
+      "37228": 52,
+      "37229": 109,
+      "37230": 520,
+      "37272": 1486,
+      "37273": 370,
+      "37275": 1883
+    },
+    "energy_values_gev": [
+      91.26599884033203,
+      91.26899719238281,
+      91.27100372314453,
+      91.27200317382812,
+      91.27300262451172,
+      91.2760009765625,
+      91.2770004272461
+    ],
+    "interpretation": "local RunNo overlap with FCC subset identifiers, but not a source-supported global namespace conversion or Table 4 luminosity-denominator mapping"
+  },
+  "candidate_mappings": {
+    "nearest_energy_local_to_table4": {
+      "source_path": "phase3_selection/outputs/hadronic_period_luminosity_map.json",
+      "provenance": "measured_from_archived_data",
+      "published_inputs_provenance": "published_external_input",
+      "status": "candidate_only_not_activated",
+      "current_passes": false
+    }
+  },
+  "blocker_verdict": "blocked_exact_mapping_not_recovered"
+}
