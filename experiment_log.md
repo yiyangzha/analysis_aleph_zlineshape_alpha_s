@@ -1519,3 +1519,11 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Adjudicated Phase 4a v4 reviews, including the original critical BLOCKED findings, critical re-review PASS, original plot FAIL, plot re-review FAIL, plot re-review iteration 2 PASS, physics PASS, constructive PASS, BibTeX PASS, and fix records.
 - Final arbiter verdict: PASS for Phase 4a v4 preparation only, with zero unresolved Category A/B findings. This does not authorize Phase 4b execution, Phase 4c, human gate, unblinding, final local Z-lineshape/lepton/`R_l`/`N_nu`/alpha-s results, or D19 thrust continuation.
 - Verification passed: `pixi run p4a-check`, `pixi run lint-plots`, `git diff --check`, `pdfinfo` smoke check, `pdftotext` readiness/provenance smoke check, and `ANALYSIS_NOTE_4a_v4.log` warning smoke check.
+
+## 2026-05-24 UTC - Phase 4b v4 status-only typesetting
+
+- Recorded spawn limitation: repository instructions require `model: "opus"` for subagents, but this interface exposes no model override.
+- Generated `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v4.tex` from the v4 status-only markdown with pixi-managed pandoc, pandoc-crossref, citeproc, and the Phase 4 inference preamble.
+- Applied repository postprocessing and a TeX-only table-caption layout repair matching the established Phase 4b v3 pattern; no physics content, numbers, conclusions, scope, or bibliography entries were changed.
+- Compiled `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v4.pdf` with pixi-managed Tectonic. The log reports 9 pages, no unresolved refs/citations, and no overfull hboxes.
+- Verification passed: `pixi run p4b-check`, `pixi run lint-plots`, formatting/log checks, figure path existence checks, and `git diff --check`.

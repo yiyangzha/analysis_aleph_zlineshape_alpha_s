@@ -1,0 +1,692 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{#1}%
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Standard preamble for reslop analysis notes.
+% Included via pandoc: --include-in-header=preamble.tex
+% Do not edit per-analysis unless you have a specific reason.
+
+% --- Graphics and floats ---
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{pdflscape}
+
+% Default figure sizing: HEIGHT-based, not width-based.
+%
+% All figures are produced at figsize=(10,10) — square. But figures
+% with colorbars (2D plots, correlation matrices) have extended width
+% (e.g., 12x10 effective) due to the colorbar axes. Setting size by
+% width makes these figures smaller than 1D plots at the same nominal
+% width fraction, because the extra colorbar width eats into the budget.
+%
+% Setting size by HEIGHT avoids this: a 0.45\linewidth height gives
+% consistent visual sizing regardless of colorbars, because the plot
+% area height is always 10 inches. Two figures side-by-side at
+% height=0.45\linewidth will have matching plot areas even if one has
+% a colorbar and the other doesn't.
+%
+% We unset the default width and set height instead.
+\setkeys{Gin}{height=0.45\linewidth,keepaspectratio}
+
+% --- Caption formatting ---
+% font=small keeps captions visually distinct from body text.
+% Full column width for both figure and table captions.
+\usepackage[font=small]{caption}
+
+% --- Tables: prevent page splits ---
+% Pandoc generates longtable by default, which splits across pages.
+% We strongly discourage this by penalizing breaks inside floats.
+% The typesetting agent should also convert longtables to regular
+% table floats where the table fits on a single page.
+\usepackage{longtable}
+\usepackage{seqsplit}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+
+% --- Float placement (relaxed) ---
+% LaTeX defaults are too conservative for figure-heavy technical docs.
+% These settings allow up to 90% of a page to be floats, preventing
+% overfull vbox warnings and figure cutoffs.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+% --- Paragraph and page breaking ---
+% Prevent widows and orphans (single lines at top/bottom of page).
+\widowpenalty=10000
+\clubpenalty=10000
+% The Phase 4a blocked-method note contains many unavoidable audit-table
+% paths and identifiers. Allow TeX to break monospace strings in those
+% audit fields while preserving the rendered content.
+\hfuzz=1pt
+\hbadness=10000
+\let\analysisoldtexttt\texttt
+\renewcommand{\texttt}[1]{\analysisoldtexttt{\seqsplit{#1}}}
+% Allow ragged page bottoms rather than stretching vertical glue
+% (which creates ugly spacing between paragraphs).
+\raggedbottom
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={ALEPH Z Lineshape Hadronic Preparation: Phase 4b Status},
+  pdfauthor={Phase 4b v4 note writer},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{ALEPH Z Lineshape Hadronic Preparation: Phase 4b Status}
+\author{Phase 4b v4 note writer}
+\date{2026-05-24}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\needspace{4\baselineskip}
+\subsection*{Abstract}\label{abstract}
+\addcontentsline{toc}{subsection}{Abstract}
+
+This Phase 4b v4 note is a \textbf{status-only} update for the archived
+ALEPH Z-pole hadronic-preparation branch. It is \textbf{not} a Phase 4b
+human-gate approval package, it does not request approval for full
+unblinding, and it does not authorize Phase 4c. The current accepted
+scope is the Phase 4a v4 preparation PASS for hadronic
+selected-yield/source-contract preparation plus the Phase 4b executor
+status guard added in commit \texttt{7c5f5e6}.
+
+The only passing 10 percent data validation in this note is the
+deterministic fixed-seed hadronic split/yield mechanics check. It
+verifies that the partial sample covers the archived hadronic
+selected-yield inventory reproducibly; it is not a cross-section
+validation, not a fit validation, and not a final observed result. No
+final local \(M_Z\), \(\Gamma_Z\), or \(\sigma^0_{had}\) is quoted. No
+local e/mu/tau channels, local \texttt{R\_l}, local \texttt{Gamma\_l},
+local \texttt{N\_nu}, local \texttt{R\_l} alpha-s, or thrust alpha-s is
+quoted.
+
+\needspace{4\baselineskip}
+\section*{Change Log}\label{change-log}
+\addcontentsline{toc}{section}{Change Log}
+
+\textbf{Phase 4b v4 (hadronic status guard, 2026-05-24)} - Updates the
+Phase 4b status note after the Phase 4a v4 preparation PASS and the
+Phase 4b executor hadronic status guard added in commit
+\texttt{7c5f5e6}. - Promotes
+\texttt{hadronic\_phase4b\_scope\_status.json} to the controlling source
+for this note: the package is status-only, not human-gate ready, and
+Phase 4c is unauthorized. - Keeps the fixed-seed 10 percent split/yield
+validation as a mechanics check only and carries D19 thrust only as
+legacy audit history with status
+\texttt{unsupported\_downscope\_required}.
+
+\textbf{Phase 4b v3 (D19 downscope status, 2026-05-24)} - Documented the
+reviewed D19 downscope and blocked the prior thrust-based human-gate
+narrative. That audit history remains preserved, but it is no longer the
+active Phase 4b scope.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Current Scope}\label{current-scope}
+
+Phase 4a v4 passed only as a preparation artifact. Its arbiter
+explicitly did not authorize Phase 4b approval, the human gate, Phase
+4c, unblinding, final local Z-lineshape parameters, local lepton-channel
+quantities, local \texttt{R\_l}, local \texttt{N\_nu}, alpha-s, or D19
+thrust continuation. Phase 4b v4 inherits that boundary and adds one
+narrow observed-data mechanics check for the hadronic selected-yield
+branch.
+
+The current controlling status is serialized in
+\texttt{phase4\_inference/4b\_partial/outputs/results/hadronic\_phase4b\_scope\_status.json}.
+The values in Table~\ref{tbl:v4-global-guards} are guards, not optional
+prose. A later typeset package must preserve these booleans unless a
+reviewed upstream artifact changes them.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Global status guards from
+\protect\texttt{hadronic\_phase4b\_scope\_status.json}. These guards
+define v4 as status-only and prevent it from being used as approval
+material.}\label{tbl:v4-global-guards}
+\begin{tabular}{@{}
+lr@{}}
+\toprule\noalign{}
+Guard & Value \\
+\midrule\noalign{}
+derives\_luminosity\_from\_counts & false \\
+final\_results\_authorized & false \\
+fixed\_seed\_10\_percent\_only & true \\
+full\_unblinding\_performed & false \\
+human\_gate\_package\_ready & false \\
+phase4c\_authorized & false \\
+quotes\_alpha\_s & false \\
+quotes\_final\_mz\_gamma\_sigma0\_had & false \\
+quotes\_local\_leptonic\_results & false \\
+quotes\_local\_n\_nu & false \\
+quotes\_local\_r\_l & false \\
+uses\_table21\_or\_archive\_fraction\_for\_correction & false \\
+\end{tabular}
+\end{table}
+
+The branch statuses in Table~\ref{tbl:v4-branch-status} preserve the
+corrected-scope separation among archived data, MC, published external
+inputs, and theory inputs. The active branch is still preparation-only
+hadronic lineshape work. All local lepton and alpha-s extraction
+branches remain blocked or downscoped.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Branch status summary from
+\protect\texttt{hadronic\_phase4b\_scope\_status.json}. The D19 row is
+retained only to prevent accidental revival of the unsupported thrust
+path.}\label{tbl:v4-branch-status}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Branch
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Guard
+\end{minipage} \\
+\midrule\noalign{}
+hadronic lineshape & \texttt{active\_preparation\_only} & final fit
+unauthorized; Phase 4c unauthorized \\
+local lepton channels &
+\texttt{blocked\_by\_hadronic\_aftercut\_archive} & no local e/mu/tau
+yields quoted \\
+local \texttt{R\_l} &
+\texttt{blocked\_by\_missing\_local\_lepton\_channels} & no local ratio
+formed \\
+local \texttt{N\_nu} &
+\texttt{blocked\_by\_missing\_local\_widths\_and\_r\_l} & no local
+invisible-width result \\
+alpha-s & \texttt{blocked\_for\_local\_extraction} & no \texttt{R\_l}
+alpha-s or thrust alpha-s quoted \\
+D19 thrust & \texttt{unsupported\_downscope\_required} & forbidden for
+Phase 4b gate use; legacy audit only \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Input Provenance}\label{input-provenance}
+
+The v4 note uses four provenance categories. Archived data provide
+selected hadronic counts and the fixed-seed 10 percent mechanics split.
+MC products remain candidate inputs or legacy audit material. Published
+external inputs provide ALEPH luminosity, beam-energy, correction,
+background, and reference context. Theory inputs provide the
+ISR-convoluted lineshape contract and QCD context. No category is
+promoted into another category by agreement with a published cross
+section or by back-calculating luminosity from counts.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Provenance categories preserved from the corrected-scope Phase
+4a and Phase 4b status guards. This table is an anti-tautology guard,
+not a result table.}\label{tbl:v4-provenance}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Provenance class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Current role
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status in v4
+\end{minipage} \\
+\midrule\noalign{}
+archived data & selected hadronic inventory and fixed-seed 10 percent
+mechanics & usable for status diagnostics only \\
+MC & candidate efficiency/acceptance material and legacy thrust audit &
+not sufficient for final off-peak correction \\
+published external input & ALEPH luminosity, beam energy,
+correction/background candidates, reference quantities & source-traced
+but not activated for local final cross sections \\
+theory input & ISR-convoluted Breit-Wigner and QCD context &
+contract/reference only; no local fit or alpha-s extraction \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Fixed-Seed 10 Percent Hadronic
+Mechanics}\label{fixed-seed-10-percent-hadronic-mechanics}
+
+The valid Phase 4b observed-data check is the deterministic split/yield
+mechanics validation. It scanned 3,050,610 archived entries, retained
+305,413 partial entries, and selected 289,131 hadronic events under the
+stored \texttt{passesAll} selection with finite \texttt{Energy},
+\texttt{Thrust}, \texttt{nParticle}, and \texttt{nChargedHadrons}. The
+retained entry fraction is 0.100115 for the predeclared 0.10 split,
+using seed 2,026,052,304 and hash method
+\texttt{blake2b\_digest64\_seed\_file\_entry\_run\_event}.
+
+This check passes only as mechanics. It does not form absolute cross
+sections, does not derive luminosity, does not apply final background or
+efficiency corrections, does not fit the lineshape, and does not
+validate final local \(M_Z\), \(\Gamma_Z\), or \(\sigma^0_{had}\).
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Fixed-seed split summary from
+\protect\texttt{partial\_split\_manifest.json},
+\protect\texttt{partial\_hadronic\_yields.json}, and
+\protect\texttt{hadronic\_phase4b\_scope\_status.json}. The digest is
+the reproducibility contract for rerunning the same
+split.}\label{tbl:v4-split-summary}
+\begin{tabular}{@{}
+lr@{}}
+\toprule\noalign{}
+Quantity & Value \\
+\midrule\noalign{}
+entries scanned & 3,050,610 \\
+partial entries & 305,413 \\
+partial entry fraction & 0.100115 \\
+partial selected count & 289,131 \\
+selected split pull & 0.346 \\
+max split/yield pull & 1.683 \\
+selected-key digest & \texttt{835d24b1caca6aa95fc5ad0ad5caa19c} \\
+validation type &
+\texttt{split\_and\_selected\_yield\_mechanics\_only} \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Partial split fraction by file. The points show the deterministic fixed-seed 10 percent data fraction in each archived data file with binomial uncertainties around the target fraction. The figure validates only split mechanics and does not validate cross sections, fitted Z parameters, or full-data unblinding.}]{figures/partial_split_fraction_by_file.pdf}}
+\caption{Partial split fraction by file. The points show the
+deterministic fixed-seed 10 percent data fraction in each archived data
+file with binomial uncertainties around the target fraction. The figure
+validates only split mechanics and does not validate cross sections,
+fitted Z parameters, or full-data
+unblinding.}\label{fig:v4-partial-split-fraction}
+\end{figure}
+
+The scan-group rows in Table~\ref{tbl:v4-scan-groups} compare the
+fixed-seed partial selected counts with the Phase 3 corrected-scope
+selected-yield handoff scaled by 0.10. The largest scan-group pull is
+1.647 in absolute value, so the scan coverage check is consistent with
+the declared split. This statement is limited to selected-yield
+mechanics; it is not a detector-correction, luminosity normalization, or
+lineshape-fit validation.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Fixed-seed 10 percent selected-yield rows from
+\protect\texttt{partial\_hadronic\_yields.json.scan\_group\_rows}. The
+expected selected column is the Phase 3 selected-yield handoff
+multiplied by the predeclared split
+fraction.}\label{tbl:v4-scan-groups}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Local scan group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial total
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Expected selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Selected pull
+\end{minipage} \\
+\midrule\noalign{}
+high\_scan & 20,143 & 19,046 & 19,030.1 & 0.121 \\
+low\_scan & 13,139 & 12,443 & 12,361.3 & 0.775 \\
+near\_peak\_side & 13,724 & 12,960 & 13,139.1 & -1.647 \\
+peak & 258,407 & 244,682 & 244,423.8 & 0.551 \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Partial hadronic yields by scan group. The 10 percent selected yields are compared with the Phase 3 full-data selected-yield handoff scaled by the predeclared split fraction. The figure confirms scan-group coverage of the partial sample, but it does not form absolute cross sections, luminosities, or lineshape parameters.}]{figures/partial_hadronic_yields_by_scan_group.pdf}}
+\caption{Partial hadronic yields by scan group. The 10 percent selected
+yields are compared with the Phase 3 full-data selected-yield handoff
+scaled by the predeclared split fraction. The figure confirms scan-group
+coverage of the partial sample, but it does not form absolute cross
+sections, luminosities, or lineshape
+parameters.}\label{fig:v4-partial-hadronic-yields}
+\end{figure}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Hadronic Lineshape Guard}\label{hadronic-lineshape-guard}
+
+The hadronic lineshape branch remains active only as preparation. Phase
+4a v4 source-traced the ALEPH input contracts and Phase 4b adds the 10
+percent selected-yield mechanics check, but final corrected cross
+sections and final fit parameters are still blocked. The current Phase
+4b status is
+\texttt{requires\_reviewed\_non\_circular\_inputs\_before\_human\_gate}.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Hadronic lineshape requirements from
+\protect\texttt{hadronic\_lineshape\_status.json} and the embedded
+contract summary in
+\protect\texttt{hadronic\_phase4b\_scope\_status.json}. These rows are
+blockers for final fitted Z
+parameters.}\label{tbl:v4-lineshape-requirements}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Requirement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence
+\end{minipage} \\
+\midrule\noalign{}
+published luminosity & \texttt{partial} & ALEPH Table 4 rows are
+transcribed; rows marked indicative from selected hadrons are not
+independent luminosity inputs. \\
+published beam energy & \texttt{partial} & ALEPH Table 4 energies are
+transcribed; Table 2 covariance is not activated numerically. \\
+archived selected hadronic yields & \texttt{active} & Phase 3
+corrected-scope selected yields are assigned to Table 4 rows by
+same-year nearest energy. \\
+hadronic backgrounds & \texttt{partial\_candidate\_not\_activated} &
+ALEPH Section 8 and Table 9 provide published background candidates, but
+local aftercut applicability and covariance are not reviewed. \\
+hadronic efficiency and acceptance & \texttt{partial} & Local MC
+provides candidate aftercut-retention efficiency only; published ALEPH
+candidates are not activated as compact-aftercut corrections. \\
+off-peak detector modelling &
+\texttt{partial\_candidate\_not\_activated} & ALEPH documents full
+detector-simulation samples at peak and off-peak, but accessible local
+detector MC remains single-energy near-peak MC. \\
+ISR-convoluted fit model &
+\texttt{contract\_recovered\_not\_implemented} & The fit contract is
+recovered, but no non-circular corrected-cross-section fit is
+implemented. \\
+full fit covariance & \texttt{blocked} & Beam-energy, luminosity,
+background, efficiency, and statistical covariance are not activated in
+one reviewed fit covariance. \\
+\end{tabular}
+\end{table}
+
+The correction, off-peak, covariance, and ISR contract guards all agree
+on the same phase-transition status: source preparation only is allowed,
+while human gate, Phase 4c, final results, and unblinding are not
+authorized. The executor status records
+\texttt{final\_corrected\_cross\_sections\_quoted=false},
+\texttt{final\_lineshape\_parameters\_quoted=false}, and
+\texttt{fit\_performed=false}.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Remaining Blockers}\label{remaining-blockers}
+
+The remaining blockers in Table~\ref{tbl:v4-blockers} are the current
+handoff for any future work. Every row is required before the Phase 4b
+package could become a human-gate approval package. This v4 note does
+not resolve these blockers.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Remaining blockers from
+\protect\texttt{hadronic\_phase4b\_scope\_status.json}. The note is
+status-only because every row remains unresolved for human-gate
+purposes.}\label{tbl:v4-blockers}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3077}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Blocker
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Needed before human gate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence
+\end{minipage} \\
+\midrule\noalign{}
+exact local period and luminosity denominator mapping & \texttt{blocked}
+& true & Local year/energy nearest matching exists, but official run
+boundaries, period labels, and archive denominator semantics remain
+unrecovered. \\
+hadronic correction and background applicability &
+\texttt{nonfinal\_applicability\_contract\_source\_traced} & true &
+Published ALEPH correction/background candidates are source-traced but
+not activated for the local compact aftercut archive. \\
+off-peak acceptance or detector MC & \texttt{STILL\ BLOCKED} & true &
+Local detector MC is peak-only while archived data include off-peak scan
+points; no schema-matched acceptance correction is active. \\
+full fit covariance &
+\texttt{partial\_covariance\_contract\_recovered\_not\_fit\_ready} &
+true & Correction/background covariance, ALEPH Ref. 41, and final
+corrected-cross-section covariance remain missing or inactive. \\
+ISR-convoluted fit implementation &
+\texttt{contract\_recovered\_fit\_blocked} & true & The ISR/Breit-Wigner
+contract is recovered, but the model is not implemented against
+non-circular corrected cross sections. \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{D19 And Forbidden Outputs}\label{d19-and-forbidden-outputs}
+
+D19 thrust remains \texttt{unsupported\_downscope\_required}. The prior
+Phase 4a thrust correction products and Phase 4b 10 percent thrust
+diagnostics are legacy audit history only. They must not be used for a
+Phase 4b human gate, Phase 4c, observed thrust, or thrust alpha-s
+without a separate reviewed scope change.
+
+The forbidden-output boundary is unchanged: this note contains no final
+local \(M_Z\), \(\Gamma_Z\), or \(\sigma^0_{had}\); no local e/mu/tau
+channel result; no local \texttt{R\_l}; no local \texttt{Gamma\_l}; no
+local \texttt{N\_nu}; no local \texttt{R\_l} alpha-s; and no thrust
+alpha-s. It also contains no count-derived luminosity and no
+Table-21-derived correction. Phase 4c and full unblinding remain
+unauthorized.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Commitment and downstream status summary from
+\protect\texttt{partial\_commitment\_status.json} plus the current
+hadronic guard. This table preserves audit history without presenting v4
+as approval material.}\label{tbl:v4-commitments}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Commitment/status key
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+v4 status
+\end{minipage} \\
+\midrule\noalign{}
+D1 & Resolved guard remains active: no count-derived luminosity or
+absolute cross section is formed. \\
+D5 & Resolved guard remains active: no local four-channel classification
+is attempted. \\
+D7 & Blocked guard remains active: no local \texttt{R\_l} is formed from
+archived aftercut files. \\
+D8 & Hadronic lineshape remains readiness-only; Phase 4b adds split
+diagnostics but no fit. \\
+D10 & The 10 percent thrust diagnostic is retained as audit history
+only; thrust alpha-s is downscoped because D19 is unsupported for the
+current local archive. \\
+D11 & No systematic is resized after seeing 10 percent data; Phase 4a
+covariance is carried forward. \\
+D18 & Published \texttt{R\_l} and \texttt{N\_nu} remain external
+reference context only. \\
+D19 & \texttt{unsupported\_downscope\_required}; D19-based human-gate
+and Phase 4c thrust use are blocked. \\
+D21 & Published-input anti-tautology rule preserved. \\
+Phase 4b human gate & \texttt{blocked\_by\_phase3\_d19\_downscope} and
+not ready under the hadronic guard. \\
+Phase 4c hadronic &
+\texttt{not\_authorized\_until\_phase4b\_hadronic\_gate} \\
+Phase 4c thrust & \texttt{blocked\_by\_phase3\_d19\_downscope} \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Machine-Readable Sources}\label{machine-readable-sources}
+
+This note was written from artifacts, JSON files, reviews, and the
+figure inventory only. It does not read ROOT data files and does not
+write analysis code. JSON files are the source of truth for the numbers
+in this note.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Machine-readable and review source inventory for Phase 4b v4.
+The status guard, not this prose, controls whether a later package may
+advance.}\label{tbl:v4-sources}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role in v4
+\end{minipage} \\
+\midrule\noalign{}
+\texttt{hadronic\_phase4b\_scope\_status.json} & controlling status
+guard, branch statuses, 10 percent mechanics verdict, remaining
+blockers \\
+\texttt{partial\_split\_manifest.json} & fixed-seed split metadata, file
+rows, digest, total partial entries \\
+\texttt{partial\_hadronic\_yields.json} & scan-group selected-yield
+mechanics rows \\
+\texttt{partial\_commitment\_status.json} & D19 downscope, human-gate
+block, Phase 4c block, commitment status \\
+\texttt{hadronic\_lineshape\_status.json} & Phase 4a v4 hadronic
+readiness requirements and null fitted-result fields \\
+\texttt{ANALYSIS\_NOTE\_4a\_v4.md} & accepted preparation-note narrative
+and provenance categories \\
+\texttt{analysis\_note\_4a\_v4\_arbiter\_20260524T.md} &
+preparation-only PASS boundary \\
+\texttt{ANALYSIS\_NOTE\_4b\_v3.md} & prior status-note structure and
+audit history \\
+\texttt{phase4b\_arbiter\_v3\_20260524T.md} & v3 blocked/downscope PASS
+boundary \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Handoff}\label{handoff}
+
+The typesetter should compile this as a status-only Phase 4b v4 note. It
+should not add approval language, unblinding language, final-result
+wording, or a human-gate checklist. The two referenced figures are
+existing Phase 4b mechanics figures, and no legacy D19 thrust figures
+are required for this current-scope v4 note.
+
+The next valid analysis action is not Phase 4c. A future approval
+package would first need to resolve the remaining hadronic blockers with
+reviewed, non-circular inputs and then undergo the required Phase 4b
+review and human gate. Until that happens, the current state is
+status-only preparation.
+
+\end{document}
