@@ -1,0 +1,225 @@
+{
+  "access_date_utc": "2026-05-24",
+  "artifact": "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.md",
+  "authorization": {
+    "activated_corrections_created": false,
+    "alpha_s_authorized": false,
+    "blockers_promoted_to_passing": false,
+    "event_shape_results_authorized": false,
+    "final_results_authorized": false,
+    "fit_covariance_created": false,
+    "full_unblinding_performed": false,
+    "human_gate_package_ready": false,
+    "local_lepton_results_authorized": false,
+    "phase4b_execution_authorized": false,
+    "phase4c_authorized": false,
+    "ten_percent_validation_executed": false
+  },
+  "created_utc": "2026-05-24T21:48:59Z",
+  "executive_status": "bibliographic_source_existence_only",
+  "process_limitations": [
+    "Repository instructions require subagents with model: \"opus\", but this session's API exposes no opus model selector. This pass cannot claim opus compliance.",
+    "No dedicated Read tool is exposed in this interface; required context was inspected with non-mutating full-file shell fallbacks. rg is unavailable.",
+    "No new scripts were created."
+  ],
+  "scope": {
+    "authorized": [
+      "targeted public-source recovery for ALEPH Ref. 41 / ALEPH 99-086 / PHYSIC 99-033",
+      "HTTP status and redirect recording",
+      "bibliographic and negative-evidence status update"
+    ],
+    "not_authorized": [
+      "Phase 4b execution",
+      "10 percent validation",
+      "human-gate package preparation",
+      "Phase 4c",
+      "full unblinding",
+      "final hadronic lineshape values",
+      "activated corrections",
+      "fit covariance matrices",
+      "event-shape results",
+      "local lepton results",
+      "local R_l",
+      "local Gamma_l",
+      "local N_nu",
+      "alpha-s"
+    ]
+  },
+  "source_probes": [
+    {
+      "probe_id": "old_aleph_encoded_space_http",
+      "url": "http://alephwww.cern.ch/ALPUB/paper/paper%2099.html",
+      "method": "curl -L -I --max-time 30",
+      "http_status_chain": [
+        302,
+        302,
+        403
+      ],
+      "final_url": "https://aleph.web.cern.ch/ALPUB/paper/paper%2099.html",
+      "content_type": "text/html",
+      "result": "not_recovered",
+      "evidence_class": "negative_access_evidence",
+      "notes": "Old printed Ref. 41 URL path redirects to the current ALEPH host and ends at HTTP 403."
+    },
+    {
+      "probe_id": "current_aleph_encoded_space_https",
+      "url": "https://aleph.web.cern.ch/ALPUB/paper/paper%2099.html",
+      "method": "curl -L -I --max-time 30",
+      "http_status_chain": [
+        403
+      ],
+      "final_url": "https://aleph.web.cern.ch/ALPUB/paper/paper%2099.html",
+      "content_type": "text/html",
+      "result": "not_recovered",
+      "evidence_class": "negative_access_evidence",
+      "notes": "Direct current ALEPH encoded-space URL remains inaccessible."
+    },
+    {
+      "probe_id": "current_aleph_no_space_https",
+      "url": "https://aleph.web.cern.ch/ALPUB/paper/paper99.html",
+      "method": "curl -L -I --max-time 30",
+      "http_status_chain": [
+        503
+      ],
+      "final_url": "https://aleph.web.cern.ch/ALPUB/paper/paper99.html",
+      "content_type": "text/html",
+      "result": "not_recovered",
+      "evidence_class": "negative_access_evidence",
+      "notes": "No-space URL variant did not recover content."
+    },
+    {
+      "probe_id": "lapp_activity_report",
+      "url": "https://lapp.in2p3.fr/IMG/pdf/RAPPORT_COMPLET_1998-1999.pdf",
+      "method": "web search plus curl range probe",
+      "http_status_chain": [
+        503
+      ],
+      "final_url": "https://lapp.in2p3.fr/IMG/pdf/RAPPORT_COMPLET_1998-1999.pdf",
+      "content_type": "text/html",
+      "result": "bibliographic_source_existence_only",
+      "evidence_class": "partial_bibliographic_evidence",
+      "bibliographic_finding": "Indexed search result lists: Complementary informations on the paper \"Measurement of the Z resonance parameters at LEP\" -- ALEPH electroweak group, B. Pietrzyk, ALEPH 99-086 PHYSIC 99-033.",
+      "notes": "The covariance package itself was not recovered from this report."
+    },
+    {
+      "probe_id": "cds_identifier_search_aleph_99_086",
+      "url": "https://cds.cern.ch/search?p=ALEPH%2099-086",
+      "method": "curl -L -I --max-time 30 and indexed search",
+      "http_status_chain": [
+        403
+      ],
+      "final_url": "https://cds.cern.ch/search?p=ALEPH%2099-086",
+      "content_type": "text/html",
+      "result": "citation_trail_only",
+      "evidence_class": "partial_bibliographic_evidence",
+      "notes": "Direct curl access returned a CERN Document Server Access Forbidden page. Indexed search recovered the Ref. 41 citation inside EP-99-104, not the complementary package."
+    },
+    {
+      "probe_id": "cds_identifier_search_physic_99_033",
+      "url": "https://cds.cern.ch/search?p=PHYSIC%2099-033",
+      "method": "curl -L -I --max-time 30 and indexed search",
+      "http_status_chain": [
+        403
+      ],
+      "final_url": "https://cds.cern.ch/search?p=PHYSIC%2099-033",
+      "content_type": "text/html",
+      "result": "citation_trail_only",
+      "evidence_class": "partial_bibliographic_evidence",
+      "notes": "Direct curl access returned a CERN Document Server Access Forbidden page. Indexed search did not recover an official covariance package."
+    },
+    {
+      "probe_id": "hepdata_public_search",
+      "url": "https://www.hepdata.net/search/?q=ALEPH%2099-086",
+      "method": "web search and curl -L -I --max-time 30",
+      "http_status_chain": [
+        403
+      ],
+      "final_url": "https://www.hepdata.net/search/?q=ALEPH%2099-086",
+      "content_type": "text/html; charset=UTF-8",
+      "result": "not_recovered",
+      "evidence_class": "negative_search_evidence",
+      "notes": "Direct curl encountered Cloudflare challenge. Indexed HEPData searches surfaced older ALEPH electroweak records and related Z-pole material, not ALEPH 99-086 / PHYSIC 99-033."
+    },
+    {
+      "probe_id": "inspire_identifier_search",
+      "url": "https://inspirehep.net/literature?q=%22ALEPH%2099-086%22",
+      "method": "curl -L -I --max-time 30",
+      "http_status_chain": [
+        200
+      ],
+      "final_url": "https://inspirehep.net/literature?q=%22ALEPH%2099-086%22",
+      "content_type": "text/html",
+      "result": "search_endpoint_reachable_no_package_recorded",
+      "evidence_class": "negative_search_evidence",
+      "notes": "Endpoint reachable, but no recovered official Ref. 41 package was identified in this scoped pass."
+    }
+  ],
+  "recovered_evidence": [
+    {
+      "source": "LAPP activity report 1998-1999",
+      "url": "https://lapp.in2p3.fr/IMG/pdf/RAPPORT_COMPLET_1998-1999.pdf",
+      "status": "bibliographic_source_existence_only",
+      "finding": "The report's indexed text lists the complementary-information item with ALEPH 99-086 and PHYSIC 99-033 identifiers.",
+      "usable_as_covariance_source": false
+    },
+    {
+      "source": "ALEPH CERN-EP-99-104 Ref. 41 citation",
+      "url": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf",
+      "status": "citation_trail_only",
+      "finding": "The final ALEPH Z-resonance paper cites Ref. 41 as complementary information at the old ALPUB URL with ALEPH 99-086 / PHYSIC 99-033 identifiers.",
+      "usable_as_covariance_source": false
+    }
+  ],
+  "package_recovery": {
+    "actual_ref41_complementary_covariance_package_recovered": false,
+    "equivalent_official_covariance_run_period_package_recovered": false,
+    "official_exact_run_period_mapping_recovered": false,
+    "official_luminosity_denominator_mapping_recovered": false,
+    "local_archive_runno_namespace_or_conversion_recovered": false
+  },
+  "blocker_updates": [
+    {
+      "blocker_id": "exact_local_period_and_luminosity_denominator_mapping",
+      "prior_status": "blocked_exact_mapping_not_recovered",
+      "updated_status": "blocked_exact_mapping_not_recovered",
+      "passes": false,
+      "reason": "No official local run/subperiod to ALEPH Table 4 mapping, run-number namespace/conversion, file-provenance mapping, or luminosity-denominator package was recovered."
+    },
+    {
+      "blocker_id": "full_fit_covariance",
+      "prior_status": "row_level_candidate_covariance_not_final_fit_covariance",
+      "updated_status": "row_level_candidate_covariance_not_final_fit_covariance",
+      "passes": false,
+      "reason": "Ref. 41 bibliographic existence was strengthened, but the actual covariance package or an equivalent official covariance package was not recovered."
+    },
+    {
+      "blocker_id": "correction_background_applicability",
+      "prior_status": "candidate_only_not_activated",
+      "updated_status": "candidate_only_not_activated",
+      "passes": false,
+      "reason": "No source was recovered proving EP-99-104 correction/background applicability to the compact local aftercut denominator."
+    },
+    {
+      "blocker_id": "full_generated_to_selected_efficiency",
+      "prior_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final",
+      "updated_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final",
+      "passes": false,
+      "reason": "No scan-wide efficiency or denominator-semantics package was recovered."
+    },
+    {
+      "blocker_id": "offpeak_acceptance_or_detector_mc",
+      "prior_status": "STILL BLOCKED",
+      "updated_status": "STILL BLOCKED",
+      "passes": false,
+      "reason": "No off-peak detector MC or cited acceptance-versus-energy correction package was recovered."
+    },
+    {
+      "blocker_id": "isr_convoluted_fit_implementation",
+      "prior_status": "reduced_toy_diagnostic_not_zfitter_equivalent",
+      "updated_status": "reduced_toy_diagnostic_not_zfitter_equivalent",
+      "passes": false,
+      "reason": "No fit-model implementation or benchmark package was created in this source-recovery pass."
+    }
+  ],
+  "overall_conclusion": "The actual Ref. 41 complementary covariance package remains unrecovered, and no equivalent official covariance/run-period package was found. The LAPP report is recorded as bibliographic/source-existence evidence only. All relevant blockers remain non-passing."
+}

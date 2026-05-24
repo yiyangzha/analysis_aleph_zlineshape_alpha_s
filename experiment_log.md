@@ -1964,3 +1964,27 @@ Process limitation: the repository instructions require subagents to be
 spawned with `model: "opus"`, but the available spawn API for this session
 does not expose an opus model option, so this execution cannot claim opus
 compliance.
+
+## 2026-05-24 UTC - Ref. 41 period/covariance recovery extension
+
+- Executed a tightly scoped Phase 4b input-recovery extension for ALEPH Ref.
+  41 / ALEPH 99-086 / PHYSIC 99-033 and exact run-period/covariance source
+  recovery.
+- Process limitation: repository instructions require subagents with
+  `model: "opus"`, but this session's API exposes no opus model selector. This
+  pass cannot claim opus compliance.
+- Tooling limitation: no dedicated Read tool is exposed in this interface, and
+  `rg` is unavailable. Required context was inspected with non-mutating
+  full-file shell fallbacks.
+- Public probes checked old ALEPH ALPUB URL variants, the LAPP activity-report
+  evidence, CERN CDS identifier searches, INSPIRE, and HEPData/public indexed
+  searches. The LAPP report strengthens bibliographic/source-existence evidence
+  for ALEPH 99-086 / PHYSIC 99-033, but the actual Ref. 41 covariance package
+  or an equivalent official covariance/run-period package was not recovered.
+- Per the approved constraint, bibliographic evidence is not treated as
+  blocker-resolving. The exact local period/luminosity mapping and full fit
+  covariance blockers remain non-passing, and no final values, activated
+  corrections, fit covariance matrices, Phase 4b execution package, 10 percent
+  validation, human-gate package, Phase 4c output, full unblinding, local
+  lepton result, local `R_l`, local `Gamma_l`, local `N_nu`, event-shape
+  result, or alpha-s result was produced.
