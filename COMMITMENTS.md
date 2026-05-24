@@ -8,6 +8,10 @@ audit established that D19 thrust support is `unsupported_downscope_required`.
 Revised again on 2026-05-24 for the corrected Phase 4 continuation: D19
 blocks only the current thrust/D19 downstream path, not the hadronic lineshape
 input-table and preparation branch.
+Revised again on 2026-05-24 for the Phase 1 scope-reopen addendum in
+`phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md`: the current D19
+implementation remains downscoped, while a replacement thrust support path is
+active only pending predeclared evidence and review.
 
 Status codes: `[x]` means enforced as a guard or already satisfied in the
 current strategy; `[A]` means active/planned for the corrected scope but not
@@ -19,25 +23,26 @@ downstream re-execution agents.
 
 - [x] D1: Do not derive luminosity from the same event counts and theory cross sections. -- Guard remains binding for hadronic lineshape and any future four-channel extraction.
 - [D] D2: Extract independently measured N_nu through the invisible-width method only when valid sigma0_had and R_l inputs exist; published-input-derived N_nu is allowed as a labelled derived/reference quantity. -- Phase 4a keeps local independent N_nu blocked and writes only labelled external-reference status in `published_reference_quantities.json`.
-- [D] D3: Maintain the R_l-based N4LO alpha_s path only for valid R_l inputs, and add the thrust-based alpha_s path as a distinct event-shape measurement only when D19 support is validated. -- R_l path remains blocked locally. The previously active local thrust alpha_s path is now formally downscoped for the current archive: the reviewed Phase 3 regression sets D19 to `unsupported_downscope_required` in `phase3_selection/outputs/phase3_regression_d19_status_from_4a.json`.
+- [D] D3: Maintain the R_l-based N4LO alpha_s path only for valid R_l inputs. -- Local R_l remains blocked, so local R_l-based alpha_s remains blocked. Current-D19 thrust alpha_s is also blocked by `unsupported_downscope_required`; replacement thrust-based alpha_s is tracked separately in D22 and is active only pending Phase 3 evidence/review.
 - [x] D4: Use ALEPH 1999 and LEP EWWG 2006 as binding lineshape validation targets and method-parity references. -- Event-shape references have been added to the strategy as additional method-parity sources.
 - [x] D5: Do not proceed as if four physics channels are selectable from local aftercut files alone. -- Guard remains binding; Phase 3 hadronic selected-yield preparation remains usable, while prior thrust response preparation is audit history after the D19 downscope.
 - [x] D6: Treat MVA-based four-channel classification as infeasible unless external labels or samples are recovered. -- Guard remains binding for the blocked branch.
 - [D] D7: Treat local R_l as the nominal counting-ratio extraction only if missing channel inputs are recovered. -- Blocked for local event counts by Phase 2/3 evidence; published R_l may enter only as a cited external input.
 - [A] D8: Attempt hadronic lineshape fitting only after scan points, independent published luminosities/beam energies, hadronic background inputs, hadronic efficiency/acceptance corrections, and covariance assumptions are recovered and reviewed. -- The hadronic branch is active for input-table preparation and readiness work. Exact period mapping, background inputs, off-peak acceptance, ISR model, and active covariance are still blocked for final fitted values.
 - [x] D9: Do not use direct missing-energy counting as the nominal N_nu path. -- Guard remains binding.
-- [D] D10: Formally revised. R_l-based alpha_s from local event counts remains blocked; thrust-based alpha_s using the current local D19 thrust path is also unsupported until a separate scope-change review validates a replacement support path. -- Phase 4a MC-only thrust correction validation is retained as audit history only. It must not be used for a thrust alpha_s quote, Phase 4b human-gate approval, or Phase 4c.
+- [D] D10: Formally revised. R_l-based alpha_s from local event counts remains blocked; thrust-based alpha_s using the current local D19 thrust path is also unsupported. -- Phase 4a MC-only thrust correction validation is retained as audit history only. It must not be used for a thrust alpha_s quote, Phase 4b human-gate approval, or Phase 4c. A replacement thrust support path may be proposed only under D22.
 - [x] D11: Size systematic variations from measured or cited uncertainties, not arbitrary inflations. -- Guard remains binding for hadronic lineshape and thrust.
 - [D] D12: Use the electron channel in nominal R_l only if Bhabha and s/t-interference correction and covariance are implemented. -- Blocked with the independent local lepton-channel branch.
 - [A] D13: Use archived ALEPH MC as detector-level correction source for hadronic efficiency and thrust response; use independent generators or published corrections for model/hadronization comparisons unless detector-simulated alternatives are found. -- Phase 4a resolves the thrust MC correction/readiness part; independent model/hadronization comparisons remain required before alpha_s.
 - [D] D14: Require a reviewed machine-readable luminosity/beam-energy/covariance package before quoting absolute cross sections or lineshape parameters. -- Phase 4a writes machine-readable ALEPH source inputs and mapping status, but active fit covariance and exact local period mapping are not complete.
-- [D] D15: Formally revised after corrected-scope and D19-regression reviews. Preserve the blocked independent four-channel objective if inputs are recovered; keep hadronic-lineshape preparation and published-input-derived N_nu/R_l context separate from the unsupported current D19 thrust path. -- The earlier active thrust-unfolding/thrust-alpha_s scope is superseded by the Phase 3 regression downscope and requires a separate downstream scope-change note and review before use.
-- [x] D16: Every planned input must carry provenance: measured from archived data, measured from MC, published external input, or theory input. -- Phase 4a writes `results/input_provenance.json` and carries provenance labels through the artifact.
-- [x] D17: Activate unfolding conventions for thrust and require particle-level definition, response, closure/stress tests, covariance, and reference-method parity before thrust alpha_s is quoted. -- This guard remains binding for any future approved thrust scope. The current D19 path is unsupported/downscoped, so the Phase 4a MC-only thrust response and validation products are audit artifacts only and cannot support an observed thrust result or alpha_s quote.
+- [A] D15: Formally revised after corrected-scope, D19-regression, and scope-reopen reviews. Preserve the blocked independent four-channel objective if inputs are recovered; keep hadronic-lineshape preparation and published-input-derived N_nu/R_l context separate from both the unsupported current D19 thrust path and any replacement thrust path. -- Hadronic lineshape remains active through the six v6 blockers; replacement thrust support is active only as the D22 evidence/review path.
+- [x] D16: Every planned input must carry provenance using exactly one of: `measured_from_archived_data`, `measured_from_MC`, `published_external_input`, or `theory_input`. -- Future machine-readable outputs must use these exact labels; prior prose labels remain audit history only.
+- [A] D17: Activate unfolding conventions for any replacement thrust path and require particle-level definition, response, closure/stress tests, covariance, data/MC input validation, and reference-method parity before observed thrust or thrust alpha_s is quoted. -- The current D19 path is unsupported/downscoped, so the Phase 4a MC-only thrust response and validation products are audit artifacts only and cannot support an observed thrust result or alpha-s quote.
 - [x] D18: Published-input-derived R_l and N_nu are permitted only as labelled derived/reference quantities. -- Phase 4a writes `published_reference_quantities.json` with D21 labels and no local independent R_l/N_nu claim.
-- [D] D19: Binding particle-level thrust definition; current local support status is `unsupported_downscope_required`. -- Phase 1 fixed normalized tau = 1 - T, stable particles with c tau > 10 mm as cited from the Rivet analyses reference (https://gitlab.com/hepcedar/rivet/-/raw/release-4-1-x/analyses/pluginMC/MC_LEADJETUE.info), neutrinos and photons included, full particle-level phase space, ISR selection matching, FSR inclusion, peak-only nominal alpha_s scope, and reconstructed `Thrust` branch mapping. The reviewed Phase 3 regression supersedes the downstream support claim: nominal peak detector-level `Thrust` fails with chi2/ndf = 23.2301 and p = 4.14e-40, and `1994_near_peak` fails with chi2/ndf = 22.4517 and p = 1.22e-38.
-- [D] D20: Thrust correction method parity. -- Phase 4a implemented bin-by-bin correction as primary and non-negative least-squares response-matrix inversion as the alternative cross-check, but those method-parity products are now audit history only for the unsupported current D19 thrust path.
+- [D] D19: Binding particle-level thrust definition for the current D19 implementation; current local support status remains `unsupported_downscope_required`. -- Phase 1 fixed normalized tau = 1 - T, stable particles with c tau > 10 mm as cited from the Rivet analyses reference (https://gitlab.com/hepcedar/rivet/-/raw/release-4-1-x/analyses/pluginMC/MC_LEADJETUE.info), neutrinos and photons included, full particle-level phase space, ISR selection matching, FSR inclusion, peak-only nominal alpha_s scope, and reconstructed `Thrust` branch mapping. The reviewed Phase 3 regression supersedes the downstream support claim: nominal peak detector-level `Thrust` fails with chi2/ndf = 23.2301 and p = 4.14e-40, and `1994_near_peak` fails with chi2/ndf = 22.4517 and p = 1.22e-38. This current implementation is not approved.
+- [A] D20: Thrust correction method parity for a replacement path. -- A future replacement path must predeclare its correction method, pass unfolding-convention validation, and include an alternative method cross-check. Existing Phase 4a bin-by-bin and non-negative least-squares products remain audit history only for the unsupported current D19 path.
 - [x] D21: Published-input anti-tautology rule. -- Every R_l/N_nu/width/alpha_s comparison using published or mixed-provenance inputs must list inputs and classify itself as independent, partially correlated/mixed-provenance, or tautological/formula reproduction.
+- [A] D22: Replacement thrust support path. -- Thrust/event-shape work is reopened only as a new Phase 3 support question. The replacement path must be predeclared before any revised 10% residual is inspected, must not tune branch/selection/binning/correction/covariance/systematic/fit choices to existing 10% data, must preserve the D19 failure numbers, and must pass evidence and review before any Phase 4a, Phase 4b, Phase 4c, human-gate, observed-thrust, or thrust-alpha-s use.
 
 ## Blocked Four-Channel Path
 
@@ -52,7 +57,8 @@ downstream re-execution agents.
 - [A] Hadronic efficiency and acceptance from MC/cited/control inputs. -- Downstream phases must compare local MC efficiency, cited ALEPH detector correction or independent scale factor, and off-peak/reweighted options where feasible; published cross-section back-substitution is diagnostic only.
 - [D] Hadronic backgrounds. -- Phase 4a does not activate a background model; source-specific published/control uncertainties are still required before a lineshape fit.
 - [D] ISR-convoluted Breit-Wigner hadronic lineshape. -- Phase 4a keeps the fit blocked until non-circular corrected cross-section inputs and covariance are complete.
-- [D] Thrust unfolding and thrust-based alpha_s. -- The current local D19 thrust support path is formally downscoped/unsupported by the reviewed Phase 3 regression. Phase 4a/4b thrust artifacts are retained as audit history and must be superseded by a separate scope-change note/review before any human-gate or full-data use.
+- [D] Current-D19 thrust unfolding and thrust-based alpha_s. -- The current local D19 thrust support path is formally downscoped/unsupported by the reviewed Phase 3 regression. Phase 4a/4b thrust artifacts are retained as audit history and must not be used for any human-gate or full-data use.
+- [A] Replacement thrust support path. -- Active only as a Phase 3 evidence/review path under D22; it is not an approval of the current D19 implementation and does not authorize observed thrust, thrust alpha-s, human gate, or Phase 4c.
 - [x] Published-input-derived R_l/N_nu. -- Phase 4a labels published R_l rows as external references and keeps N_nu uncomputed/local-independent blocked.
 
 ## Corrected Phase 4 Branch Split
@@ -70,9 +76,37 @@ downstream re-execution agents.
   `pixi run d19-thrust-downstream-gate` intentionally fails while D19 is
   `unsupported_downscope_required`; this is no longer part of the global
   active hadronic `pixi run all` chain.
+- [A] Replacement thrust/event-shape branch is reopened as a support question
+  only. -- A new Phase 3 artifact must decide whether a physics-defined,
+  predeclared, non-tuned replacement support path exists. Until that artifact
+  passes review, no replacement thrust outputs feed Phase 4a/4b/4c.
 - [D] Phase 4c thrust remains blocked by D19. -- Phase 4c hadronic is
   separately not authorized until a hadronic Phase 4b gate exists; it is not
   blocked by D19 thrust status.
+
+## Hadronic Lineshape v6 Blockers
+
+- [A] `exact_local_period_and_luminosity_denominator_mapping` -- Required
+  before human gate or final results; no luminosity may be derived from
+  selected counts.
+- [A] `correction_background_applicability` -- Required before human gate or
+  final results; Table 21 remains validation-only and cannot calibrate or tune
+  the local inputs.
+- [A] `full_generated_to_selected_efficiency` -- Required before human gate or
+  final results; generated-before semantics and scan-wide applicability must
+  be reviewed.
+- [A] `offpeak_acceptance_or_detector_mc` -- Required before human gate or
+  final results; off-peak detector MC or a cited acceptance-versus-energy
+  correction with uncertainty/covariance is still needed.
+- [A] `full_fit_covariance` -- Required before human gate or final results;
+  covariance must include all active statistical, luminosity, beam-energy,
+  efficiency, background, correction, acceptance, and model terms.
+- [A] `isr_convoluted_fit_implementation` -- Required before human gate or
+  final results; the v6 reduced toy diagnostic is not a ZFITTER-equivalent
+  measurement.
+- [D] Final hadronic lineshape authorization -- Still blocked. No final
+  `M_Z`, `Gamma_Z`, `sigma0_had`, human-gate, Phase 4c, full-unblinding, or
+  final-result authorization follows from v6 or this scope-reopen edit.
 
 ## Extraction Convention Commitments
 
@@ -89,10 +123,10 @@ downstream re-execution agents.
 
 ## Unfolding Convention Commitments
 
-- [D] Precise particle-level thrust definition. -- Fixed in Phase 1 [D19], but the current local archive does not validate the selected detector-level `Thrust` support path. Downstream use requires formal scope revision and review.
-- [D] Correction procedure with closure and stress-test validation. -- Phase 4a implemented bin-by-bin correction, split closure, and 5%, 10%, 20%, 50% stress tests, but those products are superseded for thrust alpha_s and human-gate use by the Phase 3 D19 downscope.
-- [D] Statistical, systematic, and total covariance matrix with positive-semi-definite validation. -- Existing Phase 4a covariance products remain audit history only for the unsupported current D19 thrust path.
-- [D] Alternative correction method cross-check or reviewed infeasibility evidence. -- Existing Phase 4a method cross-checks remain audit history only for the unsupported current D19 thrust path.
+- [A] Precise particle-level thrust definition for replacement path. -- Fixed in Phase 1 [D19] only for the unsupported current implementation. A replacement path must either preserve a reviewed physics definition or formally define a different event-shape/moment observable before Phase 3 validation.
+- [A] Correction procedure with closure and stress-test validation. -- Required for a replacement path before observed thrust or thrust alpha-s. Phase 4a current-D19 bin-by-bin correction, split closure, and 5%, 10%, 20%, 50% stress tests remain audit history only.
+- [A] Statistical, systematic, and total covariance matrix with positive-semi-definite validation. -- Required for a replacement path before observed thrust or thrust alpha-s. Existing Phase 4a covariance products remain audit history only for the unsupported current D19 thrust path.
+- [A] Alternative correction method cross-check or reviewed infeasibility evidence. -- Required for a replacement path. Existing Phase 4a method cross-checks remain audit history only for the unsupported current D19 thrust path.
 - [x] Literature extraction from at least two event-shape references before choosing the final thrust correction and alpha_s fit method. -- Phase 1 strategy now extracts ALEPH 2004, OPAL 2005, and OPAL 2011 at strategy depth.
 - [A] Prior/model dependence, covariance validation, full-covariance chi2, and data/MC input validation. -- Phase 4a resolves covariance validation and full-covariance closure chi2 for MC-only thrust; independent generator/model dependence and data/MC validation remain required before observed results.
 
@@ -101,3 +135,5 @@ downstream re-execution agents.
 This file is a Phase 1 strategy tracker only. It does not claim Phase 3/4
 implementation of the corrected scope. Phase 3 and Phase 4a must be
 re-executed or extended non-destructively before any 4b validation can resume.
+The controlling scope-reopen addendum is
+`phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md`.

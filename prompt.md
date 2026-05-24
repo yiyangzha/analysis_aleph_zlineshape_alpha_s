@@ -74,3 +74,37 @@ must not be quoted unless all non-circular inputs, covariance, and model
 requirements are implemented and reviewed. Diagnostic cross-section estimates
 are allowed only when labelled non-final and when circular versus
 non-circular provenance is explicit.
+
+## Scope-reopen correction, 2026-05-24
+
+This dated correction supersedes only the over-broad reading of the previous
+2026-05-24 D19 downscope. The blocked local branch remains blocked:
+independent local e/mu/tau classification, local `R_l`, local `Gamma_l`,
+local `N_nu`, and local `R_l` alpha_s must not be fabricated from the
+hadronic-aftercut archive.
+
+The current D19 implementation remains `unsupported_downscope_required`.
+Specifically, the nominal stored `passesAll` plus `t/Thrust` path is not
+approved and cannot be revived directly. Thrust/event-shape work may reopen
+only through a replacement thrust support path that is predeclared, supported
+by new Phase 3 evidence, and reviewed before any Phase 4a/4b/4c use.
+
+The hadronic lineshape branch remains active through the six v6 blockers:
+exact local period and luminosity-denominator mapping,
+correction/background applicability, full generated-to-selected efficiency,
+off-peak acceptance or detector MC, full fit covariance, and an
+ISR-convoluted fit implementation. Final `M_Z`, `Gamma_Z`, or `sigma0_had`
+remain unauthorized until those criteria are satisfied and reviewed.
+
+Published-input-derived `R_l` and `N_nu` may appear only as labelled context
+or reference quantities with explicit provenance and D21
+independence/tautology classification. They are not independent local
+measurements.
+
+Input provenance labels must use these exact machine-readable strings:
+`measured_from_archived_data`, `measured_from_MC`,
+`published_external_input`, and `theory_input`.
+
+This correction does not authorize the Phase 4b human gate, Phase 4c, full
+unblinding, final hadronic lineshape results, final thrust results, local
+lepton results, local `R_l`, local `N_nu`, or any alpha-s result.

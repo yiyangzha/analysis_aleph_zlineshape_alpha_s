@@ -1748,3 +1748,26 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Final v6 status before commit: `human_gate_package_ready=false`,
   `phase4c_authorized=false`, `final_results_authorized=false`, and
   `downscope_recommendation=formal_review_required`.
+
+## 2026-05-24 UTC - Phase 1 scope-reopen strategy/commitment revision
+
+- Executed the approved non-destructive Phase 1 scope-reopen edit responding
+  to `phase1_strategy/review/regression/REGRESSION_TICKET_SCOPE_REOPEN_20260524T.md`.
+- Process limitation: repository instructions require subagents with
+  `model: "opus"`, but this execution interface exposes no model override;
+  the scope-reopen executor used the inherited model and logged the
+  limitation.
+- Tooling limitation: this interface exposes no dedicated Read tool, so
+  required context was read with `pixi run py` full-file reads.
+- Added controlling addendum
+  `phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md` without
+  overwriting `phase1_strategy/outputs/STRATEGY.md`.
+- Appended a dated scope correction to `prompt.md` preserving the blocked
+  independent local e/mu/tau, local `R_l`, local `Gamma_l`, local `N_nu`, and
+  local `R_l` alpha-s branches.
+- Updated `COMMITMENTS.md` so the current D19 implementation remains
+  `unsupported_downscope_required`, while a replacement thrust support path is
+  active only pending predeclared Phase 3 evidence and review.
+- Preserved the hadronic lineshape branch as active only through the six v6
+  blockers and explicitly retained no-human-gate, no-Phase-4c,
+  no-full-unblinding, and no-final-result guards.
