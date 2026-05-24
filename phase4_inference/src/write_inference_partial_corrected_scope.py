@@ -181,7 +181,23 @@ def main() -> None:
         ]
         for name, diag in covariance["diagnostics"].items()
     ]
-    commitment_rows = [[key, value] for key, value in commitments.items() if key != "created_utc"]
+    commitment_rows = []
+    for key, value in commitments.items():
+        if key == "created_utc":
+            continue
+        if key == "downstream_d19_downscope":
+            commitment_rows.append(
+                [
+                    key,
+                    (
+                        f"d19_status={value['d19_status']}; "
+                        f"phase4b_human_gate_status={value['phase4b_human_gate_status']}; "
+                        f"phase4c_status={value['phase4c_status']}"
+                    ),
+                ]
+            )
+            continue
+        commitment_rows.append([key, value])
 
     artifact = f"""# Phase 4b Inference: 10 Percent Data Validation
 
@@ -189,9 +205,11 @@ def main() -> None:
 
 This Phase 4b artifact records the fixed-seed 10 percent archived-data validation for the corrected hadronic/thrust scope. The partial unblinding uses seed `{split["partial_data_seed"]}`, fraction `{split["partial_fraction"]}`, and hash method `{split["hash_method"]}`. It is a data-readiness diagnostic only and not a final observed result: no Phase 4c observed result, full-data corrected thrust distribution, local lepton-channel measurement, local `R_l`, local `N_nu`, local `R_l`-based alpha_s, or count-derived luminosity is produced.
 
+**Supersession status after reviewed Phase 3 regression:** this Phase 4b artifact is retained as fixed-seed 10 percent audit history only. The reviewed Phase 3 regression sets D19 to `unsupported_downscope_required` in `phase3_selection/outputs/phase3_regression_d19_status_from_4a.json`: nominal peak detector-level `Thrust` fails with chi2/ndf = 23.2301 and p = 4.14e-40, and `1994_near_peak` fails with chi2/ndf = 22.4517 and p = 1.22e-38. Therefore this artifact is superseded for thrust alpha_s, observed thrust results, Phase 4b human-gate approval, and Phase 4c; a separate downstream scope-change note and review are required before any such use.
+
 The deterministic split scanned {fmt(totals["entries_scanned"])} entries and retained {fmt(totals["partial_entries"])} entries, giving a fraction of {fmt(totals["partial_entry_fraction"], 6)}. The 10 percent selected hadronic diagnostic contains {fmt(totals["partial_selected_count"])} selected events, with {fmt(totals["partial_selected_tau_in_bins"])} selected events inside the tau binning used by the Phase 4a correction. The selected-key digest is `{split["selected_key_digest_blake2b16"]}`, which is the reproducibility fingerprint for this partial-unblinding sample.
 
-The primary D19-aligned corrected thrust diagnostic now uses the `{primary_partition}` partition, while `{cross_check_partition}` is serialized only as a cross-check. The primary comparison with the Phase 4a expected particle-level truth reference gives full-covariance chi2/ndf = {fmt(primary_chi2["chi2"], 5)}/{primary_chi2["ndf"]} = {fmt(primary_chi2["chi2_ndf"], 4)} with p = {fmt(primary_chi2["p_value"], 4)}. The maximum absolute pull is {fmt(comparisons["max_abs_pull_vs_phase4a_truth"], 4)}, the pull RMS is {fmt(primary_summary["pull_rms"], 4)}, and the counts of bins with |pull| > 2 and |pull| > 3 are {primary_summary["n_abs_pull_gt_2"]} and {primary_summary["n_abs_pull_gt_3"]}. The comparison status is `{comparisons["status"]}`. Threshold crossings are validation findings for review, not tuning instructions.
+The pre-downscope D19-aligned corrected thrust diagnostic used the `{primary_partition}` partition, while `{cross_check_partition}` was serialized only as a cross-check. The primary comparison with the Phase 4a expected particle-level truth reference gives full-covariance chi2/ndf = {fmt(primary_chi2["chi2"], 5)}/{primary_chi2["ndf"]} = {fmt(primary_chi2["chi2_ndf"], 4)} with p = {fmt(primary_chi2["p_value"], 4)}. The maximum absolute pull is {fmt(comparisons["max_abs_pull_vs_phase4a_truth"], 4)}, the pull RMS is {fmt(primary_summary["pull_rms"], 4)}, and the counts of bins with |pull| > 2 and |pull| > 3 are {primary_summary["n_abs_pull_gt_2"]} and {primary_summary["n_abs_pull_gt_3"]}. The comparison status is `{comparisons["status"]}`. This validation finding is superseded for gate purposes by the reviewed Phase 3 D19 downscope, not tuned or bypassed.
 
 ## Inputs And Provenance
 
@@ -231,7 +249,7 @@ The scan-group rows compare the partial selected yields with the Phase 3 correct
 
 ## Thrust 10 Percent Data Diagnostic
 
-The thrust observable is the same tau = 1 - T binning used in Phase 4a. The Phase 4a bin-by-bin correction factors are applied to the fixed-seed 10 percent detector-level distribution without retuning. The D19-aligned primary validation is the `{primary_partition}` partition; `{cross_check_partition}` remains cross-check only until scan-dependent response closure exists. The result is a normalized diagnostic shape, not a final observed particle-level measurement and not an alpha_s extraction.
+The thrust observable is the same tau = 1 - T binning used in Phase 4a. The Phase 4a bin-by-bin correction factors were applied to the fixed-seed 10 percent detector-level distribution without retuning. The pre-downscope D19-aligned primary validation was the `{primary_partition}` partition; `{cross_check_partition}` remained cross-check only until scan-dependent response closure exists. After the reviewed Phase 3 regression, the result is a normalized audit diagnostic only, not a final observed particle-level measurement, not an alpha_s extraction, and not a human-gate package.
 
 {md_table(["Partition", "Role", "Selected", "Tau in bins", "Primary", "Cross-check only"], partition_rows)}
 
@@ -308,7 +326,7 @@ Published-input-derived `R_l`, `N_nu`, and width quantities remain external refe
 - {list_file(RESULTS / "partial_covariance_diagnostics.json")}: covariance matrices, correlations, eigenvalues, rank, and PSD checks.
 - {list_file(RESULTS / "partial_thrust_partition_diagnostics.json")}: D19-relevant partition diagnostics, covariance decompositions, eigenmode residuals, and no-tuning metadata.
 - {list_file(RESULTS / "partial_input_provenance.json")}: provenance labels for the inputs used here.
-- {list_file(RESULTS / "partial_commitment_status.json")}: commitment carry-forward for Phase 4b.
+- {list_file(RESULTS / "partial_commitment_status.json")}: commitment status and D19 downscope block for Phase 4b.
 - {list_file(RESULTS / "blinding_guard.json")}: fixed-seed partial-unblinding guard and forbidden-output checklist.
 - {list_file(OUT / "arrays" / "partial_thrust_arrays.npz")}: compact numerical arrays for the note writer and reviewers.
 
@@ -329,7 +347,7 @@ pixi run p4b
 
 ## Human Gate Status
 
-This artifact is ready to hand to the Phase 4b note writer after executor verification. For the regression iteration, the note writer should produce a non-destructive `ANALYSIS_NOTE_4b_v2.md`, add the partition diagnostics above, and preserve the statement that Phase 4c full-data results require explicit human approval after 4-bot+bib review.
+This artifact is **not** ready for Phase 4b human-gate approval. It is superseded for gate purposes by the reviewed Phase 3 D19 downscope: `phase3_regression_d19_status_from_4a.json` records `unsupported_downscope_required`, with nominal peak chi2/ndf = 23.2301 and p = 4.14e-40 and `1994_near_peak` chi2/ndf = 22.4517 and p = 1.22e-38. The next downstream package must be a separate scope-change note and review; Phase 4c remains blocked.
 """
 
     ARTIFACT.write_text(artifact)

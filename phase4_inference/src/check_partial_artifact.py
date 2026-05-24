@@ -112,6 +112,20 @@ def main() -> None:
     require(comparisons["primary_partition"] == "peak", "Primary thrust validation is not the D19 peak partition")
     require(comparisons["cross_check_partition"] == "all_scan", "Cross-check thrust partition is not all_scan")
     require("D19" in commitments, "Commitment status does not explicitly clear D19")
+    require(
+        commitments["D19"].startswith("unsupported_downscope_required"),
+        "Commitment status does not carry the reviewed D19 unsupported downscope",
+    )
+    downstream_d19 = commitments.get("downstream_d19_downscope", {})
+    require(
+        downstream_d19.get("d19_status") == "unsupported_downscope_required",
+        "Partial commitment status lacks the reviewed D19 downscope object",
+    )
+    require(
+        commitments.get("phase4b_human_gate_status") == "blocked_by_phase3_d19_downscope",
+        "Phase 4b human gate is not blocked by the Phase 3 D19 downscope",
+    )
+    require(commitments.get("phase4c_status") == "blocked", "Phase 4c is not blocked in partial commitment status")
     require(partitions["primary_partition"] == "peak", "Partition diagnostics primary partition is not peak")
     require(partitions["cross_check_partition"] == "all_scan", "Partition diagnostics cross-check partition is not all_scan")
     require(
@@ -151,6 +165,8 @@ def main() -> None:
     require("not a final observed result" in text.lower(), "Artifact does not clearly distinguish 10 percent diagnostics")
     require("count-derived luminosity" in text.lower(), "Artifact lacks count-derived luminosity guard")
     require("d19" in text.lower(), "Artifact does not document the D19 partition scope")
+    require("unsupported_downscope_required" in text, "Artifact does not document the reviewed D19 downscope")
+    require("not** ready for phase 4b human-gate approval" in text.lower(), "Artifact does not block human-gate approval")
     require("all_scan" in text, "Artifact does not document the all_scan cross-check")
     log.info("Phase 4b partial artifact checks passed")
 

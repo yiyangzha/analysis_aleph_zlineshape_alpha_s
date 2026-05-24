@@ -1,5 +1,34 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Downstream D19 status propagation
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the
+  targeted downstream status cleanup after the reviewed Phase 3 D19 regression.
+- Process limitation: repository instructions require subagents to run as
+  `model: "opus"`, but this execution tool exposes no `opus` selector. This
+  fixer proceeded with the inherited model and recorded the limitation in
+  `phase4_inference/logs/fixer_downstream_d19_status_20260524T062342Z.md`.
+- Updated root and Phase 4 status surfaces so D19 is formally
+  `unsupported_downscope_required` for the current local archive, with evidence
+  from `phase3_selection/outputs/phase3_regression_d19_status_from_4a.json`.
+  The propagated reviewed failures are nominal peak chi2/ndf = 23.2301 with
+  p = 4.14e-40 and 1994_near_peak chi2/ndf = 22.4517 with p = 1.22e-38.
+- Marked Phase 4a expected thrust and Phase 4b fixed-seed 10 percent thrust
+  artifacts as audit history only for thrust alpha_s, observed thrust results,
+  Phase 4b human-gate approval, and Phase 4c. Existing AN/PDF files were not
+  edited or compiled.
+- Updated small status/artifact/caption emitters and checkers so targeted
+  future reruns do not restore stale D19 carry-forward wording. No Phase 4a,
+  Phase 4b, Phase 4c, full-data, or PDF build task was run.
+- Verification passed: pixi-backed `py_compile` on changed Phase 4 scripts,
+  pixi-backed `json.tool` on changed JSON status/caption files,
+  `pixi run p3-regression-check-from-4a`, `pixi run p4a-check`,
+  `pixi run p4b-check`, stale-claim grep, and `git diff --check`.
+- Intentional downstream block verified: `pixi run py
+  phase3_selection/src/check_phase3_regression_from_4a.py --downstream-gate`
+  exited nonzero with `D19 unsupported_downscope_required: downstream Phase 4
+  rerun is blocked by the Phase 3 gate`.
+
 ## 2026-05-24 UTC - Phase 3 regression plot-validation fixer
 
 - Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the

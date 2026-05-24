@@ -2,7 +2,9 @@
 
 ## Summary
 
-Phase 4a now has a corrected-scope expected inference product. The independent four-channel ALEPH reproduction remains blocked, so this artifact does not quote local e+e-, mu+mu-, tau+tau-, local $R_l$, local $N_\nu$, local $R_l$-based $\alpha_s(M_Z)$, or observed-data results. The active output is an MC-only expected thrust correction with validation, plus a hadronic-lineshape readiness assessment based on published-input availability.
+Phase 4a now has a corrected-scope expected inference product. The independent four-channel ALEPH reproduction remains blocked, so this artifact does not quote local e+e-, mu+mu-, tau+tau-, local $R_l$, local $N_\nu$, local $R_l$-based $\alpha_s(M_Z)$, or observed-data results. The originally active output was an MC-only expected thrust correction with validation, plus a hadronic-lineshape readiness assessment based on published-input availability.
+
+**Supersession status after reviewed Phase 3 regression:** the thrust-correction portion of this artifact is retained as audit history only. The reviewed Phase 3 regression sets D19 to `unsupported_downscope_required` in `phase3_selection/outputs/phase3_regression_d19_status_from_4a.json`: nominal peak detector-level `Thrust` fails with chi2/ndf = 23.2301 and p = 4.14e-40, and `1994_near_peak` fails with chi2/ndf = 22.4517 and p = 1.22e-38. Therefore this Phase 4a artifact is superseded for thrust $\alpha_s$, observed thrust results, Phase 4b human-gate approval, and Phase 4c; a separate downstream scope-change note and review are required before any such use.
 
 All Phase 4a numerical outputs are machine-readable under `phase4_inference/4a_expected/outputs/results/`. The analysis note writer should read those JSON files directly rather than transcribing from this prose.
 
@@ -36,7 +38,7 @@ The hadronic lineshape branch is active as preparation but blocked for fitted va
 
 ## Thrust Expected Correction
 
-The thrust observable is $\tau = 1 - T$ using the Phase 1 D19 particle-level definition. Phase 4a uses MC-only pseudo-data: the derivation half of the local ALEPH MC supplies bin-by-bin correction factors, and the statistically independent validation half is corrected and compared to validation truth.
+The thrust observable is $\tau = 1 - T$ using the Phase 1 D19 particle-level definition. Phase 4a used MC-only pseudo-data: the derivation half of the local ALEPH MC supplied bin-by-bin correction factors, and the statistically independent validation half was corrected and compared to validation truth. After the reviewed Phase 3 regression, these products are audit-only because selected detector-level D19 thrust support is not validated for the current local archive.
 
 | Tau bin | Center | Correction | Correction unc. | Expected density | Total unc. |
 | --- | --- | --- | --- | --- | --- |
@@ -153,7 +155,7 @@ Regression audit status: `phase3_cascade_recommended`. Recommendation: Open a Ph
 
 ![Reduced-covariance basis audit. The points show the chi2 obtained when each normalized-density bin is dropped in turn for the split-closure and NNLS-shift diagnostics. The flatness of the scan verifies that the final-bin drop convention is equivalent to other valid reduced bases for these diagnostics.](figures/thrust_reduced_covariance_basis.pdf){#fig:thrust_reduced_covariance_basis}
 
-![Thrust response matrix. The matrix is derived from the MC-only Phase 4a split using reconstructed detector-level thrust and matched `tgen` particle-level thrust, and each particle-level column is normalized to unit probability. The broad off-diagonal structure motivates keeping the response-matrix cross-check and covariance diagnostics active before any data result.](figures/thrust_response_matrix.pdf){#fig:thrust_response_matrix}
+![Thrust response matrix. The matrix is derived from the MC-only Phase 4a split using reconstructed detector-level thrust and matched `tgen` particle-level thrust, and each particle-level column is normalized to unit probability. After the reviewed Phase 3 D19 downscope, the response-matrix cross-check and covariance diagnostics are retained as audit history only.](figures/thrust_response_matrix.pdf){#fig:thrust_response_matrix}
 
 ![Thrust response semantics comparison. The same-bin response probabilities are shown for the nominal `t` to `tgen` response and the event-key matched `t` to `tgenBefore` response. The agreement is a numerical cross-check only; it does not prove the particle-level semantics needed for a final alpha-s extraction.](figures/thrust_response_semantics.pdf){#fig:thrust_response_semantics}
 
@@ -186,24 +188,24 @@ The Phase 4a expected thrust distribution still lacks a numerical published-data
 | --- | --- | --- | --- |
 | D1 | resolved | resolved_guard_no_count_derived_luminosity | phase4_inference/4a_expected/outputs/results/input_provenance.json |
 | D2 | blocked | local_independent_N_nu_blocked_published_reference_only | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
-| D3 | carry_forward | R_l_alpha_s_blocked_thrust_alpha_s_readiness_only | phase4_inference/4a_expected/outputs/results/thrust_expected_result.json |
+| D3 | downscoped | R_l_alpha_s_blocked_thrust_alpha_s_downscoped | phase3_selection/outputs/phase3_regression_d19_status_from_4a.json |
 | D4 | resolved | validation_targets_loaded_as_references | phase4_inference/4a_expected/outputs/references.bib |
 | D5 | resolved | four_channel_path_not_used_on_aftercut_files | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
 | D6 | not_applicable | four_channel_mva_infeasible_without_labels | phase3_selection/outputs/blocked_lepton_evidence_corrected_scope.json |
 | D7 | blocked | local_R_l_blocked_external_R_l_labelled | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
 | D8 | blocked | lineshape_fit_blocked_preparation_active | phase4_inference/4a_expected/outputs/results/hadronic_lineshape_status.json |
 | D9 | resolved | direct_missing_energy_N_nu_not_used | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
-| D10 | carry_forward | thrust_correction_expected_result_alpha_s_not_quoted | phase4_inference/4a_expected/outputs/results/thrust_expected_result.json |
-| D11 | resolved | no_arbitrary_systematic_variations | phase4_inference/4a_expected/outputs/results/thrust_systematics.json |
+| D10 | downscoped | thrust_alpha_s_downscoped_d19_unsupported | phase3_selection/outputs/phase3_regression_d19_status_from_4a.json |
+| D11 | resolved_guard | no_arbitrary_systematic_variations_audit_only_for_thrust | phase4_inference/4a_expected/outputs/results/thrust_systematics.json |
 | D12 | not_applicable | electron_channel_nominal_R_l_not_used | phase3_selection/outputs/blocked_lepton_evidence_corrected_scope.json |
-| D13 | carry_forward | archived_MC_used_for_thrust_response_model_comparison_carried | phase4_inference/4a_expected/outputs/results/thrust_expected_result.json |
+| D13 | downscoped | archived_MC_response_audit_superseded_by_d19_downscope | phase3_selection/outputs/phase3_regression_d19_status_from_4a.json |
 | D14 | blocked | machine_readable_inputs_partial_fit_covariance_not_active | phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json |
-| D15 | resolved | corrected_scope_active_without_four_channel_claim | phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED.md |
+| D15 | downscoped | corrected_scope_thrust_branch_superseded_by_d19_downscope | phase3_selection/outputs/phase3_regression_d19_status_from_4a.json |
 | D16 | resolved | input_provenance_table_written | phase4_inference/4a_expected/outputs/results/input_provenance.json |
-| D17 | resolved | unfolding_conventions_active_for_thrust | phase4_inference/4a_expected/outputs/results/thrust_validation.json |
+| D17 | downscoped | unfolding_conventions_guard_retained_thrust_audit_superseded | phase3_selection/outputs/phase3_regression_d19_status_from_4a.json |
 | D18 | resolved | published_R_l_N_nu_context_external_only | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
-| D19 | carry_forward | particle_level_thrust_definition_used | phase4_inference/4a_expected/outputs/results/thrust_expected_result.json |
-| D20 | resolved | bin_by_bin_primary_NNLS_alternative_non_circular_check | phase4_inference/4a_expected/outputs/results/thrust_validation.json |
+| D19 | downscoped | unsupported_downscope_required | phase3_selection/outputs/phase3_regression_d19_status_from_4a.json |
+| D20 | downscoped | method_parity_audit_only_d19_unsupported | phase3_selection/outputs/phase3_regression_d19_status_from_4a.json |
 | D21 | resolved | published_input_anti_tautology_classification_present | phase4_inference/4a_expected/outputs/results/published_reference_quantities.json |
 
 ## Machine-Readable Outputs
@@ -224,8 +226,8 @@ The Phase 4a expected thrust distribution still lacks a numerical published-data
 
 - Hadronic lineshape fitted values require exact local period mapping, active luminosity and beam-energy covariance, hadronic background inputs, off-peak detector acceptance, and an ISR-convoluted fit model.
 - Local independent lepton channels, local $R_l$, local $N_\nu$, and local $R_l$-based $\alpha_s(M_Z)$ remain blocked by Phase 2/3 evidence.
-- Thrust-based $\alpha_s(M_Z)$ remains unquoted until perturbative theory, fit range, hadronization correction, and particle-level semantic validation are implemented.
-- The Phase 4a regression audit recommends a Phase 3 cascade if `thrust_regression_audit_from_4b.json` has status `phase3_cascade_recommended`; this artifact does not start Phase 3 changes.
+- Thrust-based $\alpha_s(M_Z)$ is formally downscoped for the current local D19 path after the reviewed Phase 3 regression. The earlier Phase 4a correction, covariance, and method-parity outputs are audit history only.
+- The Phase 3 cascade recommended by the Phase 4a regression audit has completed and been reviewed. Its machine-readable D19 status is `unsupported_downscope_required`, so Phase 4b human-gate approval and Phase 4c remain blocked pending a separate downstream scope-change note and review.
 
 ## Code Reference
 

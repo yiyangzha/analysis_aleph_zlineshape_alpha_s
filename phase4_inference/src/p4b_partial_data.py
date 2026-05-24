@@ -862,18 +862,37 @@ def build_provenance() -> dict[str, Any]:
 def build_commitment_status(comparison_status_value: str) -> dict[str, Any]:
     return {
         "created_utc": created_utc(),
+        "downstream_d19_downscope": {
+            "d19_status": "unsupported_downscope_required",
+            "d19_status_source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+            "phase4_status": "blocked_pending_separate_downstream_scope_and_review",
+            "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
+            "phase4c_status": "blocked",
+            "superseded_for": [
+                "thrust_alpha_s",
+                "observed_thrust_result",
+                "phase4b_human_gate",
+                "phase4c",
+            ],
+            "nominal_peak_chi2_ndf": 23.23012479024515,
+            "nominal_peak_p_value": 4.1419635703757814e-40,
+            "nominal_1994_near_peak_chi2_ndf": 22.45166577685869,
+            "nominal_1994_near_peak_p_value": 1.2225575164546584e-38,
+        },
         "D1": "Resolved guard remains active: no count-derived luminosity or absolute cross section is formed.",
         "D5": "Resolved guard remains active: no local four-channel classification is attempted.",
         "D7": "Blocked guard remains active: no local R_l is formed from archived aftercut files.",
         "D8": "Hadronic lineshape remains readiness-only; Phase 4b adds split diagnostics but no fit.",
-        "D10": "Thrust branch receives 10 percent data-readiness diagnostics; thrust alpha_s remains unquoted.",
+        "D10": "The 10 percent thrust diagnostic is retained as audit history only; thrust alpha_s is downscoped because D19 is unsupported for the current local archive.",
         "D11": "No systematic is resized after seeing 10 percent data; Phase 4a covariance is carried forward.",
-        "D15": "Corrected hadronic/thrust scope preserved without four-channel claims.",
-        "D17": "Unfolding/correction conventions carried into 10 percent data diagnostic with covariance and pulls.",
+        "D15": "Corrected four-channel and hadronic-readiness guards are preserved, but the prior active thrust branch is superseded by the Phase 3 D19 downscope.",
+        "D17": "Unfolding/correction conventions remain binding for any future thrust scope; current thrust diagnostics are audit-only after the D19 downscope.",
         "D18": "Published R_l and N_nu remain external reference context only.",
-        "D19": "Primary Phase 4b thrust validation is peak-only under the binding D19 scope; 1994_near_peak and off-peak partitions are serialized as diagnostics, and all_scan is cross-check only until scan-dependent response closure exists.",
+        "D19": "unsupported_downscope_required: reviewed Phase 3 nominal peak and 1994_near_peak detector-level thrust gates fail; this Phase 4b artifact is superseded for human-gate and Phase 4c use.",
         "D21": "Published-input anti-tautology rule preserved.",
         "phase4b_validation_status": comparison_status_value,
+        "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
+        "phase4c_status": "blocked",
     }
 
 

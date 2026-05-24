@@ -1,5 +1,31 @@
 # Regression Log
 
+## 2026-05-24 UTC - Downstream status propagation for D19 downscope
+
+Fixer: `fixer_downstream_d19_status_20260524T062342Z`.
+
+Process limitation: the analysis process requires subagents to use
+`model: "opus"`, but this execution tool exposes no model override. The fixer
+proceeded with the inherited model and recorded the limitation in the Phase 4
+session log.
+
+Trigger: reviewed Phase 3 regression package
+`phase3_selection/outputs/SELECTION_PHASE3_REGRESSION_FROM_4A.md` and
+`phase3_selection/outputs/phase3_regression_d19_status_from_4a.json` set D19
+to `unsupported_downscope_required`.
+
+Resolution: propagated the D19 downscope into `COMMITMENTS.md`, Phase 4a/4b
+status JSONs, Phase 4a/4b executor artifacts, and the small status/artifact
+emitters/checkers. Prior Phase 4a thrust correction and Phase 4b fixed-seed 10
+percent thrust outputs are retained as audit history only and are explicitly
+superseded for thrust alpha_s, observed thrust results, Phase 4b human-gate
+approval, and Phase 4c.
+
+Required cascade: a separate downstream scope-change note, typeset PDF, and
+review package must replace the stale thrust-support story before any Phase 4b
+human-gate presentation or Phase 4c unblinding. The downstream gate still
+blocks intentionally with the Phase 3 D19 message.
+
 ## 2026-05-24 UTC - Phase 3 regression fix from Phase 4a audit
 
 Fixer: `fixer_phase3_regression_from_4a_20260524T0359Z`.

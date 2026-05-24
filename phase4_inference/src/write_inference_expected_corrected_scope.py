@@ -230,7 +230,9 @@ def main() -> None:
 
 ## Summary
 
-Phase 4a now has a corrected-scope expected inference product. The independent four-channel ALEPH reproduction remains blocked, so this artifact does not quote local e+e-, mu+mu-, tau+tau-, local $R_l$, local $N_\\nu$, local $R_l$-based $\\alpha_s(M_Z)$, or observed-data results. The active output is an MC-only expected thrust correction with validation, plus a hadronic-lineshape readiness assessment based on published-input availability.
+Phase 4a now has a corrected-scope expected inference product. The independent four-channel ALEPH reproduction remains blocked, so this artifact does not quote local e+e-, mu+mu-, tau+tau-, local $R_l$, local $N_\\nu$, local $R_l$-based $\\alpha_s(M_Z)$, or observed-data results. The originally active output was an MC-only expected thrust correction with validation, plus a hadronic-lineshape readiness assessment based on published-input availability.
+
+**Supersession status after reviewed Phase 3 regression:** the thrust-correction portion of this artifact is retained as audit history only. The reviewed Phase 3 regression sets D19 to `unsupported_downscope_required` in `phase3_selection/outputs/phase3_regression_d19_status_from_4a.json`: nominal peak detector-level `Thrust` fails with chi2/ndf = 23.2301 and p = 4.14e-40, and `1994_near_peak` fails with chi2/ndf = 22.4517 and p = 1.22e-38. Therefore this Phase 4a artifact is superseded for thrust $\\alpha_s$, observed thrust results, Phase 4b human-gate approval, and Phase 4c; a separate downstream scope-change note and review are required before any such use.
 
 All Phase 4a numerical outputs are machine-readable under `phase4_inference/4a_expected/outputs/results/`. The analysis note writer should read those JSON files directly rather than transcribing from this prose.
 
@@ -248,7 +250,7 @@ The hadronic lineshape branch is active as preparation but blocked for fitted va
 
 ## Thrust Expected Correction
 
-The thrust observable is $\\tau = 1 - T$ using the Phase 1 D19 particle-level definition. Phase 4a uses MC-only pseudo-data: the derivation half of the local ALEPH MC supplies bin-by-bin correction factors, and the statistically independent validation half is corrected and compared to validation truth.
+The thrust observable is $\\tau = 1 - T$ using the Phase 1 D19 particle-level definition. Phase 4a used MC-only pseudo-data: the derivation half of the local ALEPH MC supplied bin-by-bin correction factors, and the statistically independent validation half was corrected and compared to validation truth. After the reviewed Phase 3 regression, these products are audit-only because selected detector-level D19 thrust support is not validated for the current local archive.
 
 {md_table(["Tau bin", "Center", "Correction", "Correction unc.", "Expected density", "Total unc."], thrust_rows)}
 
@@ -338,8 +340,8 @@ The Phase 4a expected thrust distribution still lacks a numerical published-data
 
 - Hadronic lineshape fitted values require exact local period mapping, active luminosity and beam-energy covariance, hadronic background inputs, off-peak detector acceptance, and an ISR-convoluted fit model.
 - Local independent lepton channels, local $R_l$, local $N_\\nu$, and local $R_l$-based $\\alpha_s(M_Z)$ remain blocked by Phase 2/3 evidence.
-- Thrust-based $\\alpha_s(M_Z)$ remains unquoted until perturbative theory, fit range, hadronization correction, and particle-level semantic validation are implemented.
-- The Phase 4a regression audit recommends a Phase 3 cascade if `thrust_regression_audit_from_4b.json` has status `phase3_cascade_recommended`; this artifact does not start Phase 3 changes.
+- Thrust-based $\\alpha_s(M_Z)$ is formally downscoped for the current local D19 path after the reviewed Phase 3 regression. The earlier Phase 4a correction, covariance, and method-parity outputs are audit history only.
+- The Phase 3 cascade recommended by the Phase 4a regression audit has completed and been reviewed. Its machine-readable D19 status is `unsupported_downscope_required`, so Phase 4b human-gate approval and Phase 4c remain blocked pending a separate downstream scope-change note and review.
 
 ## Code Reference
 

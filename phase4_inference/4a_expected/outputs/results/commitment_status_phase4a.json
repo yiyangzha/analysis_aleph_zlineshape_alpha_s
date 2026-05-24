@@ -6,16 +6,16 @@
     "summary": "Published luminosity inputs are preparation-only; no luminosity is derived from local event counts."
   },
   "D10": {
-    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
-    "resolution_class": "carry_forward",
-    "status_label": "thrust_correction_expected_result_alpha_s_not_quoted",
-    "summary": "MC-only thrust correction and validation are active; no thrust alpha_s value is quoted."
+    "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+    "resolution_class": "downscoped",
+    "status_label": "thrust_alpha_s_downscoped_d19_unsupported",
+    "summary": "The Phase 4a MC-only thrust correction is retained as audit history only; it cannot support thrust alpha_s, Phase 4b human-gate approval, or Phase 4c under the current D19 status."
   },
   "D11": {
     "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_systematics.json",
-    "resolution_class": "resolved",
-    "status_label": "no_arbitrary_systematic_variations",
-    "summary": "All active thrust variations are measured from MC split, method comparison, truth-branch comparison, or stress-test residuals."
+    "resolution_class": "resolved_guard",
+    "status_label": "no_arbitrary_systematic_variations_audit_only_for_thrust",
+    "summary": "The no-arbitrary-variation guard remains satisfied for the archived Phase 4a thrust audit, but the thrust path is superseded for downstream use by the D19 downscope."
   },
   "D12": {
     "evidence_path": "phase3_selection/outputs/blocked_lepton_evidence_corrected_scope.json",
@@ -24,10 +24,10 @@
     "summary": "The independent lepton-channel branch is blocked, so no electron-channel R_l average is formed."
   },
   "D13": {
-    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
-    "resolution_class": "carry_forward",
-    "status_label": "archived_MC_used_for_thrust_response_model_comparison_carried",
-    "summary": "Archived MC provides the detector response; independent model and hadronization comparisons remain required before alpha_s."
+    "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+    "resolution_class": "downscoped",
+    "status_label": "archived_MC_response_audit_superseded_by_d19_downscope",
+    "summary": "Archived MC response products remain audit history only because selected detector-level thrust support failed the reviewed Phase 3 D19 gates."
   },
   "D14": {
     "evidence_path": "phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json",
@@ -36,10 +36,10 @@
     "summary": "ALEPH inputs are machine-readable, but the reviewed active fit covariance is not complete."
   },
   "D15": {
-    "evidence_path": "phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED.md",
-    "resolution_class": "resolved",
-    "status_label": "corrected_scope_active_without_four_channel_claim",
-    "summary": "Phase 4a implements active hadronic/thrust readiness while preserving blocked four-channel status."
+    "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+    "resolution_class": "downscoped",
+    "status_label": "corrected_scope_thrust_branch_superseded_by_d19_downscope",
+    "summary": "The blocked four-channel status is preserved; the prior active thrust branch is superseded and must be rebuilt through a separate scope-change review before downstream use."
   },
   "D16": {
     "evidence_path": "phase4_inference/4a_expected/outputs/results/input_provenance.json",
@@ -48,10 +48,10 @@
     "summary": "Every active input class carries a provenance label."
   },
   "D17": {
-    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_validation.json",
-    "resolution_class": "resolved",
-    "status_label": "unfolding_conventions_active_for_thrust",
-    "summary": "The thrust branch has particle-level definition, response, closure, stress tests, covariance, and alternative-method validation at Phase 4a depth."
+    "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+    "resolution_class": "downscoped",
+    "status_label": "unfolding_conventions_guard_retained_thrust_audit_superseded",
+    "summary": "Unfolding conventions remain binding for any future thrust scope; the current Phase 4a thrust validation products are audit-only after the D19 downscope."
   },
   "D18": {
     "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
@@ -60,10 +60,10 @@
     "summary": "Published-input-derived R_l context is labelled external and local independent N_nu is not computed."
   },
   "D19": {
-    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
-    "resolution_class": "carry_forward",
-    "status_label": "particle_level_thrust_definition_used",
-    "summary": "The tau = 1 - T response uses t to tgen mapping; final alpha_s remains blocked until truth semantics are externally documented."
+    "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+    "resolution_class": "downscoped",
+    "status_label": "unsupported_downscope_required",
+    "summary": "Nominal peak and 1994_near_peak detector-level thrust fail the reviewed Phase 3 D19 gates; prior Phase 4a thrust support claims are superseded for alpha_s, human-gate, and Phase 4c use."
   },
   "D2": {
     "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
@@ -72,10 +72,10 @@
     "summary": "Independent invisible-width extraction is blocked by missing local lepton-channel inputs."
   },
   "D20": {
-    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_validation.json",
-    "resolution_class": "resolved",
-    "status_label": "bin_by_bin_primary_NNLS_alternative_non_circular_check",
-    "summary": "Bin-by-bin correction is primary and NNLS is tested with statistical covariance independent of the method-shift outer product."
+    "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+    "resolution_class": "downscoped",
+    "status_label": "method_parity_audit_only_d19_unsupported",
+    "summary": "The bin-by-bin and NNLS method-parity products remain audit history only because current D19 thrust support is unsupported/downscoped."
   },
   "D21": {
     "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
@@ -84,10 +84,10 @@
     "summary": "Published R_l rows carry D21 external-reference classification and are not interpreted as local validation."
   },
   "D3": {
-    "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
-    "resolution_class": "carry_forward",
-    "status_label": "R_l_alpha_s_blocked_thrust_alpha_s_readiness_only",
-    "summary": "The local R_l path remains blocked; thrust alpha_s remains unquoted pending theory, hadronization, fit range, and semantics."
+    "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+    "resolution_class": "downscoped",
+    "status_label": "R_l_alpha_s_blocked_thrust_alpha_s_downscoped",
+    "summary": "The local R_l path remains blocked; the current local D19 thrust alpha_s path is unsupported/downscoped by the reviewed Phase 3 regression."
   },
   "D4": {
     "evidence_path": "phase4_inference/4a_expected/outputs/references.bib",
@@ -125,5 +125,22 @@
     "status_label": "direct_missing_energy_N_nu_not_used",
     "summary": "No direct missing-energy N_nu path is attempted."
   },
-  "created_utc": "2026-05-24T01:49:42+00:00"
+  "created_utc": "2026-05-24T01:49:42+00:00",
+  "downstream_d19_downscope": {
+    "d19_status": "unsupported_downscope_required",
+    "d19_status_source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+    "nominal_1994_near_peak_chi2_ndf": 22.45166577685869,
+    "nominal_1994_near_peak_p_value": 1.2225575164546584e-38,
+    "nominal_peak_chi2_ndf": 23.23012479024515,
+    "nominal_peak_p_value": 4.1419635703757814e-40,
+    "phase4_status": "blocked_pending_separate_downstream_scope_and_review",
+    "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
+    "phase4c_status": "blocked",
+    "superseded_for": [
+      "thrust_alpha_s",
+      "observed_thrust_result",
+      "phase4b_human_gate",
+      "phase4c"
+    ]
+  }
 }

@@ -30,6 +30,7 @@ RESPONSE_DIAGNOSTICS = RESULTS / "thrust_response_diagnostics.json"
 COVARIANCE_DECOMPOSITION = RESULTS / "thrust_covariance_decomposition.json"
 REDUCED_COVARIANCE_DIAGNOSTICS = RESULTS / "thrust_reduced_covariance_diagnostics.json"
 REGRESSION_AUDIT_FROM_4B = RESULTS / "thrust_regression_audit_from_4b.json"
+COMMITMENT_STATUS = RESULTS / "commitment_status_phase4a.json"
 FIGURES = OUT / "figures"
 
 
@@ -59,6 +60,7 @@ def main() -> None:
         COVARIANCE_DECOMPOSITION,
         REDUCED_COVARIANCE_DIAGNOSTICS,
         REGRESSION_AUDIT_FROM_4B,
+        COMMITMENT_STATUS,
     ]:
         if not required.exists():
             raise FileNotFoundError(required)
@@ -73,6 +75,7 @@ def main() -> None:
     covariance_decomposition = json.loads(COVARIANCE_DECOMPOSITION.read_text())
     reduced_covariance = json.loads(REDUCED_COVARIANCE_DIAGNOSTICS.read_text())
     regression_audit = json.loads(REGRESSION_AUDIT_FROM_4B.read_text())
+    commitment_status = json.loads(COMMITMENT_STATUS.read_text())
     non_null_results = {
         key: value
         for key, value in lineshape["physics_results"].items()
@@ -98,6 +101,8 @@ def main() -> None:
     required_phrases = [
         "does not quote local e+e-",
         "MC-only expected thrust correction",
+        "unsupported_downscope_required",
+        "superseded for thrust",
         "Hadronic Lineshape Readiness",
         "Named Covariance Decomposition",
         "Detector-Level Cascade Diagnostic",
@@ -181,6 +186,13 @@ def main() -> None:
         raise RuntimeError("Reduced-covariance projection chi2 does not match drop-final-bin chi2")
     if regression_audit["used_for_nominal_phase4a_model"]:
         raise RuntimeError("Phase 4b 10 percent data are incorrectly marked as used for the nominal Phase 4a model")
+    downstream_d19 = commitment_status.get("downstream_d19_downscope", {})
+    if downstream_d19.get("d19_status") != "unsupported_downscope_required":
+        raise RuntimeError("Phase 4a commitment status does not carry the reviewed D19 downscope")
+    if commitment_status.get("D19", {}).get("status_label") != "unsupported_downscope_required":
+        raise RuntimeError("Phase 4a D19 commitment row is not marked unsupported_downscope_required")
+    if downstream_d19.get("phase4b_human_gate_status") != "blocked_by_phase3_d19_downscope":
+        raise RuntimeError("Phase 4b human-gate status is not blocked by the Phase 3 D19 downscope")
 
     log.info("Phase 4a forbidden-result consistency check passed")
 

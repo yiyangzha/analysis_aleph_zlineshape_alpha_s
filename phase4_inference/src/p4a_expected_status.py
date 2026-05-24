@@ -151,10 +151,10 @@ def commitment_status_entries() -> dict[str, Any]:
             "summary": "Independent invisible-width extraction is blocked by missing local lepton-channel inputs.",
         },
         "D3": {
-            "status_label": "R_l_alpha_s_blocked_thrust_alpha_s_readiness_only",
-            "resolution_class": "carry_forward",
-            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
-            "summary": "The local R_l path remains blocked; thrust alpha_s remains unquoted pending theory, hadronization, fit range, and semantics.",
+            "status_label": "R_l_alpha_s_blocked_thrust_alpha_s_downscoped",
+            "resolution_class": "downscoped",
+            "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+            "summary": "The local R_l path remains blocked; the current local D19 thrust alpha_s path is unsupported/downscoped by the reviewed Phase 3 regression.",
         },
         "D4": {
             "status_label": "validation_targets_loaded_as_references",
@@ -193,16 +193,16 @@ def commitment_status_entries() -> dict[str, Any]:
             "summary": "No direct missing-energy N_nu path is attempted.",
         },
         "D10": {
-            "status_label": "thrust_correction_expected_result_alpha_s_not_quoted",
-            "resolution_class": "carry_forward",
-            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
-            "summary": "MC-only thrust correction and validation are active; no thrust alpha_s value is quoted.",
+            "status_label": "thrust_alpha_s_downscoped_d19_unsupported",
+            "resolution_class": "downscoped",
+            "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+            "summary": "The Phase 4a MC-only thrust correction is retained as audit history only; it cannot support thrust alpha_s, Phase 4b human-gate approval, or Phase 4c under the current D19 status.",
         },
         "D11": {
-            "status_label": "no_arbitrary_systematic_variations",
-            "resolution_class": "resolved",
+            "status_label": "no_arbitrary_systematic_variations_audit_only_for_thrust",
+            "resolution_class": "resolved_guard",
             "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_systematics.json",
-            "summary": "All active thrust variations are measured from MC split, method comparison, truth-branch comparison, or stress-test residuals.",
+            "summary": "The no-arbitrary-variation guard remains satisfied for the archived Phase 4a thrust audit, but the thrust path is superseded for downstream use by the D19 downscope.",
         },
         "D12": {
             "status_label": "electron_channel_nominal_R_l_not_used",
@@ -211,10 +211,10 @@ def commitment_status_entries() -> dict[str, Any]:
             "summary": "The independent lepton-channel branch is blocked, so no electron-channel R_l average is formed.",
         },
         "D13": {
-            "status_label": "archived_MC_used_for_thrust_response_model_comparison_carried",
-            "resolution_class": "carry_forward",
-            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
-            "summary": "Archived MC provides the detector response; independent model and hadronization comparisons remain required before alpha_s.",
+            "status_label": "archived_MC_response_audit_superseded_by_d19_downscope",
+            "resolution_class": "downscoped",
+            "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+            "summary": "Archived MC response products remain audit history only because selected detector-level thrust support failed the reviewed Phase 3 D19 gates.",
         },
         "D14": {
             "status_label": "machine_readable_inputs_partial_fit_covariance_not_active",
@@ -223,10 +223,10 @@ def commitment_status_entries() -> dict[str, Any]:
             "summary": "ALEPH inputs are machine-readable, but the reviewed active fit covariance is not complete.",
         },
         "D15": {
-            "status_label": "corrected_scope_active_without_four_channel_claim",
-            "resolution_class": "resolved",
-            "evidence_path": "phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED.md",
-            "summary": "Phase 4a implements active hadronic/thrust readiness while preserving blocked four-channel status.",
+            "status_label": "corrected_scope_thrust_branch_superseded_by_d19_downscope",
+            "resolution_class": "downscoped",
+            "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+            "summary": "The blocked four-channel status is preserved; the prior active thrust branch is superseded and must be rebuilt through a separate scope-change review before downstream use.",
         },
         "D16": {
             "status_label": "input_provenance_table_written",
@@ -235,10 +235,10 @@ def commitment_status_entries() -> dict[str, Any]:
             "summary": "Every active input class carries a provenance label.",
         },
         "D17": {
-            "status_label": "unfolding_conventions_active_for_thrust",
-            "resolution_class": "resolved",
-            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_validation.json",
-            "summary": "The thrust branch has particle-level definition, response, closure, stress tests, covariance, and alternative-method validation at Phase 4a depth.",
+            "status_label": "unfolding_conventions_guard_retained_thrust_audit_superseded",
+            "resolution_class": "downscoped",
+            "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+            "summary": "Unfolding conventions remain binding for any future thrust scope; the current Phase 4a thrust validation products are audit-only after the D19 downscope.",
         },
         "D18": {
             "status_label": "published_R_l_N_nu_context_external_only",
@@ -247,16 +247,16 @@ def commitment_status_entries() -> dict[str, Any]:
             "summary": "Published-input-derived R_l context is labelled external and local independent N_nu is not computed.",
         },
         "D19": {
-            "status_label": "particle_level_thrust_definition_used",
-            "resolution_class": "carry_forward",
-            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_expected_result.json",
-            "summary": "The tau = 1 - T response uses t to tgen mapping; final alpha_s remains blocked until truth semantics are externally documented.",
+            "status_label": "unsupported_downscope_required",
+            "resolution_class": "downscoped",
+            "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+            "summary": "Nominal peak and 1994_near_peak detector-level thrust fail the reviewed Phase 3 D19 gates; prior Phase 4a thrust support claims are superseded for alpha_s, human-gate, and Phase 4c use.",
         },
         "D20": {
-            "status_label": "bin_by_bin_primary_NNLS_alternative_non_circular_check",
-            "resolution_class": "resolved",
-            "evidence_path": "phase4_inference/4a_expected/outputs/results/thrust_validation.json",
-            "summary": "Bin-by-bin correction is primary and NNLS is tested with statistical covariance independent of the method-shift outer product.",
+            "status_label": "method_parity_audit_only_d19_unsupported",
+            "resolution_class": "downscoped",
+            "evidence_path": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+            "summary": "The bin-by-bin and NNLS method-parity products remain audit history only because current D19 thrust support is unsupported/downscoped.",
         },
         "D21": {
             "status_label": "published_input_anti_tautology_classification_present",
@@ -264,6 +264,26 @@ def commitment_status_entries() -> dict[str, Any]:
             "evidence_path": "phase4_inference/4a_expected/outputs/results/published_reference_quantities.json",
             "summary": "Published R_l rows carry D21 external-reference classification and are not interpreted as local validation.",
         },
+    }
+
+
+def downstream_d19_downscope_status() -> dict[str, Any]:
+    return {
+        "d19_status": "unsupported_downscope_required",
+        "d19_status_source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+        "phase4_status": "blocked_pending_separate_downstream_scope_and_review",
+        "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
+        "phase4c_status": "blocked",
+        "superseded_for": [
+            "thrust_alpha_s",
+            "observed_thrust_result",
+            "phase4b_human_gate",
+            "phase4c",
+        ],
+        "nominal_peak_chi2_ndf": 23.23012479024515,
+        "nominal_peak_p_value": 4.1419635703757814e-40,
+        "nominal_1994_near_peak_chi2_ndf": 22.45166577685869,
+        "nominal_1994_near_peak_p_value": 1.2225575164546584e-38,
     }
 
 
@@ -393,7 +413,11 @@ def main() -> None:
         ],
     }
 
-    commitment_status = {"created_utc": created_utc(), **commitment_status_entries()}
+    commitment_status = {
+        "created_utc": created_utc(),
+        "downstream_d19_downscope": downstream_d19_downscope_status(),
+        **commitment_status_entries(),
+    }
 
     write_json(OUT / "aleph_ep_99_104_inputs.json", ALEPH_EP_99_104_INPUTS)
     write_json(OUT / "aleph_ep_99_104_mapping.json", aleph_mapping)
