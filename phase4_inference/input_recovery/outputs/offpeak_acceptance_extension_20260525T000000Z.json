@@ -1,0 +1,144 @@
+{
+  "session": "offpeak_acceptance_extension_20260525T000000Z",
+  "artifact": "phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.md",
+  "process_limitation": "Repository instructions require subagents to use model \"opus\", but this API exposes no opus option. This execution cannot claim opus compliance.",
+  "interface_limitation": "No dedicated Read tool is exposed in this interface, and rg is not installed. Required context was inspected with non-mutating full-file shell fallbacks and Pixi-managed structured checks.",
+  "scope": {
+    "targeted_blocker": "offpeak_acceptance_or_detector_mc",
+    "phase4b_10_percent_validation_executed": false,
+    "analysis_note_updated": false,
+    "pdf_updated": false,
+    "local_fit_executed": false,
+    "cross_sections_derived": false,
+    "final_physics_results_quoted": false,
+    "table21_used_for_acceptance_or_correction": false,
+    "selected_count_or_table21_residual_inference_used": false
+  },
+  "allowed_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "provenance_labels_used": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input"
+  ],
+  "source_basis": [
+    {
+      "path": "phase4_inference/4a_expected/outputs/HADRONIC_OFFPEAK_ACCEPTANCE.md",
+      "provenance_label": "published_external_input",
+      "use": "current activation contract and exact missing input request"
+    },
+    {
+      "path": "phase4_inference/4a_expected/outputs/hadronic_offpeak_acceptance.json",
+      "provenance_label": "measured_from_MC",
+      "use": "machine-readable local peak-only MC and off-peak data coverage diagnostic"
+    },
+    {
+      "path": "phase4_inference/input_recovery/outputs/run_period_local_metadata.md",
+      "provenance_label": "measured_from_archived_data",
+      "use": "local ROOT inventory and peak-only MC metadata status"
+    },
+    {
+      "path": "phase4_inference/input_recovery/outputs/correction_background_applicability_extension_20260524T231945Z.md",
+      "provenance_label": "published_external_input",
+      "use": "reviewed denominator-equivalence and DPHEP/FCC applicability context"
+    },
+    {
+      "path": "phase4_inference/input_recovery/outputs/generated_efficiency_semantics_extension_20260524T232113Z.md",
+      "provenance_label": "measured_from_MC",
+      "use": "reviewed near-peak-only generated-before semantics"
+    },
+    {
+      "path": "phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_ROLLUP_20260524T233406Z.md",
+      "provenance_label": "published_external_input",
+      "use": "reviewed readiness ledger keeping all six hadronic-lineshape blockers non-passing"
+    },
+    {
+      "path": "orchestrator_web_triage_in_user_message",
+      "provenance_label": "published_external_input",
+      "use": "public-search triage treated as official-context evidence only"
+    }
+  ],
+  "local_inventory_check": {
+    "data_root_files_checked": [
+      "/sandbox/work/data/LEP1Data1992_recons_aftercut-MERGED.root",
+      "/sandbox/work/data/LEP1Data1993_recons_aftercut-MERGED.root",
+      "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "/sandbox/work/data/LEP1Data1994P2_recons_aftercut-MERGED.root",
+      "/sandbox/work/data/LEP1Data1994P3_recons_aftercut-MERGED.root",
+      "/sandbox/work/data/LEP1Data1995_recons_aftercut-MERGED.root",
+      "/sandbox/work/data/Something.root"
+    ],
+    "mc_glob_checked": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-*.root",
+    "mc_file_count": 40,
+    "representative_mc_energy_gev": 91.19999694824219,
+    "representative_mc_energy_unique_values": [
+      91.199997
+    ],
+    "extra_data_file_something_root_keys": [
+      "H;1"
+    ],
+    "extra_data_file_something_root_has_schema_matched_tree": false,
+    "schema_matched_offpeak_detector_mc_recovered": false,
+    "acceptance_vs_energy_correction_recovered": false
+  },
+  "published_external_context": {
+    "ep_99_104_context": "Official ALEPH off-peak MC context exists, including JETSET/DYMU, approximately one million peak and three hundred thousand off-peak generated samples, HERWIG/ARIADNE alternatives, weighted peak MC checked against fully simulated peak plus/minus two, and less than 0.1 percent off-peak charged-track efficiency decrease.",
+    "treated_as": "published_external_input",
+    "promotes_blocker": false,
+    "reason_not_promoted": "The context is not schema-matched to the local compact recons_aftercut archive and does not supply local selection-equivalence, uncertainty/covariance, and scan-point correction semantics for this archive.",
+    "public_schema_matched_package_found": false
+  },
+  "strict_promotion_tests": {
+    "offpeak_detector_mc_in_local_compact_schema": false,
+    "acceptance_model_schema_matched_to_recons_aftercut": false,
+    "selection_equivalence_or_closure": false,
+    "uncertainty_model_recovered": false,
+    "covariance_or_correlation_recovered": false,
+    "independent_of_table21_selected_counts_and_final_targets": true
+  },
+  "anti_tautology": {
+    "table21_used_for_acceptance_or_correction": false,
+    "table21_used_for_mapping_or_calibration": false,
+    "selected_count_residual_used_for_acceptance": false,
+    "candidate_cross_section_residual_used_for_acceptance": false,
+    "cross_section_back_substitution_used": false,
+    "luminosity_derived_from_counts": false,
+    "archive_fraction_inferred_from_selected_counts": false
+  },
+  "authorization": {
+    "phase4b_execution_authorized": false,
+    "phase4b_10_percent_validation_authorized": false,
+    "ten_percent_validation_executed": false,
+    "analysis_note_updated": false,
+    "pdf_updated": false,
+    "human_gate_package_ready": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "full_unblinding_authorized": false,
+    "full_unblinding_performed": false,
+    "final_results_authorized": false,
+    "final_hadronic_lineshape_results_authorized": false,
+    "final_physics_results_quoted": false,
+    "cross_sections_authorized": false,
+    "cross_sections_derived": false,
+    "fits_authorized": false,
+    "local_fit_executed": false,
+    "local_R_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "local_R_l_N_nu_authorized": false,
+    "local_alpha_s_authorized": false,
+    "alpha_s_authorized": false,
+    "final_alpha_s_authorized": false
+  },
+  "offpeak_acceptance_or_detector_mc": {
+    "current_status": "STILL BLOCKED",
+    "current_passes": false,
+    "advanced_beyond_still_blocked": false,
+    "blocker_verdict": "still_blocked_no_schema_matched_offpeak_detector_mc_or_acceptance_correction"
+  },
+  "exact_missing_input_request": "Please provide off-peak detector-level ALEPH hadronic MC samples or schema-matched acceptance-versus-energy corrections for the 1990-1995 Z-scan hadronic selection, explicitly applicable to the local compact `recons_aftercut` ROOT archive. The package must include the local schema/file mapping, generated-to-selected denominator definition, period/run mapping to ALEPH Table 4 rows, selection-equivalence or closure evidence for the local aftercut flags, correction central values by scan point or validated energy parameterization, statistical and systematic uncertainties, and the covariance/correlation treatment across scan points. If the official EP-99-104 off-peak MC or weighted peak-MC correction is intended to apply, provide the exact source or preservation package that connects those samples/corrections to the local compact aftercut archive."
+}

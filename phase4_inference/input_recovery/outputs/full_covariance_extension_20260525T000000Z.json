@@ -1,0 +1,210 @@
+{
+  "artifact": "full_covariance_extension_20260525T000000Z",
+  "created_utc": "2026-05-24T23:50:20Z",
+  "scope": "targeted_phase4b_input_recovery_full_fit_covariance",
+  "process_limitations": {
+    "opus_required_by_repository": true,
+    "opus_option_exposed_by_api": false,
+    "opus_compliance_claimed": false,
+    "read_tool_exposed_by_interface": false,
+    "rg_available": false
+  },
+  "allowed_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "provenance_labels_used": [
+    "measured_from_archived_data",
+    "published_external_input"
+  ],
+  "authorization": {
+    "phase4b_execution_authorized": false,
+    "phase4b_10_percent_validation_authorized": false,
+    "ten_percent_validation_executed": false,
+    "analysis_note_update_authorized": false,
+    "analysis_note_updated": false,
+    "pdf_update_authorized": false,
+    "pdf_updated": false,
+    "human_gate_authorized": false,
+    "human_gate_package_ready": false,
+    "phase4c_authorized": false,
+    "full_unblinding_authorized": false,
+    "full_unblinding_performed": false,
+    "final_results_authorized": false,
+    "final_physics_results_quoted": false,
+    "cross_sections_authorized": false,
+    "cross_sections_derived": false,
+    "fits_authorized": false,
+    "local_fit_executed": false,
+    "local_R_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "local_R_l_N_nu_authorized": false,
+    "local_alpha_s_authorized": false,
+    "alpha_s_authorized": false,
+    "final_alpha_s_authorized": false
+  },
+  "anti_circularity": {
+    "table21_used_for_covariance_or_calibration": false,
+    "table21_used_for_luminosity": false,
+    "table21_used_for_correction": false,
+    "table21_used_for_efficiency": false,
+    "selected_count_residuals_used_for_covariance": false,
+    "selected_count_residuals_used_for_luminosity": false,
+    "selected_count_residuals_used_for_correction": false,
+    "archive_fraction_inferred_from_table21": false,
+    "archive_fraction_inferred_from_selected_count_residuals": false,
+    "luminosity_derived_from_counts": false
+  },
+  "offpeak_extension_status": {
+    "required_20260525_extension_present_when_checked": true,
+    "extension_used": "phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.md",
+    "prior_contract_used": "phase4_inference/4a_expected/outputs/HADRONIC_OFFPEAK_ACCEPTANCE.md",
+    "current_status": "STILL BLOCKED",
+    "current_passes": false
+  },
+  "ref41_aleph_99_086": {
+    "status": "bibliographic_source_existence_only",
+    "actual_ref41_package_recovered": false,
+    "equivalent_official_full_covariance_recovered": false,
+    "source_provenance": "published_external_input",
+    "evidence": [
+      "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.md",
+      "phase4_inference/input_recovery/review/critical/ref41_period_covariance_recovery_critical_review_20260524T.md",
+      "orchestrator web triage found EP-99-104 and LAPP bibliographic existence evidence but not the actual covariance package"
+    ],
+    "blocker_resolving": false
+  },
+  "ep_99_104_component_status": [
+    {
+      "component": "table2_beam_energy_covariance",
+      "source_provenance": "published_external_input",
+      "source_proven": true,
+      "current_status": "inactive_ambiguous_source_convention",
+      "current_passes": false,
+      "reason_not_final": "Printed superscript-square convention unresolved; not activated as numerical covariance for accepted local corrected-cross-section rows."
+    },
+    {
+      "component": "table4_luminosity_statistics",
+      "source_provenance": "published_external_input",
+      "source_proven": true,
+      "current_status": "active_preparation_component",
+      "current_passes": false,
+      "reason_not_final": "Official luminosity rows exist, but exact local run-period and luminosity-denominator mapping remains blocked."
+    },
+    {
+      "component": "table5_luminosity_systematics",
+      "source_provenance": "published_external_input",
+      "source_proven": true,
+      "current_status": "active_preparation_component",
+      "current_passes": false,
+      "reason_not_final": "Source-level uncertainties are preparation inputs only until exact local mapping and denominator applicability are proven."
+    },
+    {
+      "component": "table7_luminosity_correlations",
+      "source_provenance": "published_external_input",
+      "source_proven": true,
+      "current_status": "active_preparation_component",
+      "current_passes": false,
+      "reason_not_final": "Correlation coefficients support a preparation luminosity covariance, not the final corrected-cross-section covariance."
+    },
+    {
+      "component": "table9_hadronic_corrections_backgrounds",
+      "source_provenance": "published_external_input",
+      "source_proven": true,
+      "current_status": "candidate_only_not_activated",
+      "current_passes": false,
+      "reason_not_final": "Local compact aftercut denominator equivalence, source-specific background applicability, and covariance treatment are not proven."
+    }
+  ],
+  "full_fit_covariance": {
+    "current_status": "row_level_candidate_covariance_not_final_fit_covariance",
+    "current_passes": false,
+    "constructs_final_fit_covariance": false,
+    "final_full_covariance_source_proven": false,
+    "final_corrected_cross_section_covariance_constructed": false,
+    "all_active_components_source_proven": false,
+    "exact_accepted_row_mapping_source_proven": false,
+    "correction_background_applicability_source_proven": false,
+    "offpeak_acceptance_applicability_source_proven": false,
+    "beam_energy_convention_source_proven": false,
+    "full_covariance_semantics_source_proven_for_local_rows": false,
+    "validated_psd": false,
+    "condition_number_validated": false,
+    "reviewed_as_final_covariance": false,
+    "preparation_matrices_do_not_pass": true,
+    "candidate_covariances_do_not_pass": true
+  },
+  "strict_constructability_tests": [
+    {
+      "required_proof": "all_active_components_source_proven",
+      "passes": false
+    },
+    {
+      "required_proof": "exact_accepted_row_mapping",
+      "passes": false
+    },
+    {
+      "required_proof": "correction_background_applicability",
+      "passes": false
+    },
+    {
+      "required_proof": "offpeak_acceptance_applicability",
+      "passes": false
+    },
+    {
+      "required_proof": "beam_energy_convention",
+      "passes": false
+    },
+    {
+      "required_proof": "full_covariance_semantics",
+      "passes": false
+    },
+    {
+      "required_proof": "final_matrix_psd_and_condition_number_validation",
+      "passes": false
+    },
+    {
+      "required_proof": "independent_final_covariance_review",
+      "passes": false
+    }
+  ],
+  "blocker_verdict": {
+    "name": "full_fit_covariance",
+    "current_status": "row_level_candidate_covariance_not_final_fit_covariance",
+    "current_passes": false,
+    "blocker_promoted": false,
+    "next_required_evidence": "Official Ref. 41/ALEPH 99-086 covariance package or equivalent reviewed source package with final covariance semantics, exact accepted-row mapping, correction/background/off-peak applicability, beam-energy convention, and complete uncertainty propagation for local corrected cross-section rows."
+  },
+  "no_products_created": {
+    "phase4b_validation": true,
+    "analysis_note_or_pdf_update": true,
+    "local_fit": true,
+    "cross_sections": true,
+    "final_physics_results": true,
+    "local_R_l_or_N_nu": true,
+    "alpha_s": true
+  },
+  "source_artifact_paths": [
+    "prompt.md",
+    "AGENTS.md",
+    "phase4_inference/CLAUDE.md",
+    "COMMITMENTS.md",
+    "experiment_log.md",
+    "phase4_inference/4a_expected/outputs/HADRONIC_COVARIANCE_CONTRACT.md",
+    "phase4_inference/4a_expected/outputs/hadronic_covariance_contract.json",
+    "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.md",
+    "phase4_inference/input_recovery/review/critical/ref41_period_covariance_recovery_critical_review_20260524T.md",
+    "phase4_inference/input_recovery/outputs/period_luminosity_mapping_source_extension_20260524T224955Z.md",
+    "phase4_inference/input_recovery/review/critical/period_luminosity_mapping_source_extension_critical_review_20260524T224955Z.md",
+    "phase4_inference/input_recovery/outputs/correction_background_applicability_extension_20260524T231945Z.md",
+    "phase4_inference/input_recovery/review/critical/correction_background_applicability_extension_critical_review_20260524T231945Z.md",
+    "phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.md",
+    "phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.json",
+    "phase4_inference/4a_expected/outputs/HADRONIC_OFFPEAK_ACCEPTANCE.md",
+    "phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_ROLLUP_20260524T233406Z.md",
+    "phase4_inference/4b_partial/review/critical/phase4b_input_recovery_readiness_rollup_critical_review_20260524T233406Z.md",
+    "phase4_inference/src/aleph_ep_99_104_inputs.py"
+  ]
+}

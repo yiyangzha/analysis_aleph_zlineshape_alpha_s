@@ -1,5 +1,62 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Full-fit covariance source-recovery extension
+
+- Executed a targeted Phase 4b executor extension for the
+  `full_fit_covariance` blocker.
+- Process limitation recorded: repository instructions require subagents to use
+  `model: "opus"`, but this API exposes no opus option. This execution cannot
+  claim opus compliance.
+- Tool limitation recorded: no dedicated Read tool is exposed in this
+  interface and `rg` is unavailable; required context was read with
+  non-mutating full-file shell fallbacks.
+- Wrote
+  `phase4_inference/input_recovery/plan_full_covariance_extension_20260525T.md`
+  before the audit, then wrote
+  `phase4_inference/input_recovery/outputs/full_covariance_extension_20260525T000000Z.md`
+  and matching JSON.
+- Incorporated the orchestrator web triage as supporting negative/source
+  existence evidence only: EP-99-104 and the LAPP activity report support the
+  existence of ALEPH 99-086 / PHYSIC 99-033, but the actual covariance package
+  or equivalent official covariance was not recovered.
+- Read the newly present
+  `phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.md`
+  before validation; it keeps off-peak acceptance `STILL BLOCKED`.
+- Verdict remains
+  `row_level_candidate_covariance_not_final_fit_covariance` with
+  `full_fit_covariance.current_passes=false`. EP-99-104 Tables 2/4/5/7/9
+  remain preparation or candidate evidence only; Table 2 beam-energy convention,
+  exact row mapping, correction/background/off-peak applicability, and final
+  full covariance semantics remain unproven.
+- No Phase 4b 10 percent validation, AN/PDF update, local fit, cross-section
+  derivation, human gate, Phase 4c, full unblinding, final hadronic lineshape
+  result, local `R_l`, local `N_nu`, or alpha-s result was produced or
+  authorized.
+
+## 2026-05-25 session label - Off-peak acceptance/detector-MC extension
+
+- Executed a targeted Phase 4b input-recovery extension for the
+  `offpeak_acceptance_or_detector_mc` blocker.
+- Process limitation recorded: repository instructions require subagents to
+  use `model: "opus"`, but this API exposes no opus option. This execution
+  cannot claim opus compliance.
+- Wrote
+  `phase4_inference/input_recovery/plan_offpeak_acceptance_extension_20260525T.md`
+  before evidence evaluation.
+- Evaluated the required local artifacts, prior reviews, the Phase 4b
+  readiness rollup, local `/sandbox/work/data` and `/sandbox/work/mc`
+  inventories, and the orchestrator's public-web triage. No schema-matched
+  off-peak compact detector-MC package or acceptance-vs-energy correction with
+  uncertainty/covariance and selection-equivalence was recovered.
+- Wrote
+  `phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.md`
+  and matching JSON. The blocker verdict remains `STILL BLOCKED` with
+  `offpeak_acceptance_or_detector_mc.current_passes=false`.
+- No Table 21 or selected-count residual inference was used. No Phase 4b 10
+  percent validation, AN/PDF update, local fit, cross-section derivation,
+  human gate, Phase 4c, full unblinding, final hadronic lineshape result,
+  local `R_l`, local `N_nu`, or alpha-s result was produced or authorized.
+
 ## 2026-05-24 UTC - Phase 4a v5 provenance-label fixer start
 
 - Started from `/sandbox/work/jfc/src/agents/fixer.md` for Phase 4a v5
