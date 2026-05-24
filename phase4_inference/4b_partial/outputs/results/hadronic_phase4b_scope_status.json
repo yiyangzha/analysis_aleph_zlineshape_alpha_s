@@ -1,0 +1,259 @@
+{
+  "branch_status": {
+    "alpha_s": {
+      "r_l_alpha_s_fabricated": false,
+      "status": "blocked_for_local_extraction",
+      "thrust_alpha_s_revived": false
+    },
+    "d19_thrust": {
+      "phase4b_gate_use": "forbidden_legacy_audit_only",
+      "phase4c_use": "blocked",
+      "revived": false,
+      "status": "unsupported_downscope_required"
+    },
+    "hadronic_lineshape": {
+      "final_fit_authorized": false,
+      "phase4a_status": "active_preparation_fit_not_quoted",
+      "phase4b_status": "requires_reviewed_non_circular_inputs_before_human_gate",
+      "phase4c_authorized": false,
+      "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
+      "status": "active_preparation_only"
+    },
+    "local_lepton_channels": {
+      "fabricated": false,
+      "status": "blocked_by_hadronic_aftercut_archive"
+    },
+    "local_n_nu": {
+      "fabricated": false,
+      "status": "blocked_by_missing_local_widths_and_r_l"
+    },
+    "local_r_l": {
+      "fabricated": false,
+      "status": "blocked_by_missing_local_lepton_channels"
+    }
+  },
+  "created_utc": "2026-05-24T14:37:19+00:00",
+  "global_guards": {
+    "derives_luminosity_from_counts": false,
+    "final_results_authorized": false,
+    "fixed_seed_10_percent_only": true,
+    "full_unblinding_performed": false,
+    "human_gate_package_ready": false,
+    "phase4c_authorized": false,
+    "quotes_alpha_s": false,
+    "quotes_final_mz_gamma_sigma0_had": false,
+    "quotes_local_leptonic_results": false,
+    "quotes_local_n_nu": false,
+    "quotes_local_r_l": false,
+    "uses_table21_or_archive_fraction_for_correction": false
+  },
+  "hadronic_10_percent_validation": {
+    "entries_scanned": 3050610,
+    "figure_paths": [
+      "phase4_inference/4b_partial/outputs/figures/partial_split_fraction_by_file.pdf",
+      "phase4_inference/4b_partial/outputs/figures/partial_hadronic_yields_by_scan_group.pdf"
+    ],
+    "hash_method": "blake2b_digest64_seed_file_entry_run_event",
+    "max_abs_split_or_yield_pull": 1.6828462048822432,
+    "not_a_cross_section_or_fit": true,
+    "partial_data_seed": 2026052304,
+    "partial_entries": 305413,
+    "partial_entry_fraction": 0.10011538675871383,
+    "partial_fraction": 0.1,
+    "partial_selected_count": 289131,
+    "scan_group_rows": [
+      {
+        "expected_partial_selected_from_phase3": 19030.100000000002,
+        "expected_partial_total_from_phase3": 20153.5,
+        "local_scan_group": "high_scan",
+        "partial_selected_count": 19046,
+        "partial_total_count": 20143,
+        "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+        "selected_split_pull": 0.12149414088736026,
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      {
+        "expected_partial_selected_from_phase3": 12361.300000000001,
+        "expected_partial_total_from_phase3": 13053.0,
+        "local_scan_group": "low_scan",
+        "partial_selected_count": 12443,
+        "partial_total_count": 13139,
+        "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+        "selected_split_pull": 0.7745843686206169,
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      {
+        "expected_partial_selected_from_phase3": 13139.1,
+        "expected_partial_total_from_phase3": 13875.1,
+        "local_scan_group": "near_peak_side",
+        "partial_selected_count": 12960,
+        "partial_total_count": 13724,
+        "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+        "selected_split_pull": -1.646992123124401,
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      {
+        "expected_partial_selected_from_phase3": 244423.80000000002,
+        "expected_partial_total_from_phase3": 257979.40000000002,
+        "local_scan_group": "peak",
+        "partial_selected_count": 244682,
+        "partial_total_count": 258407,
+        "provenance": "measured_from_fixed_seed_10_percent_archived_data",
+        "selected_split_pull": 0.5505074965511816,
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      }
+    ],
+    "selected_key_digest_blake2b16": "835d24b1caca6aa95fc5ad0ad5caa19c",
+    "selected_split_pull": 0.346497985439444,
+    "valid": true,
+    "validation_type": "split_and_selected_yield_mechanics_only"
+  },
+  "hadronic_contract_status": {
+    "correction_executive_status": {
+      "all_published_correction_components_candidate_only": true,
+      "any_component_activated_for_local_final_correction": false,
+      "blocked_for_final_cross_sections": true,
+      "final_corrected_cross_sections_quoted": false,
+      "final_lineshape_parameters_quoted": false,
+      "status": "nonfinal_applicability_contract_source_traced"
+    },
+    "correction_phase_transition_guards": {
+      "final_results_authorized": false,
+      "human_gate_package_ready": false,
+      "phase4b_authorized": false,
+      "phase4c_authorized": false,
+      "source_preparation_only": true,
+      "unblinding_authorized": false
+    },
+    "covariance_executive_status": "partial_covariance_contract_recovered_not_fit_ready",
+    "covariance_final_fit_unblocked": false,
+    "input_table_rows": 27,
+    "input_table_rows_with_archived_data_assignment": 12,
+    "input_table_rows_with_measured_published_luminosity": 25,
+    "isr_executive_status": {
+      "blocked_for_final_fit": true,
+      "contract_recovered": true,
+      "final_results_quoted": false,
+      "fit_performed": false,
+      "missing_full_covariance": true,
+      "missing_zfitter_equivalent": true,
+      "toy_sanity_only": true
+    },
+    "lineshape_requirements": [
+      {
+        "evidence": "ALEPH Table 4 rows are transcribed; rows marked indicative_from_selected_hadrons are not independent luminosity inputs.",
+        "item": "published luminosity",
+        "status": "partial"
+      },
+      {
+        "evidence": "ALEPH Table 4 energies are transcribed; Table 2 covariance is not activated numerically.",
+        "item": "published beam energy",
+        "status": "partial"
+      },
+      {
+        "evidence": "Phase 3 corrected-scope selected yields are assigned to Table 4 rows by same-year nearest energy.",
+        "item": "archived selected hadronic yields",
+        "status": "active"
+      },
+      {
+        "evidence": "ALEPH Section 8 and Table 9 provide published background candidates, but local aftercut applicability and covariance are not reviewed.",
+        "item": "hadronic backgrounds",
+        "status": "partial_candidate_not_activated"
+      },
+      {
+        "evidence": "local MC provides candidate aftercut-retention efficiency only; ALEPH Table 9 and Section 8.1 provide published selection-efficiency and off-peak acceptance evidence, but neither is activated as a local compact-aftercut correction.",
+        "item": "hadronic efficiency and acceptance",
+        "status": "partial"
+      },
+      {
+        "evidence": "ALEPH Section 6.2 documents full detector-simulation samples at peak and off-peak, but accessible local detector MC remains single-energy near-peak MC and no matched off-peak local correction is activated.",
+        "item": "off-peak detector modelling",
+        "status": "partial_candidate_not_activated"
+      },
+      {
+        "evidence": "ALEPH Section 13 gives the ISR-convoluted Breit-Wigner and fit-covariance contract; implementation remains blocked until non-circular corrected cross-section inputs exist.",
+        "item": "ISR-convoluted fit model",
+        "status": "contract_recovered_not_implemented"
+      },
+      {
+        "evidence": "beam-energy, luminosity, background, efficiency, and statistical covariance are not activated in one reviewed fit covariance.",
+        "item": "full fit covariance",
+        "status": "blocked"
+      }
+    ],
+    "offpeak_executive_status": {
+      "blocked_for_final_cross_sections": true,
+      "local_detector_mc_peak_only": true,
+      "missing_local_offpeak_mc": true,
+      "missing_schema_matched_acceptance_model": true,
+      "preparation_component_source_traced": true,
+      "published_offpeak_context_candidate": true
+    },
+    "offpeak_phase_transition_guards": {
+      "final_results_authorized": false,
+      "human_gate_package_ready": false,
+      "phase4b_authorized": false,
+      "phase4c_authorized": false,
+      "source_preparation_only": true,
+      "unblinding_authorized": false
+    }
+  },
+  "note_writer_handoff": {
+    "must_state": [
+      "Phase 4b executor output is not human-gate approval ready.",
+      "The fixed-seed 10 percent hadronic split/yield diagnostic passes as a mechanics check.",
+      "No final hadronic lineshape parameters are quoted.",
+      "D19 thrust remains unsupported/downscoped and is legacy audit history only.",
+      "Phase 4c remains unauthorized."
+    ],
+    "next_document_status": "status_only_not_approval_pdf",
+    "recommended_source_note": "Start from Phase 4a v4 for hadronic contracts and use this JSON as the current Phase 4b guard."
+  },
+  "phase4a_v4_arbiter": "phase4_inference/4a_expected/review/arbiter/analysis_note_4a_v4_arbiter_20260524T.md",
+  "phase4b_current_package": {
+    "approval_ready": false,
+    "human_gate_package_ready": false,
+    "reason": "The fixed-seed 10 percent hadronic split/yield diagnostic is valid, but final hadronic lineshape inputs remain incomplete.",
+    "review_ready_for_status_package": true,
+    "status_only": true
+  },
+  "phase4b_executor_status": "blocked_status_only_not_human_gate_ready",
+  "process_limitations": {
+    "opus_override_available": false,
+    "read_tool_available": false,
+    "rg_available": false
+  },
+  "remaining_blockers": [
+    {
+      "blocker": "exact_local_period_and_luminosity_denominator_mapping",
+      "evidence": "Local year/energy nearest matching exists, but official run boundaries, period labels, and archive denominator semantics remain unrecovered.",
+      "needed_before_human_gate": true,
+      "status": "blocked"
+    },
+    {
+      "blocker": "hadronic_correction_and_background_applicability",
+      "evidence": "Published ALEPH correction/background candidates are source-traced but not activated for the local compact aftercut archive.",
+      "needed_before_human_gate": true,
+      "status": "nonfinal_applicability_contract_source_traced"
+    },
+    {
+      "blocker": "offpeak_acceptance_or_detector_mc",
+      "evidence": "Local detector MC is peak-only while archived data include off-peak scan points; no schema-matched acceptance correction is active.",
+      "needed_before_human_gate": true,
+      "status": "STILL BLOCKED"
+    },
+    {
+      "blocker": "full_fit_covariance",
+      "evidence": "Correction/background covariance, ALEPH Ref. 41, and final corrected-cross-section covariance remain missing or inactive.",
+      "needed_before_human_gate": true,
+      "status": "partial_covariance_contract_recovered_not_fit_ready"
+    },
+    {
+      "blocker": "isr_convoluted_fit_implementation",
+      "evidence": "The ISR/Breit-Wigner contract is recovered, but the model is not implemented against non-circular corrected cross sections.",
+      "needed_before_human_gate": true,
+      "status": "contract_recovered_fit_blocked"
+    }
+  ],
+  "scope": "current_hadronic_preparation_after_phase4a_v4_pass"
+}

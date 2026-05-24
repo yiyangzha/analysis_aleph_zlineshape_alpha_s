@@ -1,212 +1,151 @@
-# Phase 4b Plan: 10% Hadronic/Thrust Data Validation
+# Phase 4b Plan: Current Hadronic-Preparation Scope
 
-Executor role, plan-first only. This plan is for the corrected hadronic-only archived-data scope. It does not authorize full-data unblinding, local lepton-channel fabrication, local `R_l`, local `N_nu`, local `R_l`-based alpha_s, count-derived luminosity, or Phase 4c observed results.
+Executor role, plan-first. This plan follows the Phase 4a v4 arbiter PASS
+boundary: the executor may prepare a Phase 4b hadronic status/validation
+artifact, but that PASS did not authorize a human-gate package, Phase 4c,
+full-data unblinding, final local `M_Z`, `Gamma_Z`, `sigma0_had`, local
+lepton-channel quantities, local `R_l`, local `N_nu`, local `R_l` alpha_s,
+or any D19 thrust revival.
 
-## Scope And Guards
+## Scope And Non-Negotiable Guards
 
-- Use only a fixed-seed 10% archived-data subsample for Phase 4b diagnostics.
-- Keep Phase 4a MC-only thrust correction, covariance, stress-test, and hadronic-lineshape readiness outputs as the expected reference.
-- Run no full-data thrust correction, no full-data lineshape fit, and no full-data alpha_s extraction.
-- Treat published-input `R_l`, `N_nu`, and width quantities as external references only. They may appear in status/provenance tables, never as local 10% data measurements.
-- Keep hadronic lineshape work at readiness/diagnostic level unless exact local period mapping, backgrounds, off-peak acceptance, ISR model, and active covariance are complete. Phase 4b will not fill those gaps by back-substitution.
+- Treat the existing fixed-seed 10 percent Phase 4b split as the only data
+  access for this executor pass. Do not produce full-data Phase 4c outputs.
+- Keep D19 thrust as `unsupported_downscope_required`. Existing thrust
+  figures and JSONs are reusable only as pre-downscope audit history.
+- Do not fabricate e/mu/tau, local `R_l`, local `Gamma_l`, local `N_nu`, or
+  local `R_l` alpha_s.
+- Keep the hadronic lineshape branch active only as preparation: selected
+  hadronic yields, published external luminosity/energy inputs, correction
+  candidates, covariance contracts, and ISR model contracts.
+- Do not quote final local `M_Z`, `Gamma_Z`, or `sigma0_had` because the
+  non-circular input, correction/background, covariance, off-peak acceptance,
+  and reviewed model requirements are still incomplete.
+- Preserve provenance classes explicitly: archived data, MC, published
+  external input, theory input, and missing required source.
 
-## Fixed-Seed 10% Data Method
+## Reusable Existing Phase 4b Outputs
 
-Planned seed: `PARTIAL_DATA_SEED = 2026052304`.
+The following existing outputs are valid and reusable:
 
-The planned selector is deterministic and batch-order independent:
+- `outputs/results/partial_split_manifest.json`: fixed-seed 10 percent split
+  contract, seed `2026052304`, fraction `0.10`, selected-key digest.
+- `outputs/results/partial_hadronic_yields.json`: 10 percent hadronic
+  selected-yield diagnostics by file/year/scan group.
+- `outputs/results/blinding_guard.json`: partial-unblinding guard with
+  `full_unblinding_performed = false`.
+- `outputs/figures/partial_split_fraction_by_file.{pdf,png}` and
+  `outputs/figures/partial_hadronic_yields_by_scan_group.{pdf,png}`:
+  useful fixed-seed split/yield diagnostics.
+- `outputs/figures/partial_lineshape_readiness.{pdf,png}`:
+  reusable readiness display if it remains consistent with Phase 4a v4
+  contracts.
 
-1. Stream only data ROOT files from `phase2_exploration/outputs/sample_inventory.json` with `sample_type == "data"`, `root_status == "ok"`, and a `t` tree.
-2. Read only the branches needed for Phase 4b diagnostics: `RunNo`, `EventNo`, `Energy`, `Thrust`, `passesAll`, `nParticle`, and `nChargedHadrons`, using `uproot` batches and awkward/numpy arrays.
-3. For every entry, build a stable key from `file`, global entry index within that file, `RunNo`, `EventNo`, and the fixed seed.
-4. Hash the key with a deterministic standard-library hash (`hashlib.blake2b` or SHA-256), convert the leading integer to a uniform value in `[0,1)`, and keep events with hash fraction `< 0.10`.
-5. Apply the existing hadronic selected-event mask from Phase 3: stored `passesAll` plus finite `Energy`, `Thrust`, `nParticle`, and `nChargedHadrons`.
-6. Persist the split manifest so reruns can prove the same selected entries are used.
+The following existing outputs are superseded for current-scope gating but
+must remain on disk for audit:
 
-This avoids generator-state dependence on file order and avoids creating a full-data corrected distribution. The implementation may count total entries scanned and selected-subsample yields for audit, but must not serialize full-data histograms, full-data corrected thrust spectra, full-data fit results, or Phase 4c-style observed results.
+- `partial_thrust_data_result.json`,
+  `partial_validation_comparisons.json`,
+  `partial_covariance_diagnostics.json`,
+  `partial_thrust_partition_diagnostics.json`,
+  `partial_thrust_arrays.npz`, and thrust-specific Phase 4b figures.
+- `ANALYSIS_NOTE_4b_v1/v2/v3.*`, which are reviewed blocked/downscope status
+  packages and not a current hadronic human-gate approval package.
 
-## Planned Code Changes After Approval
+## New Script And Machine-Readable Guard
 
-Add:
+Add `phase4_inference/src/p4b_hadronic_scope_status.py`.
 
-- `phase4_inference/src/p4b_partial_data.py`
-  - Reads Phase 4a expected JSONs, Phase 3 corrected-scope handoffs, and data ROOT files.
-  - Builds the fixed-seed 10% split.
-  - Produces hadronic selected-yield diagnostics by file, year, local scan group, and selected ALEPH Table 4 nearest-assignment group where available.
-  - Builds detector-level 10% thrust histograms and applies Phase 4a bin-by-bin correction factors only to the 10% subsample.
-  - Computes 10% data statistical covariance for the normalized thrust density, combines it with the Phase 4a correction/systematic covariance for diagnostic comparisons, and uses reduced full-covariance chi2 because of the unit-area constraint.
-  - Compares the 10% corrected thrust distribution to Phase 4a expected validation truth/pseudo-data diagnostics. Reports pulls, full-covariance chi2/ndf, and p-value as validation diagnostics, not final observed results.
-  - Normalizes MC/control expectations to the 10% selected data normalization for detector-level shape overlays only. No count-derived luminosity or absolute cross section is formed.
+The script will read only existing artifacts:
 
-- `phase4_inference/src/plot_p4b_partial.py`
-  - Reads only Phase 4b machine-readable outputs plus Phase 4a expected JSONs.
-  - Produces PDF and PNG figures in CMS/mplhep style with ALEPH Open Data or Open Simulation labels.
-  - Keeps plotting separate from analysis; no ROOT file reads in the plotting script.
+- Phase 4b fixed-seed split and hadronic-yield JSONs.
+- Phase 4a v4 hadronic readiness/contracts:
+  `hadronic_lineshape_status.json`,
+  `hadronic_covariance_contract.json`,
+  `hadronic_isr_model_contract.json`,
+  `hadronic_correction_contract.json`,
+  `hadronic_offpeak_acceptance.json`, and
+  `hadronic_lineshape_input_table.json`.
+- Phase 4a v4 arbiter PASS record.
 
-- `phase4_inference/src/write_inference_partial_corrected_scope.py`
-  - Writes `phase4_inference/4b_partial/outputs/INFERENCE_PARTIAL.md`.
-  - Explicitly labels every 10% quantity as a partial-unblinding diagnostic.
-  - Carries the corrected-scope blocker table forward: local four-channel `R_l`, local `N_nu`, local `R_l` alpha_s, and full observed results remain absent.
+It will write
+`phase4_inference/4b_partial/outputs/results/hadronic_phase4b_scope_status.json`
+with:
 
-- `phase4_inference/src/check_partial_artifact.py`
-  - Verifies required Phase 4b outputs exist and parse.
-  - Checks split fraction, seed, blinding flags, finite JSON values, covariance PSD/rank diagnostics, reduced-covariance chi2 presence, and figure file pairs.
-  - Fails if outputs contain full-data result keys such as `INFERENCE_OBSERVED`, `full_data_result`, `observed_full`, `local_R_l_result`, `local_N_nu_result`, `R_l_alpha_s_result`, or count-derived luminosity fields.
+- `phase4b_executor_status = "blocked_status_only_not_human_gate_ready"`.
+- `hadronic_10_percent_validation.valid = true` for split/yield mechanics
+  only, including total selected counts, scan-group pulls, and the maximum
+  absolute split/yield pull.
+- `human_gate_package_ready = false`.
+- `phase4c_authorized = false`.
+- `final_results_authorized = false`.
+- Per-branch guards for hadronic lineshape, D19 thrust, local lepton
+  channels, local `R_l`, local `N_nu`, and alpha_s.
+- A blockers table consolidated from the Phase 4a covariance, correction,
+  off-peak acceptance, ISR, and readiness contracts.
+- A note-writer handoff block saying the next AN update should present a
+  status-only package, not an approval PDF.
 
-Modify after approval:
+No new physics figure is required because the existing split/yield and
+readiness figures already cover the valid 10 percent hadronic diagnostic.
 
-- `pixi.toml`
-  - Add `p4b-partial = "python phase4_inference/src/p4b_partial_data.py"`.
-  - Add `p4b-plots = "python phase4_inference/src/plot_p4b_partial.py"`.
-  - Add `p4b-artifact = "python phase4_inference/src/write_inference_partial_corrected_scope.py"`.
-  - Add `p4b-check = "python phase4_inference/src/check_partial_artifact.py"`.
-  - Add `p4b = "python phase4_inference/src/p4b_partial_data.py && python phase4_inference/src/plot_p4b_partial.py && python phase4_inference/src/write_inference_partial_corrected_scope.py && python phase4_inference/src/check_partial_artifact.py"`.
-  - Update `all` to run Phase 4b after the existing Phase 4a chain, while still excluding any Phase 4c/full-data observed task.
+## Artifact Update
 
-No existing Phase 4a outputs will be overwritten. Phase 4b will read them as immutable upstream inputs.
+Update `phase4_inference/src/write_inference_partial_corrected_scope.py` so
+`outputs/INFERENCE_PARTIAL.md` becomes a current-scope Phase 4b executor
+artifact:
 
-## Output Artifact Structure
+1. Start with a clear executive summary:
+   `blocked/status-only; not approval-ready`.
+2. Present the valid 10 percent hadronic split/yield validation.
+3. Present the hadronic readiness/blocker table from Phase 4a v4 contracts.
+4. Move D19/thrust to a legacy audit subsection only.
+5. State explicitly that no final lineshape parameters, local leptonic
+   quantities, local `R_l`, local `N_nu`, or alpha_s are quoted.
+6. Include machine-readable output paths and note-writer instructions.
 
-Create after approval:
+## Checker And Pixi Tasks
 
-```text
-phase4_inference/4b_partial/
-  outputs/
-    INFERENCE_PARTIAL.md
-    references.bib
-    figure_captions.json
-    results/
-      partial_split_manifest.json
-      partial_hadronic_yields.json
-      partial_thrust_data_result.json
-      partial_validation_comparisons.json
-      partial_covariance_diagnostics.json
-      partial_input_provenance.json
-      partial_commitment_status.json
-      blinding_guard.json
-    arrays/
-      partial_thrust_arrays.npz
-    figures/
-      partial_split_fraction_by_file.{pdf,png}
-      partial_hadronic_yields_by_scan_group.{pdf,png}
-      partial_detector_thrust_data_mc_ratio.{pdf,png}
-      partial_corrected_thrust_vs_expected.{pdf,png}
-      partial_corrected_thrust_pulls.{pdf,png}
-      partial_covariance_correlation.{pdf,png}
-      partial_lineshape_readiness.{pdf,png}
-```
+Update `phase4_inference/src/check_partial_artifact.py` to require and
+validate `hadronic_phase4b_scope_status.json`:
 
-Expected JSON contents:
+- exact status string for status-only package;
+- false human-gate, Phase 4c, full-unblinding, and final-result guards;
+- true fixed-seed 10 percent split/yield validation;
+- D19 remains `unsupported_downscope_required`;
+- local lepton/`R_l`/`N_nu`/alpha_s branches remain blocked;
+- hadronic final fit remains not authorized;
+- artifact text includes current-scope status-only language.
 
-- `partial_split_manifest.json`: fixed seed, hash method, file list, entries scanned, selected subsample counts, selected hadronic counts, per-file split fractions, branch list, and explicit `full_unblinding_performed: false`.
-- `partial_hadronic_yields.json`: 10% selected and unselected counts by file/year/local scan group, binomial split uncertainties, comparison to Phase 3 full-scope selected-yield expectations scaled by 0.10, and anti-tautology guard.
-- `partial_thrust_data_result.json`: 10% detector-level tau counts, corrected 10% normalized density, data statistical covariance, correction-factor covariance contribution, total diagnostic covariance, and no alpha_s value.
-- `partial_validation_comparisons.json`: comparisons of the 10% corrected thrust diagnostic to Phase 4a expected distributions, with full-covariance chi2/ndf and p-value, diagonal chi2 as diagnostic only, per-bin pulls, and any >2 sigma deviations flagged for review.
-- `partial_covariance_diagnostics.json`: eigenvalues, rank, condition number, PSD status, reduced covariance status, and normalization-constraint handling.
-- `partial_input_provenance.json`: provenance for archived data, MC corrections, Phase 4a expected inputs, and published external references.
-- `partial_commitment_status.json`: D1-D21 carry-forward focused on Phase 4b, especially D1, D5-D8, D10-D11, D15-D21.
-- `blinding_guard.json`: seed, fraction, forbidden-output checks, list of produced outputs, and `phase4c_approval_required: true`.
+Update `pixi.toml`:
 
-## Validation Comparisons Against Phase 4a
+- add `p4b-hadronic-status`;
+- run it in `p4b` after `p4b-partial` and before plotting/artifact/check;
+- run it in `all` in the same place.
 
-Hadronic/readiness comparisons:
+## Logging
 
-- Compare 10% split selected yields by file and scan group to `0.10 * phase3_selection/outputs/hadronic_yields_corrected_scope.json`.
-- Report binomial expectations for the split itself, not physics cross sections.
-- Reuse `phase4_inference/4a_expected/outputs/results/hadronic_lineshape_status.json` and keep requirements blocked/partial unless Phase 4b observes a data-organization problem that worsens readiness.
+Maintain:
 
-Thrust comparisons:
+- `phase4_inference/logs/executor_phase4b_hadronic_scope_20260524T.md`
+- `experiment_log.md`
 
-- Use Phase 4a `thrust_expected_result.json`, `thrust_validation.json`, and `thrust_systematics.json` as the expected reference.
-- Apply the Phase 4a bin-by-bin correction factors to the 10% detector-level data distribution.
-- Compare only normalized tau shapes over the same binning `[0.0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.16, 0.20, 0.30, 0.50]`.
-- Use the reduced covariance with the final bin dropped for chi2, matching the Phase 4a normalization-constraint treatment.
-- Flag but do not tune any disagreement. If a discrepancy exceeds the predeclared diagnostic threshold, record it as a Phase 4b validation issue for review or regression rather than changing correction factors.
+Both logs must record that this spawn interface exposes no `model: "opus"`
+override despite repository instructions requiring it.
 
-Primary diagnostic thresholds:
+## Verification
 
-- Split fraction by major file should be compatible with 10% within binomial fluctuations.
-- Full-covariance chi2/ndf should not be pathologically low (`< 0.1`) or high (`> 3`) without documented investigation.
-- Any individual thrust pull above 3 sigma is a Phase 4b validation warning; above 5 sigma is a blocker.
-- Any covariance matrix used for a reported chi2 must be PSD within documented tolerance and have a reduced invertible form.
-
-## Blinding And Non-Fabrication Checks
-
-- Do not run or add a Phase 4c task.
-- Do not compute a full-data corrected thrust distribution.
-- Do not compute or serialize full-data hadronic cross sections.
-- Do not derive luminosity from selected counts.
-- Do not create local lepton channels or local `R_l`/`N_nu` rows.
-- Do not quote alpha_s from the 10% thrust diagnostic; Phase 4b can only say whether the thrust chain is data-ready.
-- Do not adjust correction factors, bins, thresholds, or uncertainties after seeing the 10% comparison. Any proposed change becomes a documented validation finding for review.
-
-## Checks To Run After Approval
-
-Planned command sequence:
+Required commands before final response:
 
 ```bash
-pixi run p4b-partial
-pixi run p4b-plots
-pixi run p4b-artifact
-pixi run p4b-check
+pixi run p4b-hadronic-status
 pixi run p4b
+pixi run p4b-check
+pixi run p4a-check
 pixi run lint-plots
-pixi run all
 git diff --check
 ```
 
-Additional mechanical checks:
-
-- Search planned Phase 4b code for bare `print(` and replace with logging.
-- Search plotting code for forbidden plotting patterns: `ax.set_title`, absolute `fontsize=`, raw-count `ax.step`/`ax.bar`, `tight_layout()`, derived-quantity `mh.histplot(... histtype="errorbar")` without `yerr=`, and missing `hspace=0` for ratio plots.
-- Verify every figure has both PDF and PNG outputs and a two-or-more sentence caption in `figure_captions.json`.
-- Verify the `all` task still excludes Phase 4c/full-data observed computation.
-
-## `INFERENCE_PARTIAL.md` Structure
-
-Planned sections:
-
-1. Executive summary: Phase 4b is a 10% validation only.
-2. Inputs and upstream artifacts: Phase 4a expected outputs, Phase 3 corrected-scope outputs, and data files used for the fixed-seed split.
-3. Blinding protocol: seed, hash method, fraction, and explicit non-unblinding guard.
-4. Hadronic selected-yield diagnostics: 10% counts and split checks, not cross sections.
-5. Thrust 10% data diagnostic: detector-level shape, corrected normalized shape, covariance, chi2/pulls against Phase 4a expected.
-6. Hadronic lineshape readiness update: still readiness-only unless input blockers are genuinely resolved.
-7. Blocked and external-reference quantities: local four-channel `R_l`, local `N_nu`, local `R_l` alpha_s, and published-input references.
-8. Systematics and covariance carry-forward: Phase 4a correction/covariance plus 10% data statistics.
-9. Review checklist and unblinding gate status.
-10. Machine-readable outputs and reproducibility commands.
-
-The artifact will use wording such as "10% data diagnostic", "partial-unblinding validation", and "not a final observed result" wherever numbers from the data subsample are reported.
-
-## Handoff To Note Writer
-
-The note writer should start from `phase4_inference/4a_expected/outputs/ANALYSIS_NOTE_4a_v3.md` and produce `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v1.md`.
-
-Needed inputs for the note writer:
-
-- `phase4_inference/4b_partial/outputs/INFERENCE_PARTIAL.md`.
-- All Phase 4b result JSONs and `partial_thrust_arrays.npz`.
-- All Phase 4b figures and `figure_captions.json`.
-- Phase 4a v3 note, PDF, log, and references.
-- Phase 4a expected JSONs for unchanged MC-only methodology.
-- Phase 4a final arbiter PASS record.
-
-Expected note updates:
-
-- Add a Change Log entry for Phase 4b 10% data validation.
-- Keep all Phase 4a methodology and expected-result detail, then add clearly labelled 10% data diagnostics.
-- Replace no expected numbers with full observed numbers.
-- Add composition annotations for related Phase 4b figures, especially data/MC and corrected-vs-expected/pulls pairs.
-- Add or copy `references.bib` without changing citation keys unless required.
-- Include the human-gate checklist and state that Phase 4c/full data remains blocked pending approval.
-
-## Risks And Blockers
-
-- Data volume is large: six usable data ROOT files are about 23 GB. The implementation must stream branches in batches and should avoid materializing full event tables.
-- The 10% hash split may produce sparse off-peak bins. If individual local-energy bins are too sparse, the artifact should aggregate to scan groups for diagnostics rather than fitting or smoothing.
-- `RunNo`/`EventNo` may not be globally unique after merging, so the stable hash key must include file name and global entry index.
-- Local MC is single-energy 1994 near-peak MC. Phase 4b detector-level data/MC thrust comparisons are most defensible near the peak; off-peak lineshape acceptance remains blocked without additional MC or cited acceptance-versus-energy corrections.
-- The archived aftercut ntuples still block independent lepton channels. Any attempt to recover e, mu, tau channels from current local files would violate the corrected scope unless new validated inputs are provided.
-- If the archive organization prevents a clean fixed-seed split using event keys, fallback is deterministic global entry-index hashing by file plus branch-free entry number. If even that is not reproducible across uproot reads, stop and escalate rather than using a non-deterministic RNG stream.
-- If the 10% data diagnostic shows a significant thrust discrepancy, do not tune corrections. Document the discrepancy and let review decide whether Phase 3/4a regression is needed.
+If a regenerated artifact changes timestamp-only fields or unrelated legacy
+thrust outputs, preserve only changes needed for the current hadronic scope
+unless the task chain requires deterministic regeneration.

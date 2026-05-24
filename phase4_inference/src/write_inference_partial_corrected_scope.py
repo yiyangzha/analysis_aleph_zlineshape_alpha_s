@@ -71,6 +71,7 @@ def main() -> None:
     provenance = read_json(RESULTS / "partial_input_provenance.json")
     commitments = read_json(RESULTS / "partial_commitment_status.json")
     blinding = read_json(RESULTS / "blinding_guard.json")
+    scope_status = read_json(RESULTS / "hadronic_phase4b_scope_status.json")
     lineshape = read_json(P4A_RESULTS / "hadronic_lineshape_status.json")
     captions = read_json(OUT / "figure_captions.json")
 
@@ -170,6 +171,24 @@ def main() -> None:
     no_tuning_rows = [[key, value] for key, value in partitions["no_tuning_contract"].items()]
     provenance_rows = [[item["name"], item["provenance"], item["role"], item["path"]] for item in provenance["inputs"]]
     requirement_rows = [[item["item"], item["status"], item["evidence"]] for item in lineshape["requirements"]]
+    scope_guard_rows = [[key, value] for key, value in scope_status["global_guards"].items()]
+    branch_status_rows = [
+        [
+            branch,
+            status.get("status"),
+            status.get("final_fit_authorized", status.get("fabricated", status.get("revived", "n/a"))),
+        ]
+        for branch, status in scope_status["branch_status"].items()
+    ]
+    blocker_rows = [
+        [
+            row["blocker"],
+            row["status"],
+            row["needed_before_human_gate"],
+            row["evidence"],
+        ]
+        for row in scope_status["remaining_blockers"]
+    ]
     covariance_rows = [
         [
             name,
@@ -200,17 +219,27 @@ def main() -> None:
             continue
         commitment_rows.append([key, value])
 
-    artifact = f"""# Phase 4b Inference: 10 Percent Data Validation
+    artifact = f"""# Phase 4b Inference: Hadronic Preparation Status
 
 ## Executive Summary
 
-This Phase 4b artifact records the fixed-seed 10 percent archived-data validation for the corrected hadronic/thrust scope. The partial unblinding uses seed `{split["partial_data_seed"]}`, fraction `{split["partial_fraction"]}`, and hash method `{split["hash_method"]}`. It is a data-readiness diagnostic only and not a final observed result: no Phase 4c observed result, full-data corrected thrust distribution, local lepton-channel measurement, local `R_l`, local `N_nu`, local `R_l`-based alpha_s, or count-derived luminosity is produced.
+This Phase 4b executor artifact is a **blocked/status-only hadronic-preparation package**, not a human-gate approval package. The valid current-scope 10 percent data check is the fixed-seed hadronic split/yield diagnostic: seed `{split["partial_data_seed"]}`, fraction `{split["partial_fraction"]}`, hash method `{split["hash_method"]}`, and selected-key digest `{split["selected_key_digest_blake2b16"]}`. It verifies the partial-unblinding mechanics and selected hadronic yield coverage only; it is not a final observed result, does not form cross sections, does not fit the hadronic lineshape, and does not quote final local `M_Z`, `Gamma_Z`, or `sigma0_had`.
 
-**Supersession status after reviewed Phase 3 regression:** this Phase 4b artifact is retained as fixed-seed 10 percent D19/thrust audit history only. The reviewed Phase 3 regression sets D19 to `unsupported_downscope_required` in `phase3_selection/outputs/phase3_regression_d19_status_from_4a.json`: nominal peak detector-level `Thrust` fails with chi2/ndf = 23.2301 and p = 4.14e-40, and `1994_near_peak` fails with chi2/ndf = 22.4517 and p = 1.22e-38. Therefore this artifact is superseded for thrust alpha_s, observed thrust results, D19-based Phase 4b human-gate approval, and Phase 4c thrust use. This D19 downscope does not block the hadronic lineshape continuation branch; hadronic Phase 4c is not authorized until a hadronic Phase 4b gate exists.
+The Phase 4a v4 arbiter PASS authorizes this Phase 4b planning/status step only. The Phase 4a hadronic contracts still leave exact local period mapping, source-specific background/correction applicability, off-peak acceptance, final fit covariance, and an implemented ISR-convoluted fit incomplete. Therefore `hadronic_phase4b_scope_status.json` sets `human_gate_package_ready = false`, `phase4c_authorized = false`, and `final_results_authorized = false`.
 
-The deterministic split scanned {fmt(totals["entries_scanned"])} entries and retained {fmt(totals["partial_entries"])} entries, giving a fraction of {fmt(totals["partial_entry_fraction"], 6)}. The 10 percent selected hadronic diagnostic contains {fmt(totals["partial_selected_count"])} selected events, with {fmt(totals["partial_selected_tau_in_bins"])} selected events inside the tau binning used by the Phase 4a correction. The selected-key digest is `{split["selected_key_digest_blake2b16"]}`, which is the reproducibility fingerprint for this partial-unblinding sample.
+D19 thrust remains `unsupported_downscope_required`. Existing 10 percent thrust JSONs and figures are retained as pre-downscope audit history only and cannot be used for a human gate, Phase 4c, observed thrust, or thrust alpha_s. The reviewed Phase 3 regression records nominal peak detector-level `Thrust` chi2/ndf = 23.2301 with p = 4.14e-40 and `1994_near_peak` chi2/ndf = 22.4517 with p = 1.22e-38; this artifact does not tune, bypass, or revive that failed path.
 
-The pre-downscope D19-aligned corrected thrust diagnostic used the `{primary_partition}` partition, while `{cross_check_partition}` was serialized only as a cross-check. The primary comparison with the Phase 4a expected particle-level truth reference gives full-covariance chi2/ndf = {fmt(primary_chi2["chi2"], 5)}/{primary_chi2["ndf"]} = {fmt(primary_chi2["chi2_ndf"], 4)} with p = {fmt(primary_chi2["p_value"], 4)}. The maximum absolute pull is {fmt(comparisons["max_abs_pull_vs_phase4a_truth"], 4)}, the pull RMS is {fmt(primary_summary["pull_rms"], 4)}, and the counts of bins with |pull| > 2 and |pull| > 3 are {primary_summary["n_abs_pull_gt_2"]} and {primary_summary["n_abs_pull_gt_3"]}. The comparison status is `{comparisons["status"]}`. This validation finding is superseded for gate purposes by the reviewed Phase 3 D19 downscope, not tuned or bypassed.
+The deterministic split scanned {fmt(totals["entries_scanned"])} entries and retained {fmt(totals["partial_entries"])} entries, giving a fraction of {fmt(totals["partial_entry_fraction"], 6)}. The 10 percent selected hadronic diagnostic contains {fmt(totals["partial_selected_count"])} selected events. The largest absolute file or scan-group split/yield pull is {fmt(scope_status["hadronic_10_percent_validation"]["max_abs_split_or_yield_pull"], 4)}, so the current-scope hadronic split/yield mechanics check is `{scope_status["hadronic_10_percent_validation"]["valid"]}`.
+
+## Current Scope Guards
+
+The machine-readable current-scope guard is serialized in {list_file(RESULTS / "hadronic_phase4b_scope_status.json")}. These booleans are the handoff to the note writer, typesetter, and reviewers.
+
+{md_table(["Guard", "Value"], scope_guard_rows)}
+
+Branch status summary:
+
+{md_table(["Branch", "Status", "Authorization/fabrication guard"], branch_status_rows)}
 
 ## Inputs And Provenance
 
@@ -248,7 +277,9 @@ The scan-group rows compare the partial selected yields with the Phase 3 correct
 
 {figure_markdown(captions, "partial_hadronic_yields_by_scan_group")}
 
-## Thrust 10 Percent Data Diagnostic
+## Legacy D19/Thrust Audit Diagnostic
+
+This section is retained only because the fixed-seed 10 percent D19/thrust audit existed before the reviewed D19 downscope. It is not part of the current hadronic-preparation gate, it is not an observed thrust result, and it must not be used to revive thrust alpha_s or Phase 4c thrust processing.
 
 The thrust observable is the same tau = 1 - T binning used in Phase 4a. The Phase 4a bin-by-bin correction factors were applied to the fixed-seed 10 percent detector-level distribution without retuning. The pre-downscope D19-aligned primary validation was the `{primary_partition}` partition; `{cross_check_partition}` remained cross-check only until scan-dependent response closure exists. After the reviewed Phase 3 regression, the result is a normalized audit diagnostic only, not a final observed particle-level measurement, not an alpha_s extraction, and not a human-gate package.
 
@@ -302,7 +333,13 @@ The leading reduced-covariance eigenmodes localize which whitened residuals domi
 
 Phase 4b adds split and yield diagnostics but does not resolve the input blockers for a non-circular hadronic lineshape fit. Exact local period mapping, source-specific background inputs, off-peak acceptance, ISR-convoluted fit model, and active covariance remain required before any hadronic lineshape parameter can be quoted.
 
+The hadronic lineshape branch remains active as preparation, but it is not approved for Phase 4c or final local parameter extraction.
+
 {md_table(["Requirement", "Status", "Evidence"], requirement_rows)}
+
+The current Phase 4b blocker table is consolidated from the reviewed Phase 4a v4 hadronic contracts. Each listed item is required before a human-gate approval package or Phase 4c hadronic result can be considered.
+
+{md_table(["Blocker", "Status", "Needed before human gate", "Evidence"], blocker_rows)}
 
 {figure_markdown(captions, "partial_lineshape_readiness")}
 
@@ -329,6 +366,7 @@ Published-input-derived `R_l`, `N_nu`, and width quantities remain external refe
 - {list_file(RESULTS / "partial_input_provenance.json")}: provenance labels for the inputs used here.
 - {list_file(RESULTS / "partial_commitment_status.json")}: commitment status and D19 downscope block for Phase 4b.
 - {list_file(RESULTS / "blinding_guard.json")}: fixed-seed partial-unblinding guard and forbidden-output checklist.
+- {list_file(RESULTS / "hadronic_phase4b_scope_status.json")}: current hadronic-preparation status guard, hadronic split/yield validation verdict, and blocker table.
 - {list_file(OUT / "arrays" / "partial_thrust_arrays.npz")}: compact numerical arrays for the note writer and reviewers.
 
 Reproduction commands:
@@ -348,7 +386,9 @@ pixi run p4b
 
 ## Human Gate Status
 
-This artifact is **not** ready for D19-based Phase 4b human-gate approval. It is superseded for gate purposes by the reviewed Phase 3 D19 downscope: `phase3_regression_d19_status_from_4a.json` records `unsupported_downscope_required`, with nominal peak chi2/ndf = 23.2301 and p = 4.14e-40 and `1994_near_peak` chi2/ndf = 22.4517 and p = 1.22e-38. Phase 4c thrust remains blocked. The hadronic lineshape branch remains active as preparation and needs its own non-circular input completion and Phase 4b gate before any hadronic Phase 4c result.
+This artifact is **not** ready for Phase 4b human-gate approval. The current-scope hadronic split/yield diagnostic is valid as a fixed-seed 10 percent mechanics check, but non-circular corrected hadronic inputs, correction/background applicability, off-peak acceptance, covariance, and ISR-fit implementation are still incomplete. D19 thrust remains `unsupported_downscope_required` and Phase 4c remains unauthorized.
+
+The note writer must present this as a status-only Phase 4b package. It should not ask the human to approve full unblinding from this executor output.
 """
 
     ARTIFACT.write_text(artifact)

@@ -32,6 +32,7 @@ REQUIRED_JSON = [
     "partial_input_provenance.json",
     "partial_commitment_status.json",
     "blinding_guard.json",
+    "hadronic_phase4b_scope_status.json",
 ]
 REQUIRED_FIGURES = [
     "partial_split_fraction_by_file",
@@ -98,6 +99,7 @@ def main() -> None:
     covariance = read_json(RESULTS / "partial_covariance_diagnostics.json")
     partitions = read_json(RESULTS / "partial_thrust_partition_diagnostics.json")
     commitments = read_json(RESULTS / "partial_commitment_status.json")
+    hadronic_scope = read_json(RESULTS / "hadronic_phase4b_scope_status.json")
 
     require(split["partial_data_seed"] == 2026052304, "Unexpected Phase 4b split seed")
     require(abs(split["partial_fraction"] - 0.10) < 1e-12, "Unexpected Phase 4b split fraction")
@@ -105,6 +107,65 @@ def main() -> None:
     require(guard["full_unblinding_performed"] is False, "Blinding guard claims full unblinding")
     require(guard["phase4c_approval_required"] is True, "Phase 4c approval guard is not set")
     require(len(split["selected_key_digest_blake2b16"]) == 32, "Selected-key digest is missing or malformed")
+
+    require(
+        hadronic_scope["phase4b_executor_status"] == "blocked_status_only_not_human_gate_ready",
+        "Hadronic Phase 4b scope status does not mark the package as status-only",
+    )
+    package = hadronic_scope["phase4b_current_package"]
+    require(package["approval_ready"] is False, "Hadronic Phase 4b scope status claims approval readiness")
+    require(package["human_gate_package_ready"] is False, "Hadronic Phase 4b scope status claims human-gate readiness")
+    require(package["status_only"] is True, "Hadronic Phase 4b scope status is not status-only")
+    global_guards = hadronic_scope["global_guards"]
+    require(global_guards["fixed_seed_10_percent_only"] is True, "Hadronic status does not enforce 10 percent only")
+    require(global_guards["full_unblinding_performed"] is False, "Hadronic status claims full unblinding")
+    require(global_guards["phase4c_authorized"] is False, "Hadronic status authorizes Phase 4c")
+    require(global_guards["human_gate_package_ready"] is False, "Hadronic status marks human gate ready")
+    require(global_guards["final_results_authorized"] is False, "Hadronic status authorizes final results")
+    require(global_guards["quotes_final_mz_gamma_sigma0_had"] is False, "Hadronic status quotes final lineshape values")
+    require(global_guards["quotes_local_leptonic_results"] is False, "Hadronic status quotes local leptonic results")
+    require(global_guards["quotes_local_r_l"] is False, "Hadronic status quotes local R_l")
+    require(global_guards["quotes_local_n_nu"] is False, "Hadronic status quotes local N_nu")
+    require(global_guards["quotes_alpha_s"] is False, "Hadronic status quotes alpha_s")
+    require(global_guards["derives_luminosity_from_counts"] is False, "Hadronic status derives luminosity from counts")
+    require(
+        global_guards["uses_table21_or_archive_fraction_for_correction"] is False,
+        "Hadronic status uses Table 21/archive fractions for correction",
+    )
+    hadronic_validation = hadronic_scope["hadronic_10_percent_validation"]
+    require(hadronic_validation["valid"] is True, "Hadronic 10 percent split/yield validation is not valid")
+    require(
+        hadronic_validation["validation_type"] == "split_and_selected_yield_mechanics_only",
+        "Hadronic validation is not limited to split/yield mechanics",
+    )
+    require(hadronic_validation["not_a_cross_section_or_fit"] is True, "Hadronic validation claims a cross-section or fit")
+    require(
+        hadronic_scope["branch_status"]["hadronic_lineshape"]["final_fit_authorized"] is False,
+        "Hadronic branch authorizes a final fit",
+    )
+    require(
+        hadronic_scope["branch_status"]["d19_thrust"]["status"] == "unsupported_downscope_required",
+        "D19 status is not preserved in current hadronic status guard",
+    )
+    require(hadronic_scope["branch_status"]["d19_thrust"]["revived"] is False, "D19 thrust is marked revived")
+    require(
+        hadronic_scope["branch_status"]["local_lepton_channels"]["fabricated"] is False,
+        "Local lepton channels are marked fabricated/active",
+    )
+    require(hadronic_scope["branch_status"]["local_r_l"]["fabricated"] is False, "Local R_l is marked fabricated/active")
+    require(hadronic_scope["branch_status"]["local_n_nu"]["fabricated"] is False, "Local N_nu is marked fabricated/active")
+    require(
+        hadronic_scope["branch_status"]["alpha_s"]["r_l_alpha_s_fabricated"] is False,
+        "R_l alpha_s is marked fabricated/active",
+    )
+    require(
+        hadronic_scope["branch_status"]["alpha_s"]["thrust_alpha_s_revived"] is False,
+        "Thrust alpha_s is marked revived",
+    )
+    require(
+        len(hadronic_scope["remaining_blockers"]) >= 5,
+        "Hadronic status does not carry the full blocker table",
+    )
 
     frac = split["totals"]["partial_entry_fraction"]
     require(0.095 <= frac <= 0.105, f"Partial entry fraction outside broad 10 percent check: {frac}")
@@ -170,11 +231,13 @@ def main() -> None:
     require(artifact.exists(), f"Missing artifact: {artifact}")
     text = artifact.read_text()
     require("not a final observed result" in text.lower(), "Artifact does not clearly distinguish 10 percent diagnostics")
+    require("blocked/status-only hadronic-preparation package" in text.lower(), "Artifact lacks current status-only framing")
     require("count-derived luminosity" in text.lower(), "Artifact lacks count-derived luminosity guard")
     require("d19" in text.lower(), "Artifact does not document the D19 partition scope")
     require("unsupported_downscope_required" in text, "Artifact does not document the reviewed D19 downscope")
-    require("not** ready for d19-based phase 4b human-gate approval" in text.lower(), "Artifact does not block D19 human-gate approval")
+    require("not** ready for phase 4b human-gate approval" in text.lower(), "Artifact does not block human-gate approval")
     require("hadronic lineshape branch remains active" in text.lower(), "Artifact does not preserve hadronic continuation")
+    require("status-only phase 4b package" in text.lower(), "Artifact does not instruct note writer to preserve status-only scope")
     require("all_scan" in text, "Artifact does not document the all_scan cross-check")
     log.info("Phase 4b partial artifact checks passed")
 

@@ -1,5 +1,43 @@
 # Experiment Log
 
+## 2026-05-24T14:29:17Z - Phase 4b hadronic-scope executor start
+
+- Executor role started from `/sandbox/work/jfc/src/agents/executor.md` for
+  Phase 4b after the Phase 4a v4 PASS boundary.
+- Process limitation: repository instructions require all analysis subagents
+  to run with `model: "opus"`, but this spawn interface exposes no opus/model
+  override. This executor proceeds under the inherited model and records the
+  limitation in
+  `phase4_inference/logs/executor_phase4b_hadronic_scope_20260524T.md`.
+- Tooling limitation: no dedicated Read tool is exposed in this interface;
+  complete-file shell reads were used as the available fallback, and all
+  analysis execution will use pixi.
+- Wrote the required updated plan artifact
+  `phase4_inference/4b_partial/plan.md` before implementation edits.
+- Current scope guard: the valid Phase 4b output can only be a hadronic
+  preparation/status package using the fixed-seed 10 percent split/yield
+  diagnostics. D19 thrust remains `unsupported_downscope_required`; final
+  local `M_Z`, `Gamma_Z`, `sigma0_had`, local lepton quantities, local
+  `R_l`, local `N_nu`, local alpha_s, Phase 4c, and full unblinding remain
+  unauthorized.
+
+## 2026-05-24T14:37:20Z - Phase 4b hadronic-scope executor completion
+
+- Added `phase4_inference/src/p4b_hadronic_scope_status.py`,
+  `phase4_inference/4b_partial/outputs/results/hadronic_phase4b_scope_status.json`,
+  and the `p4b-hadronic-status` pixi task.
+- Updated `phase4_inference/4b_partial/outputs/INFERENCE_PARTIAL.md` to be a
+  current-scope blocked/status-only hadronic-preparation artifact. It records
+  the fixed-seed 10 percent selected-yield validation as valid mechanics only
+  and does not ask for human-gate approval.
+- Updated `phase4_inference/src/check_partial_artifact.py` so `pixi run
+  p4b-check` enforces the hadronic status guard, false human-gate/Phase
+  4c/final-result booleans, D19 downscope, and blocked local lepton/`R_l`/
+  `N_nu`/alpha_s branches.
+- Verification passed: `pixi run p4b-hadronic-status`, `pixi run p4b`,
+  `pixi run p4b-check`, `pixi run p4a-check`, `pixi run lint-plots`, and
+  `git diff --check`.
+
 ## 2026-05-24 UTC - Phase 4a v4 plot re-validation fixer iteration 2
 
 - Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the
