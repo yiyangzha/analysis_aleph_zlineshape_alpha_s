@@ -43,6 +43,10 @@ HADRONIC_ISR_MODEL_JSON = OUT / "hadronic_isr_model_contract.json"
 HADRONIC_ISR_MODEL = OUT / "HADRONIC_ISR_MODEL_CONTRACT.md"
 HADRONIC_COVARIANCE_JSON = OUT / "hadronic_covariance_contract.json"
 HADRONIC_COVARIANCE = OUT / "HADRONIC_COVARIANCE_CONTRACT.md"
+HADRONIC_CORRECTION_JSON = OUT / "hadronic_correction_contract.json"
+HADRONIC_CORRECTION = OUT / "HADRONIC_CORRECTION_CONTRACT.md"
+HADRONIC_OFFPEAK_JSON = OUT / "hadronic_offpeak_acceptance.json"
+HADRONIC_OFFPEAK = OUT / "HADRONIC_OFFPEAK_ACCEPTANCE.md"
 D19_THRUST_STATUS = RESULTS / "d19_thrust_status.json"
 PHASE4C_HADRONIC_STATUS = RESULTS / "phase4c_hadronic_status.json"
 PHASE4C_THRUST_STATUS = RESULTS / "phase4c_thrust_status.json"
@@ -98,6 +102,164 @@ def require_matrix_shape(component: dict, shape: tuple[int, int]) -> None:
         raise RuntimeError(
             f"Covariance component {component.get('component_id')} has wrong validation shape: {validation_shape}"
         )
+
+
+def truthy_key_paths(payload: object, key_names: set[str], prefix: str = "") -> list[str]:
+    if isinstance(payload, dict):
+        hits = []
+        for key, value in payload.items():
+            path = f"{prefix}.{key}" if prefix else str(key)
+            if key in key_names and value:
+                hits.append(path)
+            hits.extend(truthy_key_paths(value, key_names, path))
+        return hits
+    if isinstance(payload, list):
+        hits = []
+        for index, value in enumerate(payload):
+            hits.extend(truthy_key_paths(value, key_names, f"{prefix}[{index}]"))
+        return hits
+    return []
+
+
+def require_no_truthy_final_flags(payload: dict, label: str) -> None:
+    final_flag_names = {
+        "activated",
+        "activated_for_local_correction",
+        "activated_for_subtraction",
+        "any_component_activated_for_local_final_correction",
+        "applies_ep_99_104_offpeak_decrease_to_local_archive",
+        "derives_luminosity_from_counts",
+        "derive_correction_from_local_archive_fraction",
+        "derive_correction_from_table21_agreement",
+        "derive_luminosity_from_counts",
+        "final_corrected_cross_sections_quoted",
+        "final_fit_unblocked",
+        "final_result_quoted",
+        "final_results_quoted",
+        "final_lineshape_parameters_quoted",
+        "fit_mz_gamma_z_sigma0_had",
+        "fit_performed",
+        "offpeak_correction_activated",
+        "quote_final_corrected_cross_sections",
+        "quotes_final_results",
+        "table21_or_archive_fraction_used_for_correction",
+        "uses_archive_fraction_for_correction",
+        "uses_final_lineshape_parameters",
+        "uses_table21_agreement_for_correction",
+    }
+    hits = truthy_key_paths(payload, final_flag_names)
+    if hits:
+        raise RuntimeError(f"{label} has truthy final-result/anti-tautology flag(s): {hits}")
+
+
+def require_hadronic_correction_contract(contract: dict) -> None:
+    status = contract.get("executive_status", {})
+    if status.get("status") != "nonfinal_applicability_contract_source_traced":
+        raise RuntimeError("Hadronic correction contract has wrong executive status")
+    if not status.get("all_published_correction_components_candidate_only"):
+        raise RuntimeError("Hadronic correction contract does not preserve candidate-only component status")
+    if not status.get("blocked_for_final_cross_sections"):
+        raise RuntimeError("Hadronic correction contract does not block final corrected cross sections")
+    require_no_truthy_final_flags(contract, "Hadronic correction contract")
+
+    required_statuses = {
+        "published_candidate_only",
+        "local_denominator_not_proven",
+        "blocked_for_final_cross_sections",
+    }
+    observed_statuses = set(contract.get("blocked_statuses", []))
+    for item in contract.get("published_correction_candidates", []):
+        observed_statuses.update(
+            str(item.get(key))
+            for key in [
+                "published_status",
+                "local_applicability_status",
+                "final_cross_section_status",
+            ]
+        )
+    for item in contract.get("correction_activation_matrix", []):
+        observed_statuses.update(
+            str(item.get(key))
+            for key in [
+                "candidate_status",
+                "local_applicability_status",
+                "blocking_status",
+            ]
+        )
+    missing_statuses = sorted(required_statuses - observed_statuses)
+    if missing_statuses:
+        raise RuntimeError(f"Hadronic correction contract is missing required blocked status(es): {missing_statuses}")
+
+    if any(item.get("activated_for_local_correction") for item in contract.get("published_correction_candidates", [])):
+        raise RuntimeError("Hadronic correction contract activates a local correction candidate")
+    if any(item.get("activated") for item in contract.get("correction_activation_matrix", [])):
+        raise RuntimeError("Hadronic correction activation matrix contains an active component")
+    if any(item.get("activated_for_subtraction") for item in contract.get("background_applicability_components", [])):
+        raise RuntimeError("Hadronic correction contract activates a background subtraction")
+
+    guards = contract.get("anti_circularity_guards", {})
+    for guard in [
+        "derive_correction_from_table21_agreement",
+        "derive_correction_from_local_archive_fraction",
+        "derive_luminosity_from_counts",
+    ]:
+        if guards.get(guard) is not False:
+            raise RuntimeError(f"Hadronic correction contract anti-tautology guard {guard} is not false")
+    if guards.get("allowed_use_of_table21_or_archive_fraction") != "external_diagnostic_only_not_correction":
+        raise RuntimeError("Hadronic correction contract does not restrict Table 21/archive fractions to diagnostics")
+
+    final_guard = contract.get("final_result_guard", "")
+    for phrase in [
+        "No hadronic correction/background component is active",
+        "Final cross sections",
+        "remain blocked",
+    ]:
+        if phrase not in final_guard:
+            raise RuntimeError(f"Hadronic correction contract final guard is stale or incomplete: {phrase}")
+
+
+def require_hadronic_offpeak_contract(contract: dict) -> None:
+    status = contract.get("executive_status", {})
+    for required_status in [
+        "local_detector_mc_peak_only",
+        "missing_local_offpeak_mc",
+        "missing_schema_matched_acceptance_model",
+        "blocked_for_final_cross_sections",
+        "published_offpeak_context_candidate",
+    ]:
+        if not status.get(required_status):
+            raise RuntimeError(f"Hadronic off-peak contract status {required_status} is not true")
+    require_no_truthy_final_flags(contract, "Hadronic off-peak contract")
+
+    source_context = contract.get("source_context", {})
+    claims = source_context.get("ep_99_104_offpeak_claims", {})
+    if claims.get("status") != "published_offpeak_context_candidate":
+        raise RuntimeError("Hadronic off-peak contract does not preserve published context as candidate-only")
+    if contract.get("activation_contract", {}).get("current_decision") != "blocked_for_final_cross_sections":
+        raise RuntimeError("Hadronic off-peak activation contract does not block final corrected cross sections")
+    if contract.get("local_coverage_summary", {}).get("coverage_use") != "diagnostic_only_not_a_correction":
+        raise RuntimeError("Hadronic off-peak coverage is not restricted to diagnostic-only use")
+    if not any(
+        row.get("local_detector_mc", {}).get("coverage_assessment") == "missing_local_offpeak_mc"
+        for row in contract.get("coverage_rows", [])
+    ):
+        raise RuntimeError("Hadronic off-peak contract has no row preserving missing off-peak detector MC")
+    if any(row.get("offpeak_acceptance", {}).get("active_correction") for row in contract.get("coverage_rows", [])):
+        raise RuntimeError("Hadronic off-peak contract activates an off-peak acceptance correction")
+    if not all(
+        row.get("offpeak_acceptance", {}).get("status") == "missing_schema_matched_acceptance_model"
+        for row in contract.get("coverage_rows", [])
+    ):
+        raise RuntimeError("Hadronic off-peak contract has stale acceptance-model status")
+
+    guards = contract.get("anti_tautology_guard", {})
+    for guard in [
+        "uses_table21_agreement_for_correction",
+        "uses_archive_fraction_for_correction",
+        "derives_luminosity_from_counts",
+    ]:
+        if guards.get(guard) is not False:
+            raise RuntimeError(f"Hadronic off-peak anti-tautology guard {guard} is not false")
 
 
 def require_covariance_contract(covariance: dict, aleph_inputs: dict) -> None:
@@ -233,6 +395,10 @@ def main() -> None:
         HADRONIC_ISR_MODEL,
         HADRONIC_COVARIANCE_JSON,
         HADRONIC_COVARIANCE,
+        HADRONIC_CORRECTION_JSON,
+        HADRONIC_CORRECTION,
+        HADRONIC_OFFPEAK_JSON,
+        HADRONIC_OFFPEAK,
         D19_THRUST_STATUS,
         PHASE4C_HADRONIC_STATUS,
         PHASE4C_THRUST_STATUS,
@@ -257,6 +423,8 @@ def main() -> None:
     hadronic_period_mapping = json.loads(HADRONIC_PERIOD_MAPPING_JSON.read_text())
     hadronic_isr_model = json.loads(HADRONIC_ISR_MODEL_JSON.read_text())
     hadronic_covariance = json.loads(HADRONIC_COVARIANCE_JSON.read_text())
+    hadronic_correction = json.loads(HADRONIC_CORRECTION_JSON.read_text())
+    hadronic_offpeak = json.loads(HADRONIC_OFFPEAK_JSON.read_text())
     d19_thrust_status = json.loads(D19_THRUST_STATUS.read_text())
     phase4c_hadronic_status = json.loads(PHASE4C_HADRONIC_STATUS.read_text())
     phase4c_thrust_status = json.loads(PHASE4C_THRUST_STATUS.read_text())
@@ -334,6 +502,8 @@ def main() -> None:
     if hadronic_isr_model["toy_not_fit_authorized"]["uses_local_or_published_cross_sections"]:
         raise RuntimeError("Hadronic ISR toy uses local or published cross sections")
     require_covariance_contract(hadronic_covariance, aleph_inputs)
+    require_hadronic_correction_contract(hadronic_correction)
+    require_hadronic_offpeak_contract(hadronic_offpeak)
     generated_before_status = [
         item["status"]
         for item in hadronic_applicability["model_summaries"]
@@ -357,6 +527,8 @@ def main() -> None:
     scan_forbidden_result_claims(HADRONIC_PERIOD_MAPPING)
     scan_forbidden_result_claims(HADRONIC_ISR_MODEL)
     scan_forbidden_result_claims(HADRONIC_COVARIANCE)
+    scan_forbidden_result_claims(HADRONIC_CORRECTION)
+    scan_forbidden_result_claims(HADRONIC_OFFPEAK)
 
     required_phrases = [
         "does not quote local e+e-",
@@ -414,6 +586,27 @@ def main() -> None:
         "does not unblock final corrected cross sections",
     ]
     require_phrases(HADRONIC_COVARIANCE, covariance_required_phrases)
+
+    correction_required_phrases = [
+        "nonfinal_applicability_contract_source_traced",
+        "Every published correction/background component remains candidate-only",
+        "blocked_for_final_cross_sections",
+        "No correction factor, efficiency, background normalization, archive fraction, luminosity, or acceptance factor is derived from Table 21 agreement or from local implied archive fractions.",
+        "does not quote final corrected cross sections or fit `M_Z`, `Gamma_Z`, or `sigma0_had`",
+        "Final cross sections and fitted `M_Z`, `Gamma_Z`, and `sigma0_had` remain blocked",
+    ]
+    require_phrases(HADRONIC_CORRECTION, correction_required_phrases)
+
+    offpeak_required_phrases = [
+        "does not quote final corrected cross sections, final `M_Z`, `Gamma_Z`, or `sigma0_had`",
+        "does not activate an off-peak correction",
+        "local_detector_mc_peak_only",
+        "missing_schema_matched_acceptance_model",
+        "blocked_for_final_cross_sections",
+        "published_offpeak_context_candidate",
+        "Table 21 agreement, implied archive fractions, and selected-rate ratios are not used to infer an acceptance correction.",
+    ]
+    require_phrases(HADRONIC_OFFPEAK, offpeak_required_phrases)
 
     table4_rows = aleph_inputs["tables"]["table4_data_sample"]
     if len(table4_rows) < 27:

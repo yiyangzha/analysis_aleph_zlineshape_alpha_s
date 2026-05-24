@@ -1,5 +1,34 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Hadronic correction/off-peak contract integration fixer
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` to integrate
+  the newly committed Phase 4a hadronic correction/background and off-peak
+  acceptance contracts into the reproducibility chain and expected-artifact
+  checker.
+- Process limitation: repository instructions request analysis subagents with
+  `model: "opus"`, but this spawn interface exposes no opus model override.
+  This fixer proceeded under the inherited model and records the limitation in
+  `phase4_inference/logs/fixer_hadronic_correction_offpeak_integration_20260524T.md`.
+- Added named pixi tasks `p4a-hadronic-correction-contract` and
+  `p4a-hadronic-offpeak-acceptance`; wired both into `p4a` and `all` after the
+  existing hadronic ISR/covariance diagnostics and before
+  `write_hadronic_continuation.py`/`check_expected_artifact.py`.
+- Updated `phase4_inference/src/check_expected_artifact.py` to require both
+  markdown and JSON contract artifacts, verify the correction contract remains
+  candidate-only/non-final/blocked, verify the off-peak contract remains
+  peak-only or missing schema-matched off-peak MC/non-final/blocked, enforce
+  anti-tautology guards against Table 21/archive-fraction/luminosity
+  derivations, scan both markdown files for forbidden final result claims, and
+  require blocked-status markdown phrases.
+- Verification passed: `pixi run py -m py_compile
+  phase4_inference/src/check_expected_artifact.py`, `pixi run
+  p4a-hadronic-correction-contract`, `pixi run
+  p4a-hadronic-offpeak-acceptance`, `pixi run p4a-check`, `pixi run
+  p4b-check`, and `git diff --check`. Regeneration changed only JSON
+  `created_utc` fields, which were restored to keep the fix in the requested
+  write scope.
+
 ## 2026-05-24 UTC - Phase 4a hadronic covariance-contract executor start
 
 - Started a targeted executor pass for the hadronic-only lineshape covariance
