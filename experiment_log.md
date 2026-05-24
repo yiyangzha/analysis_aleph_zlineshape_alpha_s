@@ -2094,3 +2094,28 @@ compliance.
   4b 10 percent validation, AN/PDF update, human gate, Phase 4c, full
   unblinding, final hadronic lineshape result, local lepton result, local
   `R_l`, local `N_nu`, or alpha-s result was produced or authorized.
+
+## 2026-05-24 UTC - ISR activation-feasibility extension
+
+- Executed a targeted Phase 4b executor extension for the
+  `isr_convoluted_fit_implementation` blocker. Process limitation recorded:
+  repository instructions require `model: "opus"`, but this API exposes no
+  opus option.
+- Wrote
+  `phase4_inference/input_recovery/plan_isr_activation_feasibility_20260524T.md`
+  before candidate triage.
+- Public payload acquisition succeeded into
+  `/tmp/isr_activation_feasibility_20260524T230152Z/payloads` for ZFITTER
+  v6.42 DOI `10.17632/3s638dgjgh.1`, DIZET v6.45 DOI
+  `10.17632/2fr58v92xc.1`, and TOPAZ0 DOI `10.17632/k5mzn97gnk.1`, under
+  visible CPC or GPLv3 metadata. SHA256 checksums and zip-level inventories
+  were recorded; no payload was committed, unpacked into the repository,
+  built, benchmarked, reviewed, or integrated.
+- Wrote
+  `phase4_inference/input_recovery/outputs/isr_activation_feasibility_20260524T230152Z.md`
+  and matching JSON. The status is
+  `activation_plan_ready_not_implemented`, while
+  `isr_convoluted_fit_implementation.current_passes=false`.
+- No Phase 4b 10 percent validation, AN/PDF update, local fit, human gate,
+  Phase 4c, full unblinding, final hadronic lineshape result, local `R_l`,
+  local `N_nu`, or alpha-s result was produced or authorized.

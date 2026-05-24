@@ -1,0 +1,182 @@
+{
+  "created_utc": "2026-05-24T23:01:52Z",
+  "artifact": "phase4_inference/input_recovery/outputs/isr_activation_feasibility_20260524T230152Z.md",
+  "executive_status": "activation_plan_ready_not_implemented",
+  "prior_status": "source_candidates_found_not_activated",
+  "process_limitation": "Repository instructions require subagents with model: \"opus\", but this API exposes no opus model option. This execution cannot claim opus compliance.",
+  "tooling_limitation": "No dedicated Read tool is exposed in this interface, and rg is unavailable; required context was read with non-mutating full-file shell fallbacks.",
+  "scope": {
+    "authorized": [
+      "targeted source-access and activation-feasibility triage for ZFITTER/TOPAZ0/DIZET candidates",
+      "public licence/access metadata checks",
+      "temporary non-repo payload acquisition where official licence metadata was visible",
+      "checksum and zip-level inventory recording",
+      "build and benchmark plan definition"
+    ],
+    "not_authorized": [
+      "Phase 4b 10 percent validation",
+      "analysis-note or PDF update",
+      "local fit execution",
+      "third-party source code commit",
+      "third-party code integration",
+      "third-party code build",
+      "benchmark execution",
+      "human-gate package preparation",
+      "Phase 4c",
+      "full unblinding",
+      "final physics results",
+      "local R_l",
+      "local N_nu",
+      "alpha_s"
+    ]
+  },
+  "provenance_labels_allowed": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "authorization": {
+    "phase4b_execution_authorized": false,
+    "ten_percent_validation_executed": false,
+    "analysis_note_updated": false,
+    "pdf_updated": false,
+    "human_gate_package_ready": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "full_unblinding_performed": false,
+    "final_results_authorized": false,
+    "final_hadronic_lineshape_results_authorized": false,
+    "local_R_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "alpha_s_authorized": false,
+    "fit_performed": false,
+    "benchmark_executed": false,
+    "code_payload_committed_to_repo": false,
+    "third_party_code_integrated": false,
+    "third_party_code_built": false
+  },
+  "isr_convoluted_fit_implementation": {
+    "prior_status": "source_candidates_found_not_activated",
+    "updated_status": "activation_plan_ready_not_implemented",
+    "current_passes": false,
+    "reason_current_passes_false": "Public payload acquisition is feasible for CPC/GPL-backed candidates and zip-level manifests were recorded outside the repository, but no code was committed, integrated, built through pixi, benchmarked, reviewed, or connected to non-circular full-covariance inputs."
+  },
+  "temporary_acquisition": {
+    "temporary_directory": "/tmp/isr_activation_feasibility_20260524T230152Z",
+    "left_outside_git": true,
+    "code_payload_committed_to_repo": false,
+    "payloads_downloaded_to_temporary_directory": true,
+    "payloads_unpacked_or_built": false,
+    "manifest_level": "zip_level_only"
+  },
+  "candidate_payloads": [
+    {
+      "candidate": "ZFITTER",
+      "dataset_or_doi": "10.17632/3s638dgjgh.1",
+      "version_identified": "6.42",
+      "official_access_url": "https://elsevier.digitalcommonsdata.com/datasets/3s638dgjgh/1",
+      "download_route_used": "https://data.mendeley.com/public-api/zip/3s638dgjgh/download/1",
+      "licence_metadata": "CPC licence metadata visible on dataset page and rel=licence header/page links",
+      "payload_acquired_to_tmp": true,
+      "tmp_path": "/tmp/isr_activation_feasibility_20260524T230152Z/payloads/zfitter_3s638dgjgh_1.zip",
+      "size_bytes": 186238,
+      "sha256": "ed9a0806f61fbed169c6da39d1aaaa53f03130d945f9843bb27d425d0867efe1",
+      "zip_inventory": [
+        {
+          "path": "ZFITTER a semi-analytical program for fermion pair production in e+e- annihilation, from version 6.21 to version 6.42/admj_v2_0.tar.gz",
+          "size_bytes": 185824
+        }
+      ],
+      "activation_role": "primary ZFITTER-family source candidate, later than ALEPH ZFITTER 6.10 and therefore requiring version-compatibility benchmarks",
+      "current_passes": false
+    },
+    {
+      "candidate": "DIZET",
+      "dataset_or_doi": "10.17632/2fr58v92xc.1",
+      "article_doi": "10.1016/j.cpc.2023.108846",
+      "version_identified": "6.45",
+      "official_access_url": "https://data.mendeley.com/datasets/2fr58v92xc/1",
+      "download_route_used": "https://data.mendeley.com/public-api/zip/2fr58v92xc/download/1",
+      "licence_metadata": "GPLv3 licence metadata visible on dataset page and rel=licence header/page links",
+      "payload_acquired_to_tmp": true,
+      "tmp_path": "/tmp/isr_activation_feasibility_20260524T230152Z/payloads/dizet_2fr58v92xc_1.zip",
+      "size_bytes": 266308,
+      "sha256": "fd1b860fb0b20e0bf757e08a57acfc5c4b4d52636a2d13f2117f8998b724d327",
+      "zip_inventory": [
+        {
+          "path": "Computer package DIZET v. 6.45/DIZET_v6.45.tar.gz",
+          "size_bytes": 274313
+        }
+      ],
+      "activation_role": "maintained electroweak/QCD library candidate; not by itself an ALEPH ZFITTER 6.10-equivalent ISR-convoluted hadronic lineshape implementation",
+      "current_passes": false
+    },
+    {
+      "candidate": "TOPAZ0",
+      "dataset_or_doi": "10.17632/k5mzn97gnk.1",
+      "version_identified": "4.0",
+      "official_access_url": "https://data.mendeley.com/datasets/k5mzn97gnk/1",
+      "download_route_used": "https://data.mendeley.com/public-api/zip/k5mzn97gnk/download/1",
+      "licence_metadata": "CPC licence metadata visible on dataset page and rel=licence header/page links",
+      "payload_acquired_to_tmp": true,
+      "tmp_path": "/tmp/isr_activation_feasibility_20260524T230152Z/payloads/topaz0_k5mzn97gnk_1.zip",
+      "size_bytes": 165312,
+      "sha256": "ca7ea335ef7e833e7b1872e4a1b930d9735e1594216746358843a08acda545a5",
+      "zip_inventory": [
+        {
+          "path": "TOPAZ0 4.0 - A new version of a computer program for evaluation of deconvoluted and realistic observables at LEP 1 and LEP 2/acnt_v3_0.gz",
+          "size_bytes": 169875
+        }
+      ],
+      "activation_role": "cross-check candidate; version gap remains because the ALEPH ISR contract cites TOPAZ0 4.4",
+      "current_passes": false
+    },
+    {
+      "candidate": "DESY ZFITTER source trail",
+      "dataset_or_doi": null,
+      "version_identified": "v6.21 and v6.42 via CPC; v6.43 and development v6.44 by maintainer request",
+      "official_access_url": "https://zfitter.desy.de/download/",
+      "licence_metadata": "DESY page links CPC licence and CPC program-library entries",
+      "payload_acquired_to_tmp": false,
+      "request_only_path": "Contact Tord Riemann for ZFITTER v6.43 or development v6.44 as described by the DESY download page.",
+      "activation_role": "official source/access trail and maintainer-request path",
+      "current_passes": false
+    }
+  ],
+  "activation_plan": {
+    "status": "ready_for_review_not_implemented",
+    "steps": [
+      "Review CPC and GPLv3 licence obligations for temporary build, local patching, citation, and redistribution; do not commit third-party source to this repository.",
+      "Create an ignored external-source work area outside git and record checksums for the acquired public payloads.",
+      "Unpack only after licence review, preserving original archives and checksums.",
+      "Add pixi-managed Fortran compiler/build tooling only if needed for feasibility builds.",
+      "Build ZFITTER v6.42, DIZET v6.45, and TOPAZ0 v4.0 in isolated temporary build directories; do not integrate with analysis scripts.",
+      "Define benchmark cards from CPC examples and ALEPH/LEP published tool references before running any local-data comparison.",
+      "Benchmark numerical outputs against cited ZFITTER/TOPAZ0/DIZET examples and assess ALEPH ZFITTER 6.10 compatibility versus recovered later versions.",
+      "Require independent review of licence, build logs, benchmark agreement, and compatibility before any analysis integration.",
+      "Only after review, connect the selected implementation to non-circular corrected hadronic inputs and the full covariance package."
+    ],
+    "not_implemented_in_this_pass": [
+      "unpack",
+      "build",
+      "benchmark",
+      "review",
+      "analysis integration",
+      "fit execution"
+    ]
+  },
+  "remaining_blockers": [
+    {
+      "blocker_id": "isr_convoluted_fit_implementation",
+      "current_passes": false,
+      "next_required_evidence": "Reviewed licence/access approval, pixi-managed build logs, benchmark agreement, ALEPH ZFITTER 6.10 compatibility assessment, and connection to full-covariance non-circular inputs."
+    },
+    {
+      "blocker_id": "full_fit_covariance",
+      "current_passes": false,
+      "next_required_evidence": "ALEPH Ref. 41 or equivalent official covariance/run-period package."
+    }
+  ],
+  "overall_conclusion": "The candidates can advance beyond metadata-only to a reviewed acquisition/build/benchmark plan because public ZFITTER v6.42, DIZET v6.45, and TOPAZ0 v4.0 payloads were acquired into a non-repo temporary directory under visible CPC or GPLv3 metadata and zip-level manifests were recorded. No implementation is activated, so the blocker remains non-passing."
+}
