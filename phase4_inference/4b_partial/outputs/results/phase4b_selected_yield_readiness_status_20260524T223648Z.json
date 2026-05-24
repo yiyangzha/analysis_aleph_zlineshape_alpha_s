@@ -1,0 +1,159 @@
+{
+  "accepted_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "artifact": "phase4_inference/4b_partial/outputs/PHASE4B_SELECTED_YIELD_READINESS_STATUS_20260524T223648Z.md",
+  "authorization": {
+    "alpha_s_authorized": false,
+    "analysis_note_updated": false,
+    "cross_sections_authorized": false,
+    "event_shape_measurement_path_open": false,
+    "final_results_authorized": false,
+    "fits_authorized": false,
+    "full_unblinding_performed": false,
+    "human_gate_package_ready": false,
+    "pdf_updated": false,
+    "phase4b_execution_authorized": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "selected_yields_available_from_archived_data": true,
+    "ten_percent_validation_executed": false
+  },
+  "created_utc": "2026-05-24T22:36:48Z",
+  "derived_aggregations": [
+    {
+      "aggregation": "low_scan + near_peak_side + high_scan",
+      "derived_from_source_rows": true,
+      "local_scan_group": "off_peak_sideband",
+      "provenance": "measured_from_archived_data",
+      "selected_count": 445305,
+      "status": "bookkeeping_only_not_luminosity_denominator_not_cross_section_input",
+      "total_count": 470816,
+      "unselected_count": 25511
+    }
+  ],
+  "fixed_seed_10_percent_contrast_only": {
+    "full_yield_rows_use_fixed_seed_label": false,
+    "not_current_full_result": true,
+    "source": "phase4_inference/4b_partial/outputs/results/partial_hadronic_yields.json"
+  },
+  "hadronic_lineshape_blockers": [
+    {
+      "blocker_id": "exact_local_period_and_luminosity_denominator_mapping",
+      "current_passes": false,
+      "current_status": "blocked_exact_mapping_not_recovered"
+    },
+    {
+      "blocker_id": "correction_background_applicability",
+      "current_passes": false,
+      "current_status": "candidate_only_not_activated"
+    },
+    {
+      "blocker_id": "full_generated_to_selected_efficiency",
+      "current_passes": false,
+      "current_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final"
+    },
+    {
+      "blocker_id": "offpeak_acceptance_or_detector_mc",
+      "current_passes": false,
+      "current_status": "STILL BLOCKED"
+    },
+    {
+      "blocker_id": "full_fit_covariance",
+      "current_passes": false,
+      "current_status": "row_level_candidate_covariance_not_final_fit_covariance"
+    },
+    {
+      "blocker_id": "isr_convoluted_fit_implementation",
+      "current_passes": false,
+      "current_status": "source_candidates_found_not_activated"
+    }
+  ],
+  "next_action": "pause_for_external_inputs_or_targeted_blocker_resolution",
+  "phase": "4b_selected_yield_readiness_status",
+  "process_limitations": [
+    "The repository instructions require subagents to be spawned with model: \"opus\", but the available spawn API for this session does not expose an opus model option. This execution cannot claim opus compliance.",
+    "No dedicated Read tool is exposed in this interface; required context was inspected with non-mutating full-file shell fallbacks.",
+    "No scripts, figures, broad phase tasks, data rescans, or fits were run."
+  ],
+  "scope_boundary": {
+    "authorized": [
+      "readiness/status aggregation",
+      "promotion of existing Phase 3 selected-yield rows into the Phase 4b readiness chain",
+      "guard status aggregation"
+    ],
+    "not_authorized": [
+      "full data rescan",
+      "Phase 4b execution",
+      "10 percent validation",
+      "analysis-note update",
+      "PDF update",
+      "human-gate package preparation or presentation",
+      "Phase 4c",
+      "full unblinding",
+      "cross sections",
+      "fits",
+      "final hadronic lineshape parameters",
+      "event-shape measurement path",
+      "local leptonic results",
+      "local R_l",
+      "local Gamma_l",
+      "local N_nu",
+      "alpha-s",
+      "any final or full-data result"
+    ]
+  },
+  "selected_yield_rows": [
+    {
+      "local_scan_group": "low_scan",
+      "provenance": "measured_from_archived_data",
+      "selected_count": 123613,
+      "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+      "total_count": 130530,
+      "unselected_count": 6917
+    },
+    {
+      "local_scan_group": "peak",
+      "provenance": "measured_from_archived_data",
+      "selected_count": 2444238,
+      "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+      "total_count": 2579794,
+      "unselected_count": 135556
+    },
+    {
+      "local_scan_group": "high_scan",
+      "provenance": "measured_from_archived_data",
+      "selected_count": 190301,
+      "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+      "total_count": 201535,
+      "unselected_count": 11234
+    },
+    {
+      "local_scan_group": "near_peak_side",
+      "provenance": "measured_from_archived_data",
+      "selected_count": 131391,
+      "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+      "total_count": 138751,
+      "unselected_count": 7360
+    }
+  ],
+  "source_artifacts": [
+    "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+    "phase3_selection/outputs/hadronic_period_luminosity_map.json",
+    "phase3_selection/review/critical/phase3_critical_scope_reopen_review_20260524T.md",
+    "phase4_inference/4b_partial/outputs/results/partial_hadronic_yields.json",
+    "phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_EXTENSION_20260524T221920Z.md",
+    "phase4_inference/4b_partial/outputs/results/phase4b_input_recovery_readiness_extension_20260524T221920Z.json"
+  ],
+  "status": "selected_yields_available_but_blocked_for_phase4b_execution",
+  "totals": {
+    "entries": 3050610,
+    "provenance": "measured_from_archived_data",
+    "selected_count": 2889543,
+    "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+    "unselected_count": 161067
+  }
+}

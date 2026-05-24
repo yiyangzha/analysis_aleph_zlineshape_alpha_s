@@ -2043,3 +2043,30 @@ compliance.
   Phase 4c, full unblinding, final hadronic lineshape result, event-shape
   result, local lepton result, local `R_l`, local `Gamma_l`, local `N_nu`, or
   alpha-s result was produced or authorized.
+
+## 2026-05-24 UTC - Phase 4b selected-yield readiness status
+
+- Executed the approved scoped Phase 4b selected-yield readiness/status
+  aggregation using existing Phase 3 selected-yield evidence only. No full data
+  rescan, broad phase task, script, figure, cross-section calculation, fit,
+  analysis-note update, PDF update, or human-gate package was produced.
+- Process limitation: repository instructions require subagents with
+  `model: "opus"`, but this session's API exposes no opus model selector. This
+  pass cannot claim opus compliance.
+- Tooling limitation: no dedicated Read tool is exposed in this interface.
+  Required context was inspected with non-mutating full-file shell fallbacks.
+- Wrote
+  `phase4_inference/4b_partial/outputs/PHASE4B_SELECTED_YIELD_READINESS_STATUS_20260524T223648Z.md`
+  and
+  `phase4_inference/4b_partial/outputs/results/phase4b_selected_yield_readiness_status_20260524T223648Z.json`.
+- Promoted the existing archived-data selected yields by local scan group
+  using exact provenance label `measured_from_archived_data`: `low_scan`
+  123613 selected events, `peak` 2444238, `high_scan` 190301, and
+  `near_peak_side` 131391. The fixed-seed 10 percent provenance label is
+  contrast-only and is not used for full-yield rows.
+- Selected-yield availability remains narrower than cross-section or final-fit
+  readiness. All six hadronic lineshape blockers remain `current_passes=false`,
+  and Phase 4b execution, 10 percent validation, human gate, Phase 4c, full
+  unblinding, final hadronic lineshape results, event-shape results, local
+  lepton results, local `R_l`, local `Gamma_l`, local `N_nu`, and alpha-s
+  remain unauthorized.
