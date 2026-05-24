@@ -1,0 +1,232 @@
+{
+  "accepted_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "artifact": "phase4_inference/4b_partial/outputs/PHASE4B_D22_READINESS_EXTENSION_20260524T.md",
+  "authorization": {
+    "alpha_s_authorized": false,
+    "event_shape_measurement_path_open": false,
+    "final_results_authorized": false,
+    "full_unblinding_performed": false,
+    "human_gate_package_ready": false,
+    "phase4b_execution_authorized": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "ten_percent_validation_executed": false
+  },
+  "created_utc": "2026-05-24T21:38:03+00:00",
+  "d19_current_path": {
+    "approved_for_phase4_use": false,
+    "status": "unsupported_downscope_required"
+  },
+  "d22_reviewed_support_scan": {
+    "approval_consequence": "No replacement event-shape measurement path is open.",
+    "approved_for_phase4_use": false,
+    "detector_support_passing_branches": [],
+    "event_shape_measurement_approved": false,
+    "review_status": "passed_support_only_review",
+    "support_gate": {
+      "chi2_ndf_max": 3.0,
+      "max_abs_pull_max": 5.0,
+      "p_value_min": 0.05,
+      "required_partitions": [
+        "peak",
+        "1994_near_peak"
+      ]
+    },
+    "candidate_summaries": [
+      {
+        "branch": "Thrust",
+        "branch_semantics_status": "thrust_like_detector_branch_unapproved",
+        "support_status": "support_failed_detector_alarm",
+        "peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 23.23012479024515,
+          "p_value": 4.1419635703757814e-40,
+          "max_abs_pull": 8.677930983137099
+        },
+        "1994_near_peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 22.45166577685869,
+          "p_value": 1.2225575164546584e-38,
+          "max_abs_pull": 8.09201014318464
+        }
+      },
+      {
+        "branch": "ThrustCorr",
+        "branch_semantics_status": "semantics_not_measurement_ready",
+        "support_status": "support_failed_detector_alarm",
+        "peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 24.77863684779115,
+          "p_value": 4.8761785958132524e-43,
+          "max_abs_pull": 9.107352024923836
+        },
+        "1994_near_peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 23.467327851486807,
+          "p_value": 1.4754607766889985e-40,
+          "max_abs_pull": 8.368371844853106
+        }
+      },
+      {
+        "branch": "ThrustCorrInverse",
+        "branch_semantics_status": "semantics_not_measurement_ready",
+        "support_status": "support_failed_detector_alarm",
+        "peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 22.61054624441034,
+          "p_value": 6.128816960735638e-39,
+          "max_abs_pull": 8.09646174174416
+        },
+        "1994_near_peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 21.733701951030678,
+          "p_value": 2.763798786379483e-37,
+          "max_abs_pull": 7.574498125892703
+        }
+      },
+      {
+        "branch": "ThrustWithMissP",
+        "branch_semantics_status": "semantics_not_measurement_ready",
+        "support_status": "support_failed_detector_alarm",
+        "peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 22.903936747096235,
+          "p_value": 1.7115865859674712e-39,
+          "max_abs_pull": 7.538903903137415
+        },
+        "1994_near_peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 22.09954395919894,
+          "p_value": 5.644749449495526e-38,
+          "max_abs_pull": 7.157839499387027
+        }
+      },
+      {
+        "branch": "Thrust_charged",
+        "branch_semantics_status": "semantics_not_measurement_ready",
+        "support_status": "support_failed_detector_alarm",
+        "peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 41.06632398326146,
+          "p_value": 4.160139634607802e-74,
+          "max_abs_pull": 14.292070501488476
+        },
+        "1994_near_peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 36.219982788242255,
+          "p_value": 7.95541648453117e-65,
+          "max_abs_pull": 13.137765938031894
+        }
+      },
+      {
+        "branch": "Thrust_neutral",
+        "branch_semantics_status": "semantics_not_measurement_ready",
+        "support_status": "support_failed_detector_alarm",
+        "peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 111.66371608154216,
+          "p_value": 1.4591857542548092e-210,
+          "max_abs_pull": 24.15429665603103
+        },
+        "1994_near_peak": {
+          "status": "fail_chi2_alarm",
+          "chi2_ndf": 120.70396755623749,
+          "p_value": 4.117423364433096e-228,
+          "max_abs_pull": 25.05619250958323
+        }
+      },
+      {
+        "branch": "nChargedHadrons_GT0p4Thrust",
+        "branch_semantics_status": "semantics_not_measurement_ready",
+        "support_status": "support_failed_detector_alarm",
+        "peak": {
+          "status": "insufficient_populated_bins"
+        },
+        "1994_near_peak": {
+          "status": "insufficient_populated_bins"
+        }
+      }
+    ],
+    "source_artifacts": [
+      "phase3_selection/outputs/REPLACEMENT_EVENT_SHAPE_SUPPORT_SCAN_20260524T.md",
+      "phase3_selection/outputs/replacement_event_shape_support_scan_20260524T.json",
+      "phase3_selection/review/critical/phase3_d22_support_scan_critical_review_20260524T.md",
+      "phase3_selection/review/validation/phase3_d22_support_scan_plot_validation_20260524T.md"
+    ]
+  },
+  "hadronic_lineshape_blockers": [
+    {
+      "blocker_id": "exact_local_period_and_luminosity_denominator_mapping",
+      "current_passes": false,
+      "current_status": "blocked_exact_mapping_not_recovered"
+    },
+    {
+      "blocker_id": "correction_background_applicability",
+      "current_passes": false,
+      "current_status": "candidate_only_not_activated"
+    },
+    {
+      "blocker_id": "full_generated_to_selected_efficiency",
+      "current_passes": false,
+      "current_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final"
+    },
+    {
+      "blocker_id": "offpeak_acceptance_or_detector_mc",
+      "current_passes": false,
+      "current_status": "STILL BLOCKED"
+    },
+    {
+      "blocker_id": "full_fit_covariance",
+      "current_passes": false,
+      "current_status": "row_level_candidate_covariance_not_final_fit_covariance"
+    },
+    {
+      "blocker_id": "isr_convoluted_fit_implementation",
+      "current_passes": false,
+      "current_status": "reduced_toy_diagnostic_not_zfitter_equivalent"
+    }
+  ],
+  "next_action": "pause_for_external_inputs_or_targeted_blocker_resolution",
+  "phase": "4b_d22_readiness_extension",
+  "process_limitations": [
+    "The repository instructions require subagents to be spawned with model: \"opus\", but the available spawn API for this session does not expose an opus model option. This session cannot claim opus compliance.",
+    "No dedicated Read tool is exposed in this interface; context was inspected with Pixi-managed full-file Python reads."
+  ],
+  "scope_boundary": {
+    "authorized": [
+      "readiness/status extension",
+      "incorporation of reviewed D22 support-only evidence",
+      "guard status aggregation"
+    ],
+    "not_authorized": [
+      "Phase 4b 10 percent validation",
+      "human-gate package preparation or presentation",
+      "Phase 4c",
+      "full unblinding",
+      "final local hadronic lineshape parameters",
+      "event-shape measurement path",
+      "local leptonic results",
+      "local R_l",
+      "local Gamma_l",
+      "local N_nu",
+      "alpha-s",
+      "any final or full-data result"
+    ]
+  },
+  "source_artifacts": [
+    "phase4_inference/4b_partial/outputs/PHASE4B_SCOPE_REOPEN_READINESS_20260524T.md",
+    "phase4_inference/4b_partial/outputs/results/phase4b_scope_reopen_readiness_20260524T.json",
+    "phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md",
+    "phase4_inference/4a_expected/review/arbiter/analysis_note_4a_v5_arbiter_20260524T.md",
+    "phase3_selection/outputs/REPLACEMENT_EVENT_SHAPE_SUPPORT_SCAN_20260524T.md",
+    "phase3_selection/outputs/replacement_event_shape_support_scan_20260524T.json",
+    "phase3_selection/review/critical/phase3_d22_support_scan_critical_review_20260524T.md",
+    "phase3_selection/review/validation/phase3_d22_support_scan_plot_validation_20260524T.md"
+  ],
+  "status": "blocked_for_phase4b_execution"
+}

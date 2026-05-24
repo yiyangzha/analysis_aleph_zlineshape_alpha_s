@@ -1946,3 +1946,21 @@ Residual warnings are the previously accepted small overfull hboxes at
   in both required partitions. Existing
   `phase3_selection/outputs/replacement_event_shape_support.json` was not
   modified.
+## 2026-05-24 — Phase 4b D22 readiness extension
+
+Added a narrow Phase 4b readiness/status extension incorporating the reviewed
+D22 replacement event-shape support scan. The reviewed D22 scan found no
+event-shape candidate passing the predeclared detector-support gates in both
+required partitions (`peak` and `1994_near_peak`), so no replacement
+event-shape measurement path is open downstream. D19 remains
+`unsupported_downscope_required`; D22 remains support-only; Phase 4b execution
+remains blocked by the existing six hadronic lineshape blockers. No Phase 4b
+10 percent validation, human-gate package, Phase 4c authorization, full
+unblinding, final lineshape result, event-shape result, local lepton result,
+local `R_l`, local `Gamma_l`, local `N_nu`, or alpha-s result was produced or
+authorized.
+
+Process limitation: the repository instructions require subagents to be
+spawned with `model: "opus"`, but the available spawn API for this session
+does not expose an opus model option, so this execution cannot claim opus
+compliance.
