@@ -1527,3 +1527,11 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Applied repository postprocessing and a TeX-only table-caption layout repair matching the established Phase 4b v3 pattern; no physics content, numbers, conclusions, scope, or bibliography entries were changed.
 - Compiled `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v4.pdf` with pixi-managed Tectonic. The log reports 9 pages, no unresolved refs/citations, and no overfull hboxes.
 - Verification passed: `pixi run p4b-check`, `pixi run lint-plots`, formatting/log checks, figure path existence checks, and `git diff --check`.
+
+## 2026-05-24 Phase 4b v4 Arbiter
+
+- Adjudicated the Phase 4b v4 status-only package after physics, critical, constructive, plot-validation, and BibTeX reviews.
+- Verdict: PASS for status-only documentation only; unresolved Category A = 0 and Category B = 0.
+- Explicit boundary: this PASS does not authorize the human gate, Phase 4c, full unblinding, final hadronic lineshape parameters, D19 thrust, local lepton channels, local `R_l`, local `N_nu`, or alpha-s.
+- Checks run: `pixi run p4b-check`, `pixi run p4a-check`, `pixi run lint-plots`, `git diff --check`, figure-reference smoke check, guard/status grep, TeX log smoke check, and PDF file smoke check.
+- Process limitation recorded: this spawn interface exposes no `model: "opus"` override and no dedicated Read tool.
