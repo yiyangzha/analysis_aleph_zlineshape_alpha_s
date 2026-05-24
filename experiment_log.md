@@ -1453,3 +1453,10 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Resolved the critical-review readiness-table Category B finding by aligning `@tbl:lineshape-readiness` in `ANALYSIS_NOTE_4a_v4.md` with `hadronic_lineshape_status.json.requirements`, including the active archived selected-yield row, exact JSON status strings, and the correct off-peak detector-modelling evidence.
 - Resolved the efficiency-options provenance Category B finding by replacing the nonexistent `hadronic_lineshape_status.json.phase3_efficiency_options` source text with `phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json` and the row-level `mc_efficiency` blocks in `phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.json`.
 - Rebuilt `ANALYSIS_NOTE_4a_v4.{tex,pdf,log}` through Pixi-managed pandoc, postprocess, deterministic table-layout repair, and tectonic. Verification passed: `pixi run p4a-check`, `pixi run lint-plots`, no remaining `phase3_efficiency_options` references in the v4 note markdown or generated TeX, no overfull/undefined-reference/citation diagnostics in the final log, and `git diff --check`.
+
+## 2026-05-24T14:21Z — Phase 4a v4 arbiter adjudication
+
+- Recorded spawn limitation: this interface exposes no `model: "opus"` override, despite repository instructions requiring it for subagents.
+- Adjudicated Phase 4a v4 reviews, including the original critical BLOCKED findings, critical re-review PASS, original plot FAIL, plot re-review FAIL, plot re-review iteration 2 PASS, physics PASS, constructive PASS, BibTeX PASS, and fix records.
+- Final arbiter verdict: PASS for Phase 4a v4 preparation only, with zero unresolved Category A/B findings. This does not authorize Phase 4b execution, Phase 4c, human gate, unblinding, final local Z-lineshape/lepton/`R_l`/`N_nu`/alpha-s results, or D19 thrust continuation.
+- Verification passed: `pixi run p4a-check`, `pixi run lint-plots`, `git diff --check`, `pdfinfo` smoke check, `pdftotext` readiness/provenance smoke check, and `ANALYSIS_NOTE_4a_v4.log` warning smoke check.
