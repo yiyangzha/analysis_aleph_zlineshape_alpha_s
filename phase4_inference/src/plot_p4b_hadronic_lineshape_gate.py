@@ -117,15 +117,17 @@ def plot_fit_residuals(fit: dict[str, Any]) -> None:
 def plot_covariance(covariance: dict[str, Any]) -> None:
     corr = np.asarray(covariance["total_candidate_correlation"], dtype=np.float64)
     labels = covariance["row_labels"]
+    display_labels = {"low_scan": "Low scan", "peak": "Peak", "high_scan": "High scan"}
+    tick_labels = [display_labels.get(label, label.replace("_", " ").capitalize()) for label in labels]
     fig, ax = plt.subplots(figsize=(10, 10))
     im = ax.imshow(corr, vmin=-1.0, vmax=1.0, cmap="RdBu_r")
     ax.set_xticks(np.arange(len(labels)))
     ax.set_yticks(np.arange(len(labels)))
-    ax.set_xticklabels(labels, rotation=90)
-    ax.set_yticklabels(labels)
-    ax.set_xlabel("ALEPH Table 4 row")
-    ax.set_ylabel("ALEPH Table 4 row")
-    cax = fig.add_axes([0.92, 0.18, 0.03, 0.64])
+    ax.set_xticklabels(tick_labels, rotation=90)
+    ax.set_yticklabels(tick_labels)
+    ax.set_xlabel("Scan-group aggregate")
+    ax.set_ylabel("Scan-group aggregate")
+    cax = mh.utils.make_square_add_cbar(ax)
     fig.colorbar(im, cax=cax)
     mh.label.exp_label(exp="ALEPH", data=True, llabel="Open Data", rlabel=r"$\sqrt{s} = 89$-93 GeV", loc=0, ax=ax)
     save_figure(fig, "candidate_hadronic_covariance_correlation")

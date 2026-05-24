@@ -1,5 +1,42 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 4b v5 covariance plot fixer start
+
+- Fixer role started from `agents/fixer.md` for the Phase 4b v5 critical and
+  plot-validation Category A findings on
+  `candidate_hadronic_covariance_correlation.{pdf,png}`.
+- Process limitation: repository instructions require subagents to run with
+  `model: "opus"`, but this interface exposes no opus/model override. This
+  fixer proceeds under the inherited model and records the limitation in
+  `phase4_inference/logs/fixer_phase4b_v5_plot_fix_20260524T.md`.
+- Tooling limitation: no dedicated Read tool is exposed in this interface, so
+  full-file shell reads were used as the available fallback. `rg` is
+  unavailable locally, so scoped searches used `grep`.
+- Planned minimum effective fix: change only the covariance plotting function
+  to render publication-quality scan-group labels, scan-group aggregate axis
+  labels, and an approved mplhep colorbar helper; regenerate the affected
+  figure and re-run the requested Phase 4b/4a/plot checks.
+
+## 2026-05-24 UTC - Phase 4b v5 covariance plot fixer completion
+
+- Resolved the blocking covariance-plot findings by changing
+  `phase4_inference/src/plot_p4b_hadronic_lineshape_gate.py` only in the
+  covariance plotting function: raw scan identifiers now render as `Low scan`,
+  `Peak`, and `High scan`; both axes now say `Scan-group aggregate`; and the
+  colorbar uses `mh.utils.make_square_add_cbar(ax)`.
+- Regenerated
+  `phase4_inference/4b_partial/outputs/figures/candidate_hadronic_covariance_correlation.{pdf,png}`
+  with `pixi run p4b-hadronic-lineshape-plots`. Non-target PDF rewrites from
+  the whole-script plot task were restored to keep the fix scoped.
+- Recompiled
+  `phase4_inference/4b_partial/outputs/ANALYSIS_NOTE_4b_v5.pdf` with
+  Pixi-managed Tectonic so the embedded figure is current.
+- Propagation: not applicable. The fix changed only figure rendering; no
+  machine-readable numerical result, caption text, or AN prose number changed.
+- Verification passed: `pixi run p4b-check`, `pixi run p4a-check`,
+  `pixi run lint-plots`, and `git diff --check`.
+- Human gate remains blocked and Phase 4c remains unauthorized.
+
 ## 2026-05-24T15:14:40Z - Phase 4b hadronic-lineshape gate executor start
 
 - Executor role started from `/sandbox/work/jfc/src/agents/executor.md` for a
