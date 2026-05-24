@@ -19,6 +19,22 @@
 - Wrote the required plan artifact
   `phase4_inference/4a_expected/plan_hadronic_covariance.md` before code or
   final covariance-contract artifacts.
+- Added `phase4_inference/src/p4a_hadronic_covariance_contract.py` and the
+  pixi task `p4a-hadronic-covariance-contract`. The task is included in the
+  active `p4a` and `all` chains.
+- Produced
+  `phase4_inference/4a_expected/outputs/hadronic_covariance_contract.json` and
+  `phase4_inference/4a_expected/outputs/HADRONIC_COVARIANCE_CONTRACT.md`.
+  Contract status is `partial_covariance_contract_recovered_not_fit_ready`;
+  selected-count statistics, Table 4 luminosity statistics, and Table 5/7
+  luminosity systematic period covariance are active for preparation only.
+  Beam-energy covariance remains inactive because the Table 2 convention is
+  ambiguous, and correction/background covariance plus Ref. 41 remain missing
+  for final fitting.
+- Verification passed: `pixi run p4a-hadronic-covariance-contract`,
+  `pixi run py -m json.tool
+  phase4_inference/4a_expected/outputs/hadronic_covariance_contract.json`,
+  `pixi run p4a-check`, `pixi run p4b-check`, and `git diff --check`.
 
 ## 2026-05-24 UTC - Run-period public source-recovery executor
 

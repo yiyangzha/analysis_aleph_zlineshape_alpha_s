@@ -1,0 +1,2138 @@
+{
+  "components": [
+    {
+      "component_id": "archived_selected_count_statistical_covariance",
+      "matrix": [
+        [
+          324135.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          198391.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          135619.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          62981.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          218880.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          92576.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          360292.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          932875.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          209082.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          60632.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          196355.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          97725.0
+        ]
+      ],
+      "provenance": "measured_from_archived_data",
+      "row_labels": [
+        "1992:lcal",
+        "1992:sical",
+        "1993:peak-pre-scan",
+        "1993:peak-2",
+        "1993:peak",
+        "1993:peak+2",
+        "1994:peak-no-sical",
+        "1994:peak",
+        "1995:peak-pre-scan",
+        "1995:peak-2",
+        "1995:peak",
+        "1995:peak+2"
+      ],
+      "rows": [
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1992_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 9.999999974752427e-07,
+          "row_id": "1992:lcal",
+          "selected_count": 324135,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        },
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1992_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 2.999999992425728e-06,
+          "row_id": "1992:sical",
+          "selected_count": 198391,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        },
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1993_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 0.027001999999995974,
+          "row_id": "1993:peak-pre-scan",
+          "selected_count": 135619,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        },
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1993_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 0.054001999999997,
+          "row_id": "1993:peak-2",
+          "selected_count": 62981,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        },
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1993_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 0.04300299999999879,
+          "row_id": "1993:peak",
+          "selected_count": 218880,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        },
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1993_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 0.05100299999999436,
+          "row_id": "1993:peak+2",
+          "selected_count": 92576,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        },
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1994P1_recons_aftercut-MERGED.root",
+            "LEP1Data1994P2_recons_aftercut-MERGED.root",
+            "LEP1Data1994P3_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 0.20900100000000066,
+          "row_id": "1994:peak-no-sical",
+          "selected_count": 360292,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        },
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1994P1_recons_aftercut-MERGED.root",
+            "LEP1Data1994P2_recons_aftercut-MERGED.root",
+            "LEP1Data1994P3_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 0.05300300000000391,
+          "row_id": "1994:peak",
+          "selected_count": 932875,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        },
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1995_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 0.48999699999998825,
+          "row_id": "1995:peak-pre-scan",
+          "selected_count": 209082,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        },
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1995_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 0.022001000000003046,
+          "row_id": "1995:peak-2",
+          "selected_count": 60632,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        },
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1995_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 0.12199599999999577,
+          "row_id": "1995:peak",
+          "selected_count": 196355,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        },
+        {
+          "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+          "local_files": [
+            "LEP1Data1995_recons_aftercut-MERGED.root"
+          ],
+          "max_assignment_residual_gev": 0.019002999999997883,
+          "row_id": "1995:peak+2",
+          "selected_count": 97725,
+          "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        }
+      ],
+      "scope_limitation": "Preparation-only selected-count covariance for local archived rows. It is not a corrected cross-section covariance and is not a final fit input.",
+      "source": "Local archived selected counts from hadronic_lineshape_input_table.json, produced from phase3_selection/outputs/hadronic_yields_corrected_scope.json.",
+      "statistical_model": "Diagonal Poisson counting variance for selected event counts; row-to-row covariance is zero at this preparation level only.",
+      "status": "active_preparation_component",
+      "units": "selected_event_count_squared",
+      "validation": {
+        "finite": true,
+        "is_psd_with_tolerance": true,
+        "minimum_eigenvalue": 60632.0,
+        "note": "Eigenvalues are reported as validation only; no clipping or PSD forcing is applied.",
+        "psd_applicable": true,
+        "shape": [
+          12,
+          12
+        ],
+        "symmetric": true
+      }
+    },
+    {
+      "component_id": "table4_luminosity_statistical_covariance",
+      "inactive_rows": [
+        {
+          "luminosity_status": "indicative_from_selected_hadrons",
+          "reason": "No independent measured luminosity statistical error is transcribed for this row.",
+          "row_id": "1994:peak-no-sical",
+          "stat_error_per_mil": null
+        },
+        {
+          "luminosity_status": "indicative_from_selected_hadrons",
+          "reason": "No independent measured luminosity statistical error is transcribed for this row.",
+          "row_id": "1995:peak-pre-scan",
+          "stat_error_per_mil": null
+        }
+      ],
+      "matrix": [
+        [
+          17.18268304,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          19.086762945600004,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          16.5609930304,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          134.48577024000005,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          21.702926649600002,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          23.981000761599997,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          26.362063359999993,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          178.66813422239997,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          23.8077636624,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          28.50022287359999,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          27.79820176,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          111.8153975184,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          27.029601,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          26.4965503504,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          31.988752339599998,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          489.98036025,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          110.22480143999998,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          63.52727616000001,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          93.7705595904,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          100.9811951236,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          108.7506922896,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          455.72002576,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          263.82855184,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          173.0737580625,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          351.37502500000005
+        ]
+      ],
+      "provenance": "published_external_input",
+      "row_labels": [
+        "1990:peak-3",
+        "1990:peak-2",
+        "1990:peak-1",
+        "1990:peak",
+        "1990:peak+1",
+        "1990:peak+2",
+        "1990:peak+3",
+        "1991:peak-pre-scan",
+        "1991:peak-3",
+        "1991:peak-2",
+        "1991:peak-1",
+        "1991:peak",
+        "1991:peak+1",
+        "1991:peak+2",
+        "1991:peak+3",
+        "1992:lcal",
+        "1992:sical",
+        "1993:peak-pre-scan",
+        "1993:peak-2",
+        "1993:peak",
+        "1993:peak+2",
+        "1994:peak",
+        "1995:peak-2",
+        "1995:peak",
+        "1995:peak+2"
+      ],
+      "rows": [
+        {
+          "luminosity_nb_inv": 482.0,
+          "row_id": "1990:peak-3",
+          "sigma_luminosity_nb_inv": 4.1452,
+          "stat_error_per_mil": 8.6
+        },
+        {
+          "luminosity_nb_inv": 520.1,
+          "row_id": "1990:peak-2",
+          "sigma_luminosity_nb_inv": 4.3688400000000005,
+          "stat_error_per_mil": 8.4
+        },
+        {
+          "luminosity_nb_inv": 447.2,
+          "row_id": "1990:peak-1",
+          "sigma_luminosity_nb_inv": 4.06952,
+          "stat_error_per_mil": 9.1
+        },
+        {
+          "luminosity_nb_inv": 3624.0,
+          "row_id": "1990:peak",
+          "sigma_luminosity_nb_inv": 11.596800000000002,
+          "stat_error_per_mil": 3.2
+        },
+        {
+          "luminosity_nb_inv": 554.6,
+          "row_id": "1990:peak+1",
+          "sigma_luminosity_nb_inv": 4.65864,
+          "stat_error_per_mil": 8.4
+        },
+        {
+          "luminosity_nb_inv": 597.2,
+          "row_id": "1990:peak+2",
+          "sigma_luminosity_nb_inv": 4.89704,
+          "stat_error_per_mil": 8.2
+        },
+        {
+          "luminosity_nb_inv": 641.8,
+          "row_id": "1990:peak+3",
+          "sigma_luminosity_nb_inv": 5.134399999999999,
+          "stat_error_per_mil": 8.0
+        },
+        {
+          "luminosity_nb_inv": 4609.2,
+          "row_id": "1991:peak-pre-scan",
+          "sigma_luminosity_nb_inv": 13.366679999999999,
+          "stat_error_per_mil": 2.9
+        },
+        {
+          "luminosity_nb_inv": 668.4,
+          "row_id": "1991:peak-3",
+          "sigma_luminosity_nb_inv": 4.87932,
+          "stat_error_per_mil": 7.3
+        },
+        {
+          "luminosity_nb_inv": 796.8,
+          "row_id": "1991:peak-2",
+          "sigma_luminosity_nb_inv": 5.338559999999999,
+          "stat_error_per_mil": 6.7
+        },
+        {
+          "luminosity_nb_inv": 753.2,
+          "row_id": "1991:peak-1",
+          "sigma_luminosity_nb_inv": 5.2724,
+          "stat_error_per_mil": 7.0
+        },
+        {
+          "luminosity_nb_inv": 2937.3,
+          "row_id": "1991:peak",
+          "sigma_luminosity_nb_inv": 10.57428,
+          "stat_error_per_mil": 3.6
+        },
+        {
+          "luminosity_nb_inv": 693.2,
+          "row_id": "1991:peak+1",
+          "sigma_luminosity_nb_inv": 5.199,
+          "stat_error_per_mil": 7.5
+        },
+        {
+          "luminosity_nb_inv": 677.3,
+          "row_id": "1991:peak+2",
+          "sigma_luminosity_nb_inv": 5.14748,
+          "stat_error_per_mil": 7.6
+        },
+        {
+          "luminosity_nb_inv": 796.6,
+          "row_id": "1991:peak+3",
+          "sigma_luminosity_nb_inv": 5.65586,
+          "stat_error_per_mil": 7.1
+        },
+        {
+          "luminosity_nb_inv": 12297.5,
+          "row_id": "1992:lcal",
+          "sigma_luminosity_nb_inv": 22.1355,
+          "stat_error_per_mil": 1.8
+        },
+        {
+          "luminosity_nb_inv": 8749.0,
+          "row_id": "1992:sical",
+          "sigma_luminosity_nb_inv": 10.4988,
+          "stat_error_per_mil": 1.2
+        },
+        {
+          "luminosity_nb_inv": 5313.6,
+          "row_id": "1993:peak-pre-scan",
+          "sigma_luminosity_nb_inv": 7.970400000000001,
+          "stat_error_per_mil": 1.5
+        },
+        {
+          "luminosity_nb_inv": 8069.6,
+          "row_id": "1993:peak-2",
+          "sigma_luminosity_nb_inv": 9.68352,
+          "stat_error_per_mil": 1.2
+        },
+        {
+          "luminosity_nb_inv": 9135.4,
+          "row_id": "1993:peak",
+          "sigma_luminosity_nb_inv": 10.04894,
+          "stat_error_per_mil": 1.1
+        },
+        {
+          "luminosity_nb_inv": 8690.3,
+          "row_id": "1993:peak+2",
+          "sigma_luminosity_nb_inv": 10.42836,
+          "stat_error_per_mil": 1.2
+        },
+        {
+          "luminosity_nb_inv": 42695.2,
+          "row_id": "1994:peak",
+          "sigma_luminosity_nb_inv": 21.3476,
+          "stat_error_per_mil": 0.5
+        },
+        {
+          "luminosity_nb_inv": 8121.4,
+          "row_id": "1995:peak-2",
+          "sigma_luminosity_nb_inv": 16.2428,
+          "stat_error_per_mil": 2.0
+        },
+        {
+          "luminosity_nb_inv": 4872.5,
+          "row_id": "1995:peak",
+          "sigma_luminosity_nb_inv": 13.15575,
+          "stat_error_per_mil": 2.7
+        },
+        {
+          "luminosity_nb_inv": 9372.5,
+          "row_id": "1995:peak+2",
+          "sigma_luminosity_nb_inv": 18.745,
+          "stat_error_per_mil": 2.0
+        }
+      ],
+      "scope_limitation": "Preparation-only luminosity statistical covariance for measured Table 4 luminosity rows. Indicative luminosity rows remain inactive for final fitting.",
+      "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py.",
+      "status": "active_preparation_component",
+      "units": "(nb^-1)^2",
+      "validation": {
+        "finite": true,
+        "is_psd_with_tolerance": true,
+        "minimum_eigenvalue": 16.5609930304,
+        "note": "Eigenvalues are reported as validation only; no clipping or PSD forcing is applied.",
+        "psd_applicable": true,
+        "shape": [
+          25,
+          25
+        ],
+        "symmetric": true
+      }
+    },
+    {
+      "columns_from_table5": [
+        "lcal_1990",
+        "lcal_1991",
+        "lcal_1992",
+        "sical_1992",
+        "sical_1993",
+        "sical_1994",
+        "sical_1995"
+      ],
+      "component_id": "table5_7_luminosity_systematic_period_relative_covariance",
+      "correlation_matrix": [
+        [
+          1.0,
+          0.376,
+          0.376,
+          0.202,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.376,
+          1.0,
+          0.629,
+          0.269,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.376,
+          0.629,
+          1.0,
+          0.269,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.202,
+          0.269,
+          0.269,
+          1.0,
+          0.28,
+          0.268,
+          0.252
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.28,
+          1.0,
+          0.651,
+          0.612
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.268,
+          0.651,
+          1.0,
+          0.586
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.252,
+          0.612,
+          0.586,
+          1.0
+        ]
+      ],
+      "matrix": [
+        [
+          3.249e-05,
+          9.21576e-06,
+          9.21576e-06,
+          2.5445940000000004e-06,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          9.21576e-06,
+          1.849e-05,
+          1.163021e-05,
+          2.5563070000000004e-06,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          9.21576e-06,
+          1.163021e-05,
+          1.849e-05,
+          2.5563070000000004e-06,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2.5445940000000004e-06,
+          2.5563070000000004e-06,
+          2.5563070000000004e-06,
+          4.8841e-06,
+          5.631080000000002e-07,
+          5.626660000000001e-07,
+          5.624892e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          5.631080000000002e-07,
+          8.281000000000002e-07,
+          5.627895000000002e-07,
+          5.624892e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          5.626660000000001e-07,
+          5.627895000000002e-07,
+          9.025000000000003e-07,
+          5.62267e-07
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          5.624892e-07,
+          5.624892e-07,
+          5.62267e-07,
+          1.0201000000000002e-06
+        ]
+      ],
+      "provenance": "published_external_input",
+      "relative_sigmas": [
+        0.0057,
+        0.0043,
+        0.0043,
+        0.00221,
+        0.0009100000000000001,
+        0.0009500000000000001,
+        0.00101
+      ],
+      "row_labels": [
+        "1990",
+        "1991",
+        "1992_lcal",
+        "1992_sical",
+        "1993",
+        "1994",
+        "1995"
+      ],
+      "scope_limitation": "Source-level period-group relative covariance only. Propagation to local scan rows is not final because exact run-period boundaries, local archive sampling semantics, and indicative-luminosity treatment remain unresolved.",
+      "source": "ALEPH CERN-EP-99-104 Tables 5 and 7, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py.",
+      "status": "active_preparation_component",
+      "units": "relative_(DeltaL_over_L)^2",
+      "validation": {
+        "finite": true,
+        "is_psd_with_tolerance": true,
+        "minimum_eigenvalue": 2.9687653815144397e-07,
+        "note": "Eigenvalues are reported as validation only; no clipping or PSD forcing is applied.",
+        "psd_applicable": true,
+        "shape": [
+          7,
+          7
+        ],
+        "symmetric": true
+      }
+    },
+    {
+      "component_id": "table2_beam_energy_printed_base_matrix",
+      "entry_encoding_note": "The PDF prints entries such as 3.42 with a superscript 2. Values below store the printed base number and a superscript_square flag; users must resolve the convention before numerical covariance use.",
+      "matrix": [
+        [
+          3.42,
+          2.75,
+          2.59,
+          2.25,
+          1.27,
+          1.17,
+          1.19
+        ],
+        [
+          2.75,
+          6.69,
+          2.63,
+          2.38,
+          1.12,
+          1.18,
+          1.14
+        ],
+        [
+          2.59,
+          2.63,
+          2.95,
+          2.16,
+          1.21,
+          1.24,
+          1.31
+        ],
+        [
+          2.25,
+          2.38,
+          2.16,
+          3.66,
+          1.22,
+          1.28,
+          1.22
+        ],
+        [
+          1.27,
+          1.12,
+          1.21,
+          1.22,
+          1.82,
+          1.23,
+          1.21
+        ],
+        [
+          1.17,
+          1.18,
+          1.24,
+          1.28,
+          1.23,
+          5.41,
+          1.33
+        ],
+        [
+          1.19,
+          1.14,
+          1.31,
+          1.22,
+          1.21,
+          1.33,
+          1.73
+        ]
+      ],
+      "provenance": "published_external_input",
+      "row_labels": [
+        "1993 peak-2",
+        "1993 peak",
+        "1993 peak+2",
+        "1994 peak",
+        "1995 peak-2",
+        "1995 peak",
+        "1995 peak+2"
+      ],
+      "scope_limitation": "Inactive because the transcription preserves an unresolved superscript-square convention. The stored matrix contains printed base numbers, not activated MeV^2 covariance values.",
+      "source": "ALEPH CERN-EP-99-104 Table 2, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py.",
+      "special_scan_points": [
+        {
+          "correlation_note": "uncorrelated",
+          "label": "1993 peak-pre-scan",
+          "printed": "18^2, uncorrelated"
+        },
+        {
+          "correlation_note": "30% correlated with 1994 peak",
+          "label": "1994 peak-no-sical",
+          "printed": "10^2, 30% correlated with 1994 peak"
+        },
+        {
+          "correlation_note": "uncorrelated",
+          "label": "1995 peak-pre-scan",
+          "printed": "10^2, uncorrelated"
+        }
+      ],
+      "status": "inactive_ambiguous_source_convention",
+      "units": "printed_base_numbers_with_unresolved_MeV^2_superscript_square_convention",
+      "validation": {
+        "finite": true,
+        "psd_applicable": false,
+        "psd_status": "not_evaluated_for_inactive_or_non_covariance_source",
+        "shape": [
+          7,
+          7
+        ],
+        "symmetric": true
+      }
+    },
+    {
+      "available_candidates": {
+        "calorimeter_selection": {
+          "backgrounds": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "efficiency_percent": 99.07,
+          "systematic_uncertainties_percent": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          }
+        },
+        "charged_track_selection": {
+          "backgrounds": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "efficiency_percent": 97.48,
+          "systematic_uncertainties_percent": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          }
+        },
+        "combined": {
+          "combined_systematic_uncertainty_percent": 0.071,
+          "event_overlap_percent": 96.0,
+          "non_resonant_background_systematic_correlation_percent": 28.0,
+          "tau_background_systematic_correlation_percent": 72.0,
+          "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+          "typical_systematic_error_correlation_same_year_points_percent": 95.0
+        }
+      },
+      "component_id": "hadronic_correction_background_covariance",
+      "local_applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+      "matrix": null,
+      "matrix_status": "not_constructed_missing_required_source",
+      "missing_for_activation": [
+        "Selection-equivalence or closure source proving Table 9 denominator applicability to local compact aftercut ntuples.",
+        "Source-specific background covariance by local scan point or validated period grouping.",
+        "Off-peak acceptance correction matched to local compact archive or detector-level off-peak MC.",
+        "Correction covariance propagation into corrected hadronic cross-section rows."
+      ],
+      "provenance": "published_external_input_and_missing_local_applicability_source",
+      "source": "ALEPH CERN-EP-99-104 Sections 8.1-8.3 and Table 9, with local applicability limitations from recovered run-period/source artifacts.",
+      "source_recovery_status": "partial_source_found",
+      "status": "missing_required_source"
+    },
+    {
+      "component_id": "aleph_ref41_full_covariance_package",
+      "external_request_delta": {
+        "agent": "executor_unblocking_request",
+        "artifact": "phase4_inference/input_recovery/outputs/UNBLOCKING_REQUEST.md",
+        "blockers": [
+          {
+            "already_tried": [
+              "Local ROOT archive scan across /sandbox/work/data and /sandbox/work/mc.",
+              "Public source recovery using CERN CDS, LEP EWWG, CERN/Indico DPHEP material, CERN Open Data searches, HEPData/public searches, and QCD references.",
+              "Prior Phase 2 and Phase 3 lepton-channel recovery checks."
+            ],
+            "exact_required_external_input": [
+              "ALEPH inclusive Mini-DST/DST or EDM4hep files covering hadronic, e+e-, mu+mu-, and tau+tau- channels for the LEP1 scan periods.",
+              "Or citable per-period/per-energy event counts for hadronic, e+e-, mu+mu-, and tau+tau-, with channel definitions, efficiencies, backgrounds, and covariance."
+            ],
+            "explicit_access_request": [
+              "Provide ALEPH inclusive Mini-DST/DST or EDM4hep files including leptonic channels and associated run/period metadata.",
+              "If event-level data cannot be provided, provide per-period/channel counts, efficiencies, backgrounds, and covariance matrices sufficient for the original lineshape, R_l, N_nu, and alpha_s(M_Z) extraction."
+            ],
+            "minimum_evidence_to_unblock": [
+              "Accessible inclusive event files containing leptonic channels with enough reconstruction/PID information to define the four channels.",
+              "Or a citable count-level replacement with counts, efficiencies, backgrounds, selection definitions, and covariances by channel and scan period/energy."
+            ],
+            "name": "four_channel_event_or_count_input",
+            "needed_for": [
+              "R_l",
+              "N_nu",
+              "alpha_s(M_Z)",
+              "four-channel classification"
+            ],
+            "priority": "P0",
+            "status": "STILL BLOCKED",
+            "why_current_evidence_is_insufficient": [
+              "blocker_matrix.json records the required input as missing for R_l, N_nu, and alpha_s(M_Z).",
+              "local_recoverability.json reports 3,050,610 data t entries but data nChargedHadrons <= 2 totals 0 and local filenames do not indicate leptonic channel samples.",
+              "source_recovery.json classifies the source status as PARTIAL only: ALEPH Table 21 gives published cross sections, not the raw or corrected count/covariance input needed for this local measurement.",
+              "ALEPH2EDM4hep2024 describes the MIT format as hadronic events with at least five charged particles."
+            ]
+          },
+          {
+            "already_tried": [
+              "Archive-side auxiliary document search under /sandbox/work, excluding generated JFC analysis artifacts.",
+              "Public searches for ALEPH open-data PID, reconstructed aftercut schema, process labels, and ALPHA conversion context.",
+              "Review of recovered ALEPH2EDM4hep2024 DPHEP material."
+            ],
+            "exact_required_external_input": [
+              "Authoritative ALPHA/CVMFS documentation, conversion metadata, or schema notes mapping compact local pid values and process labels to q qbar, e+e-, mu+mu-, and tau+tau- categories.",
+              "Validation material for channel purity, migration, and contamination."
+            ],
+            "explicit_access_request": [
+              "Provide ALPHA/CVMFS documentation and compact PID/process mapping for the local ROOT schema, including CLAS selection, lepton-ID, and conversion metadata needed to validate q qbar/e/mu/tau channel assignments."
+            ],
+            "minimum_evidence_to_unblock": [
+              "A citable or authoritative mapping document connecting the local compact schema to physics categories.",
+              "A validation path showing channel purity/contamination suitable for migration or efficiency corrections."
+            ],
+            "name": "compact_pid_process_mapping_and_channel_validation",
+            "needed_for": [
+              "four-channel selection",
+              "migration corrections",
+              "efficiency corrections"
+            ],
+            "priority": "P1",
+            "status": "STILL BLOCKED",
+            "why_current_evidence_is_insufficient": [
+              "blocker_matrix.json records missing validated q qbar/e/mu/tau labels or authoritative PID/lepton-ID mapping.",
+              "local_recoverability.json reports process top values as -1 only and reconstructed data pid dominated by placeholder/compact value 999.",
+              "Source recovery found official ALEPH PID descriptions and ALPHA conversion context, but not a compact local ROOT mapping or event-level process label contract."
+            ]
+          },
+          {
+            "already_tried": [
+              "PDF transcription of ALEPH CERN-EP-99-104 tables into machine-readable local artifacts.",
+              "URL and public search attempts for the Ref. 41 printed location and identifiers, summarized in retrieval_log.md and source_recovery.md/json.",
+              "Fresh orchestrator web search for ALEPH 99-086 / PHYSIC 99-033 and complementary information; no covariance package was recovered."
+            ],
+            "exact_required_external_input": [
+              "ALEPH Ref. 41 complementary information package: ALEPH 99-086, PHYSIC 99-033.",
+              "Full cross-section/asymmetry systematic errors and correlation matrices, or an equivalent published covariance package.",
+              "Exact mapping from local files or RunNo ranges to ALEPH scan periods, including treatment of periods whose luminosities are labelled indicative.",
+              "The run-number namespace or conversion needed to compare any DPHEP run context with local ROOT RunNo values, or a file-provenance mapping that proves whether the two use the same convention."
+            ],
+            "explicit_access_request": [
+              "Provide the ALEPH Ref. 41 complementary cross-section/asymmetry covariance package for ALEPH 99-086 / PHYSIC 99-033, or an equivalent official archive copy.",
+              "Provide mapping documentation from local ROOT files/RunNo values to ALEPH data-taking periods and luminosity rows.",
+              "Provide the run-number namespace or conversion needed to compare any DPHEP run context with local ROOT RunNo values, or a file-provenance mapping that proves whether the two use the same convention."
+            ],
+            "minimum_evidence_to_unblock": [
+              "The Ref. 41 covariance package or equivalent published cross-section and asymmetry covariance material.",
+              "A reviewed period/run mapping that can be used without deriving luminosity from local event counts.",
+              "A documented local ROOT RunNo namespace/conversion or file-provenance mapping sufficient to compare recovered run context to the local ROOT files."
+            ],
+            "name": "aleph_ref41_covariance_and_exact_period_mapping",
+            "needed_for": [
+              "M_Z",
+              "Gamma_Z",
+              "sigma0_had",
+              "scan lineshape fit",
+              "cross-section covariance"
+            ],
+            "priority": "P2",
+            "status": "PARTIAL",
+            "why_current_evidence_is_insufficient": [
+              "aleph_ep_99_104_inputs.json recovered ALEPH CERN-EP-99-104 Tables 2, 4, 5-7, and local-year Table 21 rows.",
+              "aleph_ep_99_104_mapping.json maps local Energy metadata to ALEPH Table 4 rows, but the local files are merged and lack exact period labels needed for a reviewed likelihood.",
+              "The full covariance material is explicitly pointed to by ALEPH Ref. 41 and remains unrecovered."
+            ]
+          },
+          {
+            "already_tried": [
+              "Local ROOT inventory across /sandbox/work/data and /sandbox/work/mc.",
+              "Auxiliary local document search for generator, energy, period, and schema metadata.",
+              "Public-source recovery of ALEPH detector simulation and energy-dependence context."
+            ],
+            "exact_required_external_input": [
+              "Detector-level MC at the scan energies for all relevant channels.",
+              "Or citable acceptance-vs-energy corrections matched to the local schema, with uncertainties and closure/validation evidence."
+            ],
+            "explicit_access_request": [
+              "Provide off-peak detector-level MC for the ALEPH LEP1 scan, or provide citable acceptance-vs-energy corrections matched to the local schema and channel selection."
+            ],
+            "minimum_evidence_to_unblock": [
+              "Accessible detector-level off-peak MC matching the local analysis schema.",
+              "Or a published correction table/model that maps acceptance and efficiency versus energy for this schema and selection, including uncertainties and closure."
+            ],
+            "name": "off_peak_detector_correction_model",
+            "needed_for": [
+              "scan-dependent efficiency",
+              "acceptance across data energies",
+              "lineshape fit"
+            ],
+            "priority": "P3",
+            "status": "STILL BLOCKED",
+            "why_current_evidence_is_insufficient": [
+              "local_recoverability.json reports data Energy metadata spanning 89.37799835205078 to 93.04399871826172 GeV with 301 rounded values.",
+              "local_recoverability.json reports reconstructed MC Energy fixed at 91.19999694824219 GeV with one rounded value.",
+              "Source recovery confirms ALEPH used peak and off-peak full detector simulation, but no off-peak detector-level MC is accessible locally and no correction matched to the local compact schema was recovered."
+            ]
+          },
+          {
+            "already_tried": [
+              "Phase 1 and input-recovery source checks for LEP EWWG, Baikov et al. 2012, and PDG QCD context.",
+              "Phase 4a blocked-method review preserved the requirement that no event-shape alpha_s substitute be introduced."
+            ],
+            "exact_required_external_input": [
+              "Complete cited formulae and coefficients for the R_l to alpha_s(M_Z) extraction, including EW normalization, quark-mass corrections, singlet terms, mixed EW-QCD effects, uncertainties, and independent numerical inversion checks."
+            ],
+            "explicit_access_request": [
+              "Provide or confirm the exact ALEPH/LEP convention used for R_l to alpha_s(M_Z) extraction once the R_l input is available, including correction terms and uncertainty prescription."
+            ],
+            "minimum_evidence_to_unblock": [
+              "A valid R_l input for this analysis.",
+              "A reviewed, citable theory/inversion contract with numerical validation."
+            ],
+            "name": "R_l_to_alpha_s_theory_contract",
+            "needed_for": [
+              "alpha_s(M_Z)"
+            ],
+            "priority": "P4",
+            "status": "PARTIAL",
+            "why_current_evidence_is_insufficient": [
+              "source_recovery.json records Baikov-Chetyrkin-Kuehn-Rittinger 2012, LEP EWWG, and PDG QCD context as PARTIAL theory sources.",
+              "The theory contract is not usable until a valid R_l input exists from recovered four-channel event/count inputs."
+            ]
+          }
+        ],
+        "date_utc": "2026-05-23",
+        "decision_table": [
+          {
+            "blocker": "four_channel_event_or_count_input",
+            "minimum_unblocking_evidence": "Inclusive ALEPH Mini-DST/DST or EDM4hep files including leptonic channels, or citable per-period/per-energy counts for hadronic, e+e-, mu+mu-, and tau+tau- with selections, efficiencies, backgrounds, and covariance.",
+            "priority": "P0",
+            "status": "STILL BLOCKED"
+          },
+          {
+            "blocker": "compact_pid_process_mapping_and_channel_validation",
+            "minimum_unblocking_evidence": "Authoritative ALPHA/CVMFS documentation or conversion metadata mapping local compact pid and process content to physics categories, plus purity/contamination validation.",
+            "priority": "P1",
+            "status": "STILL BLOCKED"
+          },
+          {
+            "blocker": "aleph_ref41_covariance_and_exact_period_mapping",
+            "minimum_unblocking_evidence": "ALEPH 99-086 / PHYSIC 99-033 complementary cross-section/asymmetry covariance package or equivalent published covariance, plus reviewed mapping from local files/RunNo ranges to ALEPH periods.",
+            "priority": "P2",
+            "status": "PARTIAL"
+          },
+          {
+            "blocker": "off_peak_detector_correction_model",
+            "minimum_unblocking_evidence": "Detector-level MC at scan energies, or citable acceptance-vs-energy corrections matched to the local schema with uncertainties and closure evidence.",
+            "priority": "P3",
+            "status": "STILL BLOCKED"
+          },
+          {
+            "blocker": "R_l_to_alpha_s_theory_contract",
+            "minimum_unblocking_evidence": "Complete cited EW/QCD correction and inversion package after a usable R_l input exists.",
+            "priority": "P4",
+            "status": "PARTIAL"
+          }
+        ],
+        "environment_access_status": {
+          "cvmfs_mount_present": false,
+          "eos_experiment_aleph_present": false,
+          "eos_experiment_present": false,
+          "eos_mount_present": false,
+          "note": "A fresh check found /cvmfs, /eos, /eos/experiment, and /eos/experiment/aleph absent."
+        },
+        "feasibility_conclusion": "Formal pause pending external input recovery. The stronger method has been attempted through local archive scans and public source recovery. The missing inputs are genuinely unavailable in this environment. No blocker became RECOVERED in this pass.",
+        "local_artifact_provenance": [
+          "prompt.md",
+          "AGENTS.md",
+          "agents/executor.md",
+          "methodology/12-downscoping.md",
+          "phase4_inference/4a_expected/outputs/blocker_matrix.json",
+          "phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED.md",
+          "phase4_inference/4a_expected/review/arbiter/phase4a_arbiter_rereview_20260523T.md",
+          "phase4_inference/input_recovery/outputs/source_recovery.md",
+          "phase4_inference/input_recovery/outputs/source_recovery.json",
+          "phase4_inference/input_recovery/outputs/local_recoverability.md",
+          "phase4_inference/input_recovery/outputs/local_recoverability.json",
+          "experiment_log.md",
+          "retrieval_log.md"
+        ],
+        "no_proceed_criterion": {
+          "hadronic_only_diagnostic_is_success_redefinition": false,
+          "phase4b_data_validation_valid": false,
+          "required_before_phase4b": [
+            "Four-channel event-level inputs or citable per-period/per-energy counts for hadronic, e+e-, mu+mu-, and tau+tau- with selection definitions, efficiencies, backgrounds, and covariance.",
+            "An active expected model for the original measurement scope, including non-circular luminosity/beam-energy inputs, detector acceptance corrections, and a reviewed statistical/covariance contract."
+          ]
+        },
+        "opus_compatibility_limitation": "Repository instructions require model: opus for subagents, but this execution tool exposes no opus model selector.",
+        "original_scope_preserved": [
+          "M_Z",
+          "Gamma_Z",
+          "sigma0_had",
+          "R_l",
+          "N_nu",
+          "alpha_s(M_Z)",
+          "four-channel classification: hadronic, e+e-, mu+mu-, tau+tau-",
+          "scan lineshape fit if required scan inputs and corrections are available"
+        ],
+        "phase4b_advanced": false,
+        "physics_results_produced": false,
+        "source_identifiers": [
+          {
+            "identifier": "CERN-EP-99-104, EPJ C 14 (2000) 1-50, DOI 10.1007/s100520000319, https://cds.cern.ch/record/396345",
+            "key": "ALEPHZedometry1999",
+            "status": "RECOVERED_AS_SOURCE_CONTEXT"
+          },
+          {
+            "identifier": "ALEPH 99-086 / PHYSIC 99-033",
+            "key": "ALEPHComplementary1999",
+            "status": "STILL BLOCKED"
+          },
+          {
+            "identifier": "arXiv hep-ex/0509008",
+            "key": "LEPEWWG2006",
+            "status": "RECOVERED_AS_SOURCE_CONTEXT"
+          },
+          {
+            "identifier": "DOI 10.1103/PhysRevLett.108.222003, arXiv 1201.5804",
+            "key": "BaikovChetyrkinKuehnRittinger2012",
+            "status": "RECOVERED_AS_SOURCE_CONTEXT"
+          },
+          {
+            "identifier": "PDG Quantum Chromodynamics review",
+            "key": "PDGQCD2025",
+            "status": "RECOVERED_AS_SOURCE_CONTEXT"
+          },
+          {
+            "identifier": "Jacopo Fanini, ALEPH DATA IN EDM4HEP, DPHEP Workshop 2024-10-02",
+            "key": "ALEPH2EDM4hep2024",
+            "status": "RECOVERED_AS_SOURCE_CONTEXT"
+          },
+          {
+            "identifier": "CERN Open Data Portal documentation",
+            "key": "CERNOpenDataAbout",
+            "status": "RECOVERED_AS_GENERAL_CONTEXT"
+          }
+        ]
+      },
+      "matrix": null,
+      "matrix_status": "not_constructed_missing_required_source",
+      "needed_for": [
+        "Full cross-section/asymmetry systematic errors.",
+        "Full published correlation matrices.",
+        "Reviewable final hadronic cross-section or lineshape covariance."
+      ],
+      "provenance": "missing_published_external_input",
+      "source": {
+        "attempts": [
+          {
+            "outcome": "HTTP 302 to http://aleph.web.cern.ch/ALPUB/paper/paper%2099.html, then DNS resolution failure for aleph.web.cern.ch",
+            "url": "http://alephwww.cern.ch/ALPUB/paper/paper%2099.html"
+          },
+          {
+            "outcome": "HTTP 302 to http://aleph.web.cern.ch/ALPUB/paper/paper99.html, then DNS resolution failure for aleph.web.cern.ch",
+            "url": "http://alephwww.cern.ch/ALPUB/paper/paper99.html"
+          },
+          {
+            "outcome": "TLS host-name mismatch; insecure retry reached https://aleph.web.cern.ch/ALPUB/paper/paper99.html with HTTP 403",
+            "url": "https://alephwww.cern.ch/ALPUB/paper/paper99.html"
+          },
+          {
+            "outcome": "HTTP 403",
+            "url": "https://aleph.web.cern.ch/ALPUB/paper/paper99.html"
+          }
+        ],
+        "description": "ALEPH Collaboration, Complementary information on the paper 'Measurement of the Z Resonance Parameters at LEP', ALEPH 99-086, PHYSIC 99-033.",
+        "printed_url": "http://alephwww.cern.ch/ALPUB/paper/paper 99.html",
+        "reference_number": 41,
+        "retrieval_status": "not_recovered"
+      },
+      "status": "missing_required_source"
+    }
+  ],
+  "created_utc": "2026-05-24T11:47:39+00:00",
+  "executive_status": "partial_covariance_contract_recovered_not_fit_ready",
+  "external_request_deltas": [
+    "Provide ALEPH Ref. 41 / ALEPH 99-086 / PHYSIC 99-033 complementary cross-section/asymmetry covariance package or an equivalent official archive copy.",
+    "Provide official ALEPH 1990-1995 Z-scan run-period mapping, run ranges, luminosity-row membership, and treatment of indicative rows.",
+    "Provide documentation for local selected hadronic ROOT files connecting RunNo, file names, Energy metadata, period labels, luminosity denominators, and any sampling/prescale semantics.",
+    "Provide selection-equivalence or closure documentation establishing whether EP-99-104 Table 9 corrections apply to the local aftercut ROOT files, with uncertainty and covariance treatment.",
+    "Resolve the Table 2 superscript-square convention for beam-energy covariance activation."
+  ],
+  "final_fit_statement": "This contract activates only preparation-level selected-count and luminosity source matrices. It does not unblock final corrected cross sections, final fit covariance, or final M_Z/Gamma_Z/sigma0_had results.",
+  "final_fit_unblocked": false,
+  "matrix_summaries": [
+    {
+      "component_id": "archived_selected_count_statistical_covariance",
+      "dimensions": [
+        12,
+        12
+      ],
+      "row_labels": [
+        "1992:lcal",
+        "1992:sical",
+        "1993:peak-pre-scan",
+        "1993:peak-2",
+        "1993:peak",
+        "1993:peak+2",
+        "1994:peak-no-sical",
+        "1994:peak",
+        "1995:peak-pre-scan",
+        "1995:peak-2",
+        "1995:peak",
+        "1995:peak+2"
+      ],
+      "status": "active_preparation_component",
+      "units": "selected_event_count_squared",
+      "validation": {
+        "finite": true,
+        "is_psd_with_tolerance": true,
+        "minimum_eigenvalue": 60632.0,
+        "note": "Eigenvalues are reported as validation only; no clipping or PSD forcing is applied.",
+        "psd_applicable": true,
+        "shape": [
+          12,
+          12
+        ],
+        "symmetric": true
+      }
+    },
+    {
+      "component_id": "table4_luminosity_statistical_covariance",
+      "dimensions": [
+        25,
+        25
+      ],
+      "row_labels": [
+        "1990:peak-3",
+        "1990:peak-2",
+        "1990:peak-1",
+        "1990:peak",
+        "1990:peak+1",
+        "1990:peak+2",
+        "1990:peak+3",
+        "1991:peak-pre-scan",
+        "1991:peak-3",
+        "1991:peak-2",
+        "1991:peak-1",
+        "1991:peak",
+        "1991:peak+1",
+        "1991:peak+2",
+        "1991:peak+3",
+        "1992:lcal",
+        "1992:sical",
+        "1993:peak-pre-scan",
+        "1993:peak-2",
+        "1993:peak",
+        "1993:peak+2",
+        "1994:peak",
+        "1995:peak-2",
+        "1995:peak",
+        "1995:peak+2"
+      ],
+      "status": "active_preparation_component",
+      "units": "(nb^-1)^2",
+      "validation": {
+        "finite": true,
+        "is_psd_with_tolerance": true,
+        "minimum_eigenvalue": 16.5609930304,
+        "note": "Eigenvalues are reported as validation only; no clipping or PSD forcing is applied.",
+        "psd_applicable": true,
+        "shape": [
+          25,
+          25
+        ],
+        "symmetric": true
+      }
+    },
+    {
+      "component_id": "table5_7_luminosity_systematic_period_relative_covariance",
+      "dimensions": [
+        7,
+        7
+      ],
+      "row_labels": [
+        "1990",
+        "1991",
+        "1992_lcal",
+        "1992_sical",
+        "1993",
+        "1994",
+        "1995"
+      ],
+      "status": "active_preparation_component",
+      "units": "relative_(DeltaL_over_L)^2",
+      "validation": {
+        "finite": true,
+        "is_psd_with_tolerance": true,
+        "minimum_eigenvalue": 2.9687653815144397e-07,
+        "note": "Eigenvalues are reported as validation only; no clipping or PSD forcing is applied.",
+        "psd_applicable": true,
+        "shape": [
+          7,
+          7
+        ],
+        "symmetric": true
+      }
+    },
+    {
+      "component_id": "table2_beam_energy_printed_base_matrix",
+      "dimensions": [
+        7,
+        7
+      ],
+      "row_labels": [
+        "1993 peak-2",
+        "1993 peak",
+        "1993 peak+2",
+        "1994 peak",
+        "1995 peak-2",
+        "1995 peak",
+        "1995 peak+2"
+      ],
+      "status": "inactive_ambiguous_source_convention",
+      "units": "printed_base_numbers_with_unresolved_MeV^2_superscript_square_convention",
+      "validation": {
+        "finite": true,
+        "psd_applicable": false,
+        "psd_status": "not_evaluated_for_inactive_or_non_covariance_source",
+        "shape": [
+          7,
+          7
+        ],
+        "symmetric": true
+      }
+    },
+    {
+      "component_id": "hadronic_correction_background_covariance",
+      "matrix_status": "not_constructed_missing_required_source",
+      "status": "missing_required_source"
+    },
+    {
+      "component_id": "aleph_ref41_full_covariance_package",
+      "matrix_status": "not_constructed_missing_required_source",
+      "status": "missing_required_source"
+    }
+  ],
+  "no_final_results": {
+    "constructs_final_fit_covariance": false,
+    "derives_corrections_or_archive_fractions_from_table21": false,
+    "derives_luminosity_from_counts": false,
+    "quotes_mz_gamma_sigma0_had": false
+  },
+  "process_limitations": {
+    "opus_override_available": false,
+    "read_tool_available": false,
+    "rg_available": false
+  },
+  "readiness_table": [
+    {
+      "component_id": "archived_selected_count_statistical_covariance",
+      "implication": "usable as selected-count preparation input only",
+      "status": "active_preparation_component"
+    },
+    {
+      "component_id": "table4_luminosity_statistical_covariance",
+      "implication": "usable as published-luminosity statistical preparation input only",
+      "status": "active_preparation_component"
+    },
+    {
+      "component_id": "table5_7_luminosity_systematic_period_relative_covariance",
+      "implication": "usable as source-level luminosity systematic preparation input only",
+      "status": "active_preparation_component"
+    },
+    {
+      "component_id": "table2_beam_energy_printed_base_matrix",
+      "implication": "inactive until printed Table 2 convention is resolved",
+      "status": "inactive_ambiguous_source_convention"
+    },
+    {
+      "component_id": "hadronic_correction_background_covariance",
+      "implication": "blocks corrected cross sections and final fitting",
+      "status": "missing_required_source"
+    },
+    {
+      "component_id": "aleph_ref41_full_covariance_package",
+      "implication": "blocks final published-covariance parity and final fitting",
+      "status": "missing_required_source"
+    },
+    {
+      "component_id": "final_corrected_cross_section_covariance",
+      "implication": "not constructed; requires active corrections, backgrounds, beam-energy convention, luminosity propagation, and Ref. 41 or equivalent",
+      "status": "missing_required_source"
+    },
+    {
+      "component_id": "leptonic_channel_covariance",
+      "implication": "outside current hadronic-only continuation scope and blocked by local archive content",
+      "status": "not_applicable_current_scope"
+    },
+    {
+      "component_id": "table21_archive_fraction_or_scale_calibration",
+      "implication": "forbidden by anti-circularity guard; Table 21 agreement is not used as a correction or covariance source",
+      "status": "not_applicable_current_scope"
+    }
+  ],
+  "remaining_blockers": [
+    "ALEPH Ref. 41 complementary covariance/source package remains unrecovered.",
+    "Exact official run-period boundaries and local archive sampling/denominator semantics remain unrecovered.",
+    "The ALEPH Table 2 beam-energy printed-base convention is not activated as a numerical covariance.",
+    "EP-99-104 Table 9 correction/background candidates are not proven applicable to the local compact aftercut archive.",
+    "Off-peak detector correction or acceptance covariance matched to the local compact archive is missing.",
+    "An ISR-convoluted Breit-Wigner model has not been implemented against non-circular corrected cross sections."
+  ],
+  "scope": "hadronic_only_lineshape_preparation_non_final",
+  "source_basis": {
+    "aleph_input_transcription": "phase4_inference/src/aleph_ep_99_104_inputs.py and phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json",
+    "hadronic_input_table": "phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.json",
+    "local_metadata_status": "local_metadata_insufficient",
+    "run_period_local_metadata": "phase4_inference/input_recovery/outputs/run_period_local_metadata.md/json",
+    "run_period_source_recovery": "phase4_inference/input_recovery/outputs/run_period_source_recovery.md/json",
+    "source_recovery_status": "partial_source_found"
+  }
+}
