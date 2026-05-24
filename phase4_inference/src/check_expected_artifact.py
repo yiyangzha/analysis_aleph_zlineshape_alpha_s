@@ -41,6 +41,8 @@ HADRONIC_PERIOD_MAPPING_CSV = OUT / "hadronic_period_mapping_diagnostics.csv"
 HADRONIC_PERIOD_MAPPING = OUT / "HADRONIC_PERIOD_MAPPING.md"
 HADRONIC_ISR_MODEL_JSON = OUT / "hadronic_isr_model_contract.json"
 HADRONIC_ISR_MODEL = OUT / "HADRONIC_ISR_MODEL_CONTRACT.md"
+HADRONIC_COVARIANCE_JSON = OUT / "hadronic_covariance_contract.json"
+HADRONIC_COVARIANCE = OUT / "HADRONIC_COVARIANCE_CONTRACT.md"
 D19_THRUST_STATUS = RESULTS / "d19_thrust_status.json"
 PHASE4C_HADRONIC_STATUS = RESULTS / "phase4c_hadronic_status.json"
 PHASE4C_THRUST_STATUS = RESULTS / "phase4c_thrust_status.json"
@@ -78,6 +80,131 @@ def require_phrases(path: Path, phrases: list[str]) -> None:
         raise RuntimeError(f"{path.name} is missing required blocked-status phrase(s): {missing}")
 
 
+def component_by_id(components: list[dict], component_id: str) -> dict:
+    matches = [component for component in components if component.get("component_id") == component_id]
+    if len(matches) != 1:
+        raise RuntimeError(f"Expected exactly one covariance component {component_id}, found {len(matches)}")
+    return matches[0]
+
+
+def require_matrix_shape(component: dict, shape: tuple[int, int]) -> None:
+    matrix = component.get("matrix")
+    if len(matrix) != shape[0] or any(len(row) != shape[1] for row in matrix):
+        raise RuntimeError(
+            f"Covariance component {component.get('component_id')} has wrong matrix shape; expected {shape}"
+        )
+    validation_shape = component.get("validation", {}).get("shape")
+    if validation_shape != list(shape):
+        raise RuntimeError(
+            f"Covariance component {component.get('component_id')} has wrong validation shape: {validation_shape}"
+        )
+
+
+def require_covariance_contract(covariance: dict, aleph_inputs: dict) -> None:
+    if covariance.get("executive_status") != "partial_covariance_contract_recovered_not_fit_ready":
+        raise RuntimeError("Hadronic covariance contract has wrong executive status")
+    if covariance.get("final_fit_unblocked"):
+        raise RuntimeError("Hadronic covariance contract incorrectly unblocks the final fit")
+    for flag_name in [
+        "fit_performed",
+        "final_results_quoted",
+        "final_result_quoted",
+        "quotes_final_results",
+    ]:
+        if covariance.get(flag_name):
+            raise RuntimeError(f"Hadronic covariance contract final-result flag {flag_name} is not false")
+    no_final_results = covariance.get("no_final_results", {})
+    if not no_final_results or any(no_final_results.values()):
+        raise RuntimeError(f"Hadronic covariance contract final-result guards are not all false: {no_final_results}")
+
+    components = covariance.get("components", [])
+    summaries = covariance.get("matrix_summaries", [])
+    readiness = covariance.get("readiness_table", [])
+    required_component_ids = {
+        "archived_selected_count_statistical_covariance",
+        "table4_luminosity_statistical_covariance",
+        "table5_7_luminosity_systematic_period_relative_covariance",
+        "table2_beam_energy_printed_base_matrix",
+        "hadronic_correction_background_covariance",
+        "aleph_ref41_full_covariance_package",
+    }
+    observed_component_ids = {component.get("component_id") for component in components}
+    if observed_component_ids != required_component_ids:
+        raise RuntimeError(f"Hadronic covariance components are wrong or stale: {observed_component_ids}")
+
+    summary_by_id = {summary.get("component_id"): summary for summary in summaries}
+    readiness_by_id = {entry.get("component_id"): entry for entry in readiness}
+
+    selected_counts = component_by_id(components, "archived_selected_count_statistical_covariance")
+    if selected_counts.get("status") != "active_preparation_component":
+        raise RuntimeError("Selected-count covariance is not active for preparation")
+    if selected_counts.get("units") != "selected_event_count_squared":
+        raise RuntimeError("Selected-count covariance units are wrong")
+    if "not a final fit input" not in selected_counts.get("scope_limitation", ""):
+        raise RuntimeError("Selected-count covariance is not explicitly preparation-only/non-final")
+    require_matrix_shape(selected_counts, (12, 12))
+    if len(selected_counts.get("row_labels", [])) != 12:
+        raise RuntimeError("Selected-count covariance does not carry 12 row labels")
+    if summary_by_id["archived_selected_count_statistical_covariance"].get("dimensions") != [12, 12]:
+        raise RuntimeError("Selected-count covariance summary has wrong dimensions")
+
+    table4_measured_rows = [
+        row
+        for row in aleph_inputs["tables"]["table4_data_sample"]
+        if row.get("luminosity_status") == "measured" and row.get("stat_error_per_mil") is not None
+    ]
+    expected_table4_shape = (len(table4_measured_rows), len(table4_measured_rows))
+    luminosity_stat = component_by_id(components, "table4_luminosity_statistical_covariance")
+    if luminosity_stat.get("status") != "active_preparation_component":
+        raise RuntimeError("Table 4 luminosity statistical covariance is not active for preparation")
+    if "Preparation-only" not in luminosity_stat.get("scope_limitation", ""):
+        raise RuntimeError("Table 4 luminosity statistical covariance is not explicitly preparation-only")
+    require_matrix_shape(luminosity_stat, expected_table4_shape)
+    if summary_by_id["table4_luminosity_statistical_covariance"].get("dimensions") != list(expected_table4_shape):
+        raise RuntimeError("Table 4 luminosity statistical covariance summary has wrong dimensions")
+
+    luminosity_systematic = component_by_id(components, "table5_7_luminosity_systematic_period_relative_covariance")
+    if luminosity_systematic.get("status") != "active_preparation_component":
+        raise RuntimeError("Table 5/7 luminosity systematic covariance is not active for preparation")
+
+    beam_energy = component_by_id(components, "table2_beam_energy_printed_base_matrix")
+    if beam_energy.get("status") != "inactive_ambiguous_source_convention":
+        raise RuntimeError("Beam-energy covariance source is not preserved as inactive/ambiguous")
+    if beam_energy.get("validation", {}).get("psd_applicable"):
+        raise RuntimeError("Inactive beam-energy printed-base matrix was treated as an active covariance")
+
+    blocking_components = [
+        "hadronic_correction_background_covariance",
+        "aleph_ref41_full_covariance_package",
+    ]
+    for component_id in blocking_components:
+        component = component_by_id(components, component_id)
+        if component.get("status") != "missing_required_source":
+            raise RuntimeError(f"{component_id} is not marked as a missing required source")
+        if component.get("matrix") is not None:
+            raise RuntimeError(f"{component_id} unexpectedly contains a matrix")
+        if component.get("matrix_status") != "not_constructed_missing_required_source":
+            raise RuntimeError(f"{component_id} does not preserve the missing-source matrix status")
+
+    for component_id in blocking_components + ["final_corrected_cross_section_covariance"]:
+        if readiness_by_id[component_id].get("status") != "missing_required_source":
+            raise RuntimeError(f"{component_id} readiness status is not missing_required_source")
+
+    for component_id in blocking_components:
+        if "block" not in readiness_by_id[component_id].get("implication", ""):
+            raise RuntimeError(f"{component_id} readiness entry does not preserve blocking implication")
+
+    for component_id, status in [
+        ("archived_selected_count_statistical_covariance", "active_preparation_component"),
+        ("table4_luminosity_statistical_covariance", "active_preparation_component"),
+        ("table2_beam_energy_printed_base_matrix", "inactive_ambiguous_source_convention"),
+    ]:
+        if readiness_by_id[component_id].get("status") != status:
+            raise RuntimeError(f"{component_id} readiness status is wrong")
+        if summary_by_id[component_id].get("status") != status:
+            raise RuntimeError(f"{component_id} matrix summary status is wrong")
+
+
 def main() -> None:
     if not ARTIFACT.exists():
         raise FileNotFoundError(ARTIFACT)
@@ -104,6 +231,8 @@ def main() -> None:
         HADRONIC_PERIOD_MAPPING,
         HADRONIC_ISR_MODEL_JSON,
         HADRONIC_ISR_MODEL,
+        HADRONIC_COVARIANCE_JSON,
+        HADRONIC_COVARIANCE,
         D19_THRUST_STATUS,
         PHASE4C_HADRONIC_STATUS,
         PHASE4C_THRUST_STATUS,
@@ -127,6 +256,7 @@ def main() -> None:
     hadronic_applicability = json.loads(HADRONIC_APPLICABILITY_JSON.read_text())
     hadronic_period_mapping = json.loads(HADRONIC_PERIOD_MAPPING_JSON.read_text())
     hadronic_isr_model = json.loads(HADRONIC_ISR_MODEL_JSON.read_text())
+    hadronic_covariance = json.loads(HADRONIC_COVARIANCE_JSON.read_text())
     d19_thrust_status = json.loads(D19_THRUST_STATUS.read_text())
     phase4c_hadronic_status = json.loads(PHASE4C_HADRONIC_STATUS.read_text())
     phase4c_thrust_status = json.loads(PHASE4C_THRUST_STATUS.read_text())
@@ -203,6 +333,7 @@ def main() -> None:
         raise RuntimeError("Hadronic ISR toy uses final lineshape parameters")
     if hadronic_isr_model["toy_not_fit_authorized"]["uses_local_or_published_cross_sections"]:
         raise RuntimeError("Hadronic ISR toy uses local or published cross sections")
+    require_covariance_contract(hadronic_covariance, aleph_inputs)
     generated_before_status = [
         item["status"]
         for item in hadronic_applicability["model_summaries"]
@@ -225,6 +356,7 @@ def main() -> None:
     scan_forbidden_result_claims(HADRONIC_APPLICABILITY)
     scan_forbidden_result_claims(HADRONIC_PERIOD_MAPPING)
     scan_forbidden_result_claims(HADRONIC_ISR_MODEL)
+    scan_forbidden_result_claims(HADRONIC_COVARIANCE)
 
     required_phrases = [
         "does not quote local e+e-",
@@ -270,6 +402,18 @@ def main() -> None:
         "Final `M_Z`, `Gamma_Z`, `sigma0_had`, `R_l`, `N_nu`, and `alpha_s` values are deliberately unquoted.",
     ]
     require_phrases(HADRONIC_ISR_MODEL, isr_required_phrases)
+
+    covariance_required_phrases = [
+        "partial_covariance_contract_recovered_not_fit_ready",
+        "active_preparation_component",
+        "inactive_ambiguous_source_convention",
+        "hadronic_correction_background_covariance",
+        "aleph_ref41_full_covariance_package",
+        "final_corrected_cross_section_covariance",
+        "missing_required_source",
+        "does not unblock final corrected cross sections",
+    ]
+    require_phrases(HADRONIC_COVARIANCE, covariance_required_phrases)
 
     table4_rows = aleph_inputs["tables"]["table4_data_sample"]
     if len(table4_rows) < 27:

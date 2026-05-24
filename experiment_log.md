@@ -1261,3 +1261,26 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Verification passed: py_compile, `pixi run p4a-hadronic-isr-model`, JSON
   validation, `pixi run p4a-check`, `pixi run p4b-check`, and
   `git diff --check`.
+
+## 2026-05-24 UTC - Hadronic covariance contract check fixer
+
+- Addressed the Category B finding from
+  `phase4_inference/4a_expected/review/critical/hadronic_contracts_critical_review_20260524T.md`:
+  `p4a-check` now requires and sanity-checks both
+  `phase4_inference/4a_expected/outputs/HADRONIC_COVARIANCE_CONTRACT.md` and
+  `phase4_inference/4a_expected/outputs/hadronic_covariance_contract.json`.
+- Added JSON checks for the covariance contract executive status, final-result
+  guards, active preparation-only selected-count covariance with 12x12
+  dimensions, active preparation-only Table 4 luminosity statistical
+  covariance with measured-row dimensions, inactive/ambiguous beam-energy
+  status, and missing/blocking correction/background, Ref. 41, and final
+  corrected cross-section covariance statuses.
+- Neighborhood check: the covariance markdown is now included in the existing
+  forbidden-result scan and required blocked-status phrase checks.
+- Process limitation: repository instructions request subagents with
+  `model: "opus"`, but this spawn interface exposes no opus override, so this
+  fixer proceeded under the inherited model and recorded the limitation in
+  `phase4_inference/logs/fixer_hadronic_contracts_check_20260524T.md`.
+- Verification passed: `pixi run py -m py_compile
+  phase4_inference/src/check_expected_artifact.py`, `pixi run p4a-check`,
+  `pixi run p4b-check`, and `git diff --check`.
