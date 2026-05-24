@@ -1,5 +1,44 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 4a regression fixer start
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for
+  `phase4_inference/4a_expected/review/regression/REGRESSION_TICKET_PHASE4A_FROM_4B_V2.md`.
+- Process limitation: repository instructions require subagents to run as
+  `model: "opus"`, but this execution tool exposes no `opus` selector. This
+  fixer proceeds with the inherited model and records the limitation in
+  `phase4_inference/logs/fixer_phase4a_regression_20260524T011553Z.md`.
+- Approved scope: implement the Phase 4a response/covariance regression audit
+  and regenerate Phase 4a code, JSON outputs, figures, checks, and
+  `INFERENCE_EXPECTED.md`; do not write a full Phase 4a AN v4/PDF; stop with
+  a Phase 3 cascade recommendation if the origin is detector-level.
+- No-tuning guard: the Phase 4b 10 percent data may diagnose the origin only.
+  Correction factors, covariance sizes, systematic magnitudes, binning, fit
+  ranges, and method choice will not be tuned to improve the 10 percent
+  p-value.
+
+## 2026-05-24 UTC - Phase 4a regression audit completed
+
+- Added Phase 4a response/covariance regression diagnostics and regenerated
+  expected-thrust JSONs, figures, captions, checks, and
+  `phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED.md`.
+- New machine-readable outputs:
+  `thrust_response_diagnostics.json`,
+  `thrust_covariance_decomposition.json`,
+  `thrust_reduced_covariance_diagnostics.json`, and
+  `thrust_regression_audit_from_4b.json`.
+- No-tuning guard preserved: the 10 percent data were used only to diagnose
+  whether the Phase 4b validation failure was visible before correction. No
+  correction factors, covariance sizes, systematic magnitudes, binning, fit
+  ranges, or method choices were tuned to the 10 percent p-value.
+- Audit result: Phase 4a response/covariance checks do not justify absorbing
+  the failure in Phase 4a. The detector-level tail deficit is already visible
+  in `peak` before correction, and `thrust_regression_audit_from_4b.json` has
+  status `phase3_cascade_recommended`.
+- Wrote Phase 3 cascade ticket
+  `phase4_inference/4a_expected/review/regression/REGRESSION_TICKET_PHASE3_FROM_PHASE4A_AUDIT.md`.
+  No Phase 3 files were changed.
+
 ## 2026-05-22 16:34 UTC — Phase 1 strategy start
 
 - Phase 1 strategy executor started from `agents/executor.md` and `phase1_strategy/CLAUDE.md`.

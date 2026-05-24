@@ -84,3 +84,33 @@ rerun Phase 4b with the same fixed 10 percent split and D19 partitioning,
 regenerate the Phase 4b artifact/AN/PDF/JSONs/figures, fix local whitened
 residual plot overlap, and run a fresh full Phase 4b 4-bot+bib review before
 human-gate presentation. Phase 4c remains blocked.
+
+## 2026-05-24 UTC - Phase 4a audit recommends Phase 3 cascade
+
+Fixer: `fixer_phase4a_regression_20260524T011553Z`.
+
+Process limitation: the analysis process requires subagents to use
+`model: "opus"`, but this execution tool exposes no model override. The fixer
+proceeded with the inherited model and recorded the limitation in
+`phase4_inference/logs/fixer_phase4a_regression_20260524T011553Z.md`.
+
+Trigger: the Phase 4a response/covariance audit completed after the Phase 4b v2
+`REGRESS(4a)` verdict. The audit added named response, covariance, reduced
+covariance, stress, alternative-method, and detector-level cascade diagnostics.
+
+Diagnosis: Phase 4a does not have a no-tuning-consistent correction/covariance
+change that explains the Phase 4b failure. The detector-level 10 percent
+diagnostic shows the tail deficit before correction: `peak` data/MC ratios are
+0.9344491250464941 in 0.16-0.20 and 0.9615299114614473 in 0.20-0.30; the
+`1994_near_peak` diagnostic ratios are 0.931589151707906 and
+0.9497182987614535. Phase 3 already reports selected detector-level thrust as
+poor diagnostic modeling with chi2/ndf = 6.57.
+
+Ticket:
+`phase4_inference/4a_expected/review/regression/REGRESSION_TICKET_PHASE3_FROM_PHASE4A_AUDIT.md`.
+
+Required cascade: open a Phase 3 regression for selected detector-level thrust
+semantics, archive selection behavior, period/sample-composition matching, and
+data/MC thrust-tail modeling. Do not tune selections or Phase 4 correction
+choices using the 10 percent data. This fixer stopped without modifying Phase
+3. Phase 4b human gate and Phase 4c remain blocked.
