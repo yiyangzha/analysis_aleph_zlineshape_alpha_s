@@ -82,10 +82,14 @@ resolution path in this addendum. Final local `M_Z`, `Gamma_Z`, or
 `sigma0_had` remain blocked until all blocker criteria are satisfied and
 reviewed.
 
-Thrust/event-shape work is reopened only as a replacement support path pending
-Phase 3 evidence and review. The current D19 implementation remains
-`unsupported_downscope_required`; it cannot be revived directly, and existing
-Phase 4a/4b thrust artifacts remain audit history only.
+Thrust/event-shape work is reopened only as a Phase 3 support question. This
+addendum does not approve or fully define any replacement thrust, moment,
+restricted, calibrated, or different event-shape measurement. The current D19
+implementation remains `unsupported_downscope_required`; it cannot be revived
+directly, and existing Phase 4a/4b thrust artifacts remain audit history only.
+Any actual replacement event-shape measurement must receive a new fully
+specified Phase 1 addendum and review before Phase 3 may promote it or before
+it may feed Phase 4a/4b/4c.
 
 Published-input-derived `R_l` and `N_nu` may be used only as labelled context
 or reference quantities. Every such row must state all inputs, use the
@@ -109,6 +113,37 @@ The older prose labels "measured from archived data", "measured from MC",
 "published external input", and "theory input" are audit-history language
 only. New machine-readable outputs must use the underscore labels exactly.
 
+## Superseded Decision Map
+
+This addendum is the active traceability surface for stale baseline strategy
+language. It does not rewrite the original strategy; it maps the binding
+decision labels to their current status.
+
+| Decision | Current status | Scope-reopen interpretation |
+| --- | --- | --- |
+| D1 | Active guard | Do not derive luminosity from selected counts for any quoted hadronic lineshape measurement. |
+| D2 | Downscoped for local measurement | Independent local `N_nu` remains blocked; published-input-derived `N_nu` may appear only as labelled context with D21 classification. |
+| D3 | Downscoped/revised | Local `R_l`-based alpha_s remains blocked; current-D19 thrust alpha_s is blocked; any replacement event-shape alpha_s requires D22 plus a new fully specified Phase 1 addendum/review. |
+| D4 | Active | ALEPH/LEP lineshape references remain validation and method-parity targets; event-shape references remain source targets only, not approval. |
+| D5 | Active guard | Do not proceed as if local four-channel labels exist in the aftercut archive. |
+| D6 | Active guard | Four-channel MVA remains infeasible unless external labels or samples are recovered and reviewed. |
+| D7 | Downscoped | Local `R_l` counting remains blocked unless missing lepton-channel inputs are recovered. |
+| D8 | Active/planned with blockers | Hadronic lineshape preparation remains active, but final fit values require all six blocker gates to pass. |
+| D9 | Active guard | Direct missing-energy counting is not the nominal `N_nu` path. |
+| D10 | Revised | Local `R_l` alpha_s and current-D19 thrust alpha_s are blocked; replacement event-shape alpha_s is not approved by this addendum and is governed by D22. |
+| D11 | Active guard | Systematic variations must come from measured or cited uncertainties. |
+| D12 | Downscoped | Electron-channel use in local `R_l` is blocked with the independent local lepton branch. |
+| D13 | Active/planned | Archived MC may support hadronic efficiency studies and future support diagnostics, but current-D19 thrust products remain audit history. |
+| D14 | Blocked for final results | A reviewed luminosity, beam-energy, and covariance package is required before absolute cross sections or lineshape parameters are quoted. |
+| D15 | Revised | Active scope is the hadronic-lineshape preparation branch plus labelled published-input context; blocked four-channel work and unsupported current-D19 work remain separate. |
+| D16 | Active | Machine-readable provenance labels must be exactly the four labels in this addendum. |
+| D17 | Revised | Unfolding conventions apply only to a future replacement event-shape measurement after a fully specified Phase 1 addendum/review; current-D19 unfolding artifacts are audit history. |
+| D18 | Active guard | Published-input-derived `R_l` and `N_nu` are context/reference quantities only. |
+| D19 | Downscoped/replaced by D22 for future support | The baseline particle-level thrust implementation is `unsupported_downscope_required` and cannot be revived directly. |
+| D20 | Revised | Event-shape correction-method parity is a requirement for a future fully defined replacement measurement, not approval of the current-D19 bin-by-bin or NNLS products. |
+| D21 | Active guard | Every published-input or mixed-provenance comparison must be classified as independent, partially correlated/mixed-provenance, or tautological/formula reproduction. |
+| D22 | Active support question only | Phase 3 may produce a non-tuned support artifact, but no replacement event-shape measurement is approved or allowed to feed Phase 4 until a new fully specified Phase 1 addendum and review exists. |
+
 ## Replacement Thrust Support Path
 
 The current D19 path is not approved. The reviewed Phase 3 regression set
@@ -121,37 +156,51 @@ must remain visible in downstream artifacts:
 | nominal peak | `fail_chi2_alarm` | 23.2301 | 4.14e-40 |
 | 1994 near peak | `fail_chi2_alarm` | 22.4517 | 1.22e-38 |
 
-Any replacement thrust support path must be defined before inspecting any
-revised Phase 4b ten percent residuals. No branch, selection, binning,
-correction method, covariance size, systematic magnitude, fit range, or
-method choice may be selected to improve agreement with the existing ten
-percent validation residuals.
+The binding D22 rule is support-only. Phase 3 may ask whether the archive has
+a plausible, non-tuned event-shape support candidate. It may not promote that
+candidate into a measurement. Before any thrust distribution, thrust moment,
+calibrated restricted observable, or different event-shape observable enters
+Phase 4a/4b/4c, a new Phase 1 addendum and review must define, at minimum:
 
-Phase 3 must produce a new non-destructive support artifact before any
-replacement thrust path feeds Phase 4a. Minimum acceptance tests:
+- particle-level observable, included particles, lifetime threshold, ISR/FSR
+  treatment, phase space, normalization, and binning or moment definition;
+- reconstructed observable, branch semantics, event selection, and any
+  restriction or calibration rule;
+- reference targets and citation keys for particle-level spectra, moments,
+  theory calculation, hadronization correction, fit range, and alpha-s method;
+- correction or unfolding method, covariance construction, alternative-method
+  cross-check, and acceptance gates;
+- systematic plan with every variation tied to a measured or cited
+  uncertainty.
 
-1. Predeclare the replacement scope and classify it as a thrust distribution,
-   thrust moment, calibrated restricted observable, or different event-shape
-   observable.
-2. Establish branch and selection semantics from archive documentation,
-   event-by-event recomputation, or a reviewed source. Mechanical branch
-   agreement alone is not sufficient.
-3. Demonstrate detector-level support on predeclared peak and 1994 near-peak
-   partitions. The default gate is fail if chi2/ndf > 3, p < 0.05, or any
-   single pull > 5, unless a stricter or different gate is justified before
-   validation.
-4. If a restricted, calibrated, coarser-bin, or moment-level path is proposed,
-   document why it is physics-defined rather than tuned to data/MC residuals.
-5. Satisfy unfolding conventions before any observed thrust or thrust alpha-s
-   result: precise particle-level definition, split-sample closure, graded
-   stress tests, prior/model dependence, covariance PSD and condition checks,
-   full-covariance chi2, data/MC input validation, and an alternative
-   correction method cross-check.
-6. Use event-shape method-parity sources already in the record, including
-   ALEPH 2004, OPAL 2005, and OPAL 2011, and retry LEP corpus/RAG tools if
-   they become available.
-7. If no replacement path passes these tests, thrust remains narrowly blocked
-   while hadronic lineshape work continues.
+Because this addendum defines no replacement observable at that depth, every
+replacement or moment/restricted/different-event-shape candidate has
+measurement status `requires_new_phase1_addendum`. No output under this
+addendum may set `approved_for_phase4a = true` for a replacement event-shape
+measurement.
+
+Any Phase 3 support artifact must be non-destructive and machine-readable,
+for example `phase3_selection/outputs/replacement_event_shape_support.json`.
+It must include the fields below.
+
+| Field | Required value or acceptance test | Failure consequence |
+| --- | --- | --- |
+| `candidate_id` | Stable identifier for the support candidate. | Missing field gives `support_schema_failed`; candidate cannot be reviewed. |
+| `candidate_class` | One of `thrust_distribution`, `thrust_moment`, `restricted_event_shape`, or `different_event_shape`, used for support inventory only. | Any other value gives `support_schema_failed`. |
+| `measurement_definition_status` | `requires_new_phase1_addendum` for all candidates under this addendum. | Any value implying approval gives `phase4_use_blocked`. |
+| `approved_for_phase4a` | Must be `false` under this addendum. | `true` is a process failure and blocks downstream use. |
+| `uses_current_d19_path` | Must be `false`; the nominal stored `passesAll` plus `t/Thrust` path is not reusable as-is. | `true` gives `blocked_direct_d19_revival`. |
+| `d19_failure_summary_present` | Must be `true` and include the two failure rows above. | Missing summary gives `support_review_blocked`. |
+| `predeclared_before_4b_residuals` | Must be `true` with timestamp before any revised ten percent residual inspection. | `false` gives `blocked_posthoc_candidate`. |
+| `no_tuning_status` | Must be `attested_no_residual_tuning`; branch, selection, binning, covariance, systematic size, fit range, and method cannot be chosen to improve existing ten percent residuals. | Any tuning evidence gives `blocked_tuned_candidate`. |
+| `branch_semantics_status` | Must be `reviewed_semantics_passed` from archive documentation, event-by-event recomputation, or reviewed source evidence; mechanical branch agreement alone is insufficient. | Otherwise `support_failed_branch_semantics`. |
+| `detector_support_status` | `support_passed` only if predeclared peak and 1994 near-peak partitions satisfy chi2/ndf <= 3, p >= 0.05, and max single pull <= 5. | Otherwise `support_failed_detector_alarm`; no measurement addendum may use it without explaining remediation. |
+| `closure_status` | `support_closure_passed` only for independent or split-MC closure with p > 0.05 if a correction method is tested. | Failure keeps the candidate support-only and blocks measurement promotion. |
+| `covariance_status` | `support_covariance_passed` only if tested covariance is PSD, condition number < 1e10, and full-covariance chi2 is reported. | Failure blocks measurement promotion. |
+| `source_targets` | Must list exact source targets: `aleph_2004_event_shapes`, `opal_2005_event_shape_distributions_moments`, `opal_2011_resummed_nnlo_event_shapes`, plus any newly recovered corpus source. | Missing source targets give `support_sources_incomplete`. |
+
+If no support candidate passes these support tests, event-shape work remains
+narrowly blocked while hadronic lineshape preparation continues.
 
 ## Hadronic Lineshape Blocker-Resolution Path
 
@@ -159,14 +208,19 @@ The Phase 4b v6 gate identifies the hadronic lineshape work queue. The six
 blocking criteria below must be resolved before any final local
 `M_Z`, `Gamma_Z`, or `sigma0_had` is quoted.
 
-| Blocker | Required resolution before human gate or final result |
-| --- | --- |
-| `exact_local_period_and_luminosity_denominator_mapping` | Produce a reviewed mapping from local archived rows/runs/energies to published ALEPH luminosity denominators. Do not derive luminosity from selected counts. |
-| `correction_background_applicability` | Activate only source-backed correction and background inputs applicable to the compact aftercut archive. Published Table 21 remains validation-only, not calibration or tuning. |
-| `full_generated_to_selected_efficiency` | Resolve generated-before versus selected-denominator semantics, derive efficiency as `measured_from_MC`, and establish scan-wide applicability or block scan-wide final results. |
-| `offpeak_acceptance_or_detector_mc` | Recover off-peak detector MC or a cited acceptance-versus-energy correction with uncertainty and covariance. Without this, scan-dependent final cross sections remain blocked. |
-| `full_fit_covariance` | Assemble final covariance from statistical, luminosity, beam-energy, efficiency, background, correction, acceptance, and model terms; validate PSD and condition number. |
-| `isr_convoluted_fit_implementation` | Replace the toy Lorentzian diagnostic with a cited ISR-convoluted Breit-Wigner or ZFITTER-equivalent fit contract before quoting resonance parameters. |
+Every blocker gate must write both markdown and JSON evidence. The JSON rows
+must include `blocker_id`, `status`, `artifact`, `source_keys`,
+`validation_procedure`, `quantitative_result`, and `failure_consequence`.
+The only passing statuses are named in the table.
+
+| Blocker | Required artifact | Passing `status` | Source and citation requirements | Quantitative acceptance and validation | Failure consequence |
+| --- | --- | --- | --- | --- | --- |
+| `exact_local_period_and_luminosity_denominator_mapping` | `phase3_selection/outputs/hadronic_period_luminosity_map.json` | `period_lumi_mapping_passed` | Local `RunNo`/`EventNo`/`year`/`Energy` grouping plus cited ALEPH Table 4 luminosity and energy rows, and any recovered run-period source. | Every quoted selected event maps to exactly one cited luminosity denominator or is excluded as `excluded_unmapped`; `unmatched_included_events = 0`; included local energy groups match a cited row within the source-reported beam-energy uncertainty; luminosity is never derived from selected counts. | `period_lumi_mapping_blocked`; absolute cross sections and final lineshape parameters remain blocked, with local counts allowed only as inventory. |
+| `correction_background_applicability` | `phase4_inference/input_recovery/outputs/hadronic_correction_background_applicability.json` | `correction_background_applicability_passed` | Each correction/background row has central value, uncertainty, covariance key, applicability proof, and citation to ALEPH EP-99-104, Ref. 41 if recovered, local MC, or an independent control source. | Every active row has `applicability_status = source_backed_applicable` and `not_table21_calibration = true`; Table 21 may appear only with `role = validation_reference`; rows lacking uncertainty or covariance linkage are not active corrections. | `correction_background_applicability_blocked`; corrected cross sections and final resonance parameters remain blocked. |
+| `full_generated_to_selected_efficiency` | `phase3_selection/outputs/hadronic_generated_to_selected_efficiency.json` | `generated_to_selected_efficiency_passed` | Local MC source, selected-event definition, generated-before-selection denominator definition, and any cited efficiency/acceptance cross-check. | Efficiency must be `measured_from_MC` with generated-before-selection denominator semantics, `0 < efficiency <= 1`, numerator/denominator event counts recorded, and scan-wide applicability or a source-backed extrapolation covariance for every included point. Selected-denominator-only efficiencies have status `selected_denominator_only_blocked`. | `generated_to_selected_efficiency_blocked`; efficiency-corrected scan cross sections and final fit values remain blocked. |
+| `offpeak_acceptance_or_detector_mc` | `phase4_inference/input_recovery/outputs/offpeak_acceptance_model.json` | `offpeak_acceptance_passed` | Off-peak detector MC matched to the compact aftercut schema, or a cited acceptance-versus-energy correction with uncertainty and covariance. | Every off-peak quoted point has an acceptance central value, uncertainty, and covariance row; single-energy peak MC alone cannot validate off-peak acceptance. If only peak acceptance is validated, scan-dependent final results remain blocked. | `offpeak_acceptance_blocked`; off-peak corrected cross sections and scan-dependent final lineshape fits remain blocked. |
+| `full_fit_covariance` | `phase4_inference/4a_expected/outputs/hadronic_fit_covariance.json` | `fit_covariance_passed` | Statistical, luminosity, beam-energy, efficiency, background, correction, acceptance, and model covariance components, each with provenance and citations or measured-source artifacts. | Total covariance is symmetric and PSD with minimum eigenvalue >= `-1e-10 * max(diagonal)`; condition number < 1e10; component and total matrices are machine-readable; full-covariance chi2 is reported, with diagonal chi2 diagnostic-only. | `fit_covariance_blocked`; no final `M_Z`, `Gamma_Z`, `sigma0_had`, or human-gate package may quote the fit. |
+| `isr_convoluted_fit_implementation` | `phase4_inference/4a_expected/outputs/isr_convoluted_fit_contract.json` | `isr_fit_contract_passed` | Cited ISR-convoluted Breit-Wigner, ZFITTER, or demonstrably equivalent LEP lineshape model source, including fit convention and active theory inputs. | Toy Lorentzian status is `toy_diagnostic_only`. Passing requires ISR convolution enabled and reproduction on published ALEPH/LEP source inputs: each of `M_Z`, `Gamma_Z`, and `sigma0_had` must reproduce the cited reference fit within its quoted total uncertainty before local final values are quoted. | `isr_fit_contract_blocked`; resonance-parameter fits remain diagnostics only. |
 
 The v6 reduced fit remains a non-final diagnostic with poor GoF. It does not
 authorize a measurement, human gate, Phase 4c, or full unblinding.
@@ -202,31 +256,53 @@ tool limitation.
 
 ### Extraction Convention
 
-| Convention item | Status under corrected scope |
-| --- | --- |
-| MC pseudo-data for Phase 4a | Will implement for any extraction-like expected result. Phase 4a must not compute final expected values from real data. |
-| Fixed random seed | Will implement for pseudo-data, MC splits, bootstraps, and ten percent validation splits. |
-| Per-subperiod granularity | Will implement for hadronic lineshape rows where local-to-published mapping is validated. |
-| Counting vs likelihood extraction | Will implement as a hadronic lineshape fit with covariance. Local `R_l` counting is not applicable because local lepton channels remain blocked. |
-| Uncertainty propagation | Will implement for hadronic lineshape and published-input-derived context quantities. No local lepton uncertainty budget will be fabricated. |
-| Efficiency binning and MC efficiency model | Will implement for hadronic efficiency and any approved replacement thrust support path. Not applicable to blocked local lepton channels. |
-| Calibration independence | Will implement. Table 21 agreement and back-substitution may be diagnostic only, never primary calibration. |
-| Tag or hemisphere efficiency correlation | Not applicable because no double-tag or hemisphere-counting result is active. |
-| Non-signal contamination and background composition | Will implement for hadronic lineshape only with source-specific measured or cited uncertainties. |
-| MC model dependence, flavour/sample composition, production fractions | Will implement where they affect hadronic efficiency, correction, or thrust response. Blocked local lepton composition remains not applicable. |
-| Independent closure, parameter sensitivity, operating-point stability, per-subperiod consistency, and ten percent diagnostic sensitivity | Will implement for active hadronic or approved replacement thrust paths before any human gate. |
+| Convention item | Active branch | Status | Acceptance test | Downstream artifact |
+| --- | --- | --- | --- | --- |
+| MC pseudo-data for Phase 4a | Hadronic lineshape; published-input context | Will implement | Phase 4a expected values use MC, cited external inputs, or pseudo-data only; full archived-data selected yields may be carried as readiness bookkeeping, not as final expected central values. | `phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED.md` |
+| Fixed random seed | Hadronic lineshape; replacement support diagnostics | Will implement | Seeds recorded for MC splits, toys, bootstraps, pseudo-data, and ten percent validation splits. | Phase 3/4 JSON metadata |
+| Per-subperiod granularity | Hadronic lineshape | Will implement where mapping passes | Results are split by validated local-to-published period/energy denominator; unmapped groups are excluded or labelled blocked. | `phase3_selection/outputs/hadronic_period_luminosity_map.json` |
+| Counting vs likelihood extraction | Hadronic lineshape; blocked four-channel branch | Will implement for hadronic fit; blocked for local `R_l` | Hadronic branch uses a covariance-aware likelihood or chi2 fit; local `R_l` counting rows remain blocked until lepton inputs are recovered. | `phase4_inference/4a_expected/outputs/isr_convoluted_fit_contract.json` |
+| Uncertainty propagation | Hadronic lineshape; published-input context | Will implement | Correlated inputs propagate through toys, nuisance model, or analytical derivatives checked against toys for dominant terms. | `phase4_inference/4a_expected/outputs/hadronic_fit_covariance.json` |
+| Efficiency binning | Hadronic lineshape; future event-shape measurement | Will implement when active | Bins are documented, motivated, and merged or blocked where MC statistics fail the convention target; no hidden fine-bin correction is allowed. | Efficiency or response JSON in Phase 3/4 outputs |
+| Data-derived calibration or scale factors | Hadronic lineshape | Conditional; otherwise blocked | Independent control-derived calibration is used if available; if not feasible, the MC value must carry measured/cited data-MC difference or the correction remains inactive. | Correction/background applicability JSON |
+| Calibration independence | Hadronic lineshape; published-input context | Will implement | Back-substitution from target cross sections, Table 21 agreement, or count-derived luminosity is diagnostic only and never a calibration. | Hadronic gate JSON and D21 input ledger |
+| Tag/selection efficiency | Hadronic lineshape | Will implement | Selection efficiency varied within measured or cited uncertainty and traced to generated-before-selection denominator semantics. | Hadronic efficiency JSON |
+| Efficiency correlation | Blocked four-channel double-tag branch | Not applicable because no double-tag or hemisphere-counting result is active | If lepton/double-tag inputs are later recovered, correlation factors must be measured from MC/control data before local `R_l` use. | Future four-channel addendum only |
+| MC efficiency model | Hadronic lineshape; future event-shape measurement | Will implement | Alternative generator, cited correction, or documented infeasibility is required; source-specific uncertainty is propagated. | Efficiency/systematics JSON |
+| Non-signal contamination | Hadronic lineshape | Will implement | Background fractions have measured/cited central values, uncertainties, and covariance keys before activation. | Correction/background applicability JSON |
+| Background composition | Hadronic lineshape | Will implement | Alternative composition model or cited mixture uncertainty is propagated; otherwise background correction is inactive. | Correction/background applicability JSON |
+| Hadronization model | Hadronic efficiency; future event-shape measurement | Will implement where relevant | Generator or published nonperturbative variation is source-backed; arbitrary envelopes are not allowed. | Systematics table in Phase 4 |
+| Physics parameters | Hadronic lineshape; future event-shape measurement | Will implement where relevant | Z-pole, heavy-flavour, tau, QCD, and event-shape parameters use cited uncertainties only. | Systematics table in Phase 4 |
+| Flavour composition | Hadronic lineshape; blocked four-channel branch | Conditional | If a correction depends on flavour mixture, production fractions and uncertainties are cited or measured; local lepton composition remains blocked. | Systematics/input ledger |
+| Production fractions | Hadronic lineshape; published-input context | Conditional | Any external production fraction input includes central value, uncertainty, covariance/correlation assumption, and citation. | Input ledger |
+| Independent closure test | Hadronic lineshape corrections; future event-shape measurement | Will implement | Independent or split-MC closure pull < 2 sigma for extraction-like corrections; self-consistency-only tests are labelled algebra checks. | Closure JSON and INFERENCE artifacts |
+| Parameter sensitivity table | Hadronic lineshape | Will implement | Each MC-derived input reports `abs(dResult/dParam) * sigma_param`; dominant terms are flagged. | Systematics impact JSON |
+| Operating-point stability with GoF | Hadronic selection; replacement support diagnostics | Will implement | Selection/candidate variations report extracted value or diagnostic plus chi2/ndf; configurations with chi2/ndf > 3 cannot be selected for precision alone. | Phase 3 support and Phase 4 validation artifacts |
+| Per-subperiod consistency | Hadronic lineshape | Will implement where mapping passes | Per-period results and chi2/ndf are reported; inconsistent periods trigger blocker or regression review. | Phase 4b validation artifact |
+| Ten percent diagnostic sensitivity | Hadronic lineshape; future event-shape measurement | Will implement in Phase 4b only | Ten percent validation includes diagnostics sensitive to data/MC differences, not only a final derived quantity. | `phase4_inference/4b_partial/outputs/INFERENCE_PARTIAL.md` |
+| Circular luminosity pitfall | Hadronic lineshape | Active guard | Published luminosity is used or the result is labelled self-consistency only; deriving luminosity from selected counts blocks measurement claims. | Hadronic period/luminosity map and input ledger |
+| Correlated uncertainty treatment | Hadronic lineshape; published-input context | Will implement | Shared systematics are carried as correlated covariance terms, not added in quadrature as independent. | `hadronic_fit_covariance.json` |
 
 ### Unfolding Convention
 
-| Convention item | Status under corrected scope |
-| --- | --- |
-| Precise particle-level definition | Will implement for any approved replacement thrust path. Current D19 remains unsupported for direct use. |
-| Correction procedure with closure and stress validation | Will implement before observed thrust or thrust alpha-s is quoted. |
-| Statistical, systematic, and total covariance matrix | Will implement with PSD and condition-number checks. |
-| Alternative method cross-check | Will implement for a replacement thrust path. If no valid path exists, thrust remains blocked. |
-| Literature extraction from at least two event-shape references | Will implement using ALEPH 2004, OPAL 2005, OPAL 2011, and any newly available corpus sources. |
-| Prior/model dependence and data/MC input validation | Will implement before observed thrust or thrust alpha-s. Current D19 failures remain visible evidence, not tunable residuals. |
-| Applicability to hadronic lineshape | Not applicable except where detector-response or efficiency corrections are used as supporting inputs; the primary hadronic lineshape branch is a rate/fit problem, not an unfolded distribution. |
+| Convention item | Active branch | Status | Acceptance test | Downstream artifact |
+| --- | --- | --- | --- | --- |
+| Precise particle-level definition | Replacement event-shape support only under this addendum | Requires new Phase 1 addendum before measurement | Future addendum must define particles, lifetime, phase space, ISR/FSR, normalization, and binning/moment; current D19 definition is unsupported for direct use. | Future `STRATEGY_EVENT_SHAPE_REPLACEMENT_*.md` |
+| Correction procedure | Future replacement event-shape measurement | Requires new Phase 1 addendum before Phase 4 use | Correction/unfolding method, response construction, and acceptance gates are fixed before residual inspection. | Future Phase 3/4 artifacts |
+| Statistical, systematic, and total covariance | Future replacement event-shape measurement | Requires new Phase 1 addendum before Phase 4 use | Machine-readable covariance is PSD, condition number < 1e10, and full-covariance chi2 is reported. | Future covariance JSON |
+| Alternative method cross-check | Future replacement event-shape measurement | Requires new Phase 1 addendum before Phase 4 use | At least one independent correction method is run or reviewed infeasibility is documented before observed results. | Future method-cross-check artifact |
+| Literature requirement | Replacement support diagnostics | Will implement as source targeting only | Support artifacts must list `aleph_2004_event_shapes`, `opal_2005_event_shape_distributions_moments`, and `opal_2011_resummed_nnlo_event_shapes`; corpus/RAG retrieval is retried if exposed. | `phase3_selection/outputs/replacement_event_shape_support.json` |
+| Closure quality gate | Future replacement event-shape measurement | Requires new Phase 1 addendum before Phase 4 use | Independent or split-sample closure p > 0.05; same-sample algebra checks are not validation. | Future closure JSON |
+| Stress tests | Future replacement event-shape measurement | Requires new Phase 1 addendum before Phase 4 use | Graded 5%, 10%, 20%, and 50% shape stresses are attempted and failures/remediations documented. | Future stress-test JSON |
+| Prior/model dependence | Future replacement event-shape measurement | Requires new Phase 1 addendum before Phase 4 use | Model dependence is measured using alternative MC or cited correction differences with correlations. | Future systematics JSON |
+| Covariance validation | Future replacement event-shape measurement | Requires new Phase 1 addendum before Phase 4 use | PSD, condition number < 1e10, correlation visualization, and full-covariance chi2 are mandatory. | Future covariance/correlation figures |
+| Data/MC input validation | Replacement support diagnostics; future measurement | Will implement for support, mandatory for measurement | Predeclared detector-level peak and 1994 near-peak gates use chi2/ndf <= 3, p >= 0.05, max pull <= 5; failures block support. | Replacement support JSON |
+| Normalize after correction | Future replacement event-shape measurement | Requires new Phase 1 addendum before Phase 4 use | Distribution normalization is applied after correction/efficiency, not before, unless the future addendum cites a different method. | Future correction artifact |
+| Flat systematic estimates | Future replacement event-shape measurement | Requires new Phase 1 addendum before Phase 4 use | Bin-dependent propagation is required; assigned flat shifts are rejected unless a cited source defines them. | Future systematics JSON |
+| Double-counting model dependence | Future replacement event-shape measurement | Requires new Phase 1 addendum before Phase 4 use | Shared variation mechanisms are merged or orthogonalized before covariance construction. | Future systematics table |
+| Response matching strategy | Future replacement event-shape measurement | Requires new Phase 1 addendum before Phase 4 use | Matching or bin-by-bin response follows published event-shape practice or justifies deviations. | Future response artifact |
+| Observable redefinition | Replacement support diagnostics; future measurement | Active guard | Changing from thrust to a moment, restricted observable, charged-only observable, or different event shape is a new observable, not a systematic; it requires the new Phase 1 addendum/review above. | Support artifact plus future addendum |
+| Applicability to hadronic lineshape | Hadronic lineshape | Not applicable because the primary branch is a rate/fit problem | Unfolding rules apply only to detector-response inputs if a future correction uses an unfolded distribution. | Hadronic fit artifacts |
 
 ## Downstream Cascade
 
@@ -236,8 +312,9 @@ The compliant continuation is:
    the required strategy review panel.
 2. Phase 3 non-destructive re-execution or extension for hadronic handoff and
    replacement thrust support determination.
-3. Phase 3 review. Any replacement thrust branch must pass support, no-tuning,
-   and unfolding-convention checks before Phase 4a use.
+3. Phase 3 review. Any replacement event-shape candidate remains support-only
+   under this addendum; it cannot feed Phase 4a/4b/4c until a new fully
+   specified Phase 1 addendum and review approve the measurement.
 4. Phase 4a expected inference and analysis-note update under the revised
    scope, with compiled PDF review.
 5. Phase 4b ten percent validation rerun only after revised Phase 4a PASS.
@@ -248,39 +325,47 @@ This addendum does not authorize step 6. It does not authorize Phase 4c.
 
 ## Verification Commands For This Addendum
 
-The Phase 1 scope-reopen edit was checked with:
+The Phase 1 scope-reopen edit and critical-review fixer pass were checked with:
 
 ```bash
 pixi run py - <<'PY'
 from pathlib import Path
+import logging
+import re
+
+logging.basicConfig(level=logging.INFO, format='%(message)s')
+log = logging.getLogger('scope_reopen_check')
+
+def norm(text):
+    return re.sub(r'\s+', ' ', text)
+
 checks = {
     'phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md': [
         'measured_from_archived_data',
         'measured_from_MC',
         'published_external_input',
         'theory_input',
-        'current D19 implementation remains',
-        'exact_local_period_and_luminosity_denominator_mapping',
-    ],
-    'prompt.md': [
-        'Scope-reopen correction, 2026-05-24',
-        'replacement thrust support path',
-        'unsupported_downscope_required',
+        'measurement status `requires_new_phase1_addendum`',
+        '`period_lumi_mapping_passed`',
+        '`fit_covariance_passed`',
+        '`isr_fit_contract_passed`',
+        'condition number < 1e10',
+        'full-covariance chi2',
+        '| Convention item | Active branch | Status | Acceptance test | Downstream artifact |',
     ],
     'COMMITMENTS.md': [
-        'measured_from_archived_data',
-        'measured_from_MC',
-        'published_external_input',
-        'theory_input',
-        'Replacement thrust support path',
+        'D22 is support-only',
+        'new fully specified Phase 1 addendum/review',
+        '`approved_for_phase4a = false`',
     ],
 }
 for path, needles in checks.items():
     text = Path(path).read_text()
-    missing = [needle for needle in needles if needle not in text]
+    normalized = norm(text)
+    missing = [needle for needle in needles if needle not in normalized]
     if missing:
         raise SystemExit(f'{path} missing {missing}')
-print('scope revision text checks passed')
+log.info('scope-reopen text checks passed')
 PY
 git diff --check
 ```

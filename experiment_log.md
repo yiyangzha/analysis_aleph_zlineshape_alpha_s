@@ -1771,3 +1771,27 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Preserved the hadronic lineshape branch as active only through the six v6
   blockers and explicitly retained no-human-gate, no-Phase-4c,
   no-full-unblinding, and no-final-result guards.
+
+## 2026-05-24 UTC - Phase 1 scope-reopen critical-review fixer
+
+- Process limitation: repository instructions require fix agents to run with
+  `model: "opus"`, but this execution interface exposes no opus/model
+  override. The fixer used the inherited model.
+- Addressed critical-review A1 by tightening D22: event-shape reopening is a
+  Phase 3 support question only. No replacement thrust, moment, restricted,
+  calibrated, or different event-shape measurement is approved by the
+  scope-reopen addendum; any measurement needs a new fully specified Phase 1
+  addendum/review before Phase 3 promotion or Phase 4 use.
+- Addressed A2 by adding machine-readable hadronic blocker acceptance gates
+  with passing status names, required artifacts, citation/source requirements,
+  quantitative checks, and failure consequences. Covariance and ISR fit gates
+  now require PSD/condition/full-covariance and reference-reproduction checks.
+- Addressed A3 by expanding extraction and unfolding convention enumeration
+  into row-by-row branch/status/acceptance/artifact tables.
+- Addressed B1 by adding a D1-D22 superseded decision map to the addendum and
+  aligning `COMMITMENTS.md` with the support-only D22 rule.
+- Verification passed: pixi-managed scope-reopen text checks and
+  `git diff --check`.
+- Human gate remains blocked. Phase 4c, full unblinding, final hadronic
+  lineshape results, final event-shape results, local lepton results, local
+  `R_l`, local `N_nu`, and alpha-s results remain unauthorized.
