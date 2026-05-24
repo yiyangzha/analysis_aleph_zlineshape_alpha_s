@@ -60,6 +60,45 @@ def main() -> None:
         for row in table["rows"]
     ]
     blockers = hadronic["inactive_required_inputs"]
+    candidates = hadronic["published_hadronic_correction_candidates"]
+    candidate_rows = [
+        [
+            "Hadronic trigger",
+            "paper page 9",
+            ">99.999% combined efficiency; <0.001% uncertainty",
+            "candidate only",
+        ],
+        [
+            "Charged-track selection",
+            "Sections 8.1 and Table 9, pages 23-26",
+            "97.48% efficiency; tau 0.32%; two-photon 78±12 pb; total systematic 0.087%",
+            "candidate only",
+        ],
+        [
+            "Calorimeter selection",
+            "Section 8.2 and Table 9, pages 26-28",
+            "99.07% efficiency; tau 0.44%; two-photon 48±9 pb; Bhabha 23±8 pb; total systematic 0.116%",
+            "candidate only",
+        ],
+        [
+            "Combined hadronic selection",
+            "Section 8.3 and Table 9, pages 26 and 28-29",
+            "0.071% combined systematic; 96% event overlap; 68%/95% typical correlations",
+            "candidate only",
+        ],
+        [
+            "Off-peak MC/acceptance",
+            "Sections 6.2 and 8.1, pages 12-13 and 23-24",
+            "about 1,000,000 peak and 300,000 off-peak hadronic MC events; <0.1% off-peak efficiency decrease",
+            "source evidence only",
+        ],
+        [
+            "ISR-convoluted fit contract",
+            "Section 13, pages 71-74",
+            "radiator convolution, s-dependent-width Breit-Wigner, ZFITTER 6.10, full input error matrix",
+            "not implemented",
+        ],
+    ]
     provenance_rows = [
         [item["name"], item["provenance"]]
         for item in hadronic["active_inputs"]
@@ -110,6 +149,22 @@ The anti-tautology guard is unchanged: no luminosity is derived from archived
 counts. Published ALEPH Table 4 luminosities and energies are external inputs,
 not fit outputs and not count-derived quantities.
 
+## Published ALEPH Correction Candidates
+
+This pass recovered citable hadronic correction candidates from ALEPH
+CERN-EP-99-104. They are serialized in
+`{rel(OUT / "hadronic_lineshape_input_table.json")}` separately from the local
+MC efficiency candidate. Their status is
+`{candidates["status"]}`: none is activated as a final correction for the
+local compact aftercut selection.
+
+{md_table(["Candidate", "Source", "Recovered values", "Local status"], candidate_rows)}
+
+The limitation is explicit in the machine-readable output:
+{candidates["applicability_limitation"]} The recovered Section 13 fit contract
+defines the future ISR-convoluted Breit-Wigner path, but this addendum still
+does not implement or fit it.
+
 ## Hadronic Lineshape Data Product
 
 The primary machine-readable product is
@@ -133,11 +188,13 @@ required correction and covariance inputs are incomplete row by row.
 
 The current MC efficiency value is a candidate measured from MC, but it is
 conditional on events already present in reconstructed aftercut ntuples. It is
-not a full generated-to-selected efficiency. The published ALEPH luminosity
-rows are available from the transcribed source module, but exact local period
-mapping, background fractions, off-peak acceptance, and active covariance
-remain unresolved before an ISR-convoluted Breit-Wigner fit can quote
-`M_Z`, `Gamma_Z`, or `sigma0_had`.
+not a full generated-to-selected efficiency. The newly recovered published
+ALEPH values are official correction candidates, but they are not yet
+demonstrated to apply to the compact local aftercut selection. The published
+ALEPH luminosity rows are available from the transcribed source module, but
+exact local period mapping, reviewed background applicability, off-peak
+acceptance, and active covariance remain unresolved before an ISR-convoluted
+Breit-Wigner fit can quote `M_Z`, `Gamma_Z`, or `sigma0_had`.
 
 ## Machine-Readable Outputs
 

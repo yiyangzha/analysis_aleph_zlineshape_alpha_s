@@ -35,13 +35,37 @@ scope.
 | Input | Provenance |
 | --- | --- |
 | archived selected hadronic yields | measured_from_archived_data |
-| MC hadronic efficiency candidates | measured_from_MC |
+| local MC hadronic efficiency candidate | measured_from_MC |
 | ALEPH Table 4 energies and luminosities | published_external_input |
+| ALEPH published hadronic correction candidates | published_external_input |
 | ISR-convoluted Breit-Wigner model requirement | theory_input |
 
 The anti-tautology guard is unchanged: no luminosity is derived from archived
 counts. Published ALEPH Table 4 luminosities and energies are external inputs,
 not fit outputs and not count-derived quantities.
+
+## Published ALEPH Correction Candidates
+
+This pass recovered citable hadronic correction candidates from ALEPH
+CERN-EP-99-104. They are serialized in
+`phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.json` separately from the local
+MC efficiency candidate. Their status is
+`published_candidates_not_activated_for_local_aftercut_selection`: none is activated as a final correction for the
+local compact aftercut selection.
+
+| Candidate | Source | Recovered values | Local status |
+| --- | --- | --- | --- |
+| Hadronic trigger | paper page 9 | >99.999% combined efficiency; <0.001% uncertainty | candidate only |
+| Charged-track selection | Sections 8.1 and Table 9, pages 23-26 | 97.48% efficiency; tau 0.32%; two-photon 78±12 pb; total systematic 0.087% | candidate only |
+| Calorimeter selection | Section 8.2 and Table 9, pages 26-28 | 99.07% efficiency; tau 0.44%; two-photon 48±9 pb; Bhabha 23±8 pb; total systematic 0.116% | candidate only |
+| Combined hadronic selection | Section 8.3 and Table 9, pages 26 and 28-29 | 0.071% combined systematic; 96% event overlap; 68%/95% typical correlations | candidate only |
+| Off-peak MC/acceptance | Sections 6.2 and 8.1, pages 12-13 and 23-24 | about 1,000,000 peak and 300,000 off-peak hadronic MC events; <0.1% off-peak efficiency decrease | source evidence only |
+| ISR-convoluted fit contract | Section 13, pages 71-74 | radiator convolution, s-dependent-width Breit-Wigner, ZFITTER 6.10, full input error matrix | not implemented |
+
+The limitation is explicit in the machine-readable output:
+ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed. The recovered Section 13 fit contract
+defines the future ISR-convoluted Breit-Wigner path, but this addendum still
+does not implement or fit it.
 
 ## Hadronic Lineshape Data Product
 
@@ -92,19 +116,21 @@ required correction and covariance inputs are incomplete row by row.
 
 | Required input before final hadronic fit |
 | --- |
-| source-specific hadronic background fractions and uncertainties |
-| full generated-to-selected hadronic efficiency or accepted published correction |
-| off-peak acceptance-versus-energy correction or off-peak detector MC |
+| reviewed local applicability of source-specific hadronic background fractions and uncertainties |
+| full generated-to-selected hadronic efficiency or reviewed acceptance of published ALEPH correction candidates for the local compact aftercut archive |
+| off-peak acceptance-versus-energy correction or off-peak detector MC matched to the local compact aftercut archive |
 | active beam-energy, luminosity, correction, and statistical covariance |
-| ISR-convoluted Breit-Wigner implementation with cited correction convention |
+| ISR-convoluted Breit-Wigner implementation using the recovered cited correction convention |
 
 The current MC efficiency value is a candidate measured from MC, but it is
 conditional on events already present in reconstructed aftercut ntuples. It is
-not a full generated-to-selected efficiency. The published ALEPH luminosity
-rows are available from the transcribed source module, but exact local period
-mapping, background fractions, off-peak acceptance, and active covariance
-remain unresolved before an ISR-convoluted Breit-Wigner fit can quote
-`M_Z`, `Gamma_Z`, or `sigma0_had`.
+not a full generated-to-selected efficiency. The newly recovered published
+ALEPH values are official correction candidates, but they are not yet
+demonstrated to apply to the compact local aftercut selection. The published
+ALEPH luminosity rows are available from the transcribed source module, but
+exact local period mapping, reviewed background applicability, off-peak
+acceptance, and active covariance remain unresolved before an ISR-convoluted
+Breit-Wigner fit can quote `M_Z`, `Gamma_Z`, or `sigma0_had`.
 
 ## Machine-Readable Outputs
 

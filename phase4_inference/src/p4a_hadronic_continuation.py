@@ -71,6 +71,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         "local_energy_values_assigned",
         "max_assignment_residual_gev",
         "mc_efficiency_status",
+        "published_hadronic_correction_candidate_status",
         "background_status",
         "acceptance_status",
         "cross_section_status",
@@ -78,7 +79,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         "blocking_reasons",
     ]
     with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer = csv.DictWriter(handle, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow(
@@ -93,6 +94,9 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
                     "local_energy_values_assigned": row["archived_data_assignment"]["local_energy_values_assigned"],
                     "max_assignment_residual_gev": row["archived_data_assignment"]["max_assignment_residual_gev"],
                     "mc_efficiency_status": row["mc_efficiency"]["status"],
+                    "published_hadronic_correction_candidate_status": row[
+                        "published_aleph_hadronic_correction_candidates"
+                    ]["status"],
                     "background_status": row["background"]["status"],
                     "acceptance_status": row["acceptance"]["status"],
                     "cross_section_status": row["cross_section"]["status"],
@@ -155,6 +159,42 @@ def best_efficiency_candidate(efficiency_inputs: dict[str, Any]) -> dict[str, An
     return options[0]
 
 
+def published_hadronic_candidates() -> dict[str, Any]:
+    tables = ALEPH_EP_99_104_INPUTS["tables"]
+    table9 = tables["table9_hadronic_selection_correction_candidates"]
+    text_candidates = tables["hadronic_selection_text_candidates"]
+    offpeak = tables["hadronic_offpeak_acceptance_and_mc_evidence"]
+    fit_contract = tables["hadronic_fit_model_contract"]
+    return {
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "provenance": PROVENANCE_PUBLISHED,
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "candidate_efficiencies": {
+            "charged_track_selection_efficiency_percent": table9["charged_track_selection"]["efficiency_percent"],
+            "calorimeter_selection_efficiency_percent": table9["calorimeter_selection"]["efficiency_percent"],
+            "source_location": "CERN-EP-99-104 Table 9, paper page 26",
+        },
+        "candidate_backgrounds": {
+            "charged_track": table9["charged_track_selection"]["backgrounds"],
+            "calorimeter": table9["calorimeter_selection"]["backgrounds"],
+            "beam_gas": text_candidates["beam_gas_background"],
+            "cosmic": text_candidates["cosmic_background"],
+            "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28",
+        },
+        "candidate_systematics": {
+            "charged_track": table9["charged_track_selection"]["systematic_uncertainties_percent"],
+            "calorimeter": table9["calorimeter_selection"]["systematic_uncertainties_percent"],
+            "combined": table9["combined"],
+            "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29",
+        },
+        "candidate_trigger": text_candidates["trigger_efficiency"],
+        "offpeak_acceptance_evidence": offpeak,
+        "fit_model_contract": fit_contract,
+        "applicability_limitation": table9["applicability_limitation"],
+    }
+
+
 def row_blockers(
     paper_row: dict[str, Any],
     assignment: dict[str, Any],
@@ -181,6 +221,7 @@ def build_input_rows(
 ) -> list[dict[str, Any]]:
     assignments = assign_local_yields_to_table4(hadronic_yields)
     efficiency = best_efficiency_candidate(efficiency_inputs)
+    published_candidates = published_hadronic_candidates()
     rows = []
     for paper_row in ALEPH_EP_99_104_INPUTS["tables"]["table4_data_sample"]:
         year = int(paper_row["year"])
@@ -222,19 +263,54 @@ def build_input_rows(
                     "provenance": PROVENANCE_MC,
                     "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
                 },
-                "background": {
-                    "status": "not_activated",
+                "published_aleph_hadronic_correction_candidates": {
+                    "status": published_candidates["status"],
                     "provenance": PROVENANCE_PUBLISHED,
-                    "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+                    "source": published_candidates["source"],
+                    "source_recovery": published_candidates["source_recovery"],
+                    "efficiency_candidates": published_candidates["candidate_efficiencies"],
+                    "background_candidates": published_candidates["candidate_backgrounds"],
+                    "systematic_candidates": published_candidates["candidate_systematics"],
+                    "trigger_candidate": published_candidates["candidate_trigger"],
+                    "offpeak_acceptance_evidence": {
+                        "status": "source_evidence_only_not_local_correction",
+                        "track_efficiency_decrease_offpeak_less_than_percent": published_candidates[
+                            "offpeak_acceptance_evidence"
+                        ]["track_selection_energy_dependence"]["efficiency_decrease_offpeak_less_than_percent"],
+                        "source_location": published_candidates["offpeak_acceptance_evidence"][
+                            "track_selection_energy_dependence"
+                        ]["source_location"],
+                    },
+                    "fit_model_contract": {
+                        "status": "future_model_contract_not_implemented",
+                        "isr_convolution_source": published_candidates["fit_model_contract"]["isr_convolution"][
+                            "source_location"
+                        ],
+                        "breit_wigner_source": published_candidates["fit_model_contract"]["breit_wigner_contract"][
+                            "source_location"
+                        ],
+                        "fit_covariance_source": published_candidates["fit_model_contract"]["fit_covariance_contract"][
+                            "source_location"
+                        ],
+                    },
+                    "applicability_limitation": published_candidates["applicability_limitation"],
+                },
+                "background": {
+                    "status": "published_candidates_available_not_activated",
+                    "provenance": PROVENANCE_PUBLISHED,
+                    "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
+                    "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
                 },
                 "acceptance": {
-                    "status": "not_activated_off_peak",
+                    "status": "published_offpeak_evidence_available_not_local_correction",
                     "provenance": PROVENANCE_MC,
-                    "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+                    "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
+                    "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
                 },
                 "theory_model": {
-                    "status": "not_implemented",
+                    "status": "published_fit_contract_available_not_implemented",
                     "provenance": PROVENANCE_THEORY,
+                    "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
                     "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
                 },
                 "cross_section": {
@@ -274,23 +350,23 @@ def hadronic_lineshape_status(rows: list[dict[str, Any]], source_recovery: dict[
         },
         {
             "item": "hadronic backgrounds",
-            "status": "blocked",
-            "evidence": "source-specific published or control-derived fractions and uncertainties are not activated.",
+            "status": "partial_candidate_not_activated",
+            "evidence": "ALEPH Section 8 and Table 9 provide published background candidates, but local aftercut applicability and covariance are not reviewed.",
         },
         {
             "item": "hadronic efficiency and acceptance",
             "status": "partial",
-            "evidence": "local MC provides candidate aftercut-retention efficiency only; full generated-to-selected and off-peak acceptance are unavailable.",
+            "evidence": "local MC provides candidate aftercut-retention efficiency only; ALEPH Table 9 and Section 8.1 provide published selection-efficiency and off-peak acceptance evidence, but neither is activated as a local compact-aftercut correction.",
         },
         {
             "item": "off-peak detector modelling",
-            "status": "blocked",
-            "evidence": "local detector MC is single-energy near-peak MC.",
+            "status": "partial_candidate_not_activated",
+            "evidence": "ALEPH Section 6.2 documents full detector-simulation samples at peak and off-peak, but accessible local detector MC remains single-energy near-peak MC and no matched off-peak local correction is activated.",
         },
         {
             "item": "ISR-convoluted fit model",
-            "status": "blocked",
-            "evidence": "not implemented until non-circular corrected cross-section inputs exist.",
+            "status": "contract_recovered_not_implemented",
+            "evidence": "ALEPH Section 13 gives the ISR-convoluted Breit-Wigner and fit-covariance contract; implementation remains blocked until non-circular corrected cross-section inputs exist.",
         },
         {
             "item": "full fit covariance",
@@ -317,16 +393,18 @@ def hadronic_lineshape_status(rows: list[dict[str, Any]], source_recovery: dict[
         },
         "active_inputs": [
             {"name": "archived selected hadronic yields", "provenance": PROVENANCE_ARCHIVED},
-            {"name": "MC hadronic efficiency candidates", "provenance": PROVENANCE_MC},
+            {"name": "local MC hadronic efficiency candidate", "provenance": PROVENANCE_MC},
             {"name": "ALEPH Table 4 energies and luminosities", "provenance": PROVENANCE_PUBLISHED},
+            {"name": "ALEPH published hadronic correction candidates", "provenance": PROVENANCE_PUBLISHED},
         ],
+        "published_hadronic_correction_candidates": published_hadronic_candidates(),
         "requirements": requirements,
         "inactive_required_inputs": [
-            "source-specific hadronic background fractions and uncertainties",
-            "full generated-to-selected hadronic efficiency or accepted published correction",
-            "off-peak acceptance-versus-energy correction or off-peak detector MC",
+            "reviewed local applicability of source-specific hadronic background fractions and uncertainties",
+            "full generated-to-selected hadronic efficiency or reviewed acceptance of published ALEPH correction candidates for the local compact aftercut archive",
+            "off-peak acceptance-versus-energy correction or off-peak detector MC matched to the local compact aftercut archive",
             "active beam-energy, luminosity, correction, and statistical covariance",
-            "ISR-convoluted Breit-Wigner implementation with cited correction convention",
+            "ISR-convoluted Breit-Wigner implementation using the recovered cited correction convention",
         ],
         "aleph_source_recovery": source_recovery,
     }
@@ -437,6 +515,7 @@ def main() -> None:
     d19 = read_json(PHASE3_OUT / "phase3_regression_d19_status_from_4a.json")
     source_recovery = read_json(INPUT_RECOVERY / "source_recovery.json")
 
+    write_json(OUT / "aleph_ep_99_104_inputs.json", ALEPH_EP_99_104_INPUTS)
     rows = build_input_rows(hadronic_yields, efficiency_inputs)
     h_status = hadronic_lineshape_status(rows, source_recovery)
     t_status = d19_thrust_status(d19)

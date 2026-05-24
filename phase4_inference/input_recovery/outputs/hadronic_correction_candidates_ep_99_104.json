@@ -1,0 +1,102 @@
+{
+  "created_utc": "2026-05-24T00:00:00Z",
+  "source": {
+    "key": "ALEPHZedometry1999",
+    "title": "Measurement of the Z Resonance Parameters at LEP",
+    "report_number": "CERN-EP-99-104",
+    "journal": "European Physical Journal C 14 (2000) 1-50",
+    "doi": "10.1007/s100520000319",
+    "pdf": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf",
+    "extraction_method": "PDF text extracted with pixi exec --spec poppler pdftotext -layout"
+  },
+  "status": "published_candidates_not_activated_for_local_aftercut_selection",
+  "local_applicability_limitation": "The recovered values describe ALEPH's official hadronic selections and combined cross sections. The local compact archive contains hadronic aftercut ntuples, so these values are citable candidates only until local selection equivalence, exact period mapping, background applicability, and full covariance are reviewed.",
+  "candidate_groups": [
+    {
+      "name": "hadronic_trigger_efficiency",
+      "source_location": "CERN-EP-99-104 trigger discussion, paper page 9",
+      "values": {
+        "each_basic_hadronic_trigger_efficiency_greater_than_percent": 99.7,
+        "combined_efficiency_greater_than_percent": 99.999,
+        "combined_uncertainty_less_than_percent": 0.001
+      },
+      "local_use": "candidate_only"
+    },
+    {
+      "name": "charged_track_hadronic_selection",
+      "source_location": "CERN-EP-99-104 Sections 8.1 and Table 9, paper pages 23-26",
+      "values": {
+        "efficiency_percent": 97.48,
+        "tau_pair_background_percent": 0.32,
+        "two_photon_background_pb": 78.0,
+        "two_photon_background_uncertainty_pb": 12.0,
+        "two_photon_background_percent_of_peak": 0.26,
+        "bhabha_background_status": "negligible",
+        "mu_pair_background_status": "negligible",
+        "total_systematic_uncertainty_percent": 0.087
+      },
+      "local_use": "candidate_only"
+    },
+    {
+      "name": "calorimeter_hadronic_selection",
+      "source_location": "CERN-EP-99-104 Section 8.2 and Table 9, paper pages 26-28",
+      "values": {
+        "efficiency_percent": 99.07,
+        "tau_pair_background_percent": 0.44,
+        "two_photon_background_pb": 48.0,
+        "two_photon_background_uncertainty_pb": 9.0,
+        "two_photon_background_percent_of_peak": 0.16,
+        "bhabha_background_pb": 23.0,
+        "bhabha_background_uncertainty_pb": 8.0,
+        "bhabha_background_percent_of_peak": 0.08,
+        "mu_pair_background_status": "negligible",
+        "total_systematic_uncertainty_percent": 0.116
+      },
+      "local_use": "candidate_only"
+    },
+    {
+      "name": "combined_hadronic_selection_systematics",
+      "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29",
+      "values": {
+        "combined_systematic_uncertainty_percent": 0.071,
+        "event_overlap_percent": 96.0,
+        "tau_background_systematic_correlation_percent": 72.0,
+        "non_resonant_background_systematic_correlation_percent": 28.0,
+        "typical_peak_different_year_correlation_percent": 68.0,
+        "typical_same_year_correlation_percent": 95.0
+      },
+      "local_use": "candidate_only"
+    },
+    {
+      "name": "offpeak_acceptance_and_detector_mc",
+      "source_location": "CERN-EP-99-104 Sections 6.2 and 8.1, paper pages 12-13 and 23-24",
+      "values": {
+        "hadronic_peak_mc_events_approx": 1000000,
+        "hadronic_offpeak_mc_events_approx": 300000,
+        "herwig_alternative_events_approx": 200000,
+        "ariadne_alternative_events_approx": 200000,
+        "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+      },
+      "local_use": "source_evidence_only"
+    },
+    {
+      "name": "isr_convoluted_breit_wigner_fit_contract",
+      "source_location": "CERN-EP-99-104 Section 13 and 13.1, paper pages 71-74",
+      "values": {
+        "zfitter_version": "6.10",
+        "topaz0_version": "4.4",
+        "energy_spread_cross_section_change_at_mz_percent": 0.16,
+        "energy_spread_gamma_z_decrease_about_mev": 5.0
+      },
+      "local_use": "future_model_contract_not_implemented"
+    }
+  ],
+  "blockers_removed": [],
+  "blockers_retained": [
+    "published candidates are not matched to the local compact aftercut selection",
+    "full generated-to-selected local efficiency remains unavailable",
+    "exact local period mapping and treatment of indicative luminosity rows remain unresolved",
+    "active hadronic background covariance and correction covariance are not implemented",
+    "ISR-convoluted fit is not implemented against non-circular corrected local cross sections"
+  ]
+}

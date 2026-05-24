@@ -54,3 +54,23 @@ Input provenance must be explicit everywhere:
 Do not fabricate leptonic measurements. Do not stop just because leptonic
 samples are unavailable; that only blocks independent leptonic/R_l/Gamma_l
 measurements, not the hadronic analysis.
+
+## Corrected hadronic-only continuation scope, 2026-05-24
+
+The current continuation is hadronic-only. Fully independent four-channel
+reproduction and local e/mu/tau, local `R_l`, local `Gamma_l`, local `N_nu`,
+and local `R_l` alpha_s remain blocked by the hadronic-aftercut archive and
+must not be fabricated.
+
+D19 thrust support is `unsupported_downscope_required`. This blocks only the
+current thrust alpha_s, observed thrust, D19 Phase 4b, and Phase 4c thrust
+paths. It must not be revived in this continuation pass.
+
+The hadronic lineshape branch remains active only as preparation: archived
+selected hadronic yields, published ALEPH luminosities and energies, MC or
+published efficiency/background/correction candidates, and an eventual
+ISR-convoluted Breit-Wigner path. Final `M_Z`, `Gamma_Z`, or `sigma0_had`
+must not be quoted unless all non-circular inputs, covariance, and model
+requirements are implemented and reviewed. Diagnostic cross-section estimates
+are allowed only when labelled non-final and when circular versus
+non-circular provenance is explicit.

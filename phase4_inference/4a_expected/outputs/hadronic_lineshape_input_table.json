@@ -1,6 +1,6 @@
 {
   "anti_tautology_guard": "Published luminosities are read from ALEPH Table 4 and are never back-calculated from selected archived counts.",
-  "created_utc": "2026-05-24T08:34:31+00:00",
+  "created_utc": "2026-05-24T09:23:00+00:00",
   "description": "Hadronic lineshape input table for corrected-scope continuation. Rows are preparation inputs only; no cross-section or fit result is quoted.",
   "provenance_classes": [
     "measured_from_archived_data",
@@ -11,9 +11,10 @@
   "rows": [
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -28,9 +29,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -46,6 +48,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 482.0,
@@ -67,16 +161,18 @@
       ],
       "row_id": "1990:peak-3",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -91,9 +187,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -109,6 +206,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 520.1,
@@ -130,16 +319,18 @@
       ],
       "row_id": "1990:peak-2",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -154,9 +345,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -172,6 +364,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 447.2,
@@ -193,16 +477,18 @@
       ],
       "row_id": "1990:peak-1",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -217,9 +503,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -235,6 +522,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 3624.0,
@@ -256,16 +635,18 @@
       ],
       "row_id": "1990:peak",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -280,9 +661,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -298,6 +680,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 554.6,
@@ -319,16 +793,18 @@
       ],
       "row_id": "1990:peak+1",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -343,9 +819,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -361,6 +838,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 597.2,
@@ -382,16 +951,18 @@
       ],
       "row_id": "1990:peak+2",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -406,9 +977,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -424,6 +996,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 641.8,
@@ -445,16 +1109,18 @@
       ],
       "row_id": "1990:peak+3",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -469,9 +1135,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -487,6 +1154,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 4609.2,
@@ -508,16 +1267,18 @@
       ],
       "row_id": "1991:peak-pre-scan",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -532,9 +1293,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -550,6 +1312,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 668.4,
@@ -571,16 +1425,18 @@
       ],
       "row_id": "1991:peak-3",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -595,9 +1451,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -613,6 +1470,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 796.8,
@@ -634,16 +1583,18 @@
       ],
       "row_id": "1991:peak-2",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -658,9 +1609,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -676,6 +1628,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 753.2,
@@ -697,16 +1741,18 @@
       ],
       "row_id": "1991:peak-1",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -721,9 +1767,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -739,6 +1786,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 2937.3,
@@ -760,16 +1899,18 @@
       ],
       "row_id": "1991:peak",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -784,9 +1925,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -802,6 +1944,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 693.2,
@@ -823,16 +2057,18 @@
       ],
       "row_id": "1991:peak+1",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -847,9 +2083,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -865,6 +2102,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 677.3,
@@ -886,16 +2215,18 @@
       ],
       "row_id": "1991:peak+2",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -910,9 +2241,10 @@
         "unselected_count": 0
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -928,6 +2260,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 796.6,
@@ -949,16 +2373,18 @@
       ],
       "row_id": "1991:peak+3",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -975,9 +2401,10 @@
         "unselected_count": 18190
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -993,6 +2420,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 12297.5,
@@ -1013,16 +2532,18 @@
       ],
       "row_id": "1992:lcal",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -1039,9 +2560,10 @@
         "unselected_count": 10758
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -1057,6 +2579,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 8749.0,
@@ -1077,16 +2691,18 @@
       ],
       "row_id": "1992:sical",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -1103,9 +2719,10 @@
         "unselected_count": 7578
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -1121,6 +2738,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 5313.6,
@@ -1141,16 +2850,18 @@
       ],
       "row_id": "1993:peak-pre-scan",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -1167,9 +2878,10 @@
         "unselected_count": 3533
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -1185,6 +2897,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 8069.6,
@@ -1205,16 +3009,18 @@
       ],
       "row_id": "1993:peak-2",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -1231,9 +3037,10 @@
         "unselected_count": 11977
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -1249,6 +3056,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 9135.4,
@@ -1269,16 +3168,18 @@
       ],
       "row_id": "1993:peak",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -1295,9 +3196,10 @@
         "unselected_count": 5457
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -1313,6 +3215,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 8690.3,
@@ -1333,16 +3327,18 @@
       ],
       "row_id": "1993:peak+2",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -1361,9 +3357,10 @@
         "unselected_count": 20219
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -1379,6 +3376,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 12439.5,
@@ -1400,16 +3489,18 @@
       ],
       "row_id": "1994:peak-no-sical",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -1428,9 +3519,10 @@
         "unselected_count": 52054
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -1446,6 +3538,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 42695.2,
@@ -1466,16 +3650,18 @@
       ],
       "row_id": "1994:peak",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -1492,9 +3678,10 @@
         "unselected_count": 11395
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -1510,6 +3697,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 12396.0,
@@ -1531,16 +3810,18 @@
       ],
       "row_id": "1995:peak-pre-scan",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -1557,9 +3838,10 @@
         "unselected_count": 3384
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -1575,6 +3857,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 8121.4,
@@ -1595,16 +3969,18 @@
       ],
       "row_id": "1995:peak-2",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -1621,9 +3997,10 @@
         "unselected_count": 10745
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -1639,6 +4016,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 4872.5,
@@ -1659,16 +4128,18 @@
       ],
       "row_id": "1995:peak",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     },
     {
       "acceptance": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Sections 6.2 and 8.1",
         "provenance": "measured_from_MC",
-        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
-        "status": "not_activated_off_peak"
+        "required_input": "off-peak detector MC accessible to this analysis or measured/cited acceptance-versus-energy correction matched to the local compact aftercut schema",
+        "status": "published_offpeak_evidence_available_not_local_correction"
       },
       "archived_data_assignment": {
         "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
@@ -1685,9 +4156,10 @@
         "unselected_count": 5777
       },
       "background": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 8 and Table 9",
         "provenance": "published_external_input",
-        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
-        "status": "not_activated"
+        "required_input": "reviewed applicability of published candidates or local control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "published_candidates_available_not_activated"
       },
       "cross_section": {
         "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
@@ -1703,6 +4175,98 @@
         "stat_uncertainty_binomial": 0.0002541496702368978,
         "status": "candidate_only_not_full_generated_to_selected_efficiency",
         "value": 0.9473935227845625
+      },
+      "published_aleph_hadronic_correction_candidates": {
+        "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+        "background_candidates": {
+          "beam_gas": {
+            "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+            "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+            "status": "negligible"
+          },
+          "calorimeter": {
+            "bhabha_pb": 23.0,
+            "bhabha_pb_uncertainty": 8.0,
+            "bhabha_percent_of_peak": 0.08,
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.44,
+            "two_photon_pb": 48.0,
+            "two_photon_pb_uncertainty": 9.0,
+            "two_photon_percent_of_peak": 0.16
+          },
+          "charged_track": {
+            "bhabha_pb": null,
+            "bhabha_percent_of_peak": null,
+            "bhabha_status": "negligible",
+            "mu_pair_status": "negligible",
+            "tau_pair_percent": 0.32,
+            "two_photon_pb": 78.0,
+            "two_photon_pb_uncertainty": 12.0,
+            "two_photon_percent_of_peak": 0.26
+          },
+          "cosmic": {
+            "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+            "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+            "status": "negligible_after_calorimeter_selection"
+          },
+          "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+        },
+        "efficiency_candidates": {
+          "calorimeter_selection_efficiency_percent": 99.07,
+          "charged_track_selection_efficiency_percent": 97.48,
+          "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+        },
+        "fit_model_contract": {
+          "breit_wigner_source": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72.",
+          "fit_covariance_source": "CERN-EP-99-104 Section 13.1, paper page 73.",
+          "isr_convolution_source": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71.",
+          "status": "future_model_contract_not_implemented"
+        },
+        "offpeak_acceptance_evidence": {
+          "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24.",
+          "status": "source_evidence_only_not_local_correction",
+          "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+        },
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+        "status": "published_candidates_not_activated_for_local_aftercut_selection",
+        "systematic_candidates": {
+          "calorimeter": {
+            "bhabha_background": 0.03,
+            "hadronisation_modelling": 0.03,
+            "mc_detector_response": 0.09,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.05,
+            "total": 0.116,
+            "two_photon_background": 0.03
+          },
+          "charged_track": {
+            "bhabha_background": null,
+            "bhabha_background_status": "negligible",
+            "hadronisation_modelling": 0.06,
+            "mc_detector_response": 0.02,
+            "mc_statistics": 0.02,
+            "tau_pair_background": 0.03,
+            "total": 0.087,
+            "two_photon_background": 0.04
+          },
+          "combined": {
+            "combined_systematic_uncertainty_percent": 0.071,
+            "event_overlap_percent": 96.0,
+            "non_resonant_background_systematic_correlation_percent": 28.0,
+            "tau_background_systematic_correlation_percent": 72.0,
+            "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+            "typical_systematic_error_correlation_same_year_points_percent": 95.0
+          },
+          "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+        },
+        "trigger_candidate": {
+          "combined_efficiency_greater_than_percent": 99.999,
+          "combined_uncertainty_less_than_percent": 0.001,
+          "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+          "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+        }
       },
       "published_scan_point": {
         "luminosity_nb_inv": 9372.5,
@@ -1723,9 +4287,10 @@
       ],
       "row_id": "1995:peak+2",
       "theory_model": {
+        "candidate_source": "ALEPH CERN-EP-99-104 Section 13",
         "provenance": "theory_input",
         "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
-        "status": "not_implemented"
+        "status": "published_fit_contract_available_not_implemented"
       }
     }
   ]

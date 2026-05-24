@@ -5,11 +5,15 @@
       "provenance": "measured_from_archived_data"
     },
     {
-      "name": "MC hadronic efficiency candidates",
+      "name": "local MC hadronic efficiency candidate",
       "provenance": "measured_from_MC"
     },
     {
       "name": "ALEPH Table 4 energies and luminosities",
+      "provenance": "published_external_input"
+    },
+    {
+      "name": "ALEPH published hadronic correction candidates",
       "provenance": "published_external_input"
     }
   ],
@@ -217,14 +221,14 @@
   },
   "anti_tautology_guard": "No luminosity is derived from local event counts and no local absolute cross-section or lineshape fit is quoted.",
   "branch": "hadronic_lineshape",
-  "created_utc": "2026-05-24T08:34:31+00:00",
+  "created_utc": "2026-05-24T09:23:00+00:00",
   "fit_quoted": false,
   "inactive_required_inputs": [
-    "source-specific hadronic background fractions and uncertainties",
-    "full generated-to-selected hadronic efficiency or accepted published correction",
-    "off-peak acceptance-versus-energy correction or off-peak detector MC",
+    "reviewed local applicability of source-specific hadronic background fractions and uncertainties",
+    "full generated-to-selected hadronic efficiency or reviewed acceptance of published ALEPH correction candidates for the local compact aftercut archive",
+    "off-peak acceptance-versus-energy correction or off-peak detector MC matched to the local compact aftercut archive",
     "active beam-energy, luminosity, correction, and statistical covariance",
-    "ISR-convoluted Breit-Wigner implementation with cited correction convention"
+    "ISR-convoluted Breit-Wigner implementation using the recovered cited correction convention"
   ],
   "input_table": {
     "csv": "phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.csv",
@@ -240,6 +244,173 @@
     "Gamma_Z": null,
     "M_Z": null,
     "sigma0_had": null
+  },
+  "published_hadronic_correction_candidates": {
+    "applicability_limitation": "ALEPH Table 9 describes official ALEPH selections and combined cross sections. The local compact files are already hadronic aftercut ntuples, so these values are citable correction candidates only until the local selection equivalence, period mapping, and covariance treatment are reviewed.",
+    "candidate_backgrounds": {
+      "beam_gas": {
+        "method": "Estimated from events with vertex position along the beam outside the 20 cm cylinder.",
+        "source_location": "CERN-EP-99-104 Section 8.1, paper page 24.",
+        "status": "negligible"
+      },
+      "calorimeter": {
+        "bhabha_pb": 23.0,
+        "bhabha_pb_uncertainty": 8.0,
+        "bhabha_percent_of_peak": 0.08,
+        "mu_pair_status": "negligible",
+        "tau_pair_percent": 0.44,
+        "two_photon_pb": 48.0,
+        "two_photon_pb_uncertainty": 9.0,
+        "two_photon_percent_of_peak": 0.16
+      },
+      "charged_track": {
+        "bhabha_pb": null,
+        "bhabha_percent_of_peak": null,
+        "bhabha_status": "negligible",
+        "mu_pair_status": "negligible",
+        "tau_pair_percent": 0.32,
+        "two_photon_pb": 78.0,
+        "two_photon_pb_uncertainty": 12.0,
+        "two_photon_percent_of_peak": 0.26
+      },
+      "cosmic": {
+        "method": "Residual contamination calculated from properties of events outside the +/-100 ns time window.",
+        "source_location": "CERN-EP-99-104 Section 8.2, paper page 27.",
+        "status": "negligible_after_calorimeter_selection"
+      },
+      "source_location": "CERN-EP-99-104 Sections 8.1-8.2 and Table 9, paper pages 24 and 26-28"
+    },
+    "candidate_efficiencies": {
+      "calorimeter_selection_efficiency_percent": 99.07,
+      "charged_track_selection_efficiency_percent": 97.48,
+      "source_location": "CERN-EP-99-104 Table 9, paper page 26"
+    },
+    "candidate_systematics": {
+      "calorimeter": {
+        "bhabha_background": 0.03,
+        "hadronisation_modelling": 0.03,
+        "mc_detector_response": 0.09,
+        "mc_statistics": 0.02,
+        "tau_pair_background": 0.05,
+        "total": 0.116,
+        "two_photon_background": 0.03
+      },
+      "charged_track": {
+        "bhabha_background": null,
+        "bhabha_background_status": "negligible",
+        "hadronisation_modelling": 0.06,
+        "mc_detector_response": 0.02,
+        "mc_statistics": 0.02,
+        "tau_pair_background": 0.03,
+        "total": 0.087,
+        "two_photon_background": 0.04
+      },
+      "combined": {
+        "combined_systematic_uncertainty_percent": 0.071,
+        "event_overlap_percent": 96.0,
+        "non_resonant_background_systematic_correlation_percent": 28.0,
+        "tau_background_systematic_correlation_percent": 72.0,
+        "typical_systematic_error_correlation_peak_points_different_years_percent": 68.0,
+        "typical_systematic_error_correlation_same_year_points_percent": 95.0
+      },
+      "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+    },
+    "candidate_trigger": {
+      "combined_efficiency_greater_than_percent": 99.999,
+      "combined_uncertainty_less_than_percent": 0.001,
+      "hadronic_total_ecal_and_muon_track_trigger_each_efficiency_greater_than_percent": 99.7,
+      "source_location": "CERN-EP-99-104 trigger discussion, paper page 9."
+    },
+    "fit_model_contract": {
+      "breit_wigner_contract": {
+        "description": "The electroweak cross section near the Z is parametrised by a Breit-Wigner shape with s-dependent width in the improved Born approximation, including photon exchange and gamma-Z interference terms.",
+        "source_location": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72."
+      },
+      "energy_spread_correction": {
+        "cross_section_change_at_mz_percent": 0.16,
+        "gamma_z_decrease_about_mev": 5.0,
+        "source_location": "CERN-EP-99-104 Section 13.1.1, paper page 74."
+      },
+      "fit_covariance_contract": {
+        "input_error_matrix_components": [
+          "statistical errors of input measurements",
+          "experimental systematic errors and correlations",
+          "statistical and systematic luminosity errors",
+          "LEP beam-energy uncertainties",
+          "small-angle Bhabha theoretical uncertainties",
+          "wide-angle Bhabha t-channel theoretical uncertainties"
+        ],
+        "source_location": "CERN-EP-99-104 Section 13.1, paper page 73."
+      },
+      "fit_tools": {
+        "cross_checks": [
+          {
+            "name": "TOPAZ0",
+            "version": "4.4"
+          },
+          {
+            "name": "MIZA",
+            "version": null
+          }
+        ],
+        "primary": {
+          "name": "ZFITTER",
+          "version": "6.10"
+        },
+        "source_location": "CERN-EP-99-104 Section 13.1, paper page 73."
+      },
+      "isr_convolution": {
+        "description": "Measured cross sections are described as an electroweak cross section convolved with a radiator function H(s,s') for initial-state photon radiation.",
+        "s_min_contract": "The minimum invariant-mass-squared of the fermion system is set to the same value used in MC generation for detector acceptances.",
+        "source_location": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71."
+      },
+      "local_applicability_limitation": "This is the required model contract for a future hadronic fit. It is not implemented here because non-circular corrected local cross sections and the full fit covariance are still incomplete.",
+      "paper_sections": [
+        "13",
+        "13.1",
+        "13.1.1"
+      ],
+      "peak_cross_section_contract": {
+        "description": "The peak cross section is written in terms of the initial and final partial widths.",
+        "source_location": "CERN-EP-99-104 Eq. 13, paper page 72."
+      }
+    },
+    "offpeak_acceptance_evidence": {
+      "detector_simulation_scope": "Several large MC samples were generated and processed through the complete detector simulation and event reconstruction chain, with detector-response variations by year included.",
+      "hadronic_generation": {
+        "alternative_hadronisation_generators": [
+          {
+            "events_approx": 200000,
+            "generator": "HERWIG",
+            "version": "5.8"
+          },
+          {
+            "events_approx": 200000,
+            "generator": "ARIADNE",
+            "version": "4.08"
+          }
+        ],
+        "offpeak_events_approx": 300000,
+        "peak_events_approx": 1000000,
+        "primary_generator_chain": "DYMU initial qqbar and ISR, then JETSET 7.3 Lund parton shower model",
+        "source_location": "CERN-EP-99-104 Section 6.2, paper pages 12-13."
+      },
+      "local_applicability_limitation": "This is evidence that ALEPH used off-peak MC/acceptance treatment in the official analysis. It is not an activated correction for the local compact aftercut archive because matching off-peak detector MC or selection-equivalence closure is not available locally.",
+      "paper_sections": [
+        "6.2",
+        "8.1"
+      ],
+      "track_selection_energy_dependence": {
+        "efficiency_decrease_offpeak_less_than_percent": 0.1,
+        "method": "Peak fully simulated MC weighted with off-peak kinematic-level MC and checked with fully simulated peak+2 and peak-2 samples.",
+        "physical_origin": "ISR events with small invariant mass of the fermion-pair system have lower detection efficiency.",
+        "source_location": "CERN-EP-99-104 Section 8.1 and Fig. 5, paper pages 23-24."
+      }
+    },
+    "provenance": "published_external_input",
+    "source": "ALEPH CERN-EP-99-104 Sections 6.2, 8.1-8.3, 13 and Table 9, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+    "source_recovery": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+    "status": "published_candidates_not_activated_for_local_aftercut_selection"
   },
   "requirements": [
     {
@@ -258,24 +429,24 @@
       "status": "active"
     },
     {
-      "evidence": "source-specific published or control-derived fractions and uncertainties are not activated.",
+      "evidence": "ALEPH Section 8 and Table 9 provide published background candidates, but local aftercut applicability and covariance are not reviewed.",
       "item": "hadronic backgrounds",
-      "status": "blocked"
+      "status": "partial_candidate_not_activated"
     },
     {
-      "evidence": "local MC provides candidate aftercut-retention efficiency only; full generated-to-selected and off-peak acceptance are unavailable.",
+      "evidence": "local MC provides candidate aftercut-retention efficiency only; ALEPH Table 9 and Section 8.1 provide published selection-efficiency and off-peak acceptance evidence, but neither is activated as a local compact-aftercut correction.",
       "item": "hadronic efficiency and acceptance",
       "status": "partial"
     },
     {
-      "evidence": "local detector MC is single-energy near-peak MC.",
+      "evidence": "ALEPH Section 6.2 documents full detector-simulation samples at peak and off-peak, but accessible local detector MC remains single-energy near-peak MC and no matched off-peak local correction is activated.",
       "item": "off-peak detector modelling",
-      "status": "blocked"
+      "status": "partial_candidate_not_activated"
     },
     {
-      "evidence": "not implemented until non-circular corrected cross-section inputs exist.",
+      "evidence": "ALEPH Section 13 gives the ISR-convoluted Breit-Wigner and fit-covariance contract; implementation remains blocked until non-circular corrected cross-section inputs exist.",
       "item": "ISR-convoluted fit model",
-      "status": "blocked"
+      "status": "contract_recovered_not_implemented"
     },
     {
       "evidence": "beam-energy, luminosity, background, efficiency, and statistical covariance are not activated in one reviewed fit covariance.",

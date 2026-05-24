@@ -943,3 +943,26 @@ Residual warnings are the previously accepted small overfull hboxes at
   source-summary table rows after table tightening.
 - Final scoped verification passed: `pixi run p4b-check`,
   `pixi run lint-plots`, and `git diff --check`.
+
+## 2026-05-24 UTC - Phase 4a hadronic correction candidate recovery
+
+- Started a targeted Phase 4a executor pass for the corrected hadronic-only
+  continuation scope. Recorded the tooling limitations that no subagent
+  `model: "opus"` override and no Read tool are exposed in this environment.
+- Wrote the plan artifact
+  `phase4_inference/4a_expected/hadronic_corrections_plan.md` before analysis
+  code edits.
+- Re-extracted ALEPH CERN-EP-99-104 with `pixi exec --spec poppler
+  pdftotext -layout` and recovered hadronic correction candidates from
+  Sections 6.2, 8.1, 8.2, 8.3, 12, and 13.
+- Added published ALEPH candidate efficiencies, backgrounds, systematics,
+  off-peak MC/acceptance evidence, and fit-contract metadata. These are
+  explicitly candidate-only for the local compact aftercut archive.
+- No final `M_Z`, `Gamma_Z`, `sigma0_had`, local `R_l`, local `N_nu`, or
+  alpha_s result was quoted. No blocker was removed; local applicability,
+  covariance, and non-circular correction requirements remain.
+- Verification passed for `pixi run p4a-hadronic-continuation`,
+  `pixi run p4a-hadronic-artifact`, `pixi run p4a-check`,
+  `pixi run p4b-check`, `pixi run lint-plots`, and `git diff --check`.
+  `pixi run d19-thrust-downstream-gate` failed as expected with
+  `unsupported_downscope_required`.

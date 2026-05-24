@@ -107,3 +107,21 @@
   detector-level MC or matched acceptance-vs-energy corrections, and
   per-period/channel counts/efficiencies/backgrounds/covariances if
   event-level data cannot be provided.
+
+## 2026-05-24 UTC - Phase 4a hadronic correction candidates from ALEPH EP-99-104
+
+- Re-extracted https://cds.cern.ch/record/396345/files/ep-99-104.pdf using
+  `pixi exec --spec poppler pdftotext -layout`.
+- Recovered citable hadronic trigger, selection, background, systematic,
+  off-peak acceptance, and fit-contract candidates from the ALEPH final Z
+  paper:
+  - trigger discussion, paper page 9;
+  - Section 6.2, paper pages 12-13;
+  - Sections 8.1-8.3 and Table 9, paper pages 23-29;
+  - Section 12/Table 21, paper pages 69-70;
+  - Section 13/13.1, paper pages 71-74.
+- Wrote focused recovery artifacts to
+  `phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.{json,md}`.
+- Classification: published candidates only. They do not remove local
+  compact-aftercut applicability, full generated-to-selected efficiency,
+  off-peak local correction, or full covariance/model blockers.
