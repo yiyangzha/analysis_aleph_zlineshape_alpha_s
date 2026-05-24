@@ -1795,3 +1795,34 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Human gate remains blocked. Phase 4c, full unblinding, final hadronic
   lineshape results, final event-shape results, local lepton results, local
   `R_l`, local `N_nu`, and alpha-s results remain unauthorized.
+
+## 2026-05-24T19:44:17Z - Phase 3 scope-reopen extension
+
+- Process limitation: repository instructions require subagents with
+  `model: "opus"`, but this execution interface exposes no opus/model
+  override. The Phase 3 scope-reopen executor used the inherited model.
+- Implemented the passed Phase 1 scope-reopen addendum as a non-destructive
+  Phase 3 extension. Prior Phase 3 artifacts were not overwritten by the new
+  scripts.
+- Added hadronic blocker handoff outputs for the six v6 blocker gates:
+  period/luminosity mapping remains `period_lumi_mapping_blocked`, generated
+  to selected efficiency remains `generated_to_selected_efficiency_blocked`,
+  and the remaining correction/background, off-peak acceptance, covariance,
+  and ISR-fit blockers remain Phase 4-owned or blocked.
+- Added D22 `replacement_event_shape_support.json` and markdown as
+  support-only. It sets `approved_for_phase4a=false`,
+  `phase4c_authorized=false`, and `final_results_authorized=false`; it does
+  not approve any replacement event-shape measurement.
+- Preserved D19 failure numbers exactly from the reviewed Phase 3 regression:
+  nominal peak chi2/ndf = 23.23012479024515 with p =
+  4.1419635703757814e-40; 1994 near peak chi2/ndf = 22.45166577685869 with
+  p = 1.2225575164546584e-38.
+- No revised Phase 4b residuals, Table 21 ratios, or reduced-fit residuals
+  were used to tune Phase 3 choices. Luminosity is not derived from counts,
+  and Table 21 is not used for mapping, correction, or calibration.
+- Verification passed: `pixi run p3-scope-reopen-hadronic`,
+  `pixi run p3-scope-reopen-eventshape`, `pixi run p3-scope-reopen-check`,
+  `pixi run p3-scope-reopen`, Pixi-managed `py_compile`,
+  `pixi run lint-plots`, and `git diff --check`. Full `pixi run p3` was not
+  run because the existing p3 chain rewrites prior Phase 3 artifacts with
+  refreshed timestamps, which conflicts with this non-destructive extension.

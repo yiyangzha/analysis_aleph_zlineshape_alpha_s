@@ -1,0 +1,691 @@
+{
+  "blocker_id": "full_generated_to_selected_efficiency",
+  "created_utc": "2026-05-24T19:43:09+00:00",
+  "derive_efficiency_from_archive_fraction": false,
+  "derive_efficiency_from_counts": false,
+  "derive_efficiency_from_table21": false,
+  "efficiency_options": [
+    {
+      "denominator": 771597,
+      "denominator_definition": "all reconstructed MC `t` entries in the aftercut archive",
+      "denominator_semantics_status": "not_generated_before_selection_denominator",
+      "efficiency": 0.9473935227845625,
+      "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+      "name": "archive_selection_retention_conditional_on_reconstructed_t",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "scan_wide_status": "blocked_single_energy_mc_only",
+      "stat_uncertainty_binomial": 0.0002541496702368978,
+      "status": "selected_denominator_only_blocked"
+    },
+    {
+      "denominator": 973769,
+      "denominator_definition": "all MC `tgenBefore` entries, interpreted only as a pre-reconstruction/pre-selection generated population candidate",
+      "denominator_semantics_status": "candidate_generated_before_semantics_not_final",
+      "efficiency": 0.7506975473649294,
+      "limitation": "`tgenBefore` has more entries than `t` and must be semantically validated before use as a nominal denominator",
+      "name": "generated_before_to_reconstructed_selected_efficiency_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "scan_wide_status": "blocked_single_energy_mc_only",
+      "stat_uncertainty_binomial": 0.000438397230314974,
+      "status": "generated_before_candidate_blocked_pending_semantics_and_scan_wide_applicability"
+    },
+    {
+      "denominator": 771597,
+      "denominator_definition": "MC `tgen` entries; entry count matches reconstructed `t` in the local MC",
+      "denominator_semantics_status": "not_generated_before_selection_denominator",
+      "efficiency": 0.9473935227845625,
+      "limitation": "not a generated-before-selection efficiency because `tgen` already has the reconstructed-entry count",
+      "name": "paired_tgen_to_reconstructed_selected_efficiency_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing stored `passesAll`",
+      "provenance": "measured_from_MC",
+      "scan_wide_status": "blocked_single_energy_mc_only",
+      "stat_uncertainty_binomial": 0.0002541496702368978,
+      "status": "not_generated_before_denominator_blocked"
+    },
+    {
+      "denominator": 771597,
+      "denominator_definition": "all reconstructed MC `t` entries in the aftercut archive",
+      "denominator_semantics_status": "not_generated_before_selection_denominator",
+      "efficiency": 0.9473935227845625,
+      "limitation": "selection-level ISR flag accounting only; not a radiative-correction model",
+      "name": "isr_selected_reconstructed_candidate",
+      "numerator": 731006,
+      "numerator_definition": "reconstructed MC `t` entries passing both `passesAll` and `passesISR`",
+      "provenance": "measured_from_MC",
+      "scan_wide_status": "blocked_single_energy_mc_only",
+      "stat_uncertainty_binomial": 0.0002541496702368978,
+      "status": "not_full_generated_to_selected_efficiency_blocked"
+    }
+  ],
+  "failure_consequence": "generated_to_selected_efficiency_blocked; efficiency-corrected scan cross sections and final fit values remain blocked",
+  "final_results_authorized": false,
+  "human_gate_package_ready": false,
+  "mc_energy_coverage": "local MC reconstructed `Energy` is 91.199997 GeV only",
+  "no_cross_section_back_substitution": true,
+  "passing_status_if_satisfied": "generated_to_selected_efficiency_passed",
+  "per_file_tree_semantics": [
+    {
+      "file": "LEP1MC1994_recons_aftercut-001.root",
+      "t_energy_counts": {
+        "91.199997": 19158
+      },
+      "t_entries": 19158,
+      "t_passesAll": 18131,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24360
+      },
+      "tgenBefore_entries": 24360,
+      "tgenBefore_minus_t_entries": 5202,
+      "tgen_entries": 19158,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-002.root",
+      "t_energy_counts": {
+        "91.199997": 19470
+      },
+      "t_entries": 19470,
+      "t_passesAll": 18451,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24333
+      },
+      "tgenBefore_entries": 24333,
+      "tgenBefore_minus_t_entries": 4863,
+      "tgen_entries": 19470,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-003.root",
+      "t_energy_counts": {
+        "91.199997": 19378
+      },
+      "t_entries": 19378,
+      "t_passesAll": 18343,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24326
+      },
+      "tgenBefore_entries": 24326,
+      "tgenBefore_minus_t_entries": 4948,
+      "tgen_entries": 19378,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-004.root",
+      "t_energy_counts": {
+        "91.199997": 19193
+      },
+      "t_entries": 19193,
+      "t_passesAll": 18203,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24317
+      },
+      "tgenBefore_entries": 24317,
+      "tgenBefore_minus_t_entries": 5124,
+      "tgen_entries": 19193,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-005.root",
+      "t_energy_counts": {
+        "91.199997": 19369
+      },
+      "t_entries": 19369,
+      "t_passesAll": 18343,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24326
+      },
+      "tgenBefore_entries": 24326,
+      "tgenBefore_minus_t_entries": 4957,
+      "tgen_entries": 19369,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-006.root",
+      "t_energy_counts": {
+        "91.199997": 19206
+      },
+      "t_entries": 19206,
+      "t_passesAll": 18173,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24356
+      },
+      "tgenBefore_entries": 24356,
+      "tgenBefore_minus_t_entries": 5150,
+      "tgen_entries": 19206,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-007.root",
+      "t_energy_counts": {
+        "91.199997": 19337
+      },
+      "t_entries": 19337,
+      "t_passesAll": 18322,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24366
+      },
+      "tgenBefore_entries": 24366,
+      "tgenBefore_minus_t_entries": 5029,
+      "tgen_entries": 19337,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-008.root",
+      "t_energy_counts": {
+        "91.199997": 19335
+      },
+      "t_entries": 19335,
+      "t_passesAll": 18325,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24370
+      },
+      "tgenBefore_entries": 24370,
+      "tgenBefore_minus_t_entries": 5035,
+      "tgen_entries": 19335,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-009.root",
+      "t_energy_counts": {
+        "91.199997": 19285
+      },
+      "t_entries": 19285,
+      "t_passesAll": 18257,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24328
+      },
+      "tgenBefore_entries": 24328,
+      "tgenBefore_minus_t_entries": 5043,
+      "tgen_entries": 19285,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-010.root",
+      "t_energy_counts": {
+        "91.199997": 19171
+      },
+      "t_entries": 19171,
+      "t_passesAll": 18145,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24295
+      },
+      "tgenBefore_entries": 24295,
+      "tgenBefore_minus_t_entries": 5124,
+      "tgen_entries": 19171,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-011.root",
+      "t_energy_counts": {
+        "91.199997": 19262
+      },
+      "t_entries": 19262,
+      "t_passesAll": 18269,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24338
+      },
+      "tgenBefore_entries": 24338,
+      "tgenBefore_minus_t_entries": 5076,
+      "tgen_entries": 19262,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-012.root",
+      "t_energy_counts": {
+        "91.199997": 19304
+      },
+      "t_entries": 19304,
+      "t_passesAll": 18257,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24357
+      },
+      "tgenBefore_entries": 24357,
+      "tgenBefore_minus_t_entries": 5053,
+      "tgen_entries": 19304,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-013.root",
+      "t_energy_counts": {
+        "91.199997": 19359
+      },
+      "t_entries": 19359,
+      "t_passesAll": 18327,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24385
+      },
+      "tgenBefore_entries": 24385,
+      "tgenBefore_minus_t_entries": 5026,
+      "tgen_entries": 19359,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-014.root",
+      "t_energy_counts": {
+        "91.199997": 19370
+      },
+      "t_entries": 19370,
+      "t_passesAll": 18374,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24371
+      },
+      "tgenBefore_entries": 24371,
+      "tgenBefore_minus_t_entries": 5001,
+      "tgen_entries": 19370,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-015.root",
+      "t_energy_counts": {
+        "91.199997": 19246
+      },
+      "t_entries": 19246,
+      "t_passesAll": 18231,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24356
+      },
+      "tgenBefore_entries": 24356,
+      "tgenBefore_minus_t_entries": 5110,
+      "tgen_entries": 19246,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-016.root",
+      "t_energy_counts": {
+        "91.199997": 19340
+      },
+      "t_entries": 19340,
+      "t_passesAll": 18317,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24342
+      },
+      "tgenBefore_entries": 24342,
+      "tgenBefore_minus_t_entries": 5002,
+      "tgen_entries": 19340,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-017.root",
+      "t_energy_counts": {
+        "91.199997": 19345
+      },
+      "t_entries": 19345,
+      "t_passesAll": 18276,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24343
+      },
+      "tgenBefore_entries": 24343,
+      "tgenBefore_minus_t_entries": 4998,
+      "tgen_entries": 19345,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-018.root",
+      "t_energy_counts": {
+        "91.199997": 19437
+      },
+      "t_entries": 19437,
+      "t_passesAll": 18416,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24339
+      },
+      "tgenBefore_entries": 24339,
+      "tgenBefore_minus_t_entries": 4902,
+      "tgen_entries": 19437,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-019.root",
+      "t_energy_counts": {
+        "91.199997": 19288
+      },
+      "t_entries": 19288,
+      "t_passesAll": 18259,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24356
+      },
+      "tgenBefore_entries": 24356,
+      "tgenBefore_minus_t_entries": 5068,
+      "tgen_entries": 19288,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-020.root",
+      "t_energy_counts": {
+        "91.199997": 19236
+      },
+      "t_entries": 19236,
+      "t_passesAll": 18298,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24328
+      },
+      "tgenBefore_entries": 24328,
+      "tgenBefore_minus_t_entries": 5092,
+      "tgen_entries": 19236,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-021.root",
+      "t_energy_counts": {
+        "91.199997": 19268
+      },
+      "t_entries": 19268,
+      "t_passesAll": 18265,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24320
+      },
+      "tgenBefore_entries": 24320,
+      "tgenBefore_minus_t_entries": 5052,
+      "tgen_entries": 19268,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-022.root",
+      "t_energy_counts": {
+        "91.199997": 19295
+      },
+      "t_entries": 19295,
+      "t_passesAll": 18247,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24340
+      },
+      "tgenBefore_entries": 24340,
+      "tgenBefore_minus_t_entries": 5045,
+      "tgen_entries": 19295,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-023.root",
+      "t_energy_counts": {
+        "91.199997": 19208
+      },
+      "t_entries": 19208,
+      "t_passesAll": 18200,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24341
+      },
+      "tgenBefore_entries": 24341,
+      "tgenBefore_minus_t_entries": 5133,
+      "tgen_entries": 19208,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-024.root",
+      "t_energy_counts": {
+        "91.199997": 19289
+      },
+      "t_entries": 19289,
+      "t_passesAll": 18241,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24323
+      },
+      "tgenBefore_entries": 24323,
+      "tgenBefore_minus_t_entries": 5034,
+      "tgen_entries": 19289,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-025.root",
+      "t_energy_counts": {
+        "91.199997": 19231
+      },
+      "t_entries": 19231,
+      "t_passesAll": 18236,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24389
+      },
+      "tgenBefore_entries": 24389,
+      "tgenBefore_minus_t_entries": 5158,
+      "tgen_entries": 19231,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-026.root",
+      "t_energy_counts": {
+        "91.199997": 19290
+      },
+      "t_entries": 19290,
+      "t_passesAll": 18277,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24346
+      },
+      "tgenBefore_entries": 24346,
+      "tgenBefore_minus_t_entries": 5056,
+      "tgen_entries": 19290,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-027.root",
+      "t_energy_counts": {
+        "91.199997": 19181
+      },
+      "t_entries": 19181,
+      "t_passesAll": 18162,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24330
+      },
+      "tgenBefore_entries": 24330,
+      "tgenBefore_minus_t_entries": 5149,
+      "tgen_entries": 19181,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-028.root",
+      "t_energy_counts": {
+        "91.199997": 19198
+      },
+      "t_entries": 19198,
+      "t_passesAll": 18144,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24338
+      },
+      "tgenBefore_entries": 24338,
+      "tgenBefore_minus_t_entries": 5140,
+      "tgen_entries": 19198,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-029.root",
+      "t_energy_counts": {
+        "91.199997": 19302
+      },
+      "t_entries": 19302,
+      "t_passesAll": 18288,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24317
+      },
+      "tgenBefore_entries": 24317,
+      "tgenBefore_minus_t_entries": 5015,
+      "tgen_entries": 19302,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-030.root",
+      "t_energy_counts": {
+        "91.199997": 19338
+      },
+      "t_entries": 19338,
+      "t_passesAll": 18327,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24367
+      },
+      "tgenBefore_entries": 24367,
+      "tgenBefore_minus_t_entries": 5029,
+      "tgen_entries": 19338,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-031.root",
+      "t_energy_counts": {
+        "91.199997": 19261
+      },
+      "t_entries": 19261,
+      "t_passesAll": 18267,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24365
+      },
+      "tgenBefore_entries": 24365,
+      "tgenBefore_minus_t_entries": 5104,
+      "tgen_entries": 19261,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-032.root",
+      "t_energy_counts": {
+        "91.199997": 19290
+      },
+      "t_entries": 19290,
+      "t_passesAll": 18291,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24356
+      },
+      "tgenBefore_entries": 24356,
+      "tgenBefore_minus_t_entries": 5066,
+      "tgen_entries": 19290,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-033.root",
+      "t_energy_counts": {
+        "91.199997": 19249
+      },
+      "t_entries": 19249,
+      "t_passesAll": 18253,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24364
+      },
+      "tgenBefore_entries": 24364,
+      "tgenBefore_minus_t_entries": 5115,
+      "tgen_entries": 19249,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-034.root",
+      "t_energy_counts": {
+        "91.199997": 19281
+      },
+      "t_entries": 19281,
+      "t_passesAll": 18289,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24330
+      },
+      "tgenBefore_entries": 24330,
+      "tgenBefore_minus_t_entries": 5049,
+      "tgen_entries": 19281,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-035.root",
+      "t_energy_counts": {
+        "91.199997": 19275
+      },
+      "t_entries": 19275,
+      "t_passesAll": 18292,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24347
+      },
+      "tgenBefore_entries": 24347,
+      "tgenBefore_minus_t_entries": 5072,
+      "tgen_entries": 19275,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-036.root",
+      "t_energy_counts": {
+        "91.199997": 19190
+      },
+      "t_entries": 19190,
+      "t_passesAll": 18138,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24349
+      },
+      "tgenBefore_entries": 24349,
+      "tgenBefore_minus_t_entries": 5159,
+      "tgen_entries": 19190,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-037.root",
+      "t_energy_counts": {
+        "91.199997": 19234
+      },
+      "t_entries": 19234,
+      "t_passesAll": 18232,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24325
+      },
+      "tgenBefore_entries": 24325,
+      "tgenBefore_minus_t_entries": 5091,
+      "tgen_entries": 19234,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-038.root",
+      "t_energy_counts": {
+        "91.199997": 19512
+      },
+      "t_entries": 19512,
+      "t_passesAll": 18515,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24348
+      },
+      "tgenBefore_entries": 24348,
+      "tgenBefore_minus_t_entries": 4836,
+      "tgen_entries": 19512,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-039.root",
+      "t_energy_counts": {
+        "91.199997": 19320
+      },
+      "t_entries": 19320,
+      "t_passesAll": 18324,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24340
+      },
+      "tgenBefore_entries": 24340,
+      "tgenBefore_minus_t_entries": 5020,
+      "tgen_entries": 19320,
+      "tgen_matches_t_entry_count": true
+    },
+    {
+      "file": "LEP1MC1994_recons_aftercut-040.root",
+      "t_energy_counts": {
+        "91.199997": 19296
+      },
+      "t_entries": 19296,
+      "t_passesAll": 18301,
+      "tgenBefore_energy_counts": {
+        "91.199997": 24342
+      },
+      "tgenBefore_entries": 24342,
+      "tgenBefore_minus_t_entries": 5046,
+      "tgen_entries": 19296,
+      "tgen_matches_t_entry_count": true
+    }
+  ],
+  "phase4c_authorized": false,
+  "provenance": "measured_from_MC",
+  "quantitative_result": {
+    "candidate_denominator": 973769,
+    "candidate_efficiency": 0.7506975473649294,
+    "candidate_name": "generated_before_to_reconstructed_selected_efficiency_candidate",
+    "candidate_numerator": 731006,
+    "candidate_supports_near_peak_denominator": true,
+    "candidate_supports_scan_wide_final_efficiency": false
+  },
+  "scan_wide_applicability": "blocked_single_energy_mc_only",
+  "scope_source": "phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md",
+  "source_keys": [
+    "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+    "phase4_inference/4b_partial/outputs/results/hadronic_lineshape_generated_before_semantics_v6.json"
+  ],
+  "status": "generated_to_selected_efficiency_blocked",
+  "validation_procedure": "Audit local MC tree counts and generated-before candidate denominator semantics without using archive counts, Table 21, or candidate cross-section residuals as calibration."
+}

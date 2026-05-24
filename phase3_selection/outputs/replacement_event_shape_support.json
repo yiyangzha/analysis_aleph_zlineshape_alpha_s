@@ -1,0 +1,113 @@
+{
+  "alpha_s_authorized": false,
+  "approved_for_phase4a": false,
+  "branch_inventory": {
+    "reconstructed_t_data": [
+      "Thrust",
+      "ThrustCorr",
+      "ThrustCorrInverse",
+      "ThrustWithMissP",
+      "Thrust_charged",
+      "Thrust_neutral",
+      "nChargedHadrons_GT0p4Thrust"
+    ],
+    "reconstructed_t_mc": [
+      "Thrust",
+      "ThrustCorr",
+      "ThrustCorrInverse",
+      "ThrustWithMissP",
+      "Thrust_charged",
+      "Thrust_neutral",
+      "nChargedHadrons_GT0p4Thrust"
+    ],
+    "truth_tgenBefore_mc": [
+      "Thrust",
+      "ThrustCorr",
+      "ThrustCorrInverse",
+      "ThrustWithMissP",
+      "Thrust_charged",
+      "Thrust_neutral",
+      "nChargedHadrons_GT0p4Thrust"
+    ],
+    "truth_tgen_mc": [
+      "Thrust",
+      "ThrustCorr",
+      "ThrustCorrInverse",
+      "ThrustWithGenIneff",
+      "ThrustWithGenIneffFake",
+      "ThrustWithMissP",
+      "ThrustWithReco",
+      "ThrustWithRecoAndMissP",
+      "ThrustWithRecoCorr",
+      "ThrustWithRecoCorrInverse",
+      "Thrust_charged",
+      "Thrust_neutral",
+      "nChargedHadrons_GT0p4Thrust"
+    ]
+  },
+  "branch_semantics_warning": "Branch presence and numerical recomputation do not by themselves prove neutrino, FSR, ISR, or stable-particle semantics. Phase 4 must use cited/published semantics or validated archive documentation before final unfolding.",
+  "candidates": [
+    {
+      "approved_for_phase4a": false,
+      "branch_semantics_status": "support_failed_branch_semantics",
+      "candidate_class": "thrust_distribution",
+      "candidate_id": "d22_support_inventory_no_replacement_measurement_approved",
+      "closure_status": "support_closure_not_attempted_measurement_not_defined",
+      "covariance_status": "support_covariance_not_attempted_measurement_not_defined",
+      "d19_failure_summary_present": true,
+      "detector_support_status": "support_failed_detector_alarm",
+      "failure_consequence": "phase4_use_blocked; a new fully specified Phase 1 addendum and review is required before any replacement event-shape measurement can feed Phase 4a, Phase 4b, or Phase 4c",
+      "measurement_definition_status": "requires_new_phase1_addendum",
+      "no_tuning_status": "attested_no_residual_tuning",
+      "predeclaration_utc": "2026-05-24T19:43:09+00:00",
+      "predeclared_before_4b_residuals": true,
+      "source_targets": [
+        "aleph_2004_event_shapes",
+        "opal_2005_event_shape_distributions_moments",
+        "opal_2011_resummed_nnlo_event_shapes"
+      ],
+      "support_decision": "support_only_no_replacement_measurement_approved",
+      "uses_current_d19_path": false
+    }
+  ],
+  "created_utc": "2026-05-24T19:43:09+00:00",
+  "d19_failure_summary": [
+    {
+      "chi2": 209.07112311220635,
+      "chi2_ndf": 23.23012479024515,
+      "max_abs_pull": 8.677930983137099,
+      "ndf": 9,
+      "p_value": 4.1419635703757814e-40,
+      "partition": "nominal_peak",
+      "status": "fail_chi2_alarm"
+    },
+    {
+      "chi2": 202.0649919917282,
+      "chi2_ndf": 22.45166577685869,
+      "max_abs_pull": 8.09201014318464,
+      "ndf": 9,
+      "p_value": 1.2225575164546584e-38,
+      "partition": "1994_near_peak",
+      "status": "fail_chi2_alarm"
+    }
+  ],
+  "d19_failure_summary_present": true,
+  "d19_status": "unsupported_downscope_required",
+  "d22_status": "support_only_requires_new_phase1_addendum",
+  "event_shape_measurement_approved": false,
+  "final_results_authorized": false,
+  "full_unblinding_authorized": false,
+  "human_gate_package_ready": false,
+  "no_tuning_attestation": "Branch, selection, binning, correction, covariance, systematic size, fit range, and method choices were not selected to improve existing or revised 10 percent residuals.",
+  "no_tuning_status": "attested_no_residual_tuning",
+  "phase4c_authorized": false,
+  "predeclaration_utc": "2026-05-24T19:43:09+00:00",
+  "predeclared_before_4b_residuals": true,
+  "scope_source": "phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md",
+  "source_targets": [
+    "aleph_2004_event_shapes",
+    "opal_2005_event_shape_distributions_moments",
+    "opal_2011_resummed_nnlo_event_shapes"
+  ],
+  "uses_current_d19_path": false
+}

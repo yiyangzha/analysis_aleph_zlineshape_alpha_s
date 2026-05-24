@@ -1,0 +1,136 @@
+{
+  "blockers": [
+    {
+      "artifact": "phase3_selection/outputs/hadronic_period_luminosity_map.json",
+      "blocker_id": "exact_local_period_and_luminosity_denominator_mapping",
+      "downstream_owner": "Phase 3 plus external source recovery",
+      "failure_consequence": "period_lumi_mapping_blocked; absolute cross sections and final lineshape parameters remain blocked",
+      "passes_human_gate": false,
+      "phase3_contribution": "Full archived selected-yield inventory and diagnostic same-year nearest published-row assignment; final denominator use remains excluded without official run-boundary mapping.",
+      "phase4c_authorized": false,
+      "quantitative_result": {
+        "diagnostic_assigned_selected_count": 2889543,
+        "diagnostic_candidate_rows": 12,
+        "diagnostic_unassigned_selected_count": 0,
+        "local_selected_count_total": 2889543,
+        "local_total_count": 3050610,
+        "official_run_boundary_mapping_recovered": false
+      },
+      "source_keys": [
+        "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "phase4_inference/4b_partial/outputs/results/hadronic_lineshape_period_mapping_v6.json",
+        "phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.json",
+        "ALEPH CERN-EP-99-104 Table 4"
+      ],
+      "status": "period_lumi_mapping_blocked",
+      "v6_status": "blocked_exact_mapping_not_recovered",
+      "validation_procedure": "Assign local energy rows to same-year published luminosity rows only as a diagnostic nearest-energy inventory, then exclude them from final denominator use because official run-period boundaries are not recovered."
+    },
+    {
+      "artifact": "phase4_inference/input_recovery/outputs/hadronic_correction_background_applicability.json",
+      "blocker_id": "correction_background_applicability",
+      "downstream_owner": "Phase 4 input recovery",
+      "failure_consequence": "correction_background_applicability_blocked; corrected cross sections and final resonance parameters remain blocked",
+      "passes_human_gate": false,
+      "phase3_contribution": "Phase 3 provides selected-yield provenance and no-Table-21-calibration guard only.",
+      "phase4c_authorized": false,
+      "quantitative_result": {
+        "phase3_active_correction_rows": 0
+      },
+      "source_keys": [
+        "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+      ],
+      "status": "correction_background_applicability_blocked",
+      "v6_status": "candidate_only_not_activated",
+      "validation_procedure": "No Phase 3 activation of correction or background rows."
+    },
+    {
+      "artifact": "phase3_selection/outputs/hadronic_generated_to_selected_efficiency.json",
+      "blocker_id": "full_generated_to_selected_efficiency",
+      "downstream_owner": "Phase 3 plus external semantic review",
+      "failure_consequence": "generated_to_selected_efficiency_blocked; efficiency-corrected scan cross sections and final fit values remain blocked",
+      "passes_human_gate": false,
+      "phase3_contribution": "Local MC generated-before candidate denominator inventory and semantics audit.",
+      "phase4c_authorized": false,
+      "quantitative_result": {
+        "candidate_denominator": 973769,
+        "candidate_efficiency": 0.7506975473649294,
+        "candidate_name": "generated_before_to_reconstructed_selected_efficiency_candidate",
+        "candidate_numerator": 731006,
+        "candidate_supports_near_peak_denominator": true,
+        "candidate_supports_scan_wide_final_efficiency": false
+      },
+      "source_keys": [
+        "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "phase4_inference/4b_partial/outputs/results/hadronic_lineshape_generated_before_semantics_v6.json"
+      ],
+      "status": "generated_to_selected_efficiency_blocked",
+      "v6_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final",
+      "validation_procedure": "Audit local MC tree counts and generated-before candidate denominator semantics without using archive counts, Table 21, or candidate cross-section residuals as calibration."
+    },
+    {
+      "artifact": "phase4_inference/input_recovery/outputs/offpeak_acceptance_model.json",
+      "blocker_id": "offpeak_acceptance_or_detector_mc",
+      "downstream_owner": "Phase 4 input recovery",
+      "failure_consequence": "offpeak_acceptance_blocked; off-peak corrected cross sections and scan-dependent final lineshape fits remain blocked",
+      "passes_human_gate": false,
+      "phase3_contribution": "Phase 3 confirms local MC reconstructed energy coverage is peak-only.",
+      "phase4c_authorized": false,
+      "quantitative_result": {
+        "mc_energy_coverage": "local MC reconstructed `Energy` is 91.199997 GeV only"
+      },
+      "source_keys": [
+        "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json"
+      ],
+      "status": "offpeak_acceptance_blocked",
+      "v6_status": "STILL BLOCKED",
+      "validation_procedure": "Check local MC energy coverage before any off-peak extrapolation."
+    },
+    {
+      "artifact": "phase4_inference/4a_expected/outputs/hadronic_fit_covariance.json",
+      "blocker_id": "full_fit_covariance",
+      "downstream_owner": "Phase 4 expected inference",
+      "failure_consequence": "fit_covariance_blocked; no final M_Z, Gamma_Z, sigma0_had, or human-gate package may quote the fit",
+      "passes_human_gate": false,
+      "phase3_contribution": "Phase 3 provides count and candidate-efficiency inputs only, not a final covariance.",
+      "phase4c_authorized": false,
+      "quantitative_result": {
+        "phase3_final_fit_covariance_components": 0
+      },
+      "source_keys": [
+        "phase3_selection/outputs/hadronic_period_luminosity_map.json",
+        "phase3_selection/outputs/hadronic_generated_to_selected_efficiency.json"
+      ],
+      "status": "fit_covariance_blocked",
+      "v6_status": "row_level_candidate_covariance_not_final_fit_covariance",
+      "validation_procedure": "Phase 3 has no authority to assemble final statistical, luminosity, beam-energy, efficiency, background, correction, acceptance, and model covariance."
+    },
+    {
+      "artifact": "phase4_inference/4a_expected/outputs/isr_convoluted_fit_contract.json",
+      "blocker_id": "isr_convoluted_fit_implementation",
+      "downstream_owner": "Phase 4 expected inference",
+      "failure_consequence": "isr_fit_contract_blocked; resonance-parameter fits remain diagnostics only",
+      "passes_human_gate": false,
+      "phase3_contribution": "No Phase 3 implementation ownership; Phase 3 only preserves non-final handoff status.",
+      "phase4c_authorized": false,
+      "quantitative_result": {
+        "phase3_isr_fit_implementations": 0
+      },
+      "source_keys": [
+        "phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md"
+      ],
+      "status": "isr_fit_contract_blocked",
+      "v6_status": "reduced_toy_diagnostic_not_zfitter_equivalent",
+      "validation_procedure": "No ISR-convoluted fit is implemented or validated in Phase 3."
+    }
+  ],
+  "created_utc": "2026-05-24T19:43:09+00:00",
+  "final_results_authorized": false,
+  "human_gate_package_ready": false,
+  "luminosity_derived_from_counts": false,
+  "phase4c_authorized": false,
+  "scope_source": "phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md",
+  "status": "phase3_scope_reopen_hadronic_handoff_blocked_for_final_results",
+  "table21_used_for_calibration": false,
+  "table21_used_for_mapping_or_correction": false
+}
