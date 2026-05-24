@@ -238,7 +238,7 @@ def plot_covariance_sources(decomposition: dict[str, Any]) -> None:
     ax.set_ylabel("Reduced trace fraction [%]")
     ax.set_xlabel("Covariance source")
     ax.set_ylim(0.0, 105.0)
-    ax.legend(fontsize="x-small", loc="upper right")
+    ax.legend(fontsize="x-small", loc="upper right", frameon=True, framealpha=1.0)
     mh.mpl_magic(ax)
     label(ax)
     save(fig, "thrust_covariance_source_trace")
@@ -251,8 +251,8 @@ def plot_response_semantics(response: dict[str, Any], result: dict[str, Any]) ->
     nominal_diag = np.diag(nominal)
     before_diag = np.diag(before)
     fig, ax = plt.subplots(figsize=(10, 10))
-    ax.plot(centers, nominal_diag, marker="o", linestyle="none", label="t to tgen")
-    ax.plot(centers, before_diag, marker="s", linestyle="none", label="t to matched tgenBefore")
+    ax.plot(centers, nominal_diag, marker="o", linestyle="none", label="Nominal truth response")
+    ax.plot(centers, before_diag, marker="s", linestyle="none", label="Matched alternate truth response")
     ax.set_xlabel(r"Particle-level $\tau = 1 - T$")
     ax.set_ylabel("Same-bin response probability")
     ax.set_xlim(float(np.min(array(result, "bin_edges_tau"))), float(np.max(array(result, "bin_edges_tau"))))
@@ -303,9 +303,19 @@ def plot_detector_cascade(regression_audit: dict[str, Any], result: dict[str, An
         return
     centers = array(result, "bin_centers_tau")
     fig, ax = plt.subplots(figsize=(10, 10))
+    partition_labels = {
+        "peak": "Peak",
+        "1994_near_peak": "1994 near-peak",
+    }
     for row in regression_audit["rows"]:
         ratio = np.asarray(row["detector_data_mc_ratio"], dtype=np.float64)
-        ax.plot(centers, ratio, marker="o", linestyle="none", label=row["partition"])
+        ax.plot(
+            centers,
+            ratio,
+            marker="o",
+            linestyle="none",
+            label=partition_labels.get(row["partition"], row["partition"]),
+        )
     ax.axhline(1.0, color="black", linestyle="-", linewidth=1)
     ax.axhline(0.95, color="tab:gray", linestyle="--", linewidth=1)
     ax.set_xlabel(r"Detector-level $\tau = 1 - T$")

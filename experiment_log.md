@@ -1,5 +1,35 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 4a v4 plot re-validation fixer iteration 2
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the
+  three Category A plot-quality findings in
+  `phase4_inference/4a_expected/review/validation/analysis_note_4a_v4_plot_rereview_20260524T.md`.
+- Process limitation: repository instructions require subagents to run as
+  `model: "opus"`, but this spawn interface exposes no opus/model override.
+  This fixer proceeded under the inherited model and records the limitation in
+  `phase4_inference/logs/fixer_4a_v4_plot_iteration2_20260524T.md`.
+- Tooling limitation: no dedicated Read tool is exposed and `rg` is
+  unavailable; complete-file shell fallbacks were used for required context,
+  and all analysis execution will use pixi.
+- Planned minimum effective fix: replace raw visible legend labels in the
+  detector-cascade and response-semantics diagnostic plots, make the
+  covariance-source threshold legend readable, regenerate the affected Phase
+  4a expected figures, and run the required plot/artifact checks.
+- Scope guard: no final `M_Z`, `Gamma_Z`, `sigma0_had`, local
+  lepton-channel results, local `R_l`, local `N_nu`, unsupported `alpha_s`,
+  or D19 observed/full-result paths are changed or revived.
+- Completed the targeted display fixes in
+  `phase4_inference/src/plot_p4a_expected.py`: detector-cascade partition
+  identifiers now render as publication labels, response-semantics branch
+  labels now render as reader-facing descriptions, and the covariance-source
+  threshold legend now has an opaque frame.
+- Regenerated plots with `pixi run p4a-plots`; restored non-target figure
+  changes from the whole-script regeneration so the retained figure changes
+  are limited to the three requested figure pairs.
+- Verification passed: `pixi run lint-plots`, `pixi run p4a-check`, visual
+  inspection of the three affected PNGs, and `git diff --check`.
+
 ## 2026-05-24 UTC - Hadronic correction/off-peak phase-transition guard fixer
 
 - Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the
