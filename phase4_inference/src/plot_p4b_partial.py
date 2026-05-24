@@ -296,7 +296,6 @@ def plot_whitened_residuals(comparisons: dict[str, Any], partition: str, name: s
     ax.set_ylim(-y_limit, y_limit)
     ax.set_ylabel("Whitened residual")
     ax.set_xlabel("Reduced-covariance eigenmode")
-    ax.legend(fontsize="x-small", loc="upper center", bbox_to_anchor=(0.5, 1.10))
     label(ax)
     save(fig, name)
 

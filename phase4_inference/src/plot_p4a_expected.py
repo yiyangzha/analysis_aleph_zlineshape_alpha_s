@@ -332,7 +332,7 @@ def plot_lineshape_readiness(status: dict[str, Any]) -> None:
     ax.set_xlim(-0.1, 1.1)
     ax.legend(fontsize="x-small", loc="upper right")
     mh.mpl_magic(ax)
-    label(ax, kind="Open Data")
+    label(ax, kind="Open Data", loc=0)
     save(fig, "hadronic_lineshape_readiness")
 
 

@@ -64,6 +64,10 @@ def main() -> None:
         [item["name"], item["provenance"]]
         for item in hadronic["active_inputs"]
     ]
+    if "theory_input" in table.get("provenance_classes", []) and not any(
+        row[1] == "theory_input" for row in provenance_rows
+    ):
+        provenance_rows.append(["ISR-convoluted Breit-Wigner model requirement", "theory_input"])
     status_rows = [
         ["Fully independent four-channel reproduction", branch_status["independent_four_channel_status"]],
         ["Hadronic lineshape continuation", hadronic["status"]],

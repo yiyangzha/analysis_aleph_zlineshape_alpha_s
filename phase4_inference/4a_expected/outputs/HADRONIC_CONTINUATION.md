@@ -37,6 +37,7 @@ scope.
 | archived selected hadronic yields | measured_from_archived_data |
 | MC hadronic efficiency candidates | measured_from_MC |
 | ALEPH Table 4 energies and luminosities | published_external_input |
+| ISR-convoluted Breit-Wigner model requirement | theory_input |
 
 The anti-tautology guard is unchanged: no luminosity is derived from archived
 counts. Published ALEPH Table 4 luminosities and energies are external inputs,

@@ -1,5 +1,33 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Hadronic continuation plot/provenance fixer
+
+- Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the
+  corrected-scope Phase 4 hadronic continuation review iteration.
+- Process limitation: repository instructions require subagents to run as
+  `model: "opus"`, but this execution tool exposes no opus selector. This
+  fixer proceeds under the inherited model and records the limitation in
+  `phase4_inference/logs/fixer_hadronic_continuation_plots_20260524T.md`.
+- Tooling limitation: no dedicated Read tool is exposed in this session, so
+  complete-file local reads were used as fallback. One discovery command used
+  `head` while locating `theory_input` occurrences; no analysis content was
+  edited from that truncated output.
+- Approved scope: repair two plot-layout issues and mirror the `theory_input`
+  provenance class in the hadronic continuation prose table. No physics
+  methods, numerical event counts, branch status logic, D19 status,
+  full-data/unblinding status, local lepton quantities, count-derived
+  luminosities, or final hadronic fit results will be changed.
+- Completed the targeted source fixes: Phase 4a hadronic readiness now places
+  the ALEPH label above the axes; Phase 4b whitened-residual plots no longer
+  draw the redundant legend in the mplhep label band; the generated hadronic
+  continuation addendum includes the `theory_input` provenance row.
+- Regenerated the affected artifacts with `pixi run p4a-plots`,
+  `pixi run p4b-plots`, and `pixi run p4a-hadronic-artifact`.
+  Verification passed: `pixi run p4a-check`, `pixi run p4b-check`,
+  `pixi run lint-plots`, and `git diff --check`. The intentional D19 gate
+  still exits nonzero with `D19 unsupported_downscope_required: downstream
+  Phase 4 rerun is blocked by the Phase 3 gate`.
+
 ## 2026-05-24 UTC - Phase 4a hadronic continuation executor
 
 - Executor role started from `/sandbox/work/jfc/src/agents/executor.md` for a
