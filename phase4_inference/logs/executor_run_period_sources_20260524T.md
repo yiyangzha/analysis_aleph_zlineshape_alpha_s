@@ -37,3 +37,11 @@ Date: 2026-05-24 UTC
 - Wrote source-recovery artifacts:
   `phase4_inference/input_recovery/outputs/run_period_source_recovery.md` and
   `phase4_inference/input_recovery/outputs/run_period_source_recovery.json`.
+
+## Verification
+
+- Validated machine-readable JSON with
+  `pixi run py -m json.tool phase4_inference/input_recovery/outputs/run_period_source_recovery.json`.
+- Ran `git diff --check`; no whitespace errors were reported.
+- No analysis scripts or figures were added, so no further pixi analysis task
+  was required for this source-only pass.

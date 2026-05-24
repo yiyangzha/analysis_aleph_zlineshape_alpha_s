@@ -29,6 +29,9 @@
   `phase4_inference/input_recovery/outputs/run_period_source_recovery.json`.
   Executive status is `partial_source_found`; no source unblocks final
   hadronic cross sections or lineshape parameters.
+- Verification passed: JSON validation with `pixi run py -m json.tool
+  phase4_inference/input_recovery/outputs/run_period_source_recovery.json` and
+  `git diff --check`. No scripts or figures were added.
 
 ## 2026-05-24 UTC - Phase 4a hadronic period-mapping executor
 
