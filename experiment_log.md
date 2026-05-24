@@ -16,6 +16,19 @@
 - Wrote the required plan artifact
   `phase4_inference/input_recovery/plan_run_period_sources.md` before primary
   source-recovery artifact content.
+- Recovered partial public source context from the 2024 ALEPH-to-EDM4hep
+  DPHEP slide deck: limited 1995 low/peak/high run ranges and CLAS 16
+  hadronic-cut context. Classified as partial context only because it does not
+  define full Table 4 mapping, local archive denominator semantics, sampling
+  fractions, or covariance.
+- Rechecked ALEPH Ref. 41 URL variants for ALEPH 99-086 / PHYSIC 99-033; the
+  targets still redirect to `aleph.web.cern.ch` and return HTTP 403. The
+  complementary covariance/source package remains unrecovered.
+- Wrote
+  `phase4_inference/input_recovery/outputs/run_period_source_recovery.md` and
+  `phase4_inference/input_recovery/outputs/run_period_source_recovery.json`.
+  Executive status is `partial_source_found`; no source unblocks final
+  hadronic cross sections or lineshape parameters.
 
 ## 2026-05-24 UTC - Phase 4a hadronic period-mapping executor
 

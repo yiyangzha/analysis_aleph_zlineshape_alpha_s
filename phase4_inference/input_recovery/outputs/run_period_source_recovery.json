@@ -1,0 +1,91 @@
+{
+  "date_utc": "2026-05-24",
+  "executive_status": "partial_source_found",
+  "scope": {
+    "final_cross_sections_derived": false,
+    "final_lineshape_parameters_quoted": false,
+    "d19_thrust_revived": false
+  },
+  "sources": [
+    {
+      "source": "ALEPH Collaboration, Measurement of the Z Resonance Parameters at LEP, CERN-EP-99-104 / EPJ C 14 (2000) 1-50",
+      "url": "https://cds.cern.ch/record/396345",
+      "pdf_url": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf",
+      "claim_checked": "Official Table 4 period labels/luminosities, hadronic correction candidates, Table 21 references, Ref. 41 pointer.",
+      "result": "Confirms official publication inputs and correction candidates; does not map local merged RunNo/file content to Table 4 rows or archive sampling.",
+      "strength": "confirmed_primary_for_published_inputs_partial_context_for_local_mapping"
+    },
+    {
+      "source": "ALEPH Ref. 41 complementary information, ALEPH 99-086 / PHYSIC 99-033",
+      "url": "http://alephwww.cern.ch/ALPUB/paper/paper 99.html",
+      "claim_checked": "Complementary systematic errors, correlation matrices, and possible period/source metadata.",
+      "result": "Not recovered; 2026-05-24 URL checks redirect to aleph.web.cern.ch and return HTTP 403 for encoded-space and no-space variants.",
+      "strength": "negative_evidence"
+    },
+    {
+      "source": "Jacopo Fanini, ALEPH DATA IN EDM4HEP, DPHEP Workshop, 2024-10-02",
+      "url": "https://indico.cern.ch/event/1432766/contributions/6096160/attachments/2939068/5162972/ALEPH2EDM4hep_DPHEP.pdf",
+      "claim_checked": "ALEPH preservation context, MIT-format semantics, limited 1995 run ranges, and CLAS 16 cuts.",
+      "result": "Provides 1995 low/peak/high run ranges 41600-41750, 41751-41950, and 41951-42499, plus CLAS 16 hadronic-cut context. Does not define full Table 4 mapping, local archive denominator, sampling fraction, or covariance.",
+      "strength": "confirmed_secondary_partial_context"
+    },
+    {
+      "source": "Local hadronic period mapping diagnostic",
+      "path": "phase4_inference/4a_expected/outputs/HADRONIC_PERIOD_MAPPING.md",
+      "claim_checked": "Whether local branches expose period or denominator semantics.",
+      "result": "Local branches include RunNo, EventNo, year, and Energy, but no official Table 4 period label, luminosity denominator, prescale, or sampling branch.",
+      "strength": "confirmed_local_diagnostic"
+    },
+    {
+      "source": "HEPData and public indexed searches",
+      "url": "https://www.hepdata.net/search/?collaboration=ALEPH&observables=SIG&page=1&q=&sort_by=title&sort_order=&subject_areas=hep-ex",
+      "claim_checked": "Machine-readable final ALEPH 1999 Zedometry period/covariance package.",
+      "result": "No final ALEPH 1999 Zedometry period/covariance package recovered.",
+      "strength": "negative_evidence"
+    }
+  ],
+  "recovered_semantics": {
+    "official_table4_periods_and_luminosities": {
+      "status": "confirmed_primary",
+      "source": "ALEPH CERN-EP-99-104 Table 4",
+      "local_applicability": "published_external_input_only"
+    },
+    "limited_1995_run_ranges": [
+      {
+        "label_in_source": "low",
+        "energy_gev_in_source": 89.44,
+        "run_range": "41600-41750",
+        "event_count_in_source": 10440,
+        "strength": "partial_context"
+      },
+      {
+        "label_in_source": "peak",
+        "energy_gev_in_source": 91.22,
+        "run_range": "41751-41950",
+        "event_count_in_source": 53977,
+        "strength": "partial_context"
+      },
+      {
+        "label_in_source": "high",
+        "energy_gev_in_source": 92.97,
+        "run_range": "41951-42499",
+        "event_count_in_source": 13572,
+        "strength": "partial_context"
+      }
+    ],
+    "archive_sampling_fraction": {
+      "status": "not_recovered",
+      "notes": "No source defines a prescale, sampling, skim, retention, or archive fraction for the local selected hadronic ROOT files."
+    },
+    "local_table9_correction_applicability": {
+      "status": "not_recovered",
+      "notes": "EP-99-104 Table 9 remains an official correction candidate, but no source proves denominator equivalence for the local compact aftercut archive."
+    },
+    "ref41_covariance_package": {
+      "status": "not_recovered",
+      "notes": "Old ALEPH ALPUB URLs remain inaccessible with HTTP 403 after redirect."
+    }
+  },
+  "unblocking_request": "Please provide the official ALEPH 1990-1995 Z-scan run-period mapping and local archive metadata needed to connect RunNo, file names, and energy metadata in the archived selected hadronic ROOT files to ALEPH Table 4 period labels and luminosity denominators. The needed package should include run-number ranges for each Table 4 row, any prescale/skim/archive sampling fraction or MIT-format subsample semantics, treatment of peak-no-sical and peak-pre-scan rows whose luminosities are indicative from selected hadrons, and the ALEPH Ref. 41 covariance/source package or equivalent correction and covariance metadata. If EP-99-104 Table 9 hadronic efficiency/background corrections are intended to apply to the archived aftercut ROOT files, please provide the selection-equivalence or closure documentation establishing that denominator match.",
+  "impact": "Partial context only. The hadronic lineshape branch remains active_preparation_fit_not_quoted; final cross sections and final lineshape parameters remain blocked."
+}

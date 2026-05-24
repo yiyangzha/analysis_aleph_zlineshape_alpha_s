@@ -125,3 +125,30 @@
 - Classification: published candidates only. They do not remove local
   compact-aftercut applicability, full generated-to-selected efficiency,
   off-peak local correction, or full covariance/model blockers.
+
+## 2026-05-24 UTC - Run-period public source recovery for hadronic lineshape
+
+- LEP RAG/corpus tools remain unavailable in this executor session, so public
+  authoritative sources were used as fallback.
+- Rechecked ALEPH CERN-EP-99-104 on CERN CDS:
+  https://cds.cern.ch/record/396345 and
+  https://cds.cern.ch/record/396345/files/ep-99-104.pdf. Confirmed that the
+  source provides official Table 4 periods/luminosities, Table 9 hadronic
+  correction candidates, Table 21 reference cross sections, and the Ref. 41
+  pointer, but not a local ROOT archive period/sampling map.
+- Rechecked Ref. 41 URL variants for ALEPH 99-086 / PHYSIC 99-033:
+  `http://alephwww.cern.ch/ALPUB/paper/paper%2099.html`,
+  `http://alephwww.cern.ch/ALPUB/paper/paper99.html`,
+  `https://aleph.web.cern.ch/ALPUB/paper/paper%2099.html`, and
+  `https://aleph.web.cern.ch/ALPUB/paper/paper99.html`. On 2026-05-24 the
+  old URLs redirect to `aleph.web.cern.ch` and the target returns HTTP 403.
+- Searched public web for ALEPH 99-086 / PHYSIC 99-033, complementary
+  information, HEPData ALEPH final Zedometry covariance, ALEPH run-number
+  ranges, Mini-DST/MIT-format sampling, and CLAS 16 terms. No public final
+  Ref. 41 covariance package or full 1990-1995 run-period map was recovered.
+- Recovered partial run-range context from Jacopo Fanini, "ALEPH DATA IN
+  EDM4HEP", DPHEP Workshop 2024:
+  https://indico.cern.ch/event/1432766/contributions/6096160/attachments/2939068/5162972/ALEPH2EDM4hep_DPHEP.pdf.
+  The slides give 1995 low/peak/high run ranges and CLAS 16 hadronic-cut
+  context, but do not define local archive sampling fractions or full ALEPH
+  Table 4 mapping.
