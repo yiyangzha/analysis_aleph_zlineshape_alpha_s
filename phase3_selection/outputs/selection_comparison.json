@@ -4,7 +4,7 @@
     "explicit_loose": "Explicit loose hadronic diagnostic selection",
     "explicit_tight": "Explicit tight hadronic diagnostic selection"
   },
-  "created_utc": "2026-05-23T11:43:29+00:00",
+  "created_utc": "2026-05-24T08:20:45+00:00",
   "final_diagnostic_approach": "archive_passes_all",
   "selection_comparison": {
     "archive_passes_all": {

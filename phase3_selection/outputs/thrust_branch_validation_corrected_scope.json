@@ -43,7 +43,7 @@
       "nChargedHadrons_GT0p4Thrust"
     ]
   },
-  "created_utc": "2026-05-23T11:44:00+00:00",
+  "created_utc": "2026-05-24T08:21:15+00:00",
   "d19_semantics_warning": "Branch presence and numerical recomputation do not by themselves prove neutrino, FSR, ISR, or stable-particle semantics. Phase 4 must use cited/published semantics or validated archive documentation before final unfolding.",
   "observable": "tau = 1 - Thrust",
   "provenance": {
@@ -57,7 +57,7 @@
       {
         "algorithm": "iterative multi-start maximization of sum |p dot n| / sum |p| using reconstructed px/py/pz",
         "archive_branch": "t/Thrust",
-        "elapsed_seconds": 0.8472716439282522,
+        "elapsed_seconds": 0.8525904450798407,
         "entries_processed": 1000,
         "entries_requested": 1000,
         "file": "LEP1Data1992_recons_aftercut-MERGED.root",
@@ -74,7 +74,7 @@
       {
         "algorithm": "iterative multi-start maximization of sum |p dot n| / sum |p| using reconstructed px/py/pz",
         "archive_branch": "t/Thrust",
-        "elapsed_seconds": 0.8529258479829878,
+        "elapsed_seconds": 0.8587009640177712,
         "entries_processed": 1000,
         "entries_requested": 1000,
         "file": "LEP1MC1994_recons_aftercut-001.root",

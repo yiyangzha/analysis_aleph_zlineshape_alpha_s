@@ -154,14 +154,14 @@
     "Thrust_neutral",
     "nChargedHadrons_GT0p4Thrust"
   ],
-  "created_utc": "2026-05-24T03:58:54+00:00",
+  "created_utc": "2026-05-24T08:22:02+00:00",
   "no_tuning_guard": "The Phase 4b 10 percent data are diagnostic origin evidence only and are not used to choose a branch.",
   "observable": "tau = 1 - detector-level thrust branch",
   "scope": "Phase 3 regression audit of detector-level thrust branch semantics after Phase 4a cascade",
   "stratified_recompute": {
     "algorithm": "iterative multi-start maximization of sum |p dot n| / sum |p| using reconstructed px/py/pz",
     "data_events_per_file_scan_group_target": 25,
-    "elapsed_seconds": 8.939526936039329,
+    "elapsed_seconds": 8.923838905990124,
     "mc_events_per_representative_file_target": 50,
     "representative_mc_files": [
       "LEP1MC1994_recons_aftercut-001.root",

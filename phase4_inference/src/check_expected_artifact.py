@@ -31,6 +31,12 @@ COVARIANCE_DECOMPOSITION = RESULTS / "thrust_covariance_decomposition.json"
 REDUCED_COVARIANCE_DIAGNOSTICS = RESULTS / "thrust_reduced_covariance_diagnostics.json"
 REGRESSION_AUDIT_FROM_4B = RESULTS / "thrust_regression_audit_from_4b.json"
 COMMITMENT_STATUS = RESULTS / "commitment_status_phase4a.json"
+HADRONIC_INPUT_TABLE = OUT / "hadronic_lineshape_input_table.json"
+HADRONIC_CONTINUATION = OUT / "HADRONIC_CONTINUATION.md"
+D19_THRUST_STATUS = RESULTS / "d19_thrust_status.json"
+PHASE4C_HADRONIC_STATUS = RESULTS / "phase4c_hadronic_status.json"
+PHASE4C_THRUST_STATUS = RESULTS / "phase4c_thrust_status.json"
+CORRECTED_SCOPE_BRANCH_STATUS = RESULTS / "corrected_scope_branch_status.json"
 FIGURES = OUT / "figures"
 
 
@@ -61,6 +67,12 @@ def main() -> None:
         REDUCED_COVARIANCE_DIAGNOSTICS,
         REGRESSION_AUDIT_FROM_4B,
         COMMITMENT_STATUS,
+        HADRONIC_INPUT_TABLE,
+        HADRONIC_CONTINUATION,
+        D19_THRUST_STATUS,
+        PHASE4C_HADRONIC_STATUS,
+        PHASE4C_THRUST_STATUS,
+        CORRECTED_SCOPE_BRANCH_STATUS,
     ]:
         if not required.exists():
             raise FileNotFoundError(required)
@@ -76,6 +88,11 @@ def main() -> None:
     reduced_covariance = json.loads(REDUCED_COVARIANCE_DIAGNOSTICS.read_text())
     regression_audit = json.loads(REGRESSION_AUDIT_FROM_4B.read_text())
     commitment_status = json.loads(COMMITMENT_STATUS.read_text())
+    hadronic_input_table = json.loads(HADRONIC_INPUT_TABLE.read_text())
+    d19_thrust_status = json.loads(D19_THRUST_STATUS.read_text())
+    phase4c_hadronic_status = json.loads(PHASE4C_HADRONIC_STATUS.read_text())
+    phase4c_thrust_status = json.loads(PHASE4C_THRUST_STATUS.read_text())
+    branch_status = json.loads(CORRECTED_SCOPE_BRANCH_STATUS.read_text())
     non_null_results = {
         key: value
         for key, value in lineshape["physics_results"].items()
@@ -83,6 +100,33 @@ def main() -> None:
     }
     if non_null_results:
         raise RuntimeError(f"Forbidden hadronic lineshape results are non-null: {non_null_results}")
+    if lineshape.get("status") != "active_preparation_fit_not_quoted":
+        raise RuntimeError("Hadronic lineshape status must remain active for preparation")
+    if lineshape.get("phase4a_continuation_status") != "active":
+        raise RuntimeError("Hadronic lineshape continuation is not marked active")
+    if lineshape.get("phase4c_hadronic_status") != "not_authorized_until_phase4b_hadronic_gate":
+        raise RuntimeError("Phase 4c hadronic status is not split from the D19 thrust block")
+    if d19_thrust_status.get("status") != "unsupported_downscope_required":
+        raise RuntimeError("D19 thrust status must preserve unsupported_downscope_required")
+    if "hadronic lineshape input-table construction" not in d19_thrust_status.get("does_not_block", []):
+        raise RuntimeError("D19 status does not explicitly spare hadronic lineshape continuation")
+    if phase4c_hadronic_status.get("blocked_by_d19_thrust_status"):
+        raise RuntimeError("Phase 4c hadronic status is incorrectly blocked by D19 thrust")
+    if not phase4c_thrust_status.get("blocked_by_d19_thrust_status"):
+        raise RuntimeError("Phase 4c thrust status is not blocked by D19 thrust")
+    if branch_status.get("scope_correction") != "D19 downscope blocks only thrust/D19 downstream use, not hadronic lineshape continuation.":
+        raise RuntimeError("Corrected branch status missing D19-vs-hadronic scope correction")
+    provenance_classes = set(hadronic_input_table.get("provenance_classes", []))
+    expected_provenance = {
+        "measured_from_archived_data",
+        "measured_from_MC",
+        "published_external_input",
+        "theory_input",
+    }
+    if provenance_classes != expected_provenance:
+        raise RuntimeError(f"Hadronic input table provenance classes are wrong: {provenance_classes}")
+    if any(row["cross_section"]["value_nb"] is not None for row in hadronic_input_table["rows"]):
+        raise RuntimeError("Hadronic continuation table quoted a non-final cross-section")
     if references["N_nu"]["local_independent_measurement"]:
         raise RuntimeError("N_nu is incorrectly labelled as a local independent measurement")
     if references["R_l"]["local_independent_measurement"]:
@@ -104,6 +148,7 @@ def main() -> None:
         "unsupported_downscope_required",
         "superseded for thrust",
         "Hadronic Lineshape Readiness",
+        "hadronic lineshape branch is active",
         "Named Covariance Decomposition",
         "Detector-Level Cascade Diagnostic",
         "input_provenance.json",
@@ -193,6 +238,22 @@ def main() -> None:
         raise RuntimeError("Phase 4a D19 commitment row is not marked unsupported_downscope_required")
     if downstream_d19.get("phase4b_human_gate_status") != "blocked_by_phase3_d19_downscope":
         raise RuntimeError("Phase 4b human-gate status is not blocked by the Phase 3 D19 downscope")
+    if downstream_d19.get("phase4c_hadronic_status") != "not_authorized_until_phase4b_hadronic_gate":
+        raise RuntimeError("Commitment status does not split Phase 4c hadronic status from D19 thrust")
+    if downstream_d19.get("phase4c_thrust_status") != "blocked_by_phase3_d19_downscope":
+        raise RuntimeError("Commitment status does not preserve the D19 thrust Phase 4c block")
+
+    continuation_text = HADRONIC_CONTINUATION.read_text()
+    continuation_required = [
+        "D19 status `unsupported_downscope_required` blocks the current thrust",
+        "does not block the hadronic archived-data lineshape preparation",
+        "Published-input-derived `R_l`, `N_nu`",
+        "alpha_s quantities may appear only as external/reference-derived quantities",
+        "No physics result is quoted here",
+    ]
+    missing_continuation = [phrase for phrase in continuation_required if phrase not in continuation_text]
+    if missing_continuation:
+        raise RuntimeError(f"Hadronic continuation artifact missing required phrase(s): {missing_continuation}")
 
     log.info("Phase 4a forbidden-result consistency check passed")
 

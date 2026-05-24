@@ -1,0 +1,30 @@
+{
+  "blocks": [
+    "thrust_alpha_s",
+    "observed_thrust_result",
+    "D19-based Phase 4b approval",
+    "Phase 4c thrust result"
+  ],
+  "branch": "d19_thrust",
+  "created_utc": "2026-05-24T08:22:34+00:00",
+  "does_not_block": [
+    "hadronic archived-data selected-yield preparation",
+    "hadronic lineshape input-table construction",
+    "published-input-derived external/reference R_l or N_nu context"
+  ],
+  "no_tuning_guard": "The Phase 4b 10 percent data are used only to diagnose the failure origin. They are not used to tune Phase 3 selection, branch choice, binning, correction factors, covariance sizes, systematic magnitudes, fit ranges, or method choice.",
+  "nominal_1994_near_peak_status": {
+    "chi2_ndf": 22.45166577685869,
+    "p_value": 1.2225575164546584e-38,
+    "status": "fail_chi2_alarm"
+  },
+  "nominal_peak_status": {
+    "chi2_ndf": 23.23012479024515,
+    "p_value": 4.1419635703757814e-40,
+    "status": "fail_chi2_alarm"
+  },
+  "phase4b_thrust_human_gate_status": "blocked_by_phase3_d19_downscope",
+  "phase4c_thrust_status": "blocked_by_phase3_d19_downscope",
+  "source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+  "status": "unsupported_downscope_required"
+}

@@ -11,7 +11,7 @@ Final D19 status: **`unsupported_downscope_required`**. The nominal stored `pass
 | peak | fail_chi2_alarm | 209.1 | 9 | 23.23 | 4.14e-40 | 0.9508 | 0.9651 |
 | 1994_near_peak | fail_chi2_alarm | 202.1 | 9 | 22.45 | 1.22e-38 | 0.949 | 0.9605 |
 
-Because the status is `unsupported_downscope_required`, Phase 4a and Phase 4b must not be rerun as a narrow technical fix. The downstream cascade now needs a separate note-writer, typesetter, and review treatment for the scope change.
+Because the status is `unsupported_downscope_required`, the D19/thrust portions of Phase 4a and Phase 4b must not be rerun as a narrow technical fix. This D19 finding does not block the hadronic lineshape continuation branch; it blocks thrust alpha_s, observed thrust, D19-based human-gate approval, and Phase 4c thrust use.
 
 ## No-Tuning Guard
 
@@ -125,4 +125,4 @@ The selected peak sample still has poor detector-level modelling in several supp
 
 ## Required Cascade
 
-Phase 4b human-gate approval and Phase 4c remain blocked. The next approved scope should rebuild the analysis note around the D19 downscope, run the required note-writing/typesetting path, and submit the changed scope for review before any downstream validation or full-data unblinding.
+D19-based Phase 4b human-gate approval and Phase 4c thrust remain blocked. The hadronic lineshape branch remains active as preparation and must receive its own non-circular input completion, note-writing/typesetting path, and review before any hadronic downstream validation or full-data unblinding.

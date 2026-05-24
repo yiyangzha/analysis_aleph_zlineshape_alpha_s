@@ -1,5 +1,39 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 4a hadronic continuation executor
+
+- Executor role started from `/sandbox/work/jfc/src/agents/executor.md` for a
+  corrected-scope Phase 4 continuation. Repository instructions require
+  `model: "opus"` for analysis subagents, but this execution interface exposes
+  no opus override; this executor proceeded under the inherited model and
+  recorded the limitation in
+  `phase4_inference/logs/executor_hadronic_continuation_20260524T.md`.
+- No dedicated Read tool is exposed in this session. Complete-file local reads
+  and complete-file structured parsing were used instead; chunk-limited
+  `cat`/`sed`/`head`/`tail` inspection patterns were not used. `rg` is also
+  unavailable, so `find`/`grep` fallbacks were used.
+- Wrote `phase4_inference/4a_expected/hadronic_continuation_plan.md` before
+  code edits.
+- Checked visible environment variables, common CLI entry points, and local
+  `/sandbox/work/jfc` file names for LEP corpus/RAG/MCP interfaces. No usable
+  interface was exposed, so the continuation relies on already recovered
+  authoritative ALEPH/LEP sources and does not invent source values.
+- Implemented the hadronic continuation branch split: D19 now blocks only the
+  current thrust alpha_s, observed thrust, D19-based Phase 4b gate, and Phase
+  4c thrust paths. Hadronic lineshape input-table preparation remains active
+  but does not quote `M_Z`, `Gamma_Z`, `sigma0_had`, cross sections, local
+  `R_l`, local `N_nu`, or full-data results.
+- Verification passed: `pixi run p3-corrected-scope`,
+  `pixi run p3-regression-artifact-from-4a && pixi run
+  p3-regression-check-from-4a`, `pixi run p4a-status`,
+  `pixi run p4a-hadronic-continuation`, `pixi run p4a-hadronic-artifact`,
+  `pixi run p4a-check`, `pixi run p4b-partial`, `pixi run p4b-artifact`,
+  `pixi run p4b-check`, `pixi run lint-plots`, `git diff --check`, and
+  `pixi run all`.
+- Separate D19 gate verified: `pixi run d19-thrust-downstream-gate` exits
+  nonzero intentionally with `D19 unsupported_downscope_required: downstream
+  Phase 4 rerun is blocked by the Phase 3 gate`.
+
 ## 2026-05-24 UTC - Phase 4b v3 arbiter
 
 - Arbiter role started from `/sandbox/work/jfc/src/agents/arbiter.md` for the

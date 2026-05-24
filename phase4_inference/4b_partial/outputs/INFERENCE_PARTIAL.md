@@ -4,7 +4,7 @@
 
 This Phase 4b artifact records the fixed-seed 10 percent archived-data validation for the corrected hadronic/thrust scope. The partial unblinding uses seed `2026052304`, fraction `0.1`, and hash method `blake2b_digest64_seed_file_entry_run_event`. It is a data-readiness diagnostic only and not a final observed result: no Phase 4c observed result, full-data corrected thrust distribution, local lepton-channel measurement, local `R_l`, local `N_nu`, local `R_l`-based alpha_s, or count-derived luminosity is produced.
 
-**Supersession status after reviewed Phase 3 regression:** this Phase 4b artifact is retained as fixed-seed 10 percent audit history only. The reviewed Phase 3 regression sets D19 to `unsupported_downscope_required` in `phase3_selection/outputs/phase3_regression_d19_status_from_4a.json`: nominal peak detector-level `Thrust` fails with chi2/ndf = 23.2301 and p = 4.14e-40, and `1994_near_peak` fails with chi2/ndf = 22.4517 and p = 1.22e-38. Therefore this artifact is superseded for thrust alpha_s, observed thrust results, Phase 4b human-gate approval, and Phase 4c; a separate downstream scope-change note and review are required before any such use.
+**Supersession status after reviewed Phase 3 regression:** this Phase 4b artifact is retained as fixed-seed 10 percent D19/thrust audit history only. The reviewed Phase 3 regression sets D19 to `unsupported_downscope_required` in `phase3_selection/outputs/phase3_regression_d19_status_from_4a.json`: nominal peak detector-level `Thrust` fails with chi2/ndf = 23.2301 and p = 4.14e-40, and `1994_near_peak` fails with chi2/ndf = 22.4517 and p = 1.22e-38. Therefore this artifact is superseded for thrust alpha_s, observed thrust results, D19-based Phase 4b human-gate approval, and Phase 4c thrust use. This D19 downscope does not block the hadronic lineshape continuation branch; hadronic Phase 4c is not authorized until a hadronic Phase 4b gate exists.
 
 The deterministic split scanned 3,050,610 entries and retained 305,413 entries, giving a fraction of 0.100115. The 10 percent selected hadronic diagnostic contains 289,131 selected events, with 289,131 selected events inside the tau binning used by the Phase 4a correction. The selected-key digest is `835d24b1caca6aa95fc5ad0ad5caa19c`, which is the reproducibility fingerprint for this partial-unblinding sample.
 
@@ -179,15 +179,14 @@ Phase 4b adds split and yield diagnostics but does not resolve the input blocker
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |
-| published luminosity | partial | ALEPH Table 4 transcribed; exact local period assignment still preparation-only |
-| published beam energy | partial | ALEPH Tables 2 and 4 transcribed; covariance convention unresolved |
-| luminosity covariance | partial | ALEPH Tables 5-7 transcribed; active covariance not yet built |
-| exact local period mapping | blocked | local files are merged and lack paper period labels |
-| hadronic backgrounds | blocked | no source-specific published/control uncertainties activated |
-| hadronic efficiency and acceptance | partial | near-peak local MC conditional efficiency exists; off-peak acceptance absent |
-| off-peak detector modelling | blocked | conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency |
-| ISR-convoluted fit model | blocked | not implemented until non-circular corrected cross-section inputs exist |
-| full fit covariance | blocked | Ref. 41 or equivalent covariance package not recovered and activated |
+| published luminosity | partial | ALEPH Table 4 rows are transcribed; rows marked indicative_from_selected_hadrons are not independent luminosity inputs. |
+| published beam energy | partial | ALEPH Table 4 energies are transcribed; Table 2 covariance is not activated numerically. |
+| archived selected hadronic yields | active | Phase 3 corrected-scope selected yields are assigned to Table 4 rows by same-year nearest energy. |
+| hadronic backgrounds | blocked | source-specific published or control-derived fractions and uncertainties are not activated. |
+| hadronic efficiency and acceptance | partial | local MC provides candidate aftercut-retention efficiency only; full generated-to-selected and off-peak acceptance are unavailable. |
+| off-peak detector modelling | blocked | local detector MC is single-energy near-peak MC. |
+| ISR-convoluted fit model | blocked | not implemented until non-circular corrected cross-section inputs exist. |
+| full fit covariance | blocked | beam-energy, luminosity, background, efficiency, and statistical covariance are not activated in one reviewed fit covariance. |
 
 ![Hadronic lineshape readiness at Phase 4b. The statuses carry forward the Phase 4a readiness assessment after adding 10 percent split diagnostics. Exact period mapping, backgrounds, off-peak acceptance, ISR modelling, and active covariance remain insufficient for a non-circular lineshape fit.](figures/partial_lineshape_readiness.pdf)
 
@@ -210,15 +209,16 @@ Published-input-derived `R_l`, `N_nu`, and width quantities remain external refe
 | D15 | Corrected four-channel and hadronic-readiness guards are preserved, but the prior active thrust branch is superseded by the Phase 3 D19 downscope. |
 | D17 | Unfolding/correction conventions remain binding for any future thrust scope; current thrust diagnostics are audit-only after the D19 downscope. |
 | D18 | Published R_l and N_nu remain external reference context only. |
-| D19 | unsupported_downscope_required: reviewed Phase 3 nominal peak and 1994_near_peak detector-level thrust gates fail; this Phase 4b artifact is superseded for human-gate and Phase 4c use. |
+| D19 | unsupported_downscope_required: reviewed Phase 3 nominal peak and 1994_near_peak detector-level thrust gates fail; this Phase 4b artifact is superseded for D19-based human-gate and Phase 4c thrust use. |
 | D21 | Published-input anti-tautology rule preserved. |
 | D5 | Resolved guard remains active: no local four-channel classification is attempted. |
 | D7 | Blocked guard remains active: no local R_l is formed from archived aftercut files. |
 | D8 | Hadronic lineshape remains readiness-only; Phase 4b adds split diagnostics but no fit. |
-| downstream_d19_downscope | d19_status=unsupported_downscope_required; phase4b_human_gate_status=blocked_by_phase3_d19_downscope; phase4c_status=blocked |
+| downstream_d19_downscope | d19_status=unsupported_downscope_required; phase4b_human_gate_status=blocked_by_phase3_d19_downscope; phase4c_hadronic_status=not_authorized_until_phase4b_hadronic_gate; phase4c_thrust_status=blocked_by_phase3_d19_downscope |
 | phase4b_human_gate_status | blocked_by_phase3_d19_downscope |
 | phase4b_validation_status | review_required_chi2_alarm |
-| phase4c_status | blocked |
+| phase4c_hadronic_status | not_authorized_until_phase4b_hadronic_gate |
+| phase4c_thrust_status | blocked_by_phase3_d19_downscope |
 
 ## Machine-Readable Outputs
 
@@ -250,4 +250,4 @@ pixi run p4b
 
 ## Human Gate Status
 
-This artifact is **not** ready for Phase 4b human-gate approval. It is superseded for gate purposes by the reviewed Phase 3 D19 downscope: `phase3_regression_d19_status_from_4a.json` records `unsupported_downscope_required`, with nominal peak chi2/ndf = 23.2301 and p = 4.14e-40 and `1994_near_peak` chi2/ndf = 22.4517 and p = 1.22e-38. The next downstream package must be a separate scope-change note and review; Phase 4c remains blocked.
+This artifact is **not** ready for D19-based Phase 4b human-gate approval. It is superseded for gate purposes by the reviewed Phase 3 D19 downscope: `phase3_regression_d19_status_from_4a.json` records `unsupported_downscope_required`, with nominal peak chi2/ndf = 23.2301 and p = 4.14e-40 and `1994_near_peak` chi2/ndf = 22.4517 and p = 1.22e-38. Phase 4c thrust remains blocked. The hadronic lineshape branch remains active as preparation and needs its own non-circular input completion and Phase 4b gate before any hadronic Phase 4c result.

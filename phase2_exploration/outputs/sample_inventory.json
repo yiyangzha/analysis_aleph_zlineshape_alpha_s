@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-05-23T11:42:24+00:00",
+  "created_utc": "2026-05-24T08:19:40+00:00",
   "data_dir": "/sandbox/work/data",
   "files": [
     {
@@ -208774,7 +208774,7 @@
     "root_files_error": 0,
     "root_files_ok": 47,
     "schema_groups": {
-      "data:BoostedWTAR8Evt:5199496353619266374": [
+      "data:BoostedWTAR8Evt:-7809780320011522990": [
         "LEP1Data1992_recons_aftercut-MERGED.root",
         "LEP1Data1993_recons_aftercut-MERGED.root",
         "LEP1Data1994P1_recons_aftercut-MERGED.root",
@@ -208782,7 +208782,7 @@
         "LEP1Data1994P3_recons_aftercut-MERGED.root",
         "LEP1Data1995_recons_aftercut-MERGED.root"
       ],
-      "data:BoostedWTAktN2Evt:5199496353619266374": [
+      "data:BoostedWTAktN2Evt:-7809780320011522990": [
         "LEP1Data1992_recons_aftercut-MERGED.root",
         "LEP1Data1993_recons_aftercut-MERGED.root",
         "LEP1Data1994P1_recons_aftercut-MERGED.root",
@@ -208790,7 +208790,7 @@
         "LEP1Data1994P3_recons_aftercut-MERGED.root",
         "LEP1Data1995_recons_aftercut-MERGED.root"
       ],
-      "data:akR4ESchemeJetTree:3175567477359011514": [
+      "data:akR4ESchemeJetTree:-4817624059539386144": [
         "LEP1Data1992_recons_aftercut-MERGED.root",
         "LEP1Data1993_recons_aftercut-MERGED.root",
         "LEP1Data1994P1_recons_aftercut-MERGED.root",
@@ -208798,7 +208798,7 @@
         "LEP1Data1994P3_recons_aftercut-MERGED.root",
         "LEP1Data1995_recons_aftercut-MERGED.root"
       ],
-      "data:akR4WTAmodpSchemeJetTree:3175567477359011514": [
+      "data:akR4WTAmodpSchemeJetTree:-4817624059539386144": [
         "LEP1Data1992_recons_aftercut-MERGED.root",
         "LEP1Data1993_recons_aftercut-MERGED.root",
         "LEP1Data1994P1_recons_aftercut-MERGED.root",
@@ -208806,7 +208806,7 @@
         "LEP1Data1994P3_recons_aftercut-MERGED.root",
         "LEP1Data1995_recons_aftercut-MERGED.root"
       ],
-      "data:akR8ESchemeJetTree:3175567477359011514": [
+      "data:akR8ESchemeJetTree:-4817624059539386144": [
         "LEP1Data1992_recons_aftercut-MERGED.root",
         "LEP1Data1993_recons_aftercut-MERGED.root",
         "LEP1Data1994P1_recons_aftercut-MERGED.root",
@@ -208814,7 +208814,7 @@
         "LEP1Data1994P3_recons_aftercut-MERGED.root",
         "LEP1Data1995_recons_aftercut-MERGED.root"
       ],
-      "data:akR8WTAmodpSchemeJetTree:3175567477359011514": [
+      "data:akR8WTAmodpSchemeJetTree:-4817624059539386144": [
         "LEP1Data1992_recons_aftercut-MERGED.root",
         "LEP1Data1993_recons_aftercut-MERGED.root",
         "LEP1Data1994P1_recons_aftercut-MERGED.root",
@@ -208822,7 +208822,7 @@
         "LEP1Data1994P3_recons_aftercut-MERGED.root",
         "LEP1Data1995_recons_aftercut-MERGED.root"
       ],
-      "data:ktN2ESchemeJetTree:3175567477359011514": [
+      "data:ktN2ESchemeJetTree:-4817624059539386144": [
         "LEP1Data1992_recons_aftercut-MERGED.root",
         "LEP1Data1993_recons_aftercut-MERGED.root",
         "LEP1Data1994P1_recons_aftercut-MERGED.root",
@@ -208830,7 +208830,7 @@
         "LEP1Data1994P3_recons_aftercut-MERGED.root",
         "LEP1Data1995_recons_aftercut-MERGED.root"
       ],
-      "data:ktN2WTAmodpSchemeJetTree:3175567477359011514": [
+      "data:ktN2WTAmodpSchemeJetTree:-4817624059539386144": [
         "LEP1Data1992_recons_aftercut-MERGED.root",
         "LEP1Data1993_recons_aftercut-MERGED.root",
         "LEP1Data1994P1_recons_aftercut-MERGED.root",
@@ -208838,7 +208838,7 @@
         "LEP1Data1994P3_recons_aftercut-MERGED.root",
         "LEP1Data1995_recons_aftercut-MERGED.root"
       ],
-      "data:ktN3ESchemeJetTree:3175567477359011514": [
+      "data:ktN3ESchemeJetTree:-4817624059539386144": [
         "LEP1Data1992_recons_aftercut-MERGED.root",
         "LEP1Data1993_recons_aftercut-MERGED.root",
         "LEP1Data1994P1_recons_aftercut-MERGED.root",
@@ -208846,7 +208846,7 @@
         "LEP1Data1994P3_recons_aftercut-MERGED.root",
         "LEP1Data1995_recons_aftercut-MERGED.root"
       ],
-      "data:ktN3WTAmodpSchemeJetTree:3175567477359011514": [
+      "data:ktN3WTAmodpSchemeJetTree:-4817624059539386144": [
         "LEP1Data1992_recons_aftercut-MERGED.root",
         "LEP1Data1993_recons_aftercut-MERGED.root",
         "LEP1Data1994P1_recons_aftercut-MERGED.root",
@@ -208854,7 +208854,7 @@
         "LEP1Data1994P3_recons_aftercut-MERGED.root",
         "LEP1Data1995_recons_aftercut-MERGED.root"
       ],
-      "data:t:-7357887471227784703": [
+      "data:t:6328948444333379331": [
         "LEP1Data1992_recons_aftercut-MERGED.root",
         "LEP1Data1993_recons_aftercut-MERGED.root",
         "LEP1Data1994P1_recons_aftercut-MERGED.root",
@@ -208862,7 +208862,7 @@
         "LEP1Data1994P3_recons_aftercut-MERGED.root",
         "LEP1Data1995_recons_aftercut-MERGED.root"
       ],
-      "mc:BoostedWTAR8Evt:5199496353619266374": [
+      "mc:BoostedWTAR8Evt:-7809780320011522990": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -208904,7 +208904,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:BoostedWTAktN2Evt:5199496353619266374": [
+      "mc:BoostedWTAktN2Evt:-7809780320011522990": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -208946,7 +208946,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR4ESchemeGenJetBeforeTree:3175567477359011514": [
+      "mc:akR4ESchemeGenJetBeforeTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -208988,7 +208988,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR4ESchemeGenJetTree:3175567477359011514": [
+      "mc:akR4ESchemeGenJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209030,7 +209030,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR4ESchemeJetTree:3175567477359011514": [
+      "mc:akR4ESchemeJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209072,7 +209072,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR4WTAmodpSchemeGenJetBeforeTree:3175567477359011514": [
+      "mc:akR4WTAmodpSchemeGenJetBeforeTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209114,7 +209114,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR4WTAmodpSchemeGenJetTree:3175567477359011514": [
+      "mc:akR4WTAmodpSchemeGenJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209156,7 +209156,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR4WTAmodpSchemeJetTree:3175567477359011514": [
+      "mc:akR4WTAmodpSchemeJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209198,7 +209198,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR8ESchemeGenJetBeforeTree:3175567477359011514": [
+      "mc:akR8ESchemeGenJetBeforeTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209240,7 +209240,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR8ESchemeGenJetTree:3175567477359011514": [
+      "mc:akR8ESchemeGenJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209282,7 +209282,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR8ESchemeJetTree:3175567477359011514": [
+      "mc:akR8ESchemeJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209324,7 +209324,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR8WTAmodpSchemeGenJetBeforeTree:3175567477359011514": [
+      "mc:akR8WTAmodpSchemeGenJetBeforeTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209366,7 +209366,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR8WTAmodpSchemeGenJetTree:3175567477359011514": [
+      "mc:akR8WTAmodpSchemeGenJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209408,7 +209408,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:akR8WTAmodpSchemeJetTree:3175567477359011514": [
+      "mc:akR8WTAmodpSchemeJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209450,7 +209450,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:genBoostedWTAR8BeforeEvt:5199496353619266374": [
+      "mc:genBoostedWTAR8BeforeEvt:-7809780320011522990": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209492,7 +209492,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:genBoostedWTAR8Evt:5199496353619266374": [
+      "mc:genBoostedWTAR8Evt:-7809780320011522990": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209534,7 +209534,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:genBoostedWTAktN2BeforeEvt:5199496353619266374": [
+      "mc:genBoostedWTAktN2BeforeEvt:-7809780320011522990": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209576,7 +209576,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:genBoostedWTAktN2Evt:5199496353619266374": [
+      "mc:genBoostedWTAktN2Evt:-7809780320011522990": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209618,7 +209618,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN2ESchemeGenJetBeforeTree:3175567477359011514": [
+      "mc:ktN2ESchemeGenJetBeforeTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209660,7 +209660,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN2ESchemeGenJetTree:3175567477359011514": [
+      "mc:ktN2ESchemeGenJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209702,7 +209702,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN2ESchemeJetTree:3175567477359011514": [
+      "mc:ktN2ESchemeJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209744,7 +209744,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN2WTAmodpSchemeGenJetBeforeTree:3175567477359011514": [
+      "mc:ktN2WTAmodpSchemeGenJetBeforeTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209786,7 +209786,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN2WTAmodpSchemeGenJetTree:3175567477359011514": [
+      "mc:ktN2WTAmodpSchemeGenJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209828,7 +209828,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN2WTAmodpSchemeJetTree:3175567477359011514": [
+      "mc:ktN2WTAmodpSchemeJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209870,7 +209870,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN3ESchemeGenJetBeforeTree:3175567477359011514": [
+      "mc:ktN3ESchemeGenJetBeforeTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209912,7 +209912,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN3ESchemeGenJetTree:3175567477359011514": [
+      "mc:ktN3ESchemeGenJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209954,7 +209954,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN3ESchemeJetTree:3175567477359011514": [
+      "mc:ktN3ESchemeJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -209996,7 +209996,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN3WTAmodpSchemeGenJetBeforeTree:3175567477359011514": [
+      "mc:ktN3WTAmodpSchemeGenJetBeforeTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -210038,7 +210038,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN3WTAmodpSchemeGenJetTree:3175567477359011514": [
+      "mc:ktN3WTAmodpSchemeGenJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -210080,7 +210080,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:ktN3WTAmodpSchemeJetTree:3175567477359011514": [
+      "mc:ktN3WTAmodpSchemeJetTree:-4817624059539386144": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -210122,7 +210122,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:t:-7357887471227784703": [
+      "mc:t:6328948444333379331": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -210164,7 +210164,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:tgen:-547367236501713057": [
+      "mc:tgen:-5931147828256271720": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",
@@ -210206,7 +210206,7 @@
         "LEP1MC1994_recons_aftercut-039.root",
         "LEP1MC1994_recons_aftercut-040.root"
       ],
-      "mc:tgenBefore:-7357887471227784703": [
+      "mc:tgenBefore:6328948444333379331": [
         "LEP1MC1994_recons_aftercut-001.root",
         "LEP1MC1994_recons_aftercut-002.root",
         "LEP1MC1994_recons_aftercut-003.root",

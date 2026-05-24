@@ -95,7 +95,8 @@ def check_artifact() -> None:
     require("Final D19 status" in text, "Artifact missing final D19 status")
     require("No-Tuning Guard" in text, "Artifact missing no-tuning section")
     require("SELECTION.md" in text and "SELECTION_CORRECTED_SCOPE.md" in text, "Artifact must state it is non-destructive")
-    require("Phase 4b human-gate approval and Phase 4c remain blocked" in text, "Artifact missing downstream block statement")
+    require("D19-based Phase 4b human-gate approval and Phase 4c thrust remain blocked" in text, "Artifact missing downstream D19 block statement")
+    require("does not block the hadronic lineshape continuation branch" in text, "Artifact missing hadronic continuation scope split")
     require((OUT / "SELECTION.md").exists(), "Original SELECTION.md missing")
     require((OUT / "SELECTION_CORRECTED_SCOPE.md").exists(), "Original SELECTION_CORRECTED_SCOPE.md missing")
 

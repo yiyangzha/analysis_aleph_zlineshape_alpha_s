@@ -192,7 +192,8 @@ def main() -> None:
                     (
                         f"d19_status={value['d19_status']}; "
                         f"phase4b_human_gate_status={value['phase4b_human_gate_status']}; "
-                        f"phase4c_status={value['phase4c_status']}"
+                        f"phase4c_hadronic_status={value['phase4c_hadronic_status']}; "
+                        f"phase4c_thrust_status={value['phase4c_thrust_status']}"
                     ),
                 ]
             )
@@ -205,7 +206,7 @@ def main() -> None:
 
 This Phase 4b artifact records the fixed-seed 10 percent archived-data validation for the corrected hadronic/thrust scope. The partial unblinding uses seed `{split["partial_data_seed"]}`, fraction `{split["partial_fraction"]}`, and hash method `{split["hash_method"]}`. It is a data-readiness diagnostic only and not a final observed result: no Phase 4c observed result, full-data corrected thrust distribution, local lepton-channel measurement, local `R_l`, local `N_nu`, local `R_l`-based alpha_s, or count-derived luminosity is produced.
 
-**Supersession status after reviewed Phase 3 regression:** this Phase 4b artifact is retained as fixed-seed 10 percent audit history only. The reviewed Phase 3 regression sets D19 to `unsupported_downscope_required` in `phase3_selection/outputs/phase3_regression_d19_status_from_4a.json`: nominal peak detector-level `Thrust` fails with chi2/ndf = 23.2301 and p = 4.14e-40, and `1994_near_peak` fails with chi2/ndf = 22.4517 and p = 1.22e-38. Therefore this artifact is superseded for thrust alpha_s, observed thrust results, Phase 4b human-gate approval, and Phase 4c; a separate downstream scope-change note and review are required before any such use.
+**Supersession status after reviewed Phase 3 regression:** this Phase 4b artifact is retained as fixed-seed 10 percent D19/thrust audit history only. The reviewed Phase 3 regression sets D19 to `unsupported_downscope_required` in `phase3_selection/outputs/phase3_regression_d19_status_from_4a.json`: nominal peak detector-level `Thrust` fails with chi2/ndf = 23.2301 and p = 4.14e-40, and `1994_near_peak` fails with chi2/ndf = 22.4517 and p = 1.22e-38. Therefore this artifact is superseded for thrust alpha_s, observed thrust results, D19-based Phase 4b human-gate approval, and Phase 4c thrust use. This D19 downscope does not block the hadronic lineshape continuation branch; hadronic Phase 4c is not authorized until a hadronic Phase 4b gate exists.
 
 The deterministic split scanned {fmt(totals["entries_scanned"])} entries and retained {fmt(totals["partial_entries"])} entries, giving a fraction of {fmt(totals["partial_entry_fraction"], 6)}. The 10 percent selected hadronic diagnostic contains {fmt(totals["partial_selected_count"])} selected events, with {fmt(totals["partial_selected_tau_in_bins"])} selected events inside the tau binning used by the Phase 4a correction. The selected-key digest is `{split["selected_key_digest_blake2b16"]}`, which is the reproducibility fingerprint for this partial-unblinding sample.
 
@@ -347,7 +348,7 @@ pixi run p4b
 
 ## Human Gate Status
 
-This artifact is **not** ready for Phase 4b human-gate approval. It is superseded for gate purposes by the reviewed Phase 3 D19 downscope: `phase3_regression_d19_status_from_4a.json` records `unsupported_downscope_required`, with nominal peak chi2/ndf = 23.2301 and p = 4.14e-40 and `1994_near_peak` chi2/ndf = 22.4517 and p = 1.22e-38. The next downstream package must be a separate scope-change note and review; Phase 4c remains blocked.
+This artifact is **not** ready for D19-based Phase 4b human-gate approval. It is superseded for gate purposes by the reviewed Phase 3 D19 downscope: `phase3_regression_d19_status_from_4a.json` records `unsupported_downscope_required`, with nominal peak chi2/ndf = 23.2301 and p = 4.14e-40 and `1994_near_peak` chi2/ndf = 22.4517 and p = 1.22e-38. Phase 4c thrust remains blocked. The hadronic lineshape branch remains active as preparation and needs its own non-circular input completion and Phase 4b gate before any hadronic Phase 4c result.
 """
 
     ARTIFACT.write_text(artifact)

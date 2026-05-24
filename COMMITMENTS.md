@@ -5,6 +5,9 @@ Phase 4a start. Revised on 2026-05-23 for the corrected hadronic/thrust
 continuation scope in `prompt.md` and `phase1_strategy/REGRESSION_TICKET.md`.
 Revised on 2026-05-24 after the reviewed Phase 3 regression from the Phase 4a
 audit established that D19 thrust support is `unsupported_downscope_required`.
+Revised again on 2026-05-24 for the corrected Phase 4 continuation: D19
+blocks only the current thrust/D19 downstream path, not the hadronic lineshape
+input-table and preparation branch.
 
 Status codes: `[x]` means enforced as a guard or already satisfied in the
 current strategy; `[A]` means active/planned for the corrected scope but not
@@ -21,7 +24,7 @@ downstream re-execution agents.
 - [x] D5: Do not proceed as if four physics channels are selectable from local aftercut files alone. -- Guard remains binding; Phase 3 hadronic selected-yield preparation remains usable, while prior thrust response preparation is audit history after the D19 downscope.
 - [x] D6: Treat MVA-based four-channel classification as infeasible unless external labels or samples are recovered. -- Guard remains binding for the blocked branch.
 - [D] D7: Treat local R_l as the nominal counting-ratio extraction only if missing channel inputs are recovered. -- Blocked for local event counts by Phase 2/3 evidence; published R_l may enter only as a cited external input.
-- [D] D8: Attempt hadronic lineshape fitting only after scan points, independent published luminosities/beam energies, hadronic background inputs, hadronic efficiency/acceptance corrections, and covariance assumptions are recovered and reviewed. -- Phase 4a writes hadronic-lineshape readiness only; exact period mapping, background inputs, off-peak acceptance, ISR model, and active covariance are still blocked.
+- [A] D8: Attempt hadronic lineshape fitting only after scan points, independent published luminosities/beam energies, hadronic background inputs, hadronic efficiency/acceptance corrections, and covariance assumptions are recovered and reviewed. -- The hadronic branch is active for input-table preparation and readiness work. Exact period mapping, background inputs, off-peak acceptance, ISR model, and active covariance are still blocked for final fitted values.
 - [x] D9: Do not use direct missing-energy counting as the nominal N_nu path. -- Guard remains binding.
 - [D] D10: Formally revised. R_l-based alpha_s from local event counts remains blocked; thrust-based alpha_s using the current local D19 thrust path is also unsupported until a separate scope-change review validates a replacement support path. -- Phase 4a MC-only thrust correction validation is retained as audit history only. It must not be used for a thrust alpha_s quote, Phase 4b human-gate approval, or Phase 4c.
 - [x] D11: Size systematic variations from measured or cited uncertainties, not arbitrary inflations. -- Guard remains binding for hadronic lineshape and thrust.
@@ -51,6 +54,25 @@ downstream re-execution agents.
 - [D] ISR-convoluted Breit-Wigner hadronic lineshape. -- Phase 4a keeps the fit blocked until non-circular corrected cross-section inputs and covariance are complete.
 - [D] Thrust unfolding and thrust-based alpha_s. -- The current local D19 thrust support path is formally downscoped/unsupported by the reviewed Phase 3 regression. Phase 4a/4b thrust artifacts are retained as audit history and must be superseded by a separate scope-change note/review before any human-gate or full-data use.
 - [x] Published-input-derived R_l/N_nu. -- Phase 4a labels published R_l rows as external references and keeps N_nu uncomputed/local-independent blocked.
+
+## Corrected Phase 4 Branch Split
+
+- [A] Hadronic lineshape continuation is active. -- The continuation product
+  is `phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.json`,
+  built from archived selected hadronic yields, published ALEPH Table 4
+  luminosities/energies, and MC efficiency candidates with explicit
+  provenance.
+- [D] Final hadronic lineshape fit values remain blocked. -- `M_Z`,
+  `Gamma_Z`, and `sigma0_had` are not quoted until non-circular background,
+  full efficiency/acceptance, off-peak modelling, ISR fit, and covariance
+  inputs are complete and reviewed.
+- [D] D19 thrust remains blocked. -- The separate task
+  `pixi run d19-thrust-downstream-gate` intentionally fails while D19 is
+  `unsupported_downscope_required`; this is no longer part of the global
+  active hadronic `pixi run all` chain.
+- [D] Phase 4c thrust remains blocked by D19. -- Phase 4c hadronic is
+  separately not authorized until a hadronic Phase 4b gate exists; it is not
+  blocked by D19 thrust status.
 
 ## Extraction Convention Commitments
 

@@ -190,7 +190,7 @@ def build_document() -> str:
             ],
         ),
         "",
-        "Because the status is `unsupported_downscope_required`, Phase 4a and Phase 4b must not be rerun as a narrow technical fix. The downstream cascade now needs a separate note-writer, typesetter, and review treatment for the scope change.",
+        "Because the status is `unsupported_downscope_required`, the D19/thrust portions of Phase 4a and Phase 4b must not be rerun as a narrow technical fix. This D19 finding does not block the hadronic lineshape continuation branch; it blocks thrust alpha_s, observed thrust, D19-based human-gate approval, and Phase 4c thrust use.",
         "",
         "## No-Tuning Guard",
         "",
@@ -256,7 +256,7 @@ def build_document() -> str:
         "",
         "## Required Cascade",
         "",
-        "Phase 4b human-gate approval and Phase 4c remain blocked. The next approved scope should rebuild the analysis note around the D19 downscope, run the required note-writing/typesetting path, and submit the changed scope for review before any downstream validation or full-data unblinding.",
+        "D19-based Phase 4b human-gate approval and Phase 4c thrust remain blocked. The hadronic lineshape branch remains active as preparation and must receive its own non-circular input completion, note-writing/typesetting path, and review before any hadronic downstream validation or full-data unblinding.",
         "",
     ]
     return "\n".join(lines)

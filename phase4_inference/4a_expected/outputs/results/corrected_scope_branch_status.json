@@ -1,0 +1,350 @@
+{
+  "created_utc": "2026-05-24T08:22:34+00:00",
+  "d19_thrust_status": {
+    "blocks": [
+      "thrust_alpha_s",
+      "observed_thrust_result",
+      "D19-based Phase 4b approval",
+      "Phase 4c thrust result"
+    ],
+    "branch": "d19_thrust",
+    "created_utc": "2026-05-24T08:22:34+00:00",
+    "does_not_block": [
+      "hadronic archived-data selected-yield preparation",
+      "hadronic lineshape input-table construction",
+      "published-input-derived external/reference R_l or N_nu context"
+    ],
+    "no_tuning_guard": "The Phase 4b 10 percent data are used only to diagnose the failure origin. They are not used to tune Phase 3 selection, branch choice, binning, correction factors, covariance sizes, systematic magnitudes, fit ranges, or method choice.",
+    "nominal_1994_near_peak_status": {
+      "chi2_ndf": 22.45166577685869,
+      "p_value": 1.2225575164546584e-38,
+      "status": "fail_chi2_alarm"
+    },
+    "nominal_peak_status": {
+      "chi2_ndf": 23.23012479024515,
+      "p_value": 4.1419635703757814e-40,
+      "status": "fail_chi2_alarm"
+    },
+    "phase4b_thrust_human_gate_status": "blocked_by_phase3_d19_downscope",
+    "phase4c_thrust_status": "blocked_by_phase3_d19_downscope",
+    "source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
+    "status": "unsupported_downscope_required"
+  },
+  "hadronic_lineshape_status": {
+    "active_inputs": [
+      {
+        "name": "archived selected hadronic yields",
+        "provenance": "measured_from_archived_data"
+      },
+      {
+        "name": "MC hadronic efficiency candidates",
+        "provenance": "measured_from_MC"
+      },
+      {
+        "name": "ALEPH Table 4 energies and luminosities",
+        "provenance": "published_external_input"
+      }
+    ],
+    "aleph_source_recovery": {
+      "blocker_status": [
+        {
+          "evidence": [
+            "ALEPH paper Table 21 gives published hadronic and e/mu/tau cross sections by energy point with statistical and experimental systematic uncertainties, but not raw event counts in a machine-readable local-period form.",
+            "ALEPH paper states the full measurements including systematic errors and correlation matrices are in Ref. 41, which remains unrecovered.",
+            "ALEPH2EDM4hep DPHEP slides describe the MIT format as hadronic events with at least five charged particles, consistent with the local aftercut files lacking lepton channels."
+          ],
+          "required_input": "inclusive or leptonic event samples, or published per-channel counts",
+          "status": "PARTIAL",
+          "still_missing": [
+            "raw or corrected per-energy/per-period event counts with selection definitions, backgrounds, efficiencies, and covariance",
+            "or inclusive/leptonic event records available to this environment"
+          ]
+        },
+        {
+          "evidence": [
+            "ALEPH paper documents official particle identification algorithms and lepton-channel selections/efficiencies.",
+            "ALEPH2EDM4hep slides document that Mini-DST event records contain gamma/e/mu identification and describe ALPHA-based conversion."
+          ],
+          "required_input": "validated q qbar/e/mu/tau labels or authoritative PID/lepton-ID mapping",
+          "status": "PARTIAL",
+          "still_missing": [
+            "authoritative mapping from the compact local ROOT pid values to ALEPH particle-ID categories",
+            "event-level q qbar/e/mu/tau process labels for the local files",
+            "channel-purity validation for local compact branches"
+          ]
+        },
+        {
+          "evidence": [
+            "ALEPH paper Table 4 supplies luminosity-weighted centre-of-mass energies and integrated luminosities by data-taking period.",
+            "ALEPH paper Table 2 supplies centre-of-mass-energy covariance content for 1993-1995 scan points.",
+            "ALEPH paper Tables 5-7 supply luminosity systematic uncertainties and correlation coefficients.",
+            "Existing aleph_ep_99_104_inputs.json transcribes these published tables."
+          ],
+          "required_input": "independent luminosity and beam-energy table with uncertainties/correlations",
+          "status": "PARTIAL",
+          "still_missing": [
+            "full Ref. 41 covariance package",
+            "reviewed exact mapping from merged local ROOT files/RunNo ranges to ALEPH Table 4 periods",
+            "treatment for periods where ALEPH labels luminosities as indicative from selected hadrons"
+          ]
+        },
+        {
+          "evidence": [
+            "ALEPH paper states its detector simulation was generated at the peak and off-peak and processed through the full detector simulation and reconstruction chain.",
+            "ALEPH paper gives several channel-specific efficiency and background treatment examples, including energy-dependence checks.",
+            "ALEPH2EDM4hep slides state Mini-DST and DST are available on EOS and describe a modern conversion workflow."
+          ],
+          "required_input": "off-peak detector-level MC or validated acceptance-versus-energy correction",
+          "status": "PARTIAL",
+          "still_missing": [
+            "off-peak detector-level MC files accessible in /sandbox/work or through a usable source interface",
+            "a citable acceptance-versus-energy correction matched to the local compact aftercut schema and selection",
+            "closure evidence for applying published ALEPH corrections to the local files"
+          ]
+        },
+        {
+          "evidence": [
+            "Baikov et al. 2012 supplies the complete O(alpha_s^4) QCD correction source for hadronic Z decays.",
+            "LEP EWWG supplies the R_l pseudo-observable definition.",
+            "PDG QCD review supplies current external alpha_s context."
+          ],
+          "required_input": "Exact R_l to alpha_s(M_Z) theory contract",
+          "status": "PARTIAL",
+          "still_missing": [
+            "measured or published R_l input usable by this analysis",
+            "complete electroweak normalization and correction contract",
+            "quark-mass, singlet, mixed EW-QCD, uncertainty, and numerical inversion validation package"
+          ],
+          "usable_now": false
+        }
+      ],
+      "corpus_interface_status": {
+        "checked": [
+          "local filesystem search under /sandbox for rag/mcp/corpus/lep/retrieval entry points",
+          "environment variable scan for rag/mcp/corpus/lep/retrieval interfaces"
+        ],
+        "evidence": "No search_lep_corpus/get_paper/compare_measurements interface or equivalent local LEP corpus CLI was exposed. Existing retrieval_log.md records the same limitation in earlier phases.",
+        "fallback_used": "Authoritative public sources: CERN CDS/ALEPH paper PDF, LEP EWWG arXiv report, arXiv/PRL QCD paper, CERN/Indico DPHEP ALEPH data-preservation material, CERN Open Data documentation, and HEPData/public search results.",
+        "lep_corpus_tools_exposed": false
+      },
+      "overall_conclusion": "PARTIAL. External sources strengthen the source map and explain the local-file limitations, but no Phase 4a blocker is fully recovered for a reviewed local measurement. Phase 4b must not advance.",
+      "session": {
+        "agent": "executor_input_recovery_sources",
+        "date_utc": "2026-05-23",
+        "opus_compatibility_limitation": "Repository instructions require model: opus for subagents, but this execution tool exposes no opus model selector.",
+        "phase4b_advanced": false,
+        "physics_results_produced": false,
+        "scope": "External/corpus source recovery for ALEPH Z lineshape, invisible width, four-channel classification, R_l, and alpha_s(M_Z)."
+      },
+      "sources": [
+        {
+          "collaboration": "ALEPH Collaboration",
+          "doi": "10.1007/s100520000319",
+          "journal": "European Physical Journal C 14 (2000) 1-50",
+          "key": "ALEPHZedometry1999",
+          "limitations": [
+            "Paper states the full set of cross-section/asymmetry measurements, systematic errors, and correlation matrices is in Ref. 41; that complementary material was not recovered.",
+            "The paper documents ALEPH's own analysis, not a mapping from the local compact ROOT pid/process branches to ALEPH object IDs."
+          ],
+          "pdf": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf",
+          "recovered_inputs": [
+            "official record and validation values for M_Z, Gamma_Z, sigma0_had, R_l, N_nu, and alpha_s(M_Z)",
+            "Table 2 centre-of-mass-energy covariance content for 1993-1995 scan points",
+            "Table 4 luminosity-weighted energies and integrated luminosities by ALEPH period",
+            "Tables 5-7 luminosity systematic uncertainties and correlations",
+            "Table 21 visible hadronic and leptonic cross sections by energy point",
+            "sections describing hadronic/leptonic selections, PID, MC generation, backgrounds, efficiencies, and correlation handling"
+          ],
+          "report_number": "CERN-EP-99-104",
+          "title": "Measurement of the Z Resonance Parameters at LEP",
+          "url": "https://cds.cern.ch/record/396345"
+        },
+        {
+          "collaboration": "ALEPH Collaboration",
+          "evidence": "Referenced as Ref. 41 in CERN-EP-99-104. Prior URL attempts recorded DNS failure, TLS mismatch, or HTTP 403; this pass found no public indexed copy.",
+          "key": "ALEPHComplementary1999",
+          "needed_for": "full cross-section/asymmetry systematic errors and correlation matrices",
+          "printed_url": "http://alephwww.cern.ch/ALPUB/paper/paper 99.html",
+          "report_number": "ALEPH 99-086, PHYSIC 99-033",
+          "status": "not_recovered",
+          "title": "Complementary information on the paper Measurement of the Z Resonance Parameters at LEP"
+        },
+        {
+          "arxiv": "hep-ex/0509008",
+          "collaboration": "ALEPH, DELPHI, L3, OPAL, SLD Collaborations and LEP/SLD Working Groups",
+          "key": "LEPEWWG2006",
+          "limitations": [
+            "Does not provide ALEPH local-event pid/process schema mapping.",
+            "Does not supply the missing ALEPH Ref. 41 per-energy covariance package for local period matching."
+          ],
+          "pdf": "https://arxiv.org/pdf/hep-ex/0509008",
+          "recovered_inputs": [
+            "LEP pseudo-observable definitions for sigma0_had and R_l",
+            "invisible-width relation and N_nu conversion",
+            "combined LEP/SLD validation values and covariance context"
+          ],
+          "report_number": "CERN-PH-EP/2005-041, SLAC-R-774",
+          "title": "Precision Electroweak Measurements on the Z Resonance",
+          "url": "https://arxiv.org/abs/hep-ex/0509008"
+        },
+        {
+          "arxiv": "1201.5804",
+          "authors": "P. A. Baikov, K. G. Chetyrkin, J. H. Kuehn, J. Rittinger",
+          "doi": "10.1103/PhysRevLett.108.222003",
+          "journal": "Physical Review Letters 108, 222003 (2012)",
+          "key": "BaikovChetyrkinKuehnRittinger2012",
+          "limitations": [
+            "Usable only after an R_l input exists and after electroweak normalization, mass corrections, singlet terms, mixed EW-QCD corrections, and inversion validation are specified."
+          ],
+          "recovered_inputs": [
+            "N4LO QCD source for hadronic Z-decay corrections, including non-singlet and singlet terms"
+          ],
+          "title": "Complete QCD Corrections to Hadronic Z-Decays in Order alpha_s^4",
+          "url": "https://arxiv.org/abs/1201.5804"
+        },
+        {
+          "key": "PDGQCD2025",
+          "limitations": [
+            "Context/reference source only for this pass; not a complete R_l inversion contract."
+          ],
+          "publisher": "Particle Data Group",
+          "recovered_inputs": [
+            "current PDG QCD context and electroweak-fit alpha_s comparison"
+          ],
+          "title": "Quantum Chromodynamics review",
+          "url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-qcd.pdf"
+        },
+        {
+          "authors": "Jacopo Fanini",
+          "event": "DPHEP Workshop, 2024-10-02",
+          "key": "ALEPH2EDM4hep2024",
+          "limitations": [
+            "Does not provide the compact local ROOT pid integer mapping.",
+            "Does not expose the EOS/CVMFS data to this local environment.",
+            "Documents a hadronic MIT subset, which supports the conclusion that local files are not inclusive lepton-channel samples."
+          ],
+          "recovered_inputs": [
+            "ALEPH LEP1 RAW/POT/DST/Mini-DST format descriptions and sizes",
+            "statement that Mini-DST event records include tracks, vertices, calorimetric objects, energy flow and jets, gamma/e/mu identification, HV detector status, and trigger",
+            "statement that Mini-DST and DST are available on EOS at /eos/experiment/aleph and software is available at /cvmfs/aleph.cern.ch",
+            "ALPHA to text exchange to EDM4hep/ROOT conversion workflow",
+            "MIT format described as hadronic events with at least five charged particles and high-level reconstructed-particle information",
+            "example 1995 LEP1 Mini-DST file path and example standard CLAS 16 hadronic selection"
+          ],
+          "title": "ALEPH DATA IN EDM4HEP",
+          "url": "https://indico.cern.ch/event/1432766/contributions/6096160/attachments/2939068/5162972/ALEPH2EDM4hep_DPHEP.pdf"
+        },
+        {
+          "key": "CERNOpenDataAbout",
+          "limitations": [
+            "CERN Open Data portal search did not expose ALEPH LEP1 reconstructed data records or a local schema mapping for this ROOT format during this pass."
+          ],
+          "recovered_inputs": [
+            "General CERN open-data level definitions, DOI citation policy, and documentation expectations"
+          ],
+          "title": "CERN Open Data Portal documentation",
+          "url": "https://opendata.cern/docs/about"
+        }
+      ]
+    },
+    "anti_tautology_guard": "No luminosity is derived from local event counts and no local absolute cross-section or lineshape fit is quoted.",
+    "branch": "hadronic_lineshape",
+    "created_utc": "2026-05-24T08:22:34+00:00",
+    "fit_quoted": false,
+    "inactive_required_inputs": [
+      "source-specific hadronic background fractions and uncertainties",
+      "full generated-to-selected hadronic efficiency or accepted published correction",
+      "off-peak acceptance-versus-energy correction or off-peak detector MC",
+      "active beam-energy, luminosity, correction, and statistical covariance",
+      "ISR-convoluted Breit-Wigner implementation with cited correction convention"
+    ],
+    "input_table": {
+      "csv": "phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.csv",
+      "json": "phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.json",
+      "rows": 27,
+      "rows_with_archived_data_assignment": 12,
+      "rows_with_measured_published_luminosity": 25
+    },
+    "phase4a_continuation_status": "active",
+    "phase4b_status": "requires_reviewed_non_circular_inputs_before_human_gate",
+    "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
+    "physics_results": {
+      "Gamma_Z": null,
+      "M_Z": null,
+      "sigma0_had": null
+    },
+    "requirements": [
+      {
+        "evidence": "ALEPH Table 4 rows are transcribed; rows marked indicative_from_selected_hadrons are not independent luminosity inputs.",
+        "item": "published luminosity",
+        "status": "partial"
+      },
+      {
+        "evidence": "ALEPH Table 4 energies are transcribed; Table 2 covariance is not activated numerically.",
+        "item": "published beam energy",
+        "status": "partial"
+      },
+      {
+        "evidence": "Phase 3 corrected-scope selected yields are assigned to Table 4 rows by same-year nearest energy.",
+        "item": "archived selected hadronic yields",
+        "status": "active"
+      },
+      {
+        "evidence": "source-specific published or control-derived fractions and uncertainties are not activated.",
+        "item": "hadronic backgrounds",
+        "status": "blocked"
+      },
+      {
+        "evidence": "local MC provides candidate aftercut-retention efficiency only; full generated-to-selected and off-peak acceptance are unavailable.",
+        "item": "hadronic efficiency and acceptance",
+        "status": "partial"
+      },
+      {
+        "evidence": "local detector MC is single-energy near-peak MC.",
+        "item": "off-peak detector modelling",
+        "status": "blocked"
+      },
+      {
+        "evidence": "not implemented until non-circular corrected cross-section inputs exist.",
+        "item": "ISR-convoluted fit model",
+        "status": "blocked"
+      },
+      {
+        "evidence": "beam-energy, luminosity, background, efficiency, and statistical covariance are not activated in one reviewed fit covariance.",
+        "item": "full fit covariance",
+        "status": "blocked"
+      }
+    ],
+    "status": "active_preparation_fit_not_quoted"
+  },
+  "independent_four_channel_status": "blocked_for_current_aftercut_archive",
+  "local_leptonic_and_R_l_status": {
+    "local_Gamma_l": "blocked",
+    "local_N_nu": "blocked",
+    "local_R_l": "blocked",
+    "local_R_l_alpha_s": "blocked",
+    "local_e_mu_tau_channels": "blocked"
+  },
+  "phase4c_hadronic_status": {
+    "blocked_by_d19_thrust_status": false,
+    "branch": "hadronic_lineshape",
+    "created_utc": "2026-05-24T08:22:34+00:00",
+    "full_data_result_quoted": false,
+    "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
+    "status_reason": "Hadronic lineshape continuation is active, but no Phase 4b hadronic human-gate approval exists and non-circular fit inputs remain incomplete."
+  },
+  "phase4c_thrust_status": {
+    "blocked_by_d19_thrust_status": true,
+    "branch": "d19_thrust",
+    "created_utc": "2026-05-24T08:22:34+00:00",
+    "d19_status": "unsupported_downscope_required",
+    "full_data_result_quoted": false,
+    "phase4c_thrust_status": "blocked_by_phase3_d19_downscope"
+  },
+  "published_input_derived_quantities": {
+    "N_nu": "external_reference_only_when_inputs_and_covariance_are_cited",
+    "R_l": "external_reference_only",
+    "alpha_s_from_R_l": "external_reference_only_not_local_measurement"
+  },
+  "scope_correction": "D19 downscope blocks only thrust/D19 downstream use, not hadronic lineshape continuation."
+}

@@ -865,14 +865,20 @@ def build_commitment_status(comparison_status_value: str) -> dict[str, Any]:
         "downstream_d19_downscope": {
             "d19_status": "unsupported_downscope_required",
             "d19_status_source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
-            "phase4_status": "blocked_pending_separate_downstream_scope_and_review",
+            "phase4_status": "d19_thrust_blocked_hadronic_lineshape_active",
             "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
-            "phase4c_status": "blocked",
+            "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
+            "phase4c_thrust_status": "blocked_by_phase3_d19_downscope",
             "superseded_for": [
                 "thrust_alpha_s",
                 "observed_thrust_result",
-                "phase4b_human_gate",
-                "phase4c",
+                "D19-based phase4b_human_gate",
+                "phase4c_thrust",
+            ],
+            "not_superseded_for": [
+                "hadronic selected-yield preparation",
+                "hadronic lineshape input preparation",
+                "published-input-derived external/reference quantities",
             ],
             "nominal_peak_chi2_ndf": 23.23012479024515,
             "nominal_peak_p_value": 4.1419635703757814e-40,
@@ -888,11 +894,12 @@ def build_commitment_status(comparison_status_value: str) -> dict[str, Any]:
         "D15": "Corrected four-channel and hadronic-readiness guards are preserved, but the prior active thrust branch is superseded by the Phase 3 D19 downscope.",
         "D17": "Unfolding/correction conventions remain binding for any future thrust scope; current thrust diagnostics are audit-only after the D19 downscope.",
         "D18": "Published R_l and N_nu remain external reference context only.",
-        "D19": "unsupported_downscope_required: reviewed Phase 3 nominal peak and 1994_near_peak detector-level thrust gates fail; this Phase 4b artifact is superseded for human-gate and Phase 4c use.",
+        "D19": "unsupported_downscope_required: reviewed Phase 3 nominal peak and 1994_near_peak detector-level thrust gates fail; this Phase 4b artifact is superseded for D19-based human-gate and Phase 4c thrust use.",
         "D21": "Published-input anti-tautology rule preserved.",
         "phase4b_validation_status": comparison_status_value,
         "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
-        "phase4c_status": "blocked",
+        "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
+        "phase4c_thrust_status": "blocked_by_phase3_d19_downscope",
     }
 
 

@@ -9,7 +9,7 @@
     "local invisible-width N_nu",
     "local R_l-based alpha_s(M_Z)"
   ],
-  "created_utc": "2026-05-23T11:44:00+00:00",
+  "created_utc": "2026-05-24T08:21:15+00:00",
   "evidence": {
     "lepton_recoverability_gate": {
       "data_seed_counts": {

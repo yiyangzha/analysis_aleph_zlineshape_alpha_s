@@ -1,0 +1,1732 @@
+{
+  "anti_tautology_guard": "Published luminosities are read from ALEPH Table 4 and are never back-calculated from selected archived counts.",
+  "created_utc": "2026-05-24T08:22:34+00:00",
+  "description": "Hadronic lineshape input table for corrected-scope continuation. Rows are preparation inputs only; no cross-section or fit result is quoted.",
+  "provenance_classes": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "rows": [
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 482.0,
+        "luminosity_status": "measured",
+        "name": "peak-3",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 88.223,
+        "stat_error_per_mil": 8.6,
+        "year": 1990
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1990:peak-3",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 520.1,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 89.217,
+        "stat_error_per_mil": 8.4,
+        "year": 1990
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1990:peak-2",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 447.2,
+        "luminosity_status": "measured",
+        "name": "peak-1",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 90.217,
+        "stat_error_per_mil": 9.1,
+        "year": 1990
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1990:peak-1",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 3624.0,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.215,
+        "stat_error_per_mil": 3.2,
+        "year": 1990
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1990:peak",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 554.6,
+        "luminosity_status": "measured",
+        "name": "peak+1",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 92.207,
+        "stat_error_per_mil": 8.4,
+        "year": 1990
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1990:peak+1",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 597.2,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 93.209,
+        "stat_error_per_mil": 8.2,
+        "year": 1990
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1990:peak+2",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 641.8,
+        "luminosity_status": "measured",
+        "name": "peak+3",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 94.202,
+        "stat_error_per_mil": 8.0,
+        "year": 1990
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1990:peak+3",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 4609.2,
+        "luminosity_status": "measured",
+        "name": "peak-pre-scan",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.238,
+        "stat_error_per_mil": 2.9,
+        "year": 1991
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1991:peak-pre-scan",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 668.4,
+        "luminosity_status": "measured",
+        "name": "peak-3",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 88.464,
+        "stat_error_per_mil": 7.3,
+        "year": 1991
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1991:peak-3",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 796.8,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 89.455,
+        "stat_error_per_mil": 6.7,
+        "year": 1991
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1991:peak-2",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 753.2,
+        "luminosity_status": "measured",
+        "name": "peak-1",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 90.212,
+        "stat_error_per_mil": 7.0,
+        "year": 1991
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1991:peak-1",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 2937.3,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.207,
+        "stat_error_per_mil": 3.6,
+        "year": 1991
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1991:peak",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 693.2,
+        "luminosity_status": "measured",
+        "name": "peak+1",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.952,
+        "stat_error_per_mil": 7.5,
+        "year": 1991
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1991:peak+1",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 677.3,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 92.952,
+        "stat_error_per_mil": 7.6,
+        "year": 1991
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1991:peak+2",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 0,
+        "local_files": [],
+        "max_assignment_residual_gev": null,
+        "mean_assignment_residual_gev": null,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 0,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 0,
+        "unselected_count": 0
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 796.6,
+        "luminosity_status": "measured",
+        "name": "peak+3",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 93.701,
+        "stat_error_per_mil": 7.1,
+        "year": 1991
+      },
+      "row_blocking_reasons": [
+        "no archived selected yield assigned to this published scan point",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1991:peak+3",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 1,
+        "local_files": [
+          "LEP1Data1992_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 9.999999974752427e-07,
+        "mean_assignment_residual_gev": 9.999999974752427e-07,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 324135,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 342325,
+        "unselected_count": 18190
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 12297.5,
+        "luminosity_status": "measured",
+        "name": "lcal",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.276,
+        "stat_error_per_mil": 1.8,
+        "year": 1992
+      },
+      "row_blocking_reasons": [
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1992:lcal",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 1,
+        "local_files": [
+          "LEP1Data1992_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 2.999999992425728e-06,
+        "mean_assignment_residual_gev": 2.999999992425728e-06,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 198391,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 209149,
+        "unselected_count": 10758
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 8749.0,
+        "luminosity_status": "measured",
+        "name": "sical",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.27,
+        "stat_error_per_mil": 1.2,
+        "year": 1992
+      },
+      "row_blocking_reasons": [
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1992:sical",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 44,
+        "local_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.027001999999995974,
+        "mean_assignment_residual_gev": 0.011817954545455029,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 135619,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 143197,
+        "unselected_count": 7578
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 5313.6,
+        "luminosity_status": "measured",
+        "name": "peak-pre-scan",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.303,
+        "stat_error_per_mil": 1.5,
+        "year": 1993
+      },
+      "row_blocking_reasons": [
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1993:peak-pre-scan",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 54,
+        "local_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.054001999999997,
+        "mean_assignment_residual_gev": 0.014722074074074217,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 62981,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 66514,
+        "unselected_count": 3533
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 8069.6,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 89.432,
+        "stat_error_per_mil": 1.2,
+        "year": 1993
+      },
+      "row_blocking_reasons": [
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1993:peak-2",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 61,
+        "local_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.04300299999999879,
+        "mean_assignment_residual_gev": 0.015819868852459975,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 218880,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 230857,
+        "unselected_count": 11977
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 9135.4,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.187,
+        "stat_error_per_mil": 1.1,
+        "year": 1993
+      },
+      "row_blocking_reasons": [
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1993:peak",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 54,
+        "local_files": [
+          "LEP1Data1993_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.05100299999999436,
+        "mean_assignment_residual_gev": 0.014148296296296107,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 92576,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 98033,
+        "unselected_count": 5457
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 8690.3,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 93.015,
+        "stat_error_per_mil": 1.2,
+        "year": 1993
+      },
+      "row_blocking_reasons": [
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1993:peak+2",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 41,
+        "local_files": [
+          "LEP1Data1994P1_recons_aftercut-MERGED.root",
+          "LEP1Data1994P2_recons_aftercut-MERGED.root",
+          "LEP1Data1994P3_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.20900100000000066,
+        "mean_assignment_residual_gev": 0.05310793846153803,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 360292,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 380511,
+        "unselected_count": 20219
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 12439.5,
+        "luminosity_status": "indicative_from_selected_hadrons",
+        "name": "peak-no-sical",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.219,
+        "stat_error_per_mil": null,
+        "year": 1994
+      },
+      "row_blocking_reasons": [
+        "published Table 4 luminosity row is indicative from selected hadrons, not an independent measured luminosity",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1994:peak-no-sical",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 39,
+        "local_files": [
+          "LEP1Data1994P1_recons_aftercut-MERGED.root",
+          "LEP1Data1994P2_recons_aftercut-MERGED.root",
+          "LEP1Data1994P3_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.05300300000000391,
+        "mean_assignment_residual_gev": 0.010725490196079766,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 932875,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 984929,
+        "unselected_count": 52054
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 42695.2,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.197,
+        "stat_error_per_mil": 0.5,
+        "year": 1994
+      },
+      "row_blocking_reasons": [
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1994:peak",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 37,
+        "local_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.48999699999998825,
+        "mean_assignment_residual_gev": 0.06862167567567136,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 209082,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 220477,
+        "unselected_count": 11395
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 12396.0,
+        "luminosity_status": "indicative_from_selected_hadrons",
+        "name": "peak-pre-scan",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.293,
+        "stat_error_per_mil": null,
+        "year": 1995
+      },
+      "row_blocking_reasons": [
+        "published Table 4 luminosity row is indicative from selected hadrons, not an independent measured luminosity",
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1995:peak-pre-scan",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 30,
+        "local_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.022001000000003046,
+        "mean_assignment_residual_gev": 0.008100133333334252,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 60632,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 64016,
+        "unselected_count": 3384
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 8121.4,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 89.44,
+        "stat_error_per_mil": 2.0,
+        "year": 1995
+      },
+      "row_blocking_reasons": [
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1995:peak-2",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 24,
+        "local_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.12199599999999577,
+        "mean_assignment_residual_gev": 0.01520833333333016,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 196355,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 207100,
+        "unselected_count": 10745
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 4872.5,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.282,
+        "stat_error_per_mil": 2.7,
+        "year": 1995
+      },
+      "row_blocking_reasons": [
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1995:peak",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    },
+    {
+      "acceptance": {
+        "provenance": "measured_from_MC",
+        "required_input": "off-peak detector MC or measured/cited acceptance-versus-energy correction",
+        "status": "not_activated_off_peak"
+      },
+      "archived_data_assignment": {
+        "assignment_method": "same-year nearest ALEPH Table 4 sqrt(s) to local archived-data Energy metadata",
+        "local_energy_values_assigned": 33,
+        "local_files": [
+          "LEP1Data1995_recons_aftercut-MERGED.root"
+        ],
+        "max_assignment_residual_gev": 0.019002999999997883,
+        "mean_assignment_residual_gev": 0.008424575757574661,
+        "provenance": "measured_from_archived_data",
+        "selected_count": 97725,
+        "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+        "total_count": 103502,
+        "unselected_count": 5777
+      },
+      "background": {
+        "provenance": "published_external_input",
+        "required_input": "published or control-derived hadronic background fractions with uncertainties by scan point or validated grouping",
+        "status": "not_activated"
+      },
+      "cross_section": {
+        "reason": "non-circular background, full efficiency/acceptance, and covariance inputs are incomplete",
+        "status": "not_quoted",
+        "value_nb": null
+      },
+      "fit_input_status": "blocked_for_final_fit",
+      "mc_efficiency": {
+        "candidate_name": "archive_selection_retention_conditional_on_reconstructed_t",
+        "limitation": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+        "provenance": "measured_from_MC",
+        "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+        "stat_uncertainty_binomial": 0.0002541496702368978,
+        "status": "candidate_only_not_full_generated_to_selected_efficiency",
+        "value": 0.9473935227845625
+      },
+      "published_scan_point": {
+        "luminosity_nb_inv": 9372.5,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 92.968,
+        "stat_error_per_mil": 2.0,
+        "year": 1995
+      },
+      "row_blocking_reasons": [
+        "source-specific hadronic background fraction and uncertainty are not activated",
+        "full generated-to-selected hadronic efficiency is not available from local aftercut MC",
+        "local MC reconstructed `Energy` is 91.199997 GeV only; off-peak acceptance is not validated",
+        "Table 2 and luminosity covariance are transcribed but not activated in a reviewed fit covariance",
+        "ISR-convoluted Breit-Wigner model is not yet implemented against non-circular corrected cross sections"
+      ],
+      "row_id": "1995:peak+2",
+      "theory_model": {
+        "provenance": "theory_input",
+        "required_input": "ISR-convoluted Breit-Wigner and electroweak/QED correction convention with citations",
+        "status": "not_implemented"
+      }
+    }
+  ]
+}

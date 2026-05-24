@@ -12,7 +12,7 @@
     0.3,
     0.5
   ],
-  "created_utc": "2026-05-24T01:49:25+00:00",
+  "created_utc": "2026-05-24T08:22:26+00:00",
   "dominance_audit": {
     "diagonal_threshold": 0.8,
     "single_source_diagonal_gt_threshold": [

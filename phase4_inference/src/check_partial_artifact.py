@@ -125,7 +125,14 @@ def main() -> None:
         commitments.get("phase4b_human_gate_status") == "blocked_by_phase3_d19_downscope",
         "Phase 4b human gate is not blocked by the Phase 3 D19 downscope",
     )
-    require(commitments.get("phase4c_status") == "blocked", "Phase 4c is not blocked in partial commitment status")
+    require(
+        commitments.get("phase4c_hadronic_status") == "not_authorized_until_phase4b_hadronic_gate",
+        "Phase 4c hadronic status is not split from the D19 block",
+    )
+    require(
+        commitments.get("phase4c_thrust_status") == "blocked_by_phase3_d19_downscope",
+        "Phase 4c thrust is not blocked in partial commitment status",
+    )
     require(partitions["primary_partition"] == "peak", "Partition diagnostics primary partition is not peak")
     require(partitions["cross_check_partition"] == "all_scan", "Partition diagnostics cross-check partition is not all_scan")
     require(
@@ -166,7 +173,8 @@ def main() -> None:
     require("count-derived luminosity" in text.lower(), "Artifact lacks count-derived luminosity guard")
     require("d19" in text.lower(), "Artifact does not document the D19 partition scope")
     require("unsupported_downscope_required" in text, "Artifact does not document the reviewed D19 downscope")
-    require("not** ready for phase 4b human-gate approval" in text.lower(), "Artifact does not block human-gate approval")
+    require("not** ready for d19-based phase 4b human-gate approval" in text.lower(), "Artifact does not block D19 human-gate approval")
+    require("hadronic lineshape branch remains active" in text.lower(), "Artifact does not preserve hadronic continuation")
     require("all_scan" in text, "Artifact does not document the all_scan cross-check")
     log.info("Phase 4b partial artifact checks passed")
 

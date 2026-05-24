@@ -125,7 +125,7 @@
     "status_label": "direct_missing_energy_N_nu_not_used",
     "summary": "No direct missing-energy N_nu path is attempted."
   },
-  "created_utc": "2026-05-24T01:49:42+00:00",
+  "created_utc": "2026-05-24T08:22:26+00:00",
   "downstream_d19_downscope": {
     "d19_status": "unsupported_downscope_required",
     "d19_status_source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
@@ -133,14 +133,20 @@
     "nominal_1994_near_peak_p_value": 1.2225575164546584e-38,
     "nominal_peak_chi2_ndf": 23.23012479024515,
     "nominal_peak_p_value": 4.1419635703757814e-40,
-    "phase4_status": "blocked_pending_separate_downstream_scope_and_review",
+    "not_superseded_for": [
+      "hadronic selected-yield preparation",
+      "hadronic lineshape input preparation",
+      "published-input-derived external/reference quantities"
+    ],
+    "phase4_status": "d19_thrust_blocked_hadronic_lineshape_active",
     "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
-    "phase4c_status": "blocked",
+    "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
+    "phase4c_thrust_status": "blocked_by_phase3_d19_downscope",
     "superseded_for": [
       "thrust_alpha_s",
       "observed_thrust_result",
-      "phase4b_human_gate",
-      "phase4c"
+      "D19-based phase4b_human_gate",
+      "phase4c_thrust"
     ]
   }
 }
