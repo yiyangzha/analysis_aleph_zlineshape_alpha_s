@@ -142,7 +142,8 @@
       "exact_required_external_input": [
         "ALEPH Ref. 41 complementary information package: ALEPH 99-086, PHYSIC 99-033.",
         "Full cross-section/asymmetry systematic errors and correlation matrices, or an equivalent published covariance package.",
-        "Exact mapping from local files or RunNo ranges to ALEPH scan periods, including treatment of periods whose luminosities are labelled indicative."
+        "Exact mapping from local files or RunNo ranges to ALEPH scan periods, including treatment of periods whose luminosities are labelled indicative.",
+        "The run-number namespace or conversion needed to compare any DPHEP run context with local ROOT RunNo values, or a file-provenance mapping that proves whether the two use the same convention."
       ],
       "why_current_evidence_is_insufficient": [
         "aleph_ep_99_104_inputs.json recovered ALEPH CERN-EP-99-104 Tables 2, 4, 5-7, and local-year Table 21 rows.",
@@ -156,11 +157,13 @@
       ],
       "minimum_evidence_to_unblock": [
         "The Ref. 41 covariance package or equivalent published cross-section and asymmetry covariance material.",
-        "A reviewed period/run mapping that can be used without deriving luminosity from local event counts."
+        "A reviewed period/run mapping that can be used without deriving luminosity from local event counts.",
+        "A documented local ROOT RunNo namespace/conversion or file-provenance mapping sufficient to compare recovered run context to the local ROOT files."
       ],
       "explicit_access_request": [
         "Provide the ALEPH Ref. 41 complementary cross-section/asymmetry covariance package for ALEPH 99-086 / PHYSIC 99-033, or an equivalent official archive copy.",
-        "Provide mapping documentation from local ROOT files/RunNo values to ALEPH data-taking periods and luminosity rows."
+        "Provide mapping documentation from local ROOT files/RunNo values to ALEPH data-taking periods and luminosity rows.",
+        "Provide the run-number namespace or conversion needed to compare any DPHEP run context with local ROOT RunNo values, or a file-provenance mapping that proves whether the two use the same convention."
       ]
     },
     {

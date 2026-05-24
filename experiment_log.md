@@ -1174,3 +1174,18 @@ Residual warnings are the previously accepted small overfull hboxes at
   artifacts, `pixi run py -m json.tool
   phase4_inference/input_recovery/outputs/run_period_source_recovery.json`,
   `pixi run p4a-check`, `pixi run p4b-check`, and `git diff --check`.
+
+## 2026-05-24 UTC - Unblocking JSON cleanup fixer
+
+- Addressed the non-blocking Category C cleanup noted by the run-period
+  recovery arbiter: the legacy
+  `phase4_inference/input_recovery/outputs/unblocking_request.json` now
+  carries the same local ROOT `RunNo` namespace/conversion or file-provenance
+  request already present in `UNBLOCKING_REQUEST.md` and
+  `run_period_source_recovery.json`.
+- Process limitation: repository instructions request subagents with
+  `model: "opus"`, but this spawn interface exposes no opus override, so this
+  scoped fixer proceeded under the inherited model and recorded the limitation
+  in `phase4_inference/logs/fixer_unblocking_json_20260524T.md`.
+- No physics conclusions, final results, D19, local lepton, `R_l`, or `N_nu`
+  paths were changed or revived.
