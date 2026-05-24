@@ -175,7 +175,7 @@
     }
   },
   "constraint": "sum_i density_i * bin_width_i = 1",
-  "created_utc": "2026-05-24T12:47:44+00:00",
+  "created_utc": "2026-05-24T12:54:50+00:00",
   "current_nominal_basis": "drop_final_bin",
   "interpretation": "Drop-bin and projection bases are diagnostics of normalization-constraint handling; they are not tuned with 10 percent data.",
   "scope": "Reduced-covariance basis audit for normalized thrust densities",

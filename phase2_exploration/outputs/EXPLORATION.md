@@ -221,7 +221,7 @@ The missing-momentum variables are the only surveyed inputs that pass the explor
 
 Status: **PASS**. Command: `pixi run build-pdf`.
 
-The required stub build passed with return code 0 in 5.8 seconds. The command emitted the known non-fatal pandoc-crossref glob warning before completing.
+The required stub build passed with return code 0 in 6.1 seconds. The command emitted the known non-fatal pandoc-crossref glob warning before completing.
 
 Temporary stub and generated Phase 5 files removed after the test: **yes**.
 
@@ -232,4 +232,4 @@ Temporary stub and generated Phase 5 files removed after the test: **yes**.
 - The published luminosity and beam-energy table remains unrecovered in machine-readable form.
 - If the analysis proceeds as a hadronic-only diagnostic, Phase 3 must define a revised objective that does not imply the full requested Z-lineshape and $\alpha_s$ measurement has been achieved.
 
-Prototype runtime estimate: the 1000-event slices implied 67.50 seconds serial for the selected event branches; production used ProcessPoolExecutor with forkserver, four workers.
+Prototype runtime estimate: the 1000-event slices implied 69.23 seconds serial for the selected event branches; production used ProcessPoolExecutor with forkserver, four workers.

@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-05-24T08:31:47+00:00",
+  "created_utc": "2026-05-24T12:52:15+00:00",
   "files": [
     {
       "branches_read": [
@@ -33,7 +33,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 3.2012912139762193,
+      "elapsed_seconds": 3.2221466039773077,
       "energy_counts": {
         "91.269997": 209149,
         "91.276001": 342325
@@ -883,7 +883,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 3.0954495769692585,
+      "elapsed_seconds": 3.1059960740385577,
       "energy_counts": {
         "91.143997": 10409,
         "91.172997": 9163,
@@ -1761,7 +1761,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 2.5946843300480396,
+      "elapsed_seconds": 2.601484113954939,
       "energy_counts": {
         "91.143997": 26746,
         "91.195": 11350,
@@ -2639,7 +2639,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 2.9016505060717463,
+      "elapsed_seconds": 3.021047645015642,
       "energy_counts": {
         "91.175003": 4400,
         "91.176003": 4077,
@@ -3517,7 +3517,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 2.6335335420444608,
+      "elapsed_seconds": 2.7613157900050282,
       "energy_counts": {
         "91.143997": 32885,
         "91.181999": 5638,
@@ -4395,7 +4395,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 3.5743487359723076,
+      "elapsed_seconds": 3.769516655942425,
       "energy_counts": {
         "89.444": 7381,
         "91.275002": 12031,
@@ -5273,7 +5273,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.46104794298298657,
+      "elapsed_seconds": 0.4960068860091269,
       "energy_counts": {
         "91.199997": 19158
       },
@@ -6265,7 +6265,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.45193617802578956,
+      "elapsed_seconds": 0.4543590620160103,
       "energy_counts": {
         "91.199997": 19470
       },
@@ -7257,7 +7257,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4427778229583055,
+      "elapsed_seconds": 0.48562137491535395,
       "energy_counts": {
         "91.199997": 19378
       },
@@ -8249,7 +8249,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4301517700077966,
+      "elapsed_seconds": 0.4325177379650995,
       "energy_counts": {
         "91.199997": 19193
       },
@@ -9241,7 +9241,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4374315849272534,
+      "elapsed_seconds": 0.4453019460197538,
       "energy_counts": {
         "91.199997": 19369
       },
@@ -10233,7 +10233,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.450182105996646,
+      "elapsed_seconds": 0.44824118993710726,
       "energy_counts": {
         "91.199997": 19206
       },
@@ -11225,7 +11225,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.47409252100624144,
+      "elapsed_seconds": 0.48621866200119257,
       "energy_counts": {
         "91.199997": 19337
       },
@@ -12217,7 +12217,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.49231858795974404,
+      "elapsed_seconds": 0.4954784970032051,
       "energy_counts": {
         "91.199997": 19335
       },
@@ -13209,7 +13209,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.44401646102778614,
+      "elapsed_seconds": 0.4443087949184701,
       "energy_counts": {
         "91.199997": 19285
       },
@@ -14201,7 +14201,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.44360245391726494,
+      "elapsed_seconds": 0.4431490630377084,
       "energy_counts": {
         "91.199997": 19171
       },
@@ -15193,7 +15193,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4311302349669859,
+      "elapsed_seconds": 0.43262598605360836,
       "energy_counts": {
         "91.199997": 19262
       },
@@ -16185,7 +16185,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.43827384104952216,
+      "elapsed_seconds": 0.43900230701547116,
       "energy_counts": {
         "91.199997": 19304
       },
@@ -17177,7 +17177,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4399805390276015,
+      "elapsed_seconds": 0.44538193300832063,
       "energy_counts": {
         "91.199997": 19359
       },
@@ -18169,7 +18169,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.45770342904143035,
+      "elapsed_seconds": 0.45649295893963426,
       "energy_counts": {
         "91.199997": 19370
       },
@@ -19161,7 +19161,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.43280743807554245,
+      "elapsed_seconds": 0.43839506001677364,
       "energy_counts": {
         "91.199997": 19246
       },
@@ -20153,7 +20153,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.44063997897319496,
+      "elapsed_seconds": 0.43920064403209835,
       "energy_counts": {
         "91.199997": 19340
       },
@@ -21145,7 +21145,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.49470096197910607,
+      "elapsed_seconds": 0.4881354320095852,
       "energy_counts": {
         "91.199997": 19345
       },
@@ -22137,7 +22137,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.44052148808259517,
+      "elapsed_seconds": 0.4458461069734767,
       "energy_counts": {
         "91.199997": 19437
       },
@@ -23129,7 +23129,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4446123819798231,
+      "elapsed_seconds": 0.44661028997506946,
       "energy_counts": {
         "91.199997": 19288
       },
@@ -24121,7 +24121,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4306174450321123,
+      "elapsed_seconds": 0.43867631105240434,
       "energy_counts": {
         "91.199997": 19236
       },
@@ -25113,7 +25113,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4332324940478429,
+      "elapsed_seconds": 0.4404357100138441,
       "energy_counts": {
         "91.199997": 19268
       },
@@ -26105,7 +26105,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4364406189415604,
+      "elapsed_seconds": 0.4854178810492158,
       "energy_counts": {
         "91.199997": 19295
       },
@@ -27097,7 +27097,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.45741881406866014,
+      "elapsed_seconds": 0.45640072401147336,
       "energy_counts": {
         "91.199997": 19208
       },
@@ -28089,7 +28089,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.42983179399743676,
+      "elapsed_seconds": 0.4405822770204395,
       "energy_counts": {
         "91.199997": 19289
       },
@@ -29081,7 +29081,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.44438314402941614,
+      "elapsed_seconds": 0.4513582660583779,
       "energy_counts": {
         "91.199997": 19231
       },
@@ -30073,7 +30073,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.44756851391866803,
+      "elapsed_seconds": 0.453216933994554,
       "energy_counts": {
         "91.199997": 19290
       },
@@ -31065,7 +31065,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.45419528998900205,
+      "elapsed_seconds": 0.43815190298482776,
       "energy_counts": {
         "91.199997": 19181
       },
@@ -32057,7 +32057,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.47161542996764183,
+      "elapsed_seconds": 0.47039000899530947,
       "energy_counts": {
         "91.199997": 19198
       },
@@ -33049,7 +33049,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.47628697694744915,
+      "elapsed_seconds": 0.4554903879761696,
       "energy_counts": {
         "91.199997": 19302
       },
@@ -34041,7 +34041,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.453381911967881,
+      "elapsed_seconds": 0.47157932398840785,
       "energy_counts": {
         "91.199997": 19338
       },
@@ -35033,7 +35033,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4486531149595976,
+      "elapsed_seconds": 0.43896779196802527,
       "energy_counts": {
         "91.199997": 19261
       },
@@ -36025,7 +36025,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4276380389928818,
+      "elapsed_seconds": 0.45793190400581807,
       "energy_counts": {
         "91.199997": 19290
       },
@@ -37017,7 +37017,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.45435422600712627,
+      "elapsed_seconds": 0.515946084051393,
       "energy_counts": {
         "91.199997": 19249
       },
@@ -38009,7 +38009,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.5107968220254406,
+      "elapsed_seconds": 0.5153033100068569,
       "energy_counts": {
         "91.199997": 19281
       },
@@ -39001,7 +39001,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.5201311690034345,
+      "elapsed_seconds": 0.4346771150594577,
       "energy_counts": {
         "91.199997": 19275
       },
@@ -39993,7 +39993,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.42885973199736327,
+      "elapsed_seconds": 0.4374033600324765,
       "energy_counts": {
         "91.199997": 19190
       },
@@ -40985,7 +40985,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.4407635380048305,
+      "elapsed_seconds": 0.42502242291811854,
       "energy_counts": {
         "91.199997": 19234
       },
@@ -41977,7 +41977,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.44353635096922517,
+      "elapsed_seconds": 0.44266966404393315,
       "energy_counts": {
         "91.199997": 19512
       },
@@ -42969,7 +42969,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.431737266946584,
+      "elapsed_seconds": 0.4641172019764781,
       "energy_counts": {
         "91.199997": 19320
       },
@@ -43961,7 +43961,7 @@
         "Sphericity",
         "Aplanarity"
       ],
-      "elapsed_seconds": 0.45968923694454134,
+      "elapsed_seconds": 0.437910559005104,
       "energy_counts": {
         "91.199997": 19296
       },
@@ -44958,20 +44958,20 @@
     }
   },
   "prototype_runtime_estimate": {
-    "estimated_serial_seconds_from_slice": 67.499550715669,
+    "estimated_serial_seconds_from_slice": 69.22904803310446,
     "measurements": [
       {
-        "elapsed_seconds": 0.022949295002035797,
+        "elapsed_seconds": 0.02312300307676196,
         "entries_loaded": 1000,
-        "estimated_full_file_seconds": 12.655939511952688,
+        "estimated_full_file_seconds": 12.751734998754225,
         "file": "LEP1Data1992_recons_aftercut-MERGED.root",
         "sample_type": "data",
         "tree_entries": 551474
       },
       {
-        "elapsed_seconds": 0.012370378011837602,
+        "elapsed_seconds": 0.013101643067784607,
         "entries_loaded": 1000,
-        "estimated_full_file_seconds": 0.23699170195078478,
+        "estimated_full_file_seconds": 0.2510012778926175,
         "file": "LEP1MC1994_recons_aftercut-001.root",
         "sample_type": "mc",
         "tree_entries": 19158

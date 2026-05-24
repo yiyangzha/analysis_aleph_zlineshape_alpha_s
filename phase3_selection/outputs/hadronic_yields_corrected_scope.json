@@ -1,6 +1,6 @@
 {
   "anti_tautology_guard": "Luminosity is not derived from counts; these are pre-correction selected yields only.",
-  "created_utc": "2026-05-24T08:32:54+00:00",
+  "created_utc": "2026-05-24T12:53:22+00:00",
   "description": "Hadronic selected yields from local archived ALEPH aftercut data.",
   "file_rows": [
     {

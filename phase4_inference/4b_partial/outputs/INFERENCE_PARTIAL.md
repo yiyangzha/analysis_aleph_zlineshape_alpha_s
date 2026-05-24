@@ -182,10 +182,10 @@ Phase 4b adds split and yield diagnostics but does not resolve the input blocker
 | published luminosity | partial | ALEPH Table 4 rows are transcribed; rows marked indicative_from_selected_hadrons are not independent luminosity inputs. |
 | published beam energy | partial | ALEPH Table 4 energies are transcribed; Table 2 covariance is not activated numerically. |
 | archived selected hadronic yields | active | Phase 3 corrected-scope selected yields are assigned to Table 4 rows by same-year nearest energy. |
-| hadronic backgrounds | blocked | source-specific published or control-derived fractions and uncertainties are not activated. |
-| hadronic efficiency and acceptance | partial | local MC provides candidate aftercut-retention efficiency only; full generated-to-selected and off-peak acceptance are unavailable. |
-| off-peak detector modelling | blocked | local detector MC is single-energy near-peak MC. |
-| ISR-convoluted fit model | blocked | not implemented until non-circular corrected cross-section inputs exist. |
+| hadronic backgrounds | partial_candidate_not_activated | ALEPH Section 8 and Table 9 provide published background candidates, but local aftercut applicability and covariance are not reviewed. |
+| hadronic efficiency and acceptance | partial | local MC provides candidate aftercut-retention efficiency only; ALEPH Table 9 and Section 8.1 provide published selection-efficiency and off-peak acceptance evidence, but neither is activated as a local compact-aftercut correction. |
+| off-peak detector modelling | partial_candidate_not_activated | ALEPH Section 6.2 documents full detector-simulation samples at peak and off-peak, but accessible local detector MC remains single-energy near-peak MC and no matched off-peak local correction is activated. |
+| ISR-convoluted fit model | contract_recovered_not_implemented | ALEPH Section 13 gives the ISR-convoluted Breit-Wigner and fit-covariance contract; implementation remains blocked until non-circular corrected cross-section inputs exist. |
 | full fit covariance | blocked | beam-energy, luminosity, background, efficiency, and statistical covariance are not activated in one reviewed fit covariance. |
 
 ![Hadronic lineshape readiness at Phase 4b. The statuses carry forward the Phase 4a readiness assessment after adding 10 percent split diagnostics. Exact period mapping, backgrounds, off-peak acceptance, ISR modelling, and active covariance remain insufficient for a non-circular lineshape fit.](figures/partial_lineshape_readiness.pdf)

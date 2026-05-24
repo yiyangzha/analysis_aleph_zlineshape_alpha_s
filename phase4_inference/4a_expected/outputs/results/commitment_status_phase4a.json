@@ -125,7 +125,7 @@
     "status_label": "direct_missing_energy_N_nu_not_used",
     "summary": "No direct missing-energy N_nu path is attempted."
   },
-  "created_utc": "2026-05-24T12:47:45+00:00",
+  "created_utc": "2026-05-24T12:54:51+00:00",
   "downstream_d19_downscope": {
     "d19_status": "unsupported_downscope_required",
     "d19_status_source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",

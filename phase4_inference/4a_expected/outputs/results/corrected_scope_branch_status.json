@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-05-24T12:47:53+00:00",
+  "created_utc": "2026-05-24T12:54:59+00:00",
   "d19_thrust_status": {
     "blocks": [
       "thrust_alpha_s",
@@ -8,7 +8,7 @@
       "Phase 4c thrust result"
     ],
     "branch": "d19_thrust",
-    "created_utc": "2026-05-24T12:47:53+00:00",
+    "created_utc": "2026-05-24T12:54:59+00:00",
     "does_not_block": [
       "hadronic archived-data selected-yield preparation",
       "hadronic lineshape input-table construction",
@@ -253,7 +253,7 @@
     },
     "anti_tautology_guard": "No luminosity is derived from local event counts and no local absolute cross-section or lineshape fit is quoted.",
     "branch": "hadronic_lineshape",
-    "created_utc": "2026-05-24T12:47:53+00:00",
+    "created_utc": "2026-05-24T12:54:59+00:00",
     "fit_quoted": false,
     "inactive_required_inputs": [
       "reviewed local applicability of source-specific hadronic background fractions and uncertainties",
@@ -499,7 +499,7 @@
   "phase4c_hadronic_status": {
     "blocked_by_d19_thrust_status": false,
     "branch": "hadronic_lineshape",
-    "created_utc": "2026-05-24T12:47:53+00:00",
+    "created_utc": "2026-05-24T12:54:59+00:00",
     "full_data_result_quoted": false,
     "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
     "status_reason": "Hadronic lineshape continuation is active, but no Phase 4b hadronic human-gate approval exists and non-circular fit inputs remain incomplete."
@@ -507,7 +507,7 @@
   "phase4c_thrust_status": {
     "blocked_by_d19_thrust_status": true,
     "branch": "d19_thrust",
-    "created_utc": "2026-05-24T12:47:53+00:00",
+    "created_utc": "2026-05-24T12:54:59+00:00",
     "d19_status": "unsupported_downscope_required",
     "full_data_result_quoted": false,
     "phase4c_thrust_status": "blocked_by_phase3_d19_downscope"

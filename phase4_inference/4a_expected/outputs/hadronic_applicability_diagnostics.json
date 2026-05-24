@@ -14,7 +14,7 @@
       "ISR-convoluted Breit-Wigner implementation using the recovered cited correction convention"
     ]
   },
-  "created_utc": "2026-05-24T12:47:53+00:00",
+  "created_utc": "2026-05-24T12:54:59+00:00",
   "diagnostic_conclusion": "no_local_candidate_clears_semantic_review",
   "figure_captions": {
     "hadronic_applicability_cross_sections": "Hadronic selected-rate applicability diagnostic for the local ALEPH aftercut archive. The upper panel compares raw and local-MC-candidate corrected selected rates with ALEPH Table 21 cross sections used only as external references; the lower panel shows the candidate-to-Table-21 ratio for independent absolute-validation rows. The generated-before candidate is numerically closest, but it remains non-final because the `tgenBefore` denominator semantics and local period mapping are not reviewed."
