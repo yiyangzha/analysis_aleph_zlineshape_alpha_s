@@ -1,5 +1,45 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 4a hadronic applicability executor start
+
+- Started a targeted Phase 4a executor pass for the corrected-scope ALEPH
+  hadronic lineshape branch.
+- Repository instructions require subagents to run as `model: "opus"`, but
+  this execution interface exposes no opus model override. The executor
+  proceeds under the inherited model and records the limitation in
+  `phase4_inference/logs/executor_hadronic_applicability_20260524T.md`.
+- No dedicated Read tool is exposed in this session. Complete-file local reads
+  were used as fallback without chunk-limited `cat`/`sed`/`head`/`tail`
+  inspection patterns.
+- Wrote the plan artifact
+  `phase4_inference/4a_expected/hadronic_applicability_plan.md` before source
+  edits. Scope is diagnostic only: no final `M_Z`, `Gamma_Z`, `sigma0_had`,
+  local lepton-channel quantities, local `R_l`, local `N_nu`, local
+  `R_l` alpha_s, or D19 thrust continuation will be quoted.
+
+## 2026-05-24 UTC - Phase 4a hadronic applicability diagnostic
+
+- Added a non-final local applicability diagnostic for hadronic cross-section
+  inputs. Outputs are
+  `phase4_inference/4a_expected/outputs/hadronic_applicability_diagnostics.json`,
+  `.csv`, `HADRONIC_APPLICABILITY.md`, and
+  `figures/hadronic_applicability_cross_sections.{pdf,png}`.
+- The diagnostic uses ALEPH Table 21 only as an external validation/reference
+  target. No luminosity, efficiency, background, or scale factor is calibrated
+  from the published cross sections.
+- Result: `no_local_candidate_clears_semantic_review`. The
+  generated-before-to-selected MC candidate is closest by mean ratio to Table
+  21 (1.1032) but fails the diagonal pull diagnostic, so no blocker is
+  removed.
+- Published ALEPH Table 9 charged-track/calorimeter correction candidates were
+  not applied to the local rate because the compact aftercut archive
+  denominator is not proven to match ALEPH's official generated-to-selected
+  denominator.
+- Verification passed: `pixi run p4a-hadronic-applicability`,
+  `pixi run p4a-check`, `pixi run p4b-check`, `pixi run lint-plots`, and
+  `git diff --check`. The intentional D19 gate still fails with
+  `unsupported_downscope_required`.
+
 ## 2026-05-24 UTC - Hadronic correction-candidate provenance fixer
 
 - Fixer role started from `agents/fixer.md` for the targeted Phase 4a

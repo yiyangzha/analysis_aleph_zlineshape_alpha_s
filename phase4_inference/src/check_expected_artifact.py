@@ -33,6 +33,9 @@ REGRESSION_AUDIT_FROM_4B = RESULTS / "thrust_regression_audit_from_4b.json"
 COMMITMENT_STATUS = RESULTS / "commitment_status_phase4a.json"
 HADRONIC_INPUT_TABLE = OUT / "hadronic_lineshape_input_table.json"
 HADRONIC_CONTINUATION = OUT / "HADRONIC_CONTINUATION.md"
+HADRONIC_APPLICABILITY_JSON = OUT / "hadronic_applicability_diagnostics.json"
+HADRONIC_APPLICABILITY_CSV = OUT / "hadronic_applicability_diagnostics.csv"
+HADRONIC_APPLICABILITY = OUT / "HADRONIC_APPLICABILITY.md"
 D19_THRUST_STATUS = RESULTS / "d19_thrust_status.json"
 PHASE4C_HADRONIC_STATUS = RESULTS / "phase4c_hadronic_status.json"
 PHASE4C_THRUST_STATUS = RESULTS / "phase4c_thrust_status.json"
@@ -69,6 +72,9 @@ def main() -> None:
         COMMITMENT_STATUS,
         HADRONIC_INPUT_TABLE,
         HADRONIC_CONTINUATION,
+        HADRONIC_APPLICABILITY_JSON,
+        HADRONIC_APPLICABILITY_CSV,
+        HADRONIC_APPLICABILITY,
         D19_THRUST_STATUS,
         PHASE4C_HADRONIC_STATUS,
         PHASE4C_THRUST_STATUS,
@@ -89,6 +95,7 @@ def main() -> None:
     regression_audit = json.loads(REGRESSION_AUDIT_FROM_4B.read_text())
     commitment_status = json.loads(COMMITMENT_STATUS.read_text())
     hadronic_input_table = json.loads(HADRONIC_INPUT_TABLE.read_text())
+    hadronic_applicability = json.loads(HADRONIC_APPLICABILITY_JSON.read_text())
     d19_thrust_status = json.loads(D19_THRUST_STATUS.read_text())
     phase4c_hadronic_status = json.loads(PHASE4C_HADRONIC_STATUS.read_text())
     phase4c_thrust_status = json.loads(PHASE4C_THRUST_STATUS.read_text())
@@ -127,6 +134,23 @@ def main() -> None:
         raise RuntimeError(f"Hadronic input table provenance classes are wrong: {provenance_classes}")
     if any(row["cross_section"]["value_nb"] is not None for row in hadronic_input_table["rows"]):
         raise RuntimeError("Hadronic continuation table quoted a non-final cross-section")
+    if hadronic_applicability.get("fit_quoted"):
+        raise RuntimeError("Hadronic applicability diagnostic incorrectly quotes a fit")
+    if any(value is not None for value in hadronic_applicability.get("physics_results", {}).values()):
+        raise RuntimeError("Hadronic applicability diagnostic contains final lineshape values")
+    if hadronic_applicability["anti_tautology_guard"]["calibration_from_table21"]:
+        raise RuntimeError("Hadronic applicability diagnostic uses Table 21 as a calibration")
+    generated_before_status = [
+        item["status"]
+        for item in hadronic_applicability["model_summaries"]
+        if item["model_name"] == "generated_before_to_reconstructed_selected_efficiency_candidate"
+    ]
+    allowed_generated_before_statuses = {
+        "readiness_candidate_requires_semantic_review",
+        "incompatible_or_requires_additional_acceptance_semantics",
+    }
+    if len(generated_before_status) != 1 or generated_before_status[0] not in allowed_generated_before_statuses:
+        raise RuntimeError("Generated-before MC candidate has an unexpected applicability status")
     if references["N_nu"]["local_independent_measurement"]:
         raise RuntimeError("N_nu is incorrectly labelled as a local independent measurement")
     if references["R_l"]["local_independent_measurement"]:
@@ -191,6 +215,7 @@ def main() -> None:
         "thrust_method_comparison",
         "thrust_reduced_covariance_basis",
         "hadronic_lineshape_readiness",
+        "hadronic_applicability_cross_sections",
     ]
     if regression_audit["status"] != "phase4b_evidence_not_available":
         required_figures.append("thrust_detector_cascade_diagnostic")
