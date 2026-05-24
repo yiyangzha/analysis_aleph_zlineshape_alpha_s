@@ -1408,3 +1408,10 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Started `ANALYSIS_NOTE_4a_v4.md` note-writing pass to integrate reviewed hadronic-only preparation contracts after v3.
 - Recorded process limitation: repository instructions require `model: "opus"` for subagents, but this spawn interface exposes no model override.
 - Scope guard retained: local four-channel/leptonic quantities and D19 thrust remain blocked/downscoped; hadronic lineshape preparation remains active and non-final.
+
+## 2026-05-24 UTC - Phase 4a v4 typesetting
+
+- Generated `phase4_inference/4a_expected/outputs/ANALYSIS_NOTE_4a_v4.tex` from the v4 markdown with pandoc, pandoc-crossref, citeproc, and the standard Phase 4 inference preamble.
+- Applied repository postprocessing and TeX-only layout fixes for converted table captions and long machine-readable identifiers.
+- Compiled `phase4_inference/4a_expected/outputs/ANALYSIS_NOTE_4a_v4.pdf` with tectonic through Pixi; log checks found no unresolved references/citations and no overfull hboxes.
+- Process limitation recorded: repository instructions request `model: "opus"` for subagents, but this spawn interface exposes no model override.
