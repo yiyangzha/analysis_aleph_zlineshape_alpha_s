@@ -1,0 +1,144 @@
+{
+  "artifact": "generated_efficiency_semantics_extension",
+  "created_utc": "2026-05-24T23:21:13Z",
+  "process_limitations": {
+    "opus_required_by_repo": true,
+    "opus_option_exposed_by_api": false,
+    "opus_compliance_claimed": false,
+    "read_tool_exposed": false,
+    "context_read_method": "pixi_managed_python_full_file_reads"
+  },
+  "scope": {
+    "phase": "phase4b_input_recovery_targeted_extension",
+    "blocker_id": "full_generated_to_selected_efficiency",
+    "ten_percent_validation_executed": false,
+    "analysis_note_updated": false,
+    "pdf_updated": false,
+    "local_fit_run": false,
+    "cross_sections_derived": false,
+    "final_physics_results_quoted": false
+  },
+  "source_files_read": [
+    "prompt.md",
+    "AGENTS.md",
+    "phase4_inference/CLAUDE.md",
+    "COMMITMENTS.md",
+    "phase3_selection/outputs/hadronic_generated_to_selected_efficiency.json",
+    "phase3_selection/outputs/HADRONIC_BLOCKER_HANDOFF_SCOPE_REOPEN_20260524T.md",
+    "phase4_inference/4b_partial/outputs/results/hadronic_lineshape_generated_before_semantics_v6.json",
+    "phase4_inference/4b_partial/outputs/HADRONIC_LINESHAPE_GATE_v6.md",
+    "phase4_inference/input_recovery/outputs/run_period_local_metadata.md",
+    "phase4_inference/4a_expected/outputs/HADRONIC_OFFPEAK_ACCEPTANCE.md",
+    "phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_EXTENSION_20260524T221920Z.md"
+  ],
+  "provenance_label_policy": {
+    "allowed_labels": [
+      "measured_from_archived_data",
+      "measured_from_MC",
+      "published_external_input",
+      "theory_input"
+    ],
+    "labels_used": [
+      "measured_from_archived_data",
+      "measured_from_MC",
+      "published_external_input"
+    ],
+    "all_labels_valid": true
+  },
+  "local_mc_audit": {
+    "provenance": "measured_from_MC",
+    "mc_file_glob": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-*.root",
+    "files": 40,
+    "t_entries": 771597,
+    "tgen_entries": 771597,
+    "tgenBefore_entries": 973769,
+    "passesAll_true_in_t": 731006,
+    "tgen_matches_t_entry_count_all_files": true,
+    "tgenBefore_exceeds_t_all_files": true,
+    "t_energy_values": {
+      "91.199997": 771597
+    },
+    "tgenBefore_energy_values": {
+      "91.199997": 973769
+    },
+    "selected_reconstructed_retention": {
+      "numerator": 731006,
+      "denominator": 771597,
+      "value": 0.9473935227845625,
+      "semantics": "conditional_on_reconstructed_aftercut_archive_not_full_generated_to_selected"
+    },
+    "paired_tgen_retention": {
+      "numerator": 731006,
+      "denominator": 771597,
+      "value": 0.9473935227845625,
+      "semantics": "tgen_entry_paired_to_t_not_generated_before_denominator"
+    },
+    "tgenBefore_candidate": {
+      "numerator": 731006,
+      "denominator": 973769,
+      "value": 0.7506975473649294,
+      "semantics": "near_peak_generated_before_candidate_only",
+      "stat_uncertainty_binomial_from_existing_artifacts": 0.000438397230314974
+    }
+  },
+  "existing_artifact_crosscheck": {
+    "provenance": "published_external_input",
+    "phase3_efficiency_json_agrees": true,
+    "phase4b_v6_semantics_json_agrees": true,
+    "run_period_metadata_keeps_mc_peak_only": true,
+    "offpeak_acceptance_contract_keeps_scan_wide_acceptance_blocked": true,
+    "readiness_extension_keeps_all_six_hadronic_blockers_nonpassing": true
+  },
+  "full_generated_to_selected_efficiency": {
+    "current_status": "still_blocked_near_peak_candidate_only",
+    "current_passes": false,
+    "improved_semantics_supported": true,
+    "improvement": "tgenBefore can be retained as a local near-peak generated-before candidate; tgen is rejected as a generated-before denominator because it is entry-paired to t.",
+    "candidate_supports_near_peak_denominator": true,
+    "candidate_supports_scan_wide_final_efficiency": false,
+    "final_activation_requirements": {
+      "source_proven_generated_before_denominator_definition": false,
+      "scan_wide_energy_coverage_or_validated_energy_dependence": false,
+      "offpeak_applicability_to_local_compact_archive": false,
+      "selection_equivalence_to_official_aleph_denominator": false,
+      "complete_uncertainty_model": false,
+      "efficiency_covariance_across_scan_points": false,
+      "reviewed_for_final_use": false
+    },
+    "uncertainty_status": "candidate_binomial_statistical_only_not_final_systematic_or_scan_covariance",
+    "covariance_status": "missing_for_final_scan_wide_efficiency"
+  },
+  "anti_tautology_guards": {
+    "table21_used_for_efficiency_or_correction": false,
+    "table21_used_for_calibration_tuning_luminosity_or_fit_choices": false,
+    "efficiency_inferred_from_selected_counts": false,
+    "efficiency_inferred_from_table21_residuals": false,
+    "efficiency_inferred_from_candidate_cross_section_residuals": false,
+    "cross_section_back_substitution_used": false,
+    "luminosity_derived_from_counts": false
+  },
+  "authorization": {
+    "phase4b_execution_authorized": false,
+    "ten_percent_validation_authorized": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "full_unblinding_authorized": false,
+    "final_results_authorized": false,
+    "local_R_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "local_R_l_N_nu_authorized": false,
+    "alpha_s_authorized": false
+  },
+  "blocker_verdict": {
+    "blocker_id": "full_generated_to_selected_efficiency",
+    "verdict": "still_blocked_near_peak_candidate_only",
+    "current_passes": false,
+    "reason": "Local tgenBefore supports only a near-peak generated-before candidate. Full scan-wide denominator semantics, applicability, systematic uncertainty, covariance, and review approval are missing."
+  },
+  "validation": {
+    "json_tool_passed": true,
+    "custom_guard_check_passed": true,
+    "git_diff_check_passed": true
+  },
+  "next_action": "pause_for_external_inputs_or_reviewed_targeted_blocker_resolution"
+}

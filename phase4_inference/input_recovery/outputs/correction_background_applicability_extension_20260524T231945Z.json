@@ -1,0 +1,197 @@
+{
+  "artifact": "phase4_inference/input_recovery/outputs/correction_background_applicability_extension_20260524T231945Z.md",
+  "created_utc": "2026-05-24T23:19:45Z",
+  "scope": "targeted Phase 4b source/local-semantics extension for correction_background_applicability",
+  "process_limitations": {
+    "opus_required_by_repo": true,
+    "opus_available_in_api": false,
+    "opus_compliance_claimed": false,
+    "read_tool_available": false,
+    "rg_available": false
+  },
+  "authorization": {
+    "phase4b_execution_authorized": false,
+    "phase4b_10_percent_validation_executed": false,
+    "analysis_note_modified": false,
+    "pdf_modified": false,
+    "human_gate_package_ready": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "full_unblinding_performed": false,
+    "final_results_authorized": false,
+    "local_lepton_results_authorized": false,
+    "local_R_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "local_alpha_s_authorized": false,
+    "alpha_s_authorized": false
+  },
+  "anti_circularity_guards": {
+    "table21_used_for_mapping_or_correction": false,
+    "luminosity_derived_from_counts": false,
+    "correction_derived_from_selected_count_agreement": false,
+    "background_derived_from_selected_count_agreement": false,
+    "archive_fraction_derived_from_selected_count_agreement": false,
+    "selected_count_agreement_used_as_calibration": false,
+    "final_cross_sections_quoted": false,
+    "local_fit_executed": false,
+    "final_mz_gamma_z_sigma0_had_quoted": false
+  },
+  "correction_background_applicability": {
+    "blocker_id": "correction_background_applicability",
+    "current_status": "candidate_only_not_activated",
+    "current_passes": false,
+    "advanced_beyond_candidate_only_not_activated": false,
+    "denominator_equivalence_source_proven": false,
+    "source_specific_background_applicability_source_proven": false,
+    "uncertainties_source_proven_for_local_compact_archive": false,
+    "covariance_source_proven_for_local_compact_archive": false,
+    "reviewed_as_passing": false
+  },
+  "approved_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "evidence_evaluation": [
+    {
+      "evidence_id": "aleph_ep_99_104_table9_candidates",
+      "provenance": "published_external_input",
+      "status": "published_external_input_candidate_only",
+      "supports": [
+        "official ALEPH hadronic correction/background candidate values",
+        "official context uncertainties and correlations"
+      ],
+      "missing_for_activation": [
+        "local compact aftercut denominator equivalence",
+        "source-specific local compact background applicability",
+        "local compact correction/background covariance"
+      ],
+      "blocker_resolving": false
+    },
+    {
+      "evidence_id": "existing_hadronic_correction_contract",
+      "input_provenance_labels": [
+        "published_external_input",
+        "measured_from_archived_data",
+        "measured_from_MC"
+      ],
+      "status": "candidate_only_not_activated",
+      "supports": [
+        "prior source-traced contract and explicit non-activation guards"
+      ],
+      "missing_for_activation": [
+        "selection equivalence source",
+        "background channel labels",
+        "correction/background covariance"
+      ],
+      "blocker_resolving": false
+    },
+    {
+      "evidence_id": "local_compact_metadata_and_flags",
+      "provenance": "measured_from_archived_data",
+      "status": "local_metadata_insufficient",
+      "supports": [
+        "local provenance and diagnostic grouping",
+        "presence of local selection flags inside compact archive"
+      ],
+      "missing_for_activation": [
+        "official ALEPH selection-denominator mapping",
+        "luminosity denominator semantics",
+        "source-specific background labels"
+      ],
+      "blocker_resolving": false
+    },
+    {
+      "evidence_id": "local_compact_mc_metadata",
+      "provenance": "measured_from_MC",
+      "status": "not_scan_wide_correction_background_proof",
+      "supports": [
+        "presence of local peak MC compact files and local flags"
+      ],
+      "missing_for_activation": [
+        "full generated-to-selected denominator for official Table 9 selection",
+        "off-peak detector MC coverage",
+        "background composition labels and covariance"
+      ],
+      "blocker_resolving": false
+    },
+    {
+      "evidence_id": "dphep_fcc_clas16_validation_context",
+      "provenance": "published_external_input",
+      "status": "source_confirmed_but_not_blocker_resolving",
+      "supports": [
+        "preservation workflow context",
+        "subset-level CLAS 16 validation examples",
+        "Mini-DST or EDM4hep context"
+      ],
+      "missing_for_activation": [
+        "mapping from local compact aftercut files to EP-99-104 Table 9 denominators",
+        "proof that CLAS 16 selected samples are the same as local compact aftercut denominators",
+        "source-specific backgrounds for local compact archive"
+      ],
+      "blocker_resolving": false
+    },
+    {
+      "evidence_id": "phase4b_input_recovery_readiness_extension",
+      "input_provenance_labels": [
+        "published_external_input",
+        "measured_from_archived_data",
+        "measured_from_MC"
+      ],
+      "status": "downstream_readiness_blocked",
+      "supports": [
+        "all six hadronic lineshape blockers remain non-passing downstream"
+      ],
+      "missing_for_activation": [
+        "reviewed passing evidence for correction_background_applicability"
+      ],
+      "blocker_resolving": false
+    }
+  ],
+  "component_status": [
+    {
+      "component_id": "hadronic_trigger_efficiency",
+      "published_status": "published_candidate_only",
+      "local_status": "candidate_only_not_activated",
+      "activated_for_local_correction": false,
+      "reason_not_activated": "No source proves local compact generated-to-selected denominator equivalence."
+    },
+    {
+      "component_id": "charged_track_hadronic_selection",
+      "published_status": "published_candidate_only",
+      "local_status": "candidate_only_not_activated",
+      "activated_for_local_correction": false,
+      "reason_not_activated": "No source proves local compact denominator equivalence or source-specific local tau/two-photon/Bhabha/muon background applicability."
+    },
+    {
+      "component_id": "calorimeter_hadronic_selection",
+      "published_status": "published_candidate_only",
+      "local_status": "candidate_only_not_activated",
+      "activated_for_local_correction": false,
+      "reason_not_activated": "No source proves local compact denominator equivalence or source-specific local tau/two-photon/Bhabha/muon background applicability."
+    },
+    {
+      "component_id": "combined_hadronic_selection_systematics",
+      "published_status": "published_candidate_only",
+      "local_status": "candidate_only_not_activated",
+      "activated_for_local_correction": false,
+      "reason_not_activated": "No source proves the official combined-selection systematic and correlation model applies to the local compact archive."
+    },
+    {
+      "component_id": "offpeak_acceptance_and_detector_mc",
+      "published_status": "source_evidence_only",
+      "local_status": "candidate_only_not_activated",
+      "activated_for_local_correction": false,
+      "reason_not_activated": "No source provides scan-wide off-peak compact-archive detector correction/background applicability."
+    }
+  ],
+  "strict_tests": {
+    "ep_99_104_table9_enough_without_local_denominator_proof": false,
+    "fcc_clas16_examples_enough_without_table9_denominator_and_background_proof": false,
+    "local_flags_enough_without_source_semantics": false,
+    "local_process_usable_as_background_label": false,
+    "table21_or_selected_count_agreement_enough": false
+  },
+  "blocker_verdict": "candidate_only_not_activated"
+}

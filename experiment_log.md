@@ -2119,3 +2119,47 @@ compliance.
 - No Phase 4b 10 percent validation, AN/PDF update, local fit, human gate,
   Phase 4c, full unblinding, final hadronic lineshape result, local `R_l`,
   local `N_nu`, or alpha-s result was produced or authorized.
+
+## 2026-05-24 UTC - Generated efficiency semantics extension
+
+- Executed a targeted Phase 4b input-recovery extension for the
+  `full_generated_to_selected_efficiency` blocker. Process limitation
+  recorded: repository instructions require `model: "opus"`, but this API
+  exposes no opus option.
+- Wrote
+  `phase4_inference/input_recovery/plan_generated_efficiency_semantics_extension_20260524T.md`
+  before the audit.
+- Pixi-managed `uproot` audit of 40 local MC files confirmed `tgen` is
+  entry-paired to `t` and `tgenBefore` is larger than `t`, with both `t` and
+  `tgenBefore` at local MC energy 91.199997 GeV only.
+- Wrote
+  `phase4_inference/input_recovery/outputs/generated_efficiency_semantics_extension_20260524T232113Z.md`
+  and matching JSON. The blocker verdict remains
+  `still_blocked_near_peak_candidate_only` with
+  `full_generated_to_selected_efficiency.current_passes=false`.
+- No Table 21 or selected-count residual efficiency was used. No Phase 4b 10
+  percent validation, AN/PDF update, local fit, human gate, Phase 4c, full
+  unblinding, final hadronic lineshape result, local `R_l`, local `N_nu`, or
+  alpha-s result was produced or authorized.
+
+## 2026-05-24 UTC - Correction/background applicability extension
+
+- Executed a targeted Phase 4b executor extension for the
+  `correction_background_applicability` blocker. Process limitation recorded:
+  repository instructions require `model: "opus"`, but this API exposes no
+  opus option.
+- Wrote
+  `phase4_inference/input_recovery/plan_correction_background_applicability_extension_20260524T.md`
+  before source/local-semantics assessment.
+- Evaluated EP-99-104 Table 9 candidates, the existing correction contract,
+  local compact metadata and flags, DPHEP/FCC CLAS 16 validation context, and
+  the Phase 4b input-recovery readiness extension. None proved denominator
+  equivalence or source-specific background applicability for the local compact
+  aftercut archive.
+- Wrote
+  `phase4_inference/input_recovery/outputs/correction_background_applicability_extension_20260524T231945Z.md`
+  and matching JSON. The blocker verdict remains
+  `candidate_only_not_activated` with `current_passes=false`.
+- No Phase 4b 10 percent validation, AN/PDF update, local fit, human gate,
+  Phase 4c, full unblinding, final hadronic lineshape result, local `R_l`,
+  local `N_nu`, or alpha-s result was produced or authorized.
