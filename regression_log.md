@@ -49,3 +49,38 @@ Required cascade: add fixed-seed partition thrust diagnostics and no-tuning
 metadata in Phase 4b, fix the pull-plot legend overlap, regenerate Phase 4b
 artifact/AN/PDF, and re-run fresh Phase 4b 4-bot+bib review before human gate.
 Phase 4c remains blocked.
+
+## 2026-05-24 UTC - Phase 4a regression investigation from Phase 4b v2
+
+Investigator: `investigator_phase4a_from_4b_v2_20260523T`.
+
+Process limitation: the analysis process requires subagents to use
+`model: "opus"`, but this execution tool exposes no model override. The
+investigator proceeded with the inherited model and recorded this limitation in
+the ticket and session log.
+
+Trigger: Phase 4b v2 arbiter verdict
+`phase4_inference/4b_partial/review/arbiter/phase4b_arbiter_v2_20260523T.md`
+is `REGRESS(4a)`. The D19 Phase 4b sample-scope issue is fixed in v2: `peak`
+is primary and `all_scan` is cross-check only. The primary `peak` corrected
+thrust validation still fails with chi2/ndf = 35.54895677015289/9, p =
+4.7657858758371144e-05, max abs pull = 3.0181394759920512, and status
+`review_required_chi2_alarm`. The `1994_near_peak` diagnostic also fails with
+chi2/ndf = 38.14345019943581/9 and p = 1.642807796952022e-05.
+
+Diagnosis: the next origin phase to fix is Phase 4a response/covariance
+modeling. The fixer must audit `tgen` versus `tgenBefore` semantics, the D19
+particle-level definition, bin-by-bin correction adequacy, reduced covariance
+handling, named covariance-source decomposition, stress/alternative-method
+coverage, and detector-level peak data/MC diagnostics. Cascade to Phase 3 only
+if the Phase 4a audit shows a detector-level branch, selection, energy,
+sample-composition, or data/MC modeling origin.
+
+Ticket:
+`phase4_inference/4a_expected/review/regression/REGRESSION_TICKET_PHASE4A_FROM_4B_V2.md`.
+
+Required cascade: rebuild and review Phase 4a expected outputs as needed, then
+rerun Phase 4b with the same fixed 10 percent split and D19 partitioning,
+regenerate the Phase 4b artifact/AN/PDF/JSONs/figures, fix local whitened
+residual plot overlap, and run a fresh full Phase 4b 4-bot+bib review before
+human-gate presentation. Phase 4c remains blocked.
