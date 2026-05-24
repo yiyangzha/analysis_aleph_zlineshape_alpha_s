@@ -1,0 +1,237 @@
+{
+  "accepted_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "artifact": "phase4_inference/4b_partial/outputs/PHASE4B_SCOPE_REOPEN_READINESS_20260524T.md",
+  "authorization": {
+    "final_results_authorized": false,
+    "full_unblinding_performed": false,
+    "human_gate_package_ready": false,
+    "phase4b_execution_authorized": false,
+    "phase4c_authorized": false
+  },
+  "blockers": [
+    {
+      "accepted_inputs_provenance": [
+        "measured_from_archived_data",
+        "published_external_input"
+      ],
+      "blocker_id": "exact_local_period_and_luminosity_denominator_mapping",
+      "current_passes": false,
+      "current_status": "blocked_exact_mapping_not_recovered",
+      "forbidden_shortcuts": [
+        "Do not derive luminosity from selected hadronic counts.",
+        "Do not use Table 21 or archive fractions to choose the luminosity denominator.",
+        "Do not treat nearest-energy diagnostic assignment as official run-boundary mapping.",
+        "Do not include indicative luminosity rows as final measured luminosity rows."
+      ],
+      "required_evidence_to_unblock": [
+        "Reviewed official local run/subperiod to ALEPH Table 4 luminosity-denominator mapping.",
+        "Per-row accounting showing included, excluded, ambiguous, and unmapped events with a reviewed rule for each.",
+        "Machine-readable mapping artifact with `luminosity_derived_from_counts=false` and `table21_used_for_mapping_or_correction=false`.",
+        "Independent citation/source trail for published luminosities and beam energies used by each accepted row."
+      ],
+      "source_status": {
+        "phase3_status": "period_lumi_mapping_blocked",
+        "phase4a_status": "blocked",
+        "phase4b_v6_status": "blocked_exact_mapping_not_recovered"
+      }
+    },
+    {
+      "accepted_inputs_provenance": [
+        "measured_from_archived_data",
+        "measured_from_MC",
+        "published_external_input"
+      ],
+      "blocker_id": "correction_background_applicability",
+      "current_passes": false,
+      "current_status": "candidate_only_not_activated",
+      "forbidden_shortcuts": [
+        "Do not tune corrections or backgrounds to Table 21 agreement.",
+        "Do not use Table 21 as calibration, correction, efficiency, covariance, or fit input.",
+        "Do not activate candidate charged-track, calorimeter, archive-fraction, or local-retention corrections without source-specific applicability evidence.",
+        "Do not use broad arbitrary background variations in place of measured or cited uncertainties."
+      ],
+      "required_evidence_to_unblock": [
+        "Reviewed source-specific hadronic correction and background components applicable to the compact local archive.",
+        "Uncertainty model for every activated correction/background component, with measured or cited variation sizes.",
+        "Non-circular validation showing corrections are not chosen from the observed Table 21 residual pattern.",
+        "Machine-readable correction/background artifact identifying active rows, inactive candidate rows, covariance terms, and provenance labels."
+      ],
+      "source_status": {
+        "phase3_status": "correction_background_applicability_blocked",
+        "phase4a_status": "blocked",
+        "phase4b_v6_status": "candidate_only_not_activated"
+      }
+    },
+    {
+      "accepted_inputs_provenance": [
+        "measured_from_MC",
+        "published_external_input"
+      ],
+      "blocker_id": "full_generated_to_selected_efficiency",
+      "current_passes": false,
+      "current_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final",
+      "forbidden_shortcuts": [
+        "Do not derive efficiency from archived selected counts.",
+        "Do not derive efficiency from Table 21 or from published cross-section agreement.",
+        "Do not apply single-energy near-peak MC efficiency as scan-wide final efficiency without acceptance-versus-energy evidence.",
+        "Do not promote `tgenBefore` denominator semantics without reviewed support."
+      ],
+      "required_evidence_to_unblock": [
+        "Reviewed generated-before denominator semantics for local MC and its relation to the target hadronic fiducial denominator.",
+        "Scan-wide efficiency or accepted acceptance-versus-energy correction with uncertainty and covariance.",
+        "Evidence that the efficiency applies to each accepted data period/energy row or a reviewed restriction of the measurement scope.",
+        "Machine-readable efficiency artifact with numerator, denominator, uncertainty components, provenance, and `candidate_supports_scan_wide_final_efficiency=true`."
+      ],
+      "source_status": {
+        "phase3_status": "generated_to_selected_efficiency_blocked",
+        "phase4a_status": "blocked",
+        "phase4b_v6_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final"
+      }
+    },
+    {
+      "accepted_inputs_provenance": [
+        "measured_from_MC",
+        "published_external_input"
+      ],
+      "blocker_id": "offpeak_acceptance_or_detector_mc",
+      "current_passes": false,
+      "current_status": "STILL BLOCKED",
+      "forbidden_shortcuts": [
+        "Do not extrapolate peak-only local MC to off-peak rows without an uncertainty/covariance model.",
+        "Do not infer off-peak acceptance from Table 21 residuals.",
+        "Do not ignore energy-dependent selection or detector acceptance in a scan fit."
+      ],
+      "required_evidence_to_unblock": [
+        "Recovered off-peak detector MC matching the local archive conditions or a cited acceptance-versus-energy correction.",
+        "Uncertainty and covariance for off-peak acceptance across the scan rows.",
+        "Compatibility check proving the accepted acceptance model covers the low, peak, and high scan regions used by the future 10 percent package.",
+        "Machine-readable off-peak acceptance artifact marking active terms and provenance."
+      ],
+      "source_status": {
+        "phase3_status": "offpeak_acceptance_blocked",
+        "phase4a_status": "blocked",
+        "phase4b_v6_status": "STILL BLOCKED"
+      }
+    },
+    {
+      "accepted_inputs_provenance": [
+        "measured_from_archived_data",
+        "measured_from_MC",
+        "published_external_input",
+        "theory_input"
+      ],
+      "blocker_id": "full_fit_covariance",
+      "current_passes": false,
+      "current_status": "row_level_candidate_covariance_not_final_fit_covariance",
+      "forbidden_shortcuts": [
+        "Do not use the row-level candidate covariance as final fit covariance.",
+        "Do not omit correlations among luminosity, beam energy, efficiency, background, correction, acceptance, or model terms.",
+        "Do not use diagonal-only goodness-of-fit when a full covariance is available.",
+        "Do not quote final resonance parameters from an incomplete covariance."
+      ],
+      "required_evidence_to_unblock": [
+        "Full covariance matrix for accepted cross-section rows including statistical, luminosity, beam-energy, efficiency, background, correction, acceptance, and model components.",
+        "Positive-semidefinite validation, condition-number check, and documented regularization or repair if needed.",
+        "Per-component covariance/correlation outputs and a total covariance used in all fit and comparison metrics.",
+        "Reviewed proof that the covariance corresponds to the same rows, correction model, and fit implementation as the future Phase 4b package."
+      ],
+      "source_status": {
+        "phase3_status": "fit_covariance_blocked",
+        "phase4a_status": "blocked",
+        "phase4b_v6_status": "row_level_candidate_covariance_not_final_fit_covariance"
+      }
+    },
+    {
+      "accepted_inputs_provenance": [
+        "published_external_input",
+        "theory_input"
+      ],
+      "blocker_id": "isr_convoluted_fit_implementation",
+      "current_passes": false,
+      "current_status": "reduced_toy_diagnostic_not_zfitter_equivalent",
+      "forbidden_shortcuts": [
+        "Do not treat the reduced toy diagnostic as an ISR-convoluted Z lineshape measurement.",
+        "Do not quote final fit parameters from a Lorentzian or reduced diagnostic plumbing fit.",
+        "Do not tune the fit model to Table 21 or 10 percent residuals.",
+        "Do not proceed without reference-reproduction and fit-triviality checks."
+      ],
+      "required_evidence_to_unblock": [
+        "Implemented ISR-convoluted Breit-Wigner or reviewed equivalent fit model with cited formulae/theory inputs.",
+        "Reference reproduction test against ALEPH/LEP lineshape inputs or a cited benchmark before using local 10 percent data.",
+        "Fit-triviality, parameter-boundary, degeneracy, and goodness-of-fit checks using the full accepted covariance.",
+        "Machine-readable fit contract and output separating diagnostics from approval-path quantities."
+      ],
+      "source_status": {
+        "phase3_status": "isr_fit_contract_blocked",
+        "phase4a_status": "blocked",
+        "phase4b_v6_status": "reduced_toy_diagnostic_not_zfitter_equivalent"
+      }
+    }
+  ],
+  "blockers_currently_passing_count": 0,
+  "created_utc": "2026-05-24T21:10:00+00:00",
+  "d19_current_path": {
+    "approved_for_phase4a": false,
+    "status": "unsupported_downscope_required"
+  },
+  "d22_replacement_event_shape_support": {
+    "approved_for_phase4a": false,
+    "event_shape_measurement_approved": false,
+    "status": "support_only_requires_new_phase1_addendum"
+  },
+  "next_action": "pause_for_external_inputs_or_targeted_blocker_resolution",
+  "phase": "4b_scope_reopen_readiness",
+  "scope_boundary": {
+    "authorized": [
+      "readiness planning",
+      "acceptance criteria aggregation",
+      "guard checking"
+    ],
+    "not_authorized": [
+      "Phase 4b execution",
+      "10 percent data validation",
+      "human-gate package preparation",
+      "Phase 4c",
+      "full unblinding",
+      "final local hadronic lineshape parameters",
+      "local leptonic results",
+      "local R_l",
+      "local Gamma_l",
+      "local N_nu",
+      "alpha-s",
+      "D19 revival",
+      "replacement event-shape measurement",
+      "any final or full-data result"
+    ]
+  },
+  "source_artifacts": [
+    "phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED_SCOPE_REOPEN_20260524T.md",
+    "phase4_inference/4a_expected/outputs/results/phase4a_scope_reopen_status_20260524T.json",
+    "phase4_inference/4a_expected/review/arbiter/analysis_note_4a_v5_arbiter_20260524T.md",
+    "phase4_inference/4b_partial/review/arbiter/phase4b_v6_arbiter_20260524T.md",
+    "phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_v6_status.json",
+    "phase3_selection/outputs/hadronic_period_luminosity_map.json",
+    "phase3_selection/outputs/hadronic_generated_to_selected_efficiency.json",
+    "phase3_selection/outputs/hadronic_blocker_handoff_scope_reopen.json",
+    "phase3_selection/outputs/replacement_event_shape_support.json"
+  ],
+  "status": "blocked_for_phase4b_execution",
+  "table21_role": {
+    "forbidden_uses": [
+      "tuning",
+      "calibration",
+      "luminosity mapping",
+      "efficiency derivation",
+      "correction choice",
+      "covariance construction",
+      "fit input"
+    ],
+    "role": "validation_only",
+    "table21_used_for_calibration": false
+  }
+}

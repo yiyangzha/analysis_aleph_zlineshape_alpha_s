@@ -104,6 +104,7 @@ p4b-hadronic-lineshape-gate = "python phase4_inference/src/p4b_hadronic_lineshap
 p4b-hadronic-lineshape-plots = "python phase4_inference/src/plot_p4b_hadronic_lineshape_gate.py"
 p4b-hadronic-lineshape-gate-v6 = "python phase4_inference/src/p4b_hadronic_lineshape_gate_v6.py"
 p4b-hadronic-lineshape-plots-v6 = "python phase4_inference/src/plot_p4b_hadronic_lineshape_gate_v6.py"
+p4b-scope-reopen-readiness-check = "python phase4_inference/src/check_p4b_scope_reopen_readiness.py"
 p4b-plots = "python phase4_inference/src/plot_p4b_partial.py"
 p4b-artifact = "python phase4_inference/src/write_inference_partial_corrected_scope.py"
 p4b-check = "python phase4_inference/src/check_partial_artifact.py"
