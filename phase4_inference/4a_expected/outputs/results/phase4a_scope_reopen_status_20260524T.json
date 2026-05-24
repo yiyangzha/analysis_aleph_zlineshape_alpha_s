@@ -1,0 +1,192 @@
+{
+  "allowed_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "artifact": "phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED_SCOPE_REOPEN_20260524T.md",
+  "authorization": {
+    "final_results_authorized": false,
+    "full_unblinding_performed": false,
+    "human_gate_package_ready": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false
+  },
+  "blocked_local_branches": {
+    "local_Gamma_l": "blocked",
+    "local_N_nu": "blocked",
+    "local_R_l": "blocked",
+    "local_R_l_alpha_s": "blocked",
+    "local_electron_channel": "blocked",
+    "local_muon_channel": "blocked",
+    "local_tau_channel": "blocked"
+  },
+  "checks": {
+    "final_results_blocked": true,
+    "human_gate_blocked": true,
+    "luminosity_derived_from_counts": false,
+    "phase3_scope_reopen_review_passed_for_handoff_only": true,
+    "phase4a_v4_review_passed_for_preparation_only": true,
+    "phase4b_v6_review_passed_for_status_downscope_only": true,
+    "phase4c_blocked": true,
+    "table21_used_for_calibration": false
+  },
+  "created_utc": "2026-05-24T20:00:00+00:00",
+  "d19_current_path": {
+    "approved_for_phase4a": false,
+    "failure_summary_present": true,
+    "failure_summary_role": "diagnostic_blocker_evidence_not_result",
+    "status": "unsupported_downscope_required"
+  },
+  "d22_replacement_event_shape_support": {
+    "alpha_s_authorized": false,
+    "approved_for_phase4a": false,
+    "event_shape_measurement_approved": false,
+    "measurement_use_status": "requires_future_fully_specified_phase1_addendum_review",
+    "source_targets": [
+      "aleph_2004_event_shapes",
+      "opal_2005_event_shape_distributions_moments",
+      "opal_2011_resummed_nnlo_event_shapes"
+    ],
+    "status": "support_only_requires_new_phase1_addendum"
+  },
+  "global_guards": {
+    "d19_thrust_revived": false,
+    "derives_luminosity_from_counts": false,
+    "quotes_alpha_s": false,
+    "quotes_final_mz_gamma_sigma0_had": false,
+    "quotes_local_gamma_l": false,
+    "quotes_local_leptonic_results": false,
+    "quotes_local_n_nu": false,
+    "quotes_local_r_l": false,
+    "replacement_event_shape_result_produced": false,
+    "uses_table21_for_luminosity_efficiency_correction_or_fit": false
+  },
+  "hadronic_lineshape": {
+    "blockers": [
+      {
+        "blocker_id": "exact_local_period_and_luminosity_denominator_mapping",
+        "failure_consequence": "period_lumi_mapping_blocked; absolute cross sections and final lineshape parameters remain blocked",
+        "passes_human_gate": false,
+        "phase3_status": "period_lumi_mapping_blocked",
+        "phase4a_evidence": {
+          "excluded_unmapped_events": 2889543,
+          "luminosity_derived_from_counts": false,
+          "official_run_boundary_mapping_recovered": false,
+          "table21_used_for_mapping_or_correction": false
+        },
+        "phase4b_v6_status": "blocked_exact_mapping_not_recovered",
+        "phase4c_authorized": false,
+        "source_keys": [
+          "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+          "phase4_inference/4b_partial/outputs/results/hadronic_lineshape_period_mapping_v6.json",
+          "phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.json",
+          "ALEPH CERN-EP-99-104 Table 4"
+        ],
+        "status_for_phase4a_scope_reopen": "blocked"
+      },
+      {
+        "blocker_id": "correction_background_applicability",
+        "failure_consequence": "correction_background_applicability_blocked; corrected cross sections and final resonance parameters remain blocked",
+        "passes_human_gate": false,
+        "phase3_status": "correction_background_applicability_blocked",
+        "phase4b_v6_status": "candidate_only_not_activated",
+        "phase4c_authorized": false,
+        "source_keys": [
+          "phase3_selection/outputs/hadronic_yields_corrected_scope.json"
+        ],
+        "status_for_phase4a_scope_reopen": "blocked"
+      },
+      {
+        "blocker_id": "full_generated_to_selected_efficiency",
+        "failure_consequence": "generated_to_selected_efficiency_blocked; efficiency-corrected scan cross sections and final fit values remain blocked",
+        "passes_human_gate": false,
+        "phase3_status": "generated_to_selected_efficiency_blocked",
+        "phase4a_evidence": {
+          "candidate_name": "generated_before_to_reconstructed_selected_efficiency_candidate",
+          "candidate_supports_scan_wide_final_efficiency": false,
+          "derive_efficiency_from_counts": false,
+          "derive_efficiency_from_table21": false,
+          "scan_wide_applicability": "blocked_single_energy_mc_only"
+        },
+        "phase4b_v6_status": "near_peak_generated_before_candidate_audited_not_scan_wide_final",
+        "phase4c_authorized": false,
+        "source_keys": [
+          "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+          "phase4_inference/4b_partial/outputs/results/hadronic_lineshape_generated_before_semantics_v6.json"
+        ],
+        "status_for_phase4a_scope_reopen": "blocked"
+      },
+      {
+        "blocker_id": "offpeak_acceptance_or_detector_mc",
+        "failure_consequence": "offpeak_acceptance_blocked; off-peak corrected cross sections and scan-dependent final lineshape fits remain blocked",
+        "passes_human_gate": false,
+        "phase3_status": "offpeak_acceptance_blocked",
+        "phase4b_v6_status": "STILL BLOCKED",
+        "phase4c_authorized": false,
+        "source_keys": [
+          "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json"
+        ],
+        "status_for_phase4a_scope_reopen": "blocked"
+      },
+      {
+        "blocker_id": "full_fit_covariance",
+        "failure_consequence": "fit_covariance_blocked; no final M_Z, Gamma_Z, sigma0_had, or human-gate package may quote the fit",
+        "passes_human_gate": false,
+        "phase3_status": "fit_covariance_blocked",
+        "phase4b_v6_status": "row_level_candidate_covariance_not_final_fit_covariance",
+        "phase4c_authorized": false,
+        "source_keys": [
+          "phase3_selection/outputs/hadronic_period_luminosity_map.json",
+          "phase3_selection/outputs/hadronic_generated_to_selected_efficiency.json"
+        ],
+        "status_for_phase4a_scope_reopen": "blocked"
+      },
+      {
+        "blocker_id": "isr_convoluted_fit_implementation",
+        "failure_consequence": "isr_fit_contract_blocked; resonance-parameter fits remain diagnostics only",
+        "passes_human_gate": false,
+        "phase3_status": "isr_fit_contract_blocked",
+        "phase4b_v6_status": "reduced_toy_diagnostic_not_zfitter_equivalent",
+        "phase4c_authorized": false,
+        "source_keys": [
+          "phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md"
+        ],
+        "status_for_phase4a_scope_reopen": "blocked"
+      }
+    ],
+    "branch_status": "active_blocker_resolution_path_not_fit_ready",
+    "existing_phase4a_status": "active_preparation_fit_not_quoted",
+    "existing_phase4a_status_source": "phase4_inference/4a_expected/outputs/results/hadronic_lineshape_status.json",
+    "final_fit_values_authorized": false,
+    "note_writer_boundary": "Use this package as status/blocker evidence only. Do not quote local resonance parameters, local lepton quantities, local R_l, local Gamma_l, local N_nu, alpha-s, D19 thrust, or replacement event-shape results.",
+    "phase3_handoff_status": "phase3_scope_reopen_hadronic_handoff_blocked_for_final_results",
+    "phase4a_scope": "preparation_and_blocker_status_only",
+    "phase4b_v6_status": "v6_row_level_diagnostics_downscope_package",
+    "table21_role": "validation_only"
+  },
+  "provenance_labels_seen": [
+    "measured_from_MC",
+    "measured_from_archived_data",
+    "published_external_input"
+  ],
+  "provenance_labels_valid": true,
+  "scope_label": "20260524T",
+  "scope_source": "phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md",
+  "source_artifacts": [
+    "phase1_strategy/outputs/STRATEGY_SCOPE_REOPEN_20260524T.md",
+    "phase1_strategy/review/arbiter/phase1_scope_reopen_arbiter_20260524T.md",
+    "phase3_selection/outputs/HADRONIC_BLOCKER_HANDOFF_SCOPE_REOPEN_20260524T.md",
+    "phase3_selection/outputs/hadronic_blocker_handoff_scope_reopen.json",
+    "phase3_selection/outputs/hadronic_period_luminosity_map.json",
+    "phase3_selection/outputs/hadronic_generated_to_selected_efficiency.json",
+    "phase3_selection/outputs/replacement_event_shape_support.json",
+    "phase3_selection/review/critical/phase3_critical_scope_reopen_review_20260524T.md",
+    "phase3_selection/review/validation/phase3_plot_validation_scope_reopen_20260524T.md",
+    "phase4_inference/4a_expected/review/arbiter/analysis_note_4a_v4_arbiter_20260524T.md",
+    "phase4_inference/4b_partial/review/arbiter/phase4b_v6_arbiter_20260524T.md",
+    "phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_v6_status.json"
+  ],
+  "status": "phase4a_scope_reopen_status_extension_blocked_for_final_results"
+}

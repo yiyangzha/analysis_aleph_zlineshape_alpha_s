@@ -1,5 +1,59 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 4a scope-reopen status extension start
+
+- Executor role started from `/sandbox/work/jfc/src/agents/executor.md` for a
+  revised Phase 4a expected-results/status extension after the reviewed Phase 1
+  scope-reopen and reviewed Phase 3 scope-reopen handoff.
+- Process limitation: repository instructions require subagents with
+  `model: "opus"`, but this execution interface exposes no opus/model
+  override. This pass proceeds with the inherited available model, as requested
+  by the user.
+- Tooling limitation: no dedicated Read tool is exposed in this interface;
+  required context was read with non-mutating full-file shell fallbacks, and
+  `rg` is unavailable locally.
+- Wrote
+  `phase4_inference/4a_expected/plan_scope_reopen_20260524T.md` before
+  implementation edits.
+- Scope guard: the Phase 3 handoff already shows the hadronic lineshape
+  blocker path remains unresolved, so this pass will produce a rigorous
+  Phase 4a status/update package rather than attempting or authorizing a
+  final fit. Human gate, Phase 4c, full unblinding, final hadronic lineshape
+  parameters, local lepton/`R_l`/`Gamma_l`/`N_nu`, alpha-s, D19 thrust, and
+  replacement event-shape results remain unauthorized.
+
+## 2026-05-24 UTC - Phase 4a scope-reopen status extension implementation
+
+- Added the scoped Phase 4a status generator and checker:
+  `phase4_inference/src/p4a_scope_reopen_status.py` and
+  `phase4_inference/src/check_p4a_scope_reopen_status.py`.
+- Generated a non-destructive primary artifact,
+  `phase4_inference/4a_expected/outputs/INFERENCE_EXPECTED_SCOPE_REOPEN_20260524T.md`,
+  plus machine-readable status,
+  `phase4_inference/4a_expected/outputs/results/phase4a_scope_reopen_status_20260524T.json`.
+- The generated status package keeps
+  `human_gate_package_ready=false`, `phase4c_authorized=false`,
+  `final_results_authorized=false`, and `full_unblinding_performed=false`.
+- The package records all six hadronic lineshape blockers as non-passing,
+  preserves D19 as `unsupported_downscope_required`, keeps D22 support-only
+  with `approved_for_phase4a=false`, and records Table 21 as validation-only.
+- Updated `pixi.toml` with a scoped `p4a-scope-reopen` chain and appended a
+  non-destructive Phase 4a scope-reopen note to `COMMITMENTS.md` without
+  marking any active blocker resolved.
+
+## 2026-05-24 UTC - Phase 4a scope-reopen status extension verification
+
+- Verification passed: `pixi run p4a-scope-reopen`, `pixi run p4a-check`,
+  `pixi run lint-plots`, Pixi-managed `py_compile` for the two new scripts,
+  Pixi-managed JSON validation for
+  `phase4a_scope_reopen_status_20260524T.json`, and `git diff --check`.
+- No figures were added. The status-extension package is intentionally
+  machine-readable blocker/status evidence only.
+- Final status before commit remains blocked: human gate is not ready,
+  Phase 4c is not authorized, full unblinding has not been performed, final
+  results are not authorized, D19 remains `unsupported_downscope_required`,
+  and D22 remains support-only with `approved_for_phase4a=false`.
+
 ## 2026-05-24T17:54:53Z - Phase 4b v6 review-iteration fixer start
 
 - Started from `/sandbox/work/jfc/src/agents/fixer.md` for the Phase 4b v6

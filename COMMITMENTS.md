@@ -136,6 +136,32 @@ downstream re-execution agents.
 - [x] Literature extraction from at least two event-shape references before choosing the final thrust correction and alpha_s fit method. -- Phase 1 strategy now extracts ALEPH 2004, OPAL 2005, and OPAL 2011 at strategy depth.
 - [A] Prior/model dependence, covariance validation, full-covariance chi2, and data/MC input validation. -- Phase 4a resolves covariance validation and full-covariance closure chi2 for MC-only thrust; independent generator/model dependence and data/MC validation remain required before observed results.
 
+## Phase 4a Scope-Reopen Status Extension, 2026-05-24
+
+This non-destructive status note records the revised Phase 4a expected-results
+extension after the reviewed Phase 3 scope-reopen handoff. It does not change
+the status code of any D1-D22 commitment above and does not mark any active
+blocker resolved.
+
+- [A] D8 remains active but blocked for final fit values. -- The Phase 4a
+  scope-reopen status package keeps all six hadronic lineshape blockers
+  non-passing: period/luminosity denominator mapping, correction/background
+  applicability, generated-to-selected efficiency, off-peak acceptance or
+  detector MC, full fit covariance, and ISR-convoluted fit implementation.
+- [x] D16 provenance labels are enforced for new scope-reopen outputs. -- The
+  new Phase 4a status JSON accepts only `measured_from_archived_data`,
+  `measured_from_MC`, `published_external_input`, and `theory_input`.
+- [x] D21 anti-tautology remains active. -- The new Phase 4a status package
+  records `luminosity_derived_from_counts=false` and Table 21 as
+  validation-only, not calibration, mapping, correction, efficiency, or fit
+  input.
+- [D] D19 remains `unsupported_downscope_required`. -- The current D19 path is
+  not revived by the Phase 4a scope-reopen extension.
+- [A] D22 remains support-only. -- `approved_for_phase4a=false` remains
+  binding for replacement event-shape support; no replacement event-shape
+  measurement, Phase 4b human gate, Phase 4c, alpha-s, or final result is
+  authorized.
+
 ## Notes For Downstream Re-Execution
 
 This file is a Phase 1 strategy tracker only. It does not claim Phase 3/4
