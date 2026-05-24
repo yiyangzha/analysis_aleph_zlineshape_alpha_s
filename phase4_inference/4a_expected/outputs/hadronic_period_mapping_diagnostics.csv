@@ -1,0 +1,13 @@
+row_id,year,table4_name,sqrt_s_gev,scan_group,selected_count,luminosity_nb_inv,table21_sigma_had_nb,diagnostic_implied_archive_fraction_from_external_reference,stat_uncertainty_from_selected_count_only,validation_category,anti_tautology_status
+1992:lcal,1992,lcal,91.276,peak,324135,12297.5,30.734,0.8576103435953988,0.0015063540037551927,independent_absolute_validation,published_sigma_used_only_as_external_reference_not_correction
+1992:sical,1992,sical,91.27,peak,198391,8749.0,30.632,0.7402666710766272,0.0016619854346581408,independent_absolute_validation,published_sigma_used_only_as_external_reference_not_correction
+1993:peak,1993,peak,91.187,peak,218880,9135.4,30.468,0.7863838125720405,0.0016808599336022975,independent_absolute_validation,published_sigma_used_only_as_external_reference_not_correction
+1993:peak+2,1993,peak+2,93.015,high_scan,92576,8690.3,14.032,0.7591787910795469,0.002495139668853535,independent_absolute_validation,published_sigma_used_only_as_external_reference_not_correction
+1993:peak-2,1993,peak-2,89.432,low_scan,62981,8069.6,9.891,0.7890732890559242,0.003144217396910736,independent_absolute_validation,published_sigma_used_only_as_external_reference_not_correction
+1993:peak-pre-scan,1993,peak-pre-scan,91.303,peak,135619,5313.6,30.645,0.832860094341231,0.0022615791150304883,independent_absolute_validation,published_sigma_used_only_as_external_reference_not_correction
+1994:peak,1994,peak,91.197,peak,932875,42695.2,30.39,0.7189748556048009,0.0007443924762117773,independent_absolute_validation,published_sigma_used_only_as_external_reference_not_correction
+1994:peak-no-sical,1994,peak-no-sical,91.219,peak,360292,12439.5,30.454,0.9510587624215474,0.0015844554828947114,diagnostic_only_table21_ratio_only_due_luminosity,published_sigma_used_only_as_external_reference_not_correction
+1995:peak,1995,peak,91.282,peak,196355,4872.5,30.53,1.3199677259807365,0.0029788067565394635,independent_absolute_validation,published_sigma_used_only_as_external_reference_not_correction
+1995:peak+2,1995,peak+2,92.968,high_scan,97725,9372.5,14.297,0.7292984874304593,0.0023329341114493216,independent_absolute_validation,published_sigma_used_only_as_external_reference_not_correction
+1995:peak-2,1995,peak-2,89.44,low_scan,60632,8121.4,9.978,0.7482168653915953,0.0030386210793713012,independent_absolute_validation,published_sigma_used_only_as_external_reference_not_correction
+1995:peak-pre-scan,1995,peak-pre-scan,91.293,peak,209082,12396.0,30.669,0.5499655204272254,0.0012027549135840145,diagnostic_only_table21_ratio_only_due_luminosity,published_sigma_used_only_as_external_reference_not_correction

@@ -1,5 +1,43 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 4a hadronic period-mapping executor
+
+- Started a targeted Phase 4a executor pass for the corrected-scope ALEPH
+  hadronic lineshape branch, focused on local period mapping and denominator
+  semantics.
+- Repository instructions require analysis subagents to run as
+  `model: "opus"`, but this execution interface exposes no opus model
+  override. The executor proceeded under the inherited model and recorded the
+  limitation in
+  `phase4_inference/logs/executor_hadronic_period_mapping_20260524T.md`.
+- No dedicated Read tool is exposed in this session. Complete-file local shell
+  reads were used as the available fallback; `rg` is unavailable, so
+  `find`/`grep` fallbacks were used for local discovery/search.
+- Wrote the required plan artifact
+  `phase4_inference/4a_expected/hadronic_period_mapping_plan.md` before source
+  edits.
+- Added `phase4_inference/src/p4a_hadronic_period_mapping.py` and
+  `phase4_inference/src/plot_p4a_hadronic_period_mapping.py`, plus the pixi
+  task `p4a-hadronic-period-mapping`. The task now participates in the active
+  `p4a` and `all` chains, and `p4a-check` guards
+  `HADRONIC_PERIOD_MAPPING.md`.
+- Produced
+  `phase4_inference/4a_expected/outputs/hadronic_period_mapping_diagnostics.json`,
+  `.csv`, `HADRONIC_PERIOD_MAPPING.md`, and
+  `figures/hadronic_period_mapping_archive_fraction.{pdf,png}`.
+- Diagnostic conclusion:
+  `possible_groupwise_archive_fraction_hypothesis_requires_source_validation`.
+  The local files contain `RunNo` and `EventNo`, but no branch proving an
+  ALEPH Table 4 period label, luminosity denominator, prescale correction, or
+  archive subsampling fraction. Independent-row implied archive fractions have
+  global mean 0.8282 and coefficient of variation 0.2044; low-scan and
+  high-scan groups are more stable but remain diagnostic hypotheses requiring
+  source validation, not corrections or fit inputs.
+- Verification passed: `pixi run p4a-hadronic-period-mapping`,
+  `pixi run p4a-check`, `pixi run p4b-check`, `pixi run lint-plots`, and
+  `git diff --check`. `pixi run d19-thrust-downstream-gate` failed as expected
+  with `D19 unsupported_downscope_required`.
+
 ## 2026-05-24 UTC - Phase 4a hadronic applicability executor start
 
 - Started a targeted Phase 4a executor pass for the corrected-scope ALEPH

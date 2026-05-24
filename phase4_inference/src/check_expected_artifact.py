@@ -36,6 +36,9 @@ HADRONIC_CONTINUATION = OUT / "HADRONIC_CONTINUATION.md"
 HADRONIC_APPLICABILITY_JSON = OUT / "hadronic_applicability_diagnostics.json"
 HADRONIC_APPLICABILITY_CSV = OUT / "hadronic_applicability_diagnostics.csv"
 HADRONIC_APPLICABILITY = OUT / "HADRONIC_APPLICABILITY.md"
+HADRONIC_PERIOD_MAPPING_JSON = OUT / "hadronic_period_mapping_diagnostics.json"
+HADRONIC_PERIOD_MAPPING_CSV = OUT / "hadronic_period_mapping_diagnostics.csv"
+HADRONIC_PERIOD_MAPPING = OUT / "HADRONIC_PERIOD_MAPPING.md"
 D19_THRUST_STATUS = RESULTS / "d19_thrust_status.json"
 PHASE4C_HADRONIC_STATUS = RESULTS / "phase4c_hadronic_status.json"
 PHASE4C_THRUST_STATUS = RESULTS / "phase4c_thrust_status.json"
@@ -94,6 +97,9 @@ def main() -> None:
         HADRONIC_APPLICABILITY_JSON,
         HADRONIC_APPLICABILITY_CSV,
         HADRONIC_APPLICABILITY,
+        HADRONIC_PERIOD_MAPPING_JSON,
+        HADRONIC_PERIOD_MAPPING_CSV,
+        HADRONIC_PERIOD_MAPPING,
         D19_THRUST_STATUS,
         PHASE4C_HADRONIC_STATUS,
         PHASE4C_THRUST_STATUS,
@@ -115,6 +121,7 @@ def main() -> None:
     commitment_status = json.loads(COMMITMENT_STATUS.read_text())
     hadronic_input_table = json.loads(HADRONIC_INPUT_TABLE.read_text())
     hadronic_applicability = json.loads(HADRONIC_APPLICABILITY_JSON.read_text())
+    hadronic_period_mapping = json.loads(HADRONIC_PERIOD_MAPPING_JSON.read_text())
     d19_thrust_status = json.loads(D19_THRUST_STATUS.read_text())
     phase4c_hadronic_status = json.loads(PHASE4C_HADRONIC_STATUS.read_text())
     phase4c_thrust_status = json.loads(PHASE4C_THRUST_STATUS.read_text())
@@ -159,6 +166,16 @@ def main() -> None:
         raise RuntimeError("Hadronic applicability diagnostic contains final lineshape values")
     if hadronic_applicability["anti_tautology_guard"]["calibration_from_table21"]:
         raise RuntimeError("Hadronic applicability diagnostic uses Table 21 as a calibration")
+    if hadronic_period_mapping.get("fit_quoted"):
+        raise RuntimeError("Hadronic period mapping diagnostic incorrectly quotes a fit")
+    if any(value is not None for value in hadronic_period_mapping.get("physics_results", {}).values()):
+        raise RuntimeError("Hadronic period mapping diagnostic contains final lineshape values")
+    if hadronic_period_mapping["anti_tautology_guard"]["archive_fraction_used_as_correction"]:
+        raise RuntimeError("Hadronic period mapping diagnostic uses archive fraction as a correction")
+    if hadronic_period_mapping["anti_tautology_guard"]["calibration_from_table21"]:
+        raise RuntimeError("Hadronic period mapping diagnostic uses Table 21 as a calibration")
+    if not hadronic_period_mapping["denominator_semantics"]["diagnostic_archive_fraction_rows"]:
+        raise RuntimeError("Hadronic period mapping diagnostic has no archive-fraction rows")
     generated_before_status = [
         item["status"]
         for item in hadronic_applicability["model_summaries"]
@@ -179,6 +196,7 @@ def main() -> None:
 
     scan_forbidden_result_claims(ARTIFACT)
     scan_forbidden_result_claims(HADRONIC_APPLICABILITY)
+    scan_forbidden_result_claims(HADRONIC_PERIOD_MAPPING)
 
     required_phrases = [
         "does not quote local e+e-",
@@ -206,6 +224,15 @@ def main() -> None:
         "not final",
     ]
     require_phrases(HADRONIC_APPLICABILITY, applicability_required_phrases)
+
+    period_mapping_required_phrases = [
+        "does not quote final `M_Z`, `Gamma_Z`, `sigma0_had`",
+        "local lepton-channel quantities",
+        "Diagnostic archive fractions inferred from ALEPH Table 21 are external-reference checks only",
+        "not corrections, calibrations, or fit inputs",
+        "D19 thrust remains `unsupported_downscope_required`",
+    ]
+    require_phrases(HADRONIC_PERIOD_MAPPING, period_mapping_required_phrases)
 
     table4_rows = aleph_inputs["tables"]["table4_data_sample"]
     if len(table4_rows) < 27:
@@ -240,6 +267,7 @@ def main() -> None:
         "thrust_reduced_covariance_basis",
         "hadronic_lineshape_readiness",
         "hadronic_applicability_cross_sections",
+        "hadronic_period_mapping_archive_fraction",
     ]
     if regression_audit["status"] != "phase4b_evidence_not_available":
         required_figures.append("thrust_detector_cascade_diagnostic")
