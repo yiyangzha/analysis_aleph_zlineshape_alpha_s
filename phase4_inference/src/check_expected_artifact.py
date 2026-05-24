@@ -26,6 +26,10 @@ PUBLISHED_REFERENCES = RESULTS / "published_reference_quantities.json"
 PROVENANCE = RESULTS / "input_provenance.json"
 ALEPH_INPUTS = OUT / "aleph_ep_99_104_inputs.json"
 ALEPH_MAPPING = OUT / "aleph_ep_99_104_mapping.json"
+RESPONSE_DIAGNOSTICS = RESULTS / "thrust_response_diagnostics.json"
+COVARIANCE_DECOMPOSITION = RESULTS / "thrust_covariance_decomposition.json"
+REDUCED_COVARIANCE_DIAGNOSTICS = RESULTS / "thrust_reduced_covariance_diagnostics.json"
+REGRESSION_AUDIT_FROM_4B = RESULTS / "thrust_regression_audit_from_4b.json"
 FIGURES = OUT / "figures"
 
 
@@ -51,6 +55,10 @@ def main() -> None:
         PROVENANCE,
         ALEPH_INPUTS,
         ALEPH_MAPPING,
+        RESPONSE_DIAGNOSTICS,
+        COVARIANCE_DECOMPOSITION,
+        REDUCED_COVARIANCE_DIAGNOSTICS,
+        REGRESSION_AUDIT_FROM_4B,
     ]:
         if not required.exists():
             raise FileNotFoundError(required)
@@ -61,6 +69,10 @@ def main() -> None:
     references = json.loads(PUBLISHED_REFERENCES.read_text())
     aleph_inputs = json.loads(ALEPH_INPUTS.read_text())
     aleph_mapping = json.loads(ALEPH_MAPPING.read_text())
+    response_diagnostics = json.loads(RESPONSE_DIAGNOSTICS.read_text())
+    covariance_decomposition = json.loads(COVARIANCE_DECOMPOSITION.read_text())
+    reduced_covariance = json.loads(REDUCED_COVARIANCE_DIAGNOSTICS.read_text())
+    regression_audit = json.loads(REGRESSION_AUDIT_FROM_4B.read_text())
     non_null_results = {
         key: value
         for key, value in lineshape["physics_results"].items()
@@ -87,6 +99,8 @@ def main() -> None:
         "does not quote local e+e-",
         "MC-only expected thrust correction",
         "Hadronic Lineshape Readiness",
+        "Named Covariance Decomposition",
+        "Detector-Level Cascade Diagnostic",
         "input_provenance.json",
         "published_reference_quantities.json",
         "pixi run p4a",
@@ -122,8 +136,14 @@ def main() -> None:
         "thrust_stress_tests",
         "thrust_covariance_correlation",
         "thrust_systematic_impacts",
+        "thrust_covariance_source_trace",
+        "thrust_response_semantics",
+        "thrust_method_comparison",
+        "thrust_reduced_covariance_basis",
         "hadronic_lineshape_readiness",
     ]
+    if regression_audit["status"] != "phase4b_evidence_not_available":
+        required_figures.append("thrust_detector_cascade_diagnostic")
     missing_figures = [
         name
         for name in required_figures
@@ -138,6 +158,29 @@ def main() -> None:
         raise RuntimeError("Reduced covariance condition number is missing")
     if not validation["covariance_diagnostics"]["stat_density_covariance"]["is_psd_with_tolerance"]:
         raise RuntimeError("Statistical covariance failed PSD validation")
+    if response_diagnostics["nominal_t_to_tgen_response"]["diagonal_fraction"] is None:
+        raise RuntimeError("Response diagnostics are missing the nominal diagonal fraction")
+    if "not_promoted_to_nominal" not in response_diagnostics["tgenBefore_semantics"]["nominal_use_status"]:
+        raise RuntimeError("tgenBefore semantic status does not preserve the nominal-use guard")
+    required_sources = {
+        "mc_statistical_correction_uncertainty",
+        "correction_method_migration_uncertainty",
+        "truth_branch_semantics_uncertainty",
+        "stress_nonclosure_shape_dependence",
+    }
+    observed_sources = {source["name"] for source in covariance_decomposition["sources"]}
+    if missing_sources := sorted(required_sources - observed_sources):
+        raise RuntimeError(f"Named covariance decomposition is missing source(s): {missing_sources}")
+    if covariance_decomposition["sum_reconstructs_total_max_abs_delta"] > 1.0e-12:
+        raise RuntimeError("Named included covariance sources do not reconstruct the total covariance")
+    if not covariance_decomposition["total_diagnostics_reduced_drop_last"]["is_psd_with_tolerance"]:
+        raise RuntimeError("Total named covariance failed PSD validation")
+    closure_drop = reduced_covariance["split_closure_stat_covariance"]["drop_final_bin"]["chi2"]
+    closure_projection = reduced_covariance["split_closure_stat_covariance"]["sum_zero_projection"]["chi2"]
+    if abs(float(closure_drop) - float(closure_projection)) > 1.0e-8:
+        raise RuntimeError("Reduced-covariance projection chi2 does not match drop-final-bin chi2")
+    if regression_audit["used_for_nominal_phase4a_model"]:
+        raise RuntimeError("Phase 4b 10 percent data are incorrectly marked as used for the nominal Phase 4a model")
 
     log.info("Phase 4a forbidden-result consistency check passed")
 

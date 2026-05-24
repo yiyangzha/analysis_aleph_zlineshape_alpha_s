@@ -211,7 +211,7 @@
     1.1587602783048703,
     1.2785171102661597
   ],
-  "created_utc": "2026-05-23T16:50:33+00:00",
+  "created_utc": "2026-05-24T01:49:25+00:00",
   "derivation_response_matrix": [
     [
       42695.0,
@@ -334,6 +334,7 @@
       1661.0
     ]
   ],
+  "named_covariance_sources_path": "phase4_inference/4a_expected/outputs/results/thrust_covariance_decomposition.json",
   "observable": {
     "detector_level_branch": "t/Thrust",
     "name": "tau = 1 - T",
@@ -342,6 +343,7 @@
     "truth_semantics_status": "numerically cross-checked with tgenBefore, but archive-documentation semantics remain unresolved for final alpha_s"
   },
   "random_seed": 4202304,
+  "response_diagnostics_path": "phase4_inference/4a_expected/outputs/results/thrust_response_diagnostics.json",
   "response_diagonal_fraction": 0.5889609661206611,
   "response_matrix_reco_rows_truth_columns": [
     [

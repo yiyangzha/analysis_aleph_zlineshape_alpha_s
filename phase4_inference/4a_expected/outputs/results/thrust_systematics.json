@@ -1,5 +1,6 @@
 {
-  "created_utc": "2026-05-23T16:50:33+00:00",
+  "created_utc": "2026-05-24T01:49:25+00:00",
+  "named_covariance_sources_path": "phase4_inference/4a_expected/outputs/results/thrust_covariance_decomposition.json",
   "sources": [
     {
       "impact_density": [

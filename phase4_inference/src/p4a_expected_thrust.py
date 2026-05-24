@@ -27,11 +27,14 @@ OUT = PHASE4 / "4a_expected" / "outputs"
 RESULTS = OUT / "results"
 PHASE2_OUT = ROOT / "phase2_exploration" / "outputs"
 PHASE3_OUT = ROOT / "phase3_selection" / "outputs"
+PHASE4B_RESULTS = PHASE4 / "4b_partial" / "outputs" / "results"
 
 BOOTSTRAP_REPLICAS = 500
 RANDOM_SEED = 4202304
 TAU_BINS = np.array([0.0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.16, 0.20, 0.30, 0.50])
 STRESS_AMPLITUDES = [0.05, 0.10, 0.20, 0.50]
+MIGRATION_STRESS_SCALES = [-0.20, 0.20]
+LOCAL_SHAPE_STRESS_AMPLITUDE = 0.20
 
 
 def created_utc() -> str:
@@ -290,6 +293,99 @@ def covariance_diagnostics(covariance: np.ndarray, drop_last: bool = False) -> d
     }
 
 
+def covariance_reduced_trace(covariance: np.ndarray, drop_index: int | None = -1) -> float:
+    matrix = covariance
+    if drop_index is not None:
+        matrix = np.delete(np.delete(matrix, drop_index, axis=0), drop_index, axis=1)
+    return float(np.trace(matrix))
+
+
+def leading_eigenmodes(covariance: np.ndarray, n_modes: int = 3, drop_last: bool = True) -> list[dict[str, Any]]:
+    matrix = 0.5 * (covariance + covariance.T)
+    if drop_last and matrix.shape[0] > 1:
+        matrix = matrix[:-1, :-1]
+    eigenvalues, eigenvectors = np.linalg.eigh(matrix)
+    order = np.argsort(eigenvalues)[::-1]
+    modes = []
+    for rank, index in enumerate(order[:n_modes], start=1):
+        modes.append(
+            {
+                "rank": rank,
+                "mode_index": int(index),
+                "eigenvalue": float(eigenvalues[index]),
+                "eigenvector_reduced": eigenvectors[:, index],
+            }
+        )
+    return modes
+
+
+def normalization_null_basis(widths: np.ndarray) -> np.ndarray:
+    constraint = np.asarray(widths, dtype=np.float64)
+    constraint = constraint / np.linalg.norm(constraint)
+    _, _, vt = np.linalg.svd(constraint[np.newaxis, :], full_matrices=True)
+    return vt[1:].T
+
+
+def chi2_sum_zero_projection(diff: np.ndarray, covariance: np.ndarray) -> dict[str, Any]:
+    basis = normalization_null_basis(np.diff(TAU_BINS))
+    vector = basis.T @ diff
+    matrix = basis.T @ covariance @ basis
+    sym = 0.5 * (matrix + matrix.T)
+    diagnostics = covariance_diagnostics(sym)
+    if diagnostics["rank"] <= 0:
+        return {"chi2": None, "ndf": 0, "p_value": None, "status": "invalid_covariance"}
+    inv = np.linalg.pinv(sym, rcond=1.0e-10)
+    chi2 = float(vector @ inv @ vector)
+    ndf = int(diagnostics["rank"])
+    return {
+        "chi2": chi2,
+        "ndf": ndf,
+        "chi2_ndf": chi2 / ndf if ndf else None,
+        "p_value": float(stats.chi2.sf(chi2, ndf)) if ndf else None,
+        "status": "computed",
+        "basis": "orthonormal_null_space_of_bin_width_constraint",
+        "covariance_diagnostics": diagnostics,
+    }
+
+
+def chi2_drop_bin(diff: np.ndarray, covariance: np.ndarray, drop_index: int) -> dict[str, Any]:
+    vector = np.delete(diff, drop_index)
+    matrix = np.delete(np.delete(covariance, drop_index, axis=0), drop_index, axis=1)
+    sym = 0.5 * (matrix + matrix.T)
+    diagnostics = covariance_diagnostics(sym)
+    if diagnostics["rank"] <= 0:
+        return {"chi2": None, "ndf": 0, "p_value": None, "status": "invalid_covariance"}
+    inv = np.linalg.pinv(sym, rcond=1.0e-10)
+    chi2 = float(vector @ inv @ vector)
+    ndf = int(diagnostics["rank"])
+    return {
+        "drop_bin_index": int(drop_index),
+        "drop_bin_range": [float(TAU_BINS[drop_index]), float(TAU_BINS[drop_index + 1])],
+        "chi2": chi2,
+        "ndf": ndf,
+        "chi2_ndf": chi2 / ndf if ndf else None,
+        "p_value": float(stats.chi2.sf(chi2, ndf)) if ndf else None,
+        "status": "computed",
+        "condition_number_positive_eigenvalues": diagnostics["condition_number_positive_eigenvalues"],
+    }
+
+
+def drop_bin_scan(diff: np.ndarray, covariance: np.ndarray) -> dict[str, Any]:
+    rows = [chi2_drop_bin(diff, covariance, index) for index in range(len(diff))]
+    chi2_values = np.asarray([row["chi2"] for row in rows if row["chi2"] is not None], dtype=np.float64)
+    p_values = np.asarray([row["p_value"] for row in rows if row["p_value"] is not None], dtype=np.float64)
+    return {
+        "rows": rows,
+        "chi2_min": float(np.min(chi2_values)) if chi2_values.size else None,
+        "chi2_max": float(np.max(chi2_values)) if chi2_values.size else None,
+        "chi2_relative_spread": float((np.max(chi2_values) - np.min(chi2_values)) / np.mean(chi2_values))
+        if chi2_values.size and np.mean(chi2_values) != 0
+        else None,
+        "p_value_min": float(np.min(p_values)) if p_values.size else None,
+        "p_value_max": float(np.max(p_values)) if p_values.size else None,
+    }
+
+
 def chi2_with_covariance(diff: np.ndarray, covariance: np.ndarray, drop_last: bool = True) -> dict[str, Any]:
     vector = diff[:-1] if drop_last else diff
     matrix = covariance[:-1, :-1] if drop_last else covariance
@@ -347,6 +443,50 @@ def nnls_unfold(derivation_matrix: np.ndarray, reco_counts: np.ndarray) -> dict[
         "unfolded_counts": solution,
         "residual_norm": float(residual_norm),
         "response_column_sums": response.sum(axis=0),
+    }
+
+
+def stress_from_weights(
+    validation_reco_tau: np.ndarray,
+    validation_truth_tau: np.ndarray,
+    factors: np.ndarray,
+    factor_uncertainty: np.ndarray,
+    weights: np.ndarray,
+    label: str,
+) -> dict[str, Any]:
+    matrix, sumw2 = response_matrix(validation_reco_tau, validation_truth_tau, weights)
+    reco_counts = matrix.sum(axis=1)
+    reco_sumw2 = sumw2.sum(axis=1)
+    truth_counts = matrix.sum(axis=0)
+    truth_sumw2 = sumw2.sum(axis=0)
+    corrected = corrected_counts(reco_counts, factors)
+    reco_variance_counts = factors * factors * reco_sumw2
+    factor_variance_counts = reco_counts * reco_counts * factor_uncertainty * factor_uncertainty
+    truth_variance_counts = truth_sumw2
+    variance_counts = reco_variance_counts + factor_variance_counts + truth_variance_counts
+    count_cov = np.diag(np.where(np.isfinite(variance_counts), variance_counts, 0.0))
+    corrected_density = density_from_counts(corrected)
+    truth_density = density_from_counts(truth_counts)
+    density_cov = density_covariance(corrected, count_cov)
+    diff = corrected_density - truth_density
+    full_chi2 = chi2_with_covariance(diff, density_cov, drop_last=True)
+    sigma = np.sqrt(np.diag(density_cov))
+    pulls = np.divide(diff, sigma, out=np.zeros_like(diff), where=sigma > 0)
+    return {
+        "label": label,
+        "min_weight": float(np.min(weights)),
+        "max_weight": float(np.max(weights)),
+        "corrected_density": corrected_density,
+        "truth_density": truth_density,
+        "closure_difference_density": diff,
+        "pulls": pulls,
+        "pull_rms_reduced": pull_rms(pulls, drop_last=True),
+        "max_abs_pull": float(np.max(np.abs(pulls[np.isfinite(pulls)]))) if pulls.size else None,
+        "full_covariance_chi2": full_chi2,
+        "passes": bool(
+            (full_chi2.get("p_value") is not None and full_chi2["p_value"] > 0.05)
+            and np.max(np.abs(pulls[np.isfinite(pulls)])) < 5.0
+        ),
     }
 
 
@@ -443,10 +583,408 @@ def weighted_stress(
     }
 
 
+def migration_stress(
+    validation_reco_tau: np.ndarray,
+    validation_truth_tau: np.ndarray,
+    factors: np.ndarray,
+    factor_uncertainty: np.ndarray,
+    scale: float,
+) -> dict[str, Any]:
+    shifted_reco = validation_truth_tau + (1.0 + scale) * (validation_reco_tau - validation_truth_tau)
+    shifted_reco = np.clip(shifted_reco, TAU_BINS[0] + 1.0e-12, TAU_BINS[-1] - 1.0e-12)
+    weights = np.ones_like(shifted_reco)
+    result = stress_from_weights(
+        shifted_reco,
+        validation_truth_tau,
+        factors,
+        factor_uncertainty,
+        weights,
+        f"migration_residual_scale_{scale:+.2f}",
+    )
+    matrix, _ = response_matrix(shifted_reco, validation_truth_tau)
+    result.update(
+        {
+            "scale": scale,
+            "definition": "MC-only diagnostic: scale validation reco-minus-truth tau residuals before applying frozen bin-by-bin correction.",
+            "response_diagonal_fraction": float(np.trace(matrix) / np.sum(matrix)),
+        }
+    )
+    return result
+
+
+def local_shape_stress_suite(
+    validation_reco_tau: np.ndarray,
+    validation_truth_tau: np.ndarray,
+    factors: np.ndarray,
+    factor_uncertainty: np.ndarray,
+) -> dict[str, Any]:
+    truth_bins, truth_valid = bin_indices(validation_truth_tau, TAU_BINS)
+    rows = []
+    for sign in (-1.0, 1.0):
+        for index in range(len(TAU_BINS) - 1):
+            weights = np.ones_like(validation_truth_tau)
+            mask = truth_valid & (truth_bins == index)
+            weights[mask] = 1.0 + sign * LOCAL_SHAPE_STRESS_AMPLITUDE
+            result = stress_from_weights(
+                validation_reco_tau,
+                validation_truth_tau,
+                factors,
+                factor_uncertainty,
+                weights,
+                f"local_bin_{index}_{'up' if sign > 0 else 'down'}",
+            )
+            rows.append(
+                {
+                    "bin_index": index,
+                    "bin_range": [float(TAU_BINS[index]), float(TAU_BINS[index + 1])],
+                    "relative_weight_shift": float(sign * LOCAL_SHAPE_STRESS_AMPLITUDE),
+                    "full_covariance_chi2": result["full_covariance_chi2"],
+                    "pull_rms_reduced": result["pull_rms_reduced"],
+                    "max_abs_pull": result["max_abs_pull"],
+                    "passes": result["passes"],
+                }
+            )
+    max_pull_row = max(rows, key=lambda row: row["max_abs_pull"] or -np.inf)
+    min_p_row = min(rows, key=lambda row: row["full_covariance_chi2"].get("p_value") or 1.0)
+    return {
+        "definition": "MC-only diagnostic: independently shift each truth tau bin by +/-20% before applying frozen bin-by-bin correction.",
+        "amplitude": LOCAL_SHAPE_STRESS_AMPLITUDE,
+        "rows": rows,
+        "worst_max_abs_pull": max_pull_row,
+        "worst_p_value": min_p_row,
+        "all_pass": bool(all(row["passes"] for row in rows)),
+        "status": "validation_only_not_added_to_total_covariance",
+    }
+
+
 def correlation_from_covariance(covariance: np.ndarray) -> np.ndarray:
     sigma = np.sqrt(np.clip(np.diag(covariance), 0.0, None))
     denom = np.outer(sigma, sigma)
     return np.divide(covariance, denom, out=np.zeros_like(covariance), where=denom > 0)
+
+
+def response_condition_diagnostics(matrix: np.ndarray) -> dict[str, Any]:
+    truth_counts = matrix.sum(axis=0)
+    response = np.divide(
+        matrix,
+        truth_counts[np.newaxis, :],
+        out=np.zeros_like(matrix, dtype=np.float64),
+        where=truth_counts[np.newaxis, :] > 0,
+    )
+    singular_values = np.linalg.svd(response, compute_uv=False)
+    positive = singular_values[singular_values > 1.0e-12]
+    return {
+        "diagonal_fraction": float(np.trace(matrix) / np.sum(matrix)) if np.sum(matrix) > 0 else None,
+        "off_diagonal_fraction": float(1.0 - np.trace(matrix) / np.sum(matrix)) if np.sum(matrix) > 0 else None,
+        "row_counts_detector": matrix.sum(axis=1),
+        "column_counts_particle": truth_counts,
+        "column_normalized_response": response,
+        "singular_values": singular_values,
+        "condition_number_positive_singular_values": float(np.max(positive) / np.min(positive))
+        if positive.size >= 2
+        else None,
+        "min_column_count": float(np.min(truth_counts)) if truth_counts.size else None,
+        "max_column_count": float(np.max(truth_counts)) if truth_counts.size else None,
+    }
+
+
+def covariance_source_payload(
+    name: str,
+    variation_size_source: str,
+    status: str,
+    included_in_total: bool,
+    covariance: np.ndarray,
+    shift: np.ndarray | None = None,
+) -> dict[str, Any]:
+    impact = np.sqrt(np.clip(np.diag(covariance), 0.0, None))
+    return {
+        "name": name,
+        "variation_size_source": variation_size_source,
+        "status": status,
+        "included_in_total_covariance": included_in_total,
+        "shift_density": shift,
+        "covariance_density": covariance,
+        "impact_density": impact,
+        "max_abs_impact_density": float(np.max(np.abs(impact))) if impact.size else None,
+        "reduced_trace_drop_last": covariance_reduced_trace(covariance, drop_index=-1),
+        "diagnostics_reduced_drop_last": covariance_diagnostics(covariance, drop_last=True),
+        "leading_eigenmodes_reduced_drop_last": leading_eigenmodes(covariance, n_modes=3, drop_last=True),
+    }
+
+
+def build_covariance_decomposition(
+    stat_cov: np.ndarray,
+    method_shift: np.ndarray,
+    semantic_shift: np.ndarray,
+    stress_shift: np.ndarray,
+    total_cov: np.ndarray,
+) -> dict[str, Any]:
+    sources = [
+        covariance_source_payload(
+            "mc_statistical_correction_uncertainty",
+            "500-replica MC category bootstrap of derivation response and validation reconstructed pseudo-data",
+            "included_in_total",
+            True,
+            stat_cov,
+        ),
+        covariance_source_payload(
+            "correction_method_migration_uncertainty",
+            "measured density difference between bin-by-bin correction and NNLS response-matrix correction",
+            "included_in_total_as_outer_product",
+            True,
+            np.outer(method_shift, method_shift),
+            method_shift,
+        ),
+        covariance_source_payload(
+            "truth_branch_semantics_uncertainty",
+            "matched event-key density difference between tgenBefore and tgen truth branches",
+            "included_in_total_as_outer_product_but_semantics_remain_blocker",
+            True,
+            np.outer(semantic_shift, semantic_shift),
+            semantic_shift,
+        ),
+        covariance_source_payload(
+            "stress_nonclosure_shape_dependence",
+            "maximum MC-only graded smooth truth-shape stress residual across tested amplitudes",
+            "validation_only_not_in_total",
+            False,
+            np.outer(stress_shift, stress_shift),
+            stress_shift,
+        ),
+    ]
+    included_sum = sum(
+        (np.asarray(source["covariance_density"], dtype=np.float64) for source in sources if source["included_in_total_covariance"]),
+        np.zeros_like(total_cov),
+    )
+    total_trace = covariance_reduced_trace(total_cov, drop_index=-1)
+    for source in sources:
+        source_trace = float(source["reduced_trace_drop_last"])
+        source["fraction_of_total_reduced_trace"] = source_trace / total_trace if total_trace > 0 else None
+        diag = np.diag(np.asarray(source["covariance_density"], dtype=np.float64))
+        total_diag = np.diag(total_cov)
+        source["fraction_of_total_diagonal_by_bin"] = np.divide(
+            diag,
+            total_diag,
+            out=np.full_like(diag, np.nan, dtype=np.float64),
+            where=total_diag > 0,
+        )
+
+    trace_flags = [
+        {
+            "name": source["name"],
+            "fraction_of_total_reduced_trace": source["fraction_of_total_reduced_trace"],
+        }
+        for source in sources
+        if source["included_in_total_covariance"]
+        and source["fraction_of_total_reduced_trace"] is not None
+        and source["fraction_of_total_reduced_trace"] > 0.80
+    ]
+    diag_flags = []
+    for source in sources:
+        if not source["included_in_total_covariance"]:
+            continue
+        fractions = np.asarray(source["fraction_of_total_diagonal_by_bin"], dtype=np.float64)
+        flagged = np.flatnonzero(np.isfinite(fractions) & (fractions > 0.80))
+        for index in flagged:
+            diag_flags.append(
+                {
+                    "name": source["name"],
+                    "bin_index": int(index),
+                    "bin_range": [float(TAU_BINS[index]), float(TAU_BINS[index + 1])],
+                    "fraction_of_total_diagonal": float(fractions[index]),
+                }
+            )
+
+    return {
+        "created_utc": created_utc(),
+        "scope": "Phase 4a named covariance-source decomposition in normalized-density space",
+        "normalization_constraint": "The density integrates to unity; reduced diagnostics drop the final bin unless stated otherwise.",
+        "bin_edges_tau": TAU_BINS,
+        "sources": sources,
+        "included_total_source_names": [
+            source["name"] for source in sources if source["included_in_total_covariance"]
+        ],
+        "total_covariance_density": total_cov,
+        "sum_included_covariance_density": included_sum,
+        "sum_reconstructs_total_max_abs_delta": float(np.max(np.abs(included_sum - total_cov))),
+        "total_diagnostics_reduced_drop_last": covariance_diagnostics(total_cov, drop_last=True),
+        "total_reduced_trace_drop_last": total_trace,
+        "dominance_audit": {
+            "trace_threshold": 0.80,
+            "diagonal_threshold": 0.80,
+            "single_source_reduced_trace_gt_threshold": trace_flags,
+            "single_source_diagonal_gt_threshold": diag_flags,
+            "status": "review_required" if trace_flags or diag_flags else "pass_no_single_included_source_above_threshold",
+        },
+    }
+
+
+def build_reduced_covariance_diagnostics(
+    closure_diff: np.ndarray,
+    method_shift: np.ndarray,
+    stat_cov: np.ndarray,
+    total_cov: np.ndarray,
+) -> dict[str, Any]:
+    closure_drop_final = chi2_with_covariance(closure_diff, stat_cov, drop_last=True)
+    closure_projection = chi2_sum_zero_projection(closure_diff, stat_cov)
+    method_drop_final = chi2_with_covariance(method_shift, stat_cov, drop_last=True)
+    method_projection = chi2_sum_zero_projection(method_shift, stat_cov)
+    total_projection = chi2_sum_zero_projection(closure_diff, total_cov)
+    return {
+        "created_utc": created_utc(),
+        "scope": "Reduced-covariance basis audit for normalized thrust densities",
+        "constraint": "sum_i density_i * bin_width_i = 1",
+        "current_nominal_basis": "drop_final_bin",
+        "split_closure_stat_covariance": {
+            "drop_final_bin": closure_drop_final,
+            "drop_each_bin_scan": drop_bin_scan(closure_diff, stat_cov),
+            "sum_zero_projection": closure_projection,
+        },
+        "alternative_method_shift_stat_covariance": {
+            "drop_final_bin": method_drop_final,
+            "drop_each_bin_scan": drop_bin_scan(method_shift, stat_cov),
+            "sum_zero_projection": method_projection,
+        },
+        "split_closure_total_covariance_budget_diagnostic": {
+            "drop_final_bin": chi2_with_covariance(closure_diff, total_cov, drop_last=True),
+            "sum_zero_projection": total_projection,
+        },
+        "interpretation": "Drop-bin and projection bases are diagnostics of normalization-constraint handling; they are not tuned with 10 percent data.",
+    }
+
+
+def build_response_diagnostics(
+    full_matrix: np.ndarray,
+    derivation_matrix: np.ndarray,
+    validation_matrix: np.ndarray,
+    before_matrix: np.ndarray,
+    factors: np.ndarray,
+    factor_uncertainty: np.ndarray,
+    alternative: dict[str, Any],
+    method_shift: np.ndarray,
+    semantic_shift: np.ndarray,
+    split_summary: dict[str, Any],
+) -> dict[str, Any]:
+    before_total = float(np.sum(before_matrix))
+    tgen_before_semantics = {
+        "entry_count_semantics": "tgenBefore has more entries than t in local MC and is not entry-aligned; selected t events are matched by RunNo/EventNo keys.",
+        "matched_selected_pairs": split_summary["tgenBefore_matched_pairs"],
+        "match_fraction_selected_pairs": split_summary["tgenBefore_match_fraction"],
+        "response_entries_in_bins": before_total,
+        "density_shift_tgenBefore_minus_tgen": semantic_shift,
+        "max_abs_density_shift": float(np.max(np.abs(semantic_shift))) if semantic_shift.size else None,
+        "nominal_use_status": "not_promoted_to_nominal_without_archive_semantic_documentation",
+    }
+    return {
+        "created_utc": created_utc(),
+        "scope": "Response, correction, branch-semantics, and bin-by-bin adequacy audit",
+        "no_tuning_guard": "No response, binning, method, covariance, or systematic choice in this artifact is selected using the 10 percent data p-value.",
+        "observable": {
+            "name": "tau = 1 - T",
+            "detector_level_branch": "t/Thrust",
+            "nominal_truth_branch": "tgen/Thrust",
+            "alternative_truth_branch": "tgenBefore/Thrust event-key matched to selected t events",
+        },
+        "particle_level_definition_audit": [
+            {
+                "requirement": "stable particles with c tau > 10 mm",
+                "status": "defined_by_D19_not_proven_by_local_branch_names",
+                "evidence": "Phase 1 D19 and cited Rivet metadata define the target; local ROOT branch names do not document the lifetime threshold.",
+            },
+            {
+                "requirement": "neutrinos and photons included",
+                "status": "unresolved_for_local_truth_branches",
+                "evidence": "Published ALEPH/Rivet context supports event-shape particle-level definitions, but local tgen/tgenBefore branch metadata do not independently prove inclusion.",
+            },
+            {
+                "requirement": "full particle-level phase space with ISR/FSR convention",
+                "status": "unresolved_for_final_alpha_s",
+                "evidence": "tgen and tgenBefore are numerically identical in matched bins, but the archive-level ISR/FSR semantics remain undocumented.",
+            },
+        ],
+        "nominal_t_to_tgen_response": response_condition_diagnostics(full_matrix),
+        "derivation_response": response_condition_diagnostics(derivation_matrix),
+        "validation_response": response_condition_diagnostics(validation_matrix),
+        "tgenBefore_matched_response": response_condition_diagnostics(before_matrix),
+        "tgenBefore_semantics": tgen_before_semantics,
+        "correction_factor_diagnostics": {
+            "correction_factors": factors,
+            "correction_factor_uncertainties": factor_uncertainty,
+            "min_factor": float(np.nanmin(factors)),
+            "max_factor": float(np.nanmax(factors)),
+            "max_relative_factor_uncertainty": float(np.nanmax(factor_uncertainty / factors)),
+        },
+        "bin_by_bin_adequacy": {
+            "response_diagonal_fraction": float(np.trace(full_matrix) / np.sum(full_matrix)),
+            "status": "adequate_for_phase4a_readiness_only_with_nnls_cross_check_and_covariance_component",
+            "reason": "The diagonal fraction is far below unity, so bin-by-bin correction is not accepted without an explicit response-matrix alternative and method-difference covariance.",
+            "nnls_residual_norm": alternative["residual_norm"],
+            "nnls_difference_from_bin_by_bin_density": method_shift,
+            "max_abs_nnls_difference_density": float(np.max(np.abs(method_shift))),
+            "condition_note": "Final alpha_s remains blocked until theory, hadronization, and truth semantics are resolved.",
+        },
+    }
+
+
+def build_detector_cascade_audit() -> dict[str, Any]:
+    comparison_path = PHASE4B_RESULTS / "partial_validation_comparisons.json"
+    partition_path = PHASE4B_RESULTS / "partial_thrust_partition_diagnostics.json"
+    if not comparison_path.exists() or not partition_path.exists():
+        return {
+            "created_utc": created_utc(),
+            "scope": "Phase 4b detector-level cascade diagnostic",
+            "status": "phase4b_evidence_not_available",
+            "used_for_nominal_phase4a_model": False,
+        }
+    comparisons = read_json(comparison_path)
+    partitions = read_json(partition_path)
+    rows = []
+    for name in ("peak", "1994_near_peak"):
+        thrust = partitions["partitions"][name]["thrust"]
+        ratio = np.asarray(thrust["detector_selected_data_over_phase4a_mc_ratio"], dtype=np.float64)
+        rows.append(
+            {
+                "partition": name,
+                "role": thrust["role"],
+                "detector_data_mc_ratio": ratio,
+                "min_ratio": float(np.nanmin(ratio)),
+                "max_ratio": float(np.nanmax(ratio)),
+                "tail_0p16_0p30_ratios": {
+                    "0.16-0.20": float(ratio[7]),
+                    "0.20-0.30": float(ratio[8]),
+                },
+                "corrected_validation_status": comparisons["partition_comparisons"][name]["status"],
+                "corrected_chi2_vs_phase4a_truth": comparisons["partition_comparisons"][name][
+                    "full_covariance_chi2_vs_phase4a_truth"
+                ],
+            }
+        )
+    peak = next(row for row in rows if row["partition"] == "peak")
+    near_peak = next(row for row in rows if row["partition"] == "1994_near_peak")
+    cascade = (
+        peak["corrected_chi2_vs_phase4a_truth"]["p_value"] is not None
+        and peak["corrected_chi2_vs_phase4a_truth"]["p_value"] < 0.05
+        and near_peak["corrected_chi2_vs_phase4a_truth"]["p_value"] is not None
+        and near_peak["corrected_chi2_vs_phase4a_truth"]["p_value"] < 0.05
+        and (
+            peak["tail_0p16_0p30_ratios"]["0.16-0.20"] < 0.95
+            or peak["tail_0p16_0p30_ratios"]["0.20-0.30"] < 0.95
+        )
+    )
+    return {
+        "created_utc": created_utc(),
+        "scope": "Phase 4b detector-level cascade diagnostic",
+        "used_for_nominal_phase4a_model": False,
+        "no_tuning_guard": "The 10 percent data are used only to diagnose whether the validation failure is already visible before correction.",
+        "rows": rows,
+        "status": "phase3_cascade_recommended" if cascade else "no_phase3_cascade_recommended_from_detector_ratios",
+        "recommendation": (
+            "Open a Phase 3 regression before further Phase 4b approval: peak and 1994_near_peak corrected validations fail, and the peak detector-level tail deficit is already visible before applying Phase 4a correction."
+            if cascade
+            else "Do not open Phase 3 regression based on this detector-level diagnostic alone."
+        ),
+        "source_paths": [str(comparison_path.relative_to(ROOT)), str(partition_path.relative_to(ROOT))],
+    }
 
 
 def main() -> None:
@@ -488,6 +1026,7 @@ def main() -> None:
 
     before_mask = validation_mask & np.isfinite(before_tau)
     before_matrix, _ = response_matrix(reco_tau[before_mask], before_tau[before_mask])
+    before_full_matrix, _ = response_matrix(reco_tau[np.isfinite(before_tau)], before_tau[np.isfinite(before_tau)])
     before_truth_density = density_from_counts(before_matrix.sum(axis=0))
     semantic_shift_density = before_truth_density - density_from_counts(
         response_matrix(reco_tau[before_mask], truth_tau[before_mask])[0].sum(axis=0)
@@ -515,6 +1054,23 @@ def main() -> None:
         weighted_stress(validation_reco_tau, validation_truth_tau, factors, factor_uncertainty, amplitude)
         for amplitude in STRESS_AMPLITUDES
     ]
+    migration_stress_tests = [
+        migration_stress(validation_reco_tau, validation_truth_tau, factors, factor_uncertainty, scale)
+        for scale in MIGRATION_STRESS_SCALES
+    ]
+    local_shape_stress = local_shape_stress_suite(
+        validation_reco_tau,
+        validation_truth_tau,
+        factors,
+        factor_uncertainty,
+    )
+    stress_shift_density = np.asarray(
+        [
+            max(abs(float(test["closure_difference_density"][i])) for test in stress_tests)
+            for i in range(len(TAU_BINS) - 1)
+        ],
+        dtype=np.float64,
+    )
 
     normalized_cov_diag = covariance_diagnostics(stat_density_cov)
     reduced_cov_diag = covariance_diagnostics(stat_density_cov, drop_last=True)
@@ -533,6 +1089,33 @@ def main() -> None:
             )
         )
     )
+
+    covariance_decomposition = build_covariance_decomposition(
+        stat_density_cov,
+        method_shift_density,
+        semantic_shift_density,
+        stress_shift_density,
+        total_density_cov,
+    )
+    response_diagnostics = build_response_diagnostics(
+        full_matrix,
+        derivation_matrix,
+        validation_matrix,
+        before_full_matrix,
+        factors,
+        factor_uncertainty,
+        alternative,
+        method_shift_density,
+        semantic_shift_density,
+        pairs["summary"],
+    )
+    reduced_covariance_audit = build_reduced_covariance_diagnostics(
+        closure_diff,
+        method_shift_density,
+        stat_density_cov,
+        total_density_cov,
+    )
+    detector_cascade_audit = build_detector_cascade_audit()
 
     result = {
         "created_utc": created_utc(),
@@ -565,6 +1148,8 @@ def main() -> None:
         "total_covariance_density": total_density_cov,
         "total_correlation_density": correlation_from_covariance(total_density_cov),
         "bootstrap_covariance_counts": bootstrap_cov_counts,
+        "named_covariance_sources_path": str((RESULTS / "thrust_covariance_decomposition.json").relative_to(ROOT)),
+        "response_diagnostics_path": str((RESULTS / "thrust_response_diagnostics.json").relative_to(ROOT)),
         "systematic_components": {
             "correction_method_density_shift": method_shift_density,
             "truth_tree_semantics_density_shift": semantic_shift_density,
@@ -592,6 +1177,8 @@ def main() -> None:
             ),
         },
         "stress_tests": stress_tests,
+        "migration_stress_tests": migration_stress_tests,
+        "local_shape_stress_suite": local_shape_stress,
         "alternative_method_cross_check": {
             **alternative,
             "unfolded_density": alternative_density,
@@ -620,6 +1207,9 @@ def main() -> None:
             "stat_density_covariance_reduced_drop_last_bin": reduced_cov_diag,
             "total_density_covariance_reduced_drop_last_bin": total_cov_diag,
             "normalization_constraint_note": "The normalized-density covariance is singular by construction; closure chi2 drops the final bin.",
+            "reduced_covariance_diagnostics_path": str(
+                (RESULTS / "thrust_reduced_covariance_diagnostics.json").relative_to(ROOT)
+            ),
         },
         "remediation_attempts": [
             {
@@ -641,6 +1231,16 @@ def main() -> None:
                 "attempt": "graded_shape_stress_tests",
                 "purpose": "test 5, 10, 20, and 50 percent truth-shape deformations",
                 "outcome": "implemented and serialized",
+            },
+            {
+                "attempt": "migration_and_local_shape_stress_suite",
+                "purpose": "test MC-only migration broadening/narrowing and bin-local deformations without tuning to 10 percent data",
+                "outcome": "implemented as validation-only diagnostics",
+            },
+            {
+                "attempt": "named_covariance_decomposition",
+                "purpose": "replace aggregate Phase 4a model covariance with named machine-readable source matrices and dominance audit",
+                "outcome": "implemented in thrust_covariance_decomposition.json",
             },
         ],
     }
@@ -669,21 +1269,20 @@ def main() -> None:
             {
                 "name": "Stress non-closure",
                 "variation_size_source": "graded shape-deformation closure residuals",
-                "impact_density": np.asarray(
-                    [
-                        max(abs(float(test["closure_difference_density"][i])) for test in stress_tests)
-                        for i in range(len(TAU_BINS) - 1)
-                    ],
-                    dtype=np.float64,
-                ),
+                "impact_density": stress_shift_density,
                 "status": "validation_only_not_added_to_total_covariance",
             },
         ],
+        "named_covariance_sources_path": str((RESULTS / "thrust_covariance_decomposition.json").relative_to(ROOT)),
     }
 
     write_json(RESULTS / "thrust_expected_result.json", result)
     write_json(RESULTS / "thrust_validation.json", validation)
     write_json(RESULTS / "thrust_systematics.json", systematics)
+    write_json(RESULTS / "thrust_response_diagnostics.json", response_diagnostics)
+    write_json(RESULTS / "thrust_covariance_decomposition.json", covariance_decomposition)
+    write_json(RESULTS / "thrust_reduced_covariance_diagnostics.json", reduced_covariance_audit)
+    write_json(RESULTS / "thrust_regression_audit_from_4b.json", detector_cascade_audit)
 
 
 if __name__ == "__main__":

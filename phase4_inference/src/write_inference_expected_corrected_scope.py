@@ -57,6 +57,10 @@ def main() -> None:
     thrust = read_json(RESULTS / "thrust_expected_result.json")
     validation = read_json(RESULTS / "thrust_validation.json")
     systematics = read_json(RESULTS / "thrust_systematics.json")
+    response = read_json(RESULTS / "thrust_response_diagnostics.json")
+    covariance_decomposition = read_json(RESULTS / "thrust_covariance_decomposition.json")
+    reduced_covariance = read_json(RESULTS / "thrust_reduced_covariance_diagnostics.json")
+    regression_audit = read_json(RESULTS / "thrust_regression_audit_from_4b.json")
     lineshape = read_json(RESULTS / "hadronic_lineshape_status.json")
     references = read_json(RESULTS / "published_reference_quantities.json")
     provenance = read_json(RESULTS / "input_provenance.json")
@@ -119,6 +123,68 @@ def main() -> None:
         ]
         for source in systematics["sources"]
     ]
+    covariance_rows = [
+        [
+            source["name"].replace("_", " "),
+            "yes" if source["included_in_total_covariance"] else "validation only",
+            fmt(100.0 * float(source["fraction_of_total_reduced_trace"]), 3)
+            if source["fraction_of_total_reduced_trace"] is not None
+            else "n/a",
+            fmt(source["max_abs_impact_density"], 3),
+            source["status"],
+        ]
+        for source in covariance_decomposition["sources"]
+    ]
+    response_rows = [
+        [
+            "Nominal t to tgen response diagonal fraction",
+            fmt(response["nominal_t_to_tgen_response"]["diagonal_fraction"], 4),
+            "entry-aligned selected MC response",
+        ],
+        [
+            "Nominal response condition number",
+            fmt(response["nominal_t_to_tgen_response"]["condition_number_positive_singular_values"], 4),
+            "positive singular values of column-normalized response",
+        ],
+        [
+            "Matched tgenBefore pairs",
+            str(response["tgenBefore_semantics"]["matched_selected_pairs"]),
+            response["tgenBefore_semantics"]["nominal_use_status"],
+        ],
+        [
+            "Max tgenBefore minus tgen density shift",
+            fmt(response["tgenBefore_semantics"]["max_abs_density_shift"], 3),
+            "semantic cross-check only",
+        ],
+    ]
+    reduced_rows = [
+        [
+            "Split closure stat covariance",
+            fmt(reduced_covariance["split_closure_stat_covariance"]["drop_final_bin"]["chi2"], 4),
+            fmt(reduced_covariance["split_closure_stat_covariance"]["sum_zero_projection"]["chi2"], 4),
+            fmt(reduced_covariance["split_closure_stat_covariance"]["drop_each_bin_scan"]["chi2_relative_spread"], 3),
+        ],
+        [
+            "NNLS shift stat covariance",
+            fmt(reduced_covariance["alternative_method_shift_stat_covariance"]["drop_final_bin"]["chi2"], 4),
+            fmt(reduced_covariance["alternative_method_shift_stat_covariance"]["sum_zero_projection"]["chi2"], 4),
+            fmt(reduced_covariance["alternative_method_shift_stat_covariance"]["drop_each_bin_scan"]["chi2_relative_spread"], 3),
+        ],
+    ]
+    detector_rows = []
+    if regression_audit.get("rows"):
+        for row in regression_audit["rows"]:
+            chi2 = row["corrected_chi2_vs_phase4a_truth"]
+            detector_rows.append(
+                [
+                    row["partition"],
+                    fmt(row["tail_0p16_0p30_ratios"]["0.16-0.20"], 3),
+                    fmt(row["tail_0p16_0p30_ratios"]["0.20-0.30"], 3),
+                    f"{fmt(chi2['chi2'], 4)}/{chi2['ndf']}",
+                    fmt(chi2["p_value"], 3),
+                    row["corrected_validation_status"],
+                ]
+            )
     lineshape_rows = [
         [item["item"], item["status"], item["evidence"]]
         for item in lineshape["requirements"]
@@ -188,6 +254,14 @@ The thrust observable is $\\tau = 1 - T$ using the Phase 1 D19 particle-level de
 
 The response diagonal fraction is {fmt(thrust["response_diagonal_fraction"], 4)}. The normalized-density covariance is singular by construction because the distribution integrates to unity; full-covariance chi2 values therefore use the reduced covariance with the final bin dropped.
 
+### Regression Audit: Response Semantics and Method Adequacy
+
+The Phase 4a regression audit does not tune the correction using 10% data. It records response, semantic, and covariance diagnostics needed to decide whether Phase 4a can validly absorb the Phase 4b validation failure.
+
+{md_table(["Diagnostic", "Value", "Interpretation"], response_rows)}
+
+The nominal `t` to `tgen` response remains the frozen Phase 4a correction input because `t` and `tgen` have matched entry counts. The `tgenBefore` tree has more entries and is only event-key matched for selected reconstructed events; it is not promoted to nominal without external archive documentation of the particle-level semantics.
+
 ## Validation
 
 {md_table(["Test", "Chi2", "NDF", "p-value", "Verdict"], validation_rows)}
@@ -203,6 +277,28 @@ The stress-test pull RMS values below 0.7 indicate overcoverage for these smooth
 {md_table(["Source", "Variation size source", "Status", "Max abs density impact"], systematic_rows)}
 
 Every systematic or validation variation is measured from MC or published inputs. No arbitrary flat variation, including no placeholder ±50% background variation, is introduced.
+
+### Named Covariance Decomposition
+
+The former aggregate Phase 4a model covariance is now decomposed into named machine-readable sources. The included covariance sources reconstruct the total covariance with maximum absolute matrix difference {fmt(covariance_decomposition["sum_reconstructs_total_max_abs_delta"], 3)}.
+
+{md_table(["Source", "Included", "Reduced trace [%]", "Max impact", "Status"], covariance_rows)}
+
+The reduced-trace dominance audit status is `{covariance_decomposition["dominance_audit"]["status"]}`. The correction-method/migration source is the largest included source but remains below the 80% reduced-trace threshold; any bin-local diagonal dominance is serialized for reviewer inspection in `thrust_covariance_decomposition.json`.
+
+### Reduced-Covariance Basis Audit
+
+{md_table(["Diagnostic", "Drop-final chi2", "Projection chi2", "Drop-bin spread"], reduced_rows)}
+
+The drop-final-bin convention is numerically equivalent to the sum-zero projection for the split closure and NNLS-shift diagnostics. This check verifies the normalization-constraint treatment and is independent of the 10% data.
+
+### Detector-Level Cascade Diagnostic
+
+The Phase 4b 10% sample is used here only to diagnose origin, not to change Phase 4a correction factors, covariance sizes, systematic magnitudes, binning, fit ranges, or method choice.
+
+{md_table(["Partition", "Ratio 0.16-0.20", "Ratio 0.20-0.30", "Corrected chi2/NDF", "p-value", "Status"], detector_rows) if detector_rows else "Phase 4b diagnostic evidence was not available when this artifact was written."}
+
+Regression audit status: `{regression_audit["status"]}`. Recommendation: {regression_audit.get("recommendation", "No cascade recommendation available.")}
 
 ## Figures
 
@@ -229,6 +325,10 @@ The Phase 4a expected thrust distribution still lacks a numerical published-data
 - `{list_file(RESULTS / "thrust_expected_result.json")}`: corrected MC-only expected thrust density, correction factors, covariance matrices, and response matrix.
 - `{list_file(RESULTS / "thrust_validation.json")}`: split closure, stress tests, alternative-method cross-check, truth-semantics comparison, and covariance diagnostics.
 - `{list_file(RESULTS / "thrust_systematics.json")}`: per-source systematic and validation impacts.
+- `{list_file(RESULTS / "thrust_response_diagnostics.json")}`: response semantics, particle-level definition audit, and bin-by-bin adequacy diagnostics.
+- `{list_file(RESULTS / "thrust_covariance_decomposition.json")}`: named covariance-source matrices, trace fractions, eigenmodes, and dominance audit.
+- `{list_file(RESULTS / "thrust_reduced_covariance_diagnostics.json")}`: drop-bin and sum-zero projection reduced-covariance checks.
+- `{list_file(RESULTS / "thrust_regression_audit_from_4b.json")}`: diagnostic-only 10% detector-level cascade assessment and no-tuning guard.
 - `{list_file(RESULTS / "hadronic_lineshape_status.json")}`: active vs blocked hadronic-lineshape readiness.
 - `{list_file(RESULTS / "published_reference_quantities.json")}`: labelled external reference quantities.
 - `{list_file(RESULTS / "input_provenance.json")}`: provenance classification for every Phase 4a input used by the corrected scope.
@@ -239,6 +339,7 @@ The Phase 4a expected thrust distribution still lacks a numerical published-data
 - Hadronic lineshape fitted values require exact local period mapping, active luminosity and beam-energy covariance, hadronic background inputs, off-peak detector acceptance, and an ISR-convoluted fit model.
 - Local independent lepton channels, local $R_l$, local $N_\\nu$, and local $R_l$-based $\\alpha_s(M_Z)$ remain blocked by Phase 2/3 evidence.
 - Thrust-based $\\alpha_s(M_Z)$ remains unquoted until perturbative theory, fit range, hadronization correction, and particle-level semantic validation are implemented.
+- The Phase 4a regression audit recommends a Phase 3 cascade if `thrust_regression_audit_from_4b.json` has status `phase3_cascade_recommended`; this artifact does not start Phase 3 changes.
 
 ## Code Reference
 

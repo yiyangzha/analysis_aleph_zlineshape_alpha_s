@@ -53,6 +53,19 @@ The thrust observable is $\tau = 1 - T$ using the Phase 1 D19 particle-level def
 
 The response diagonal fraction is 0.589. The normalized-density covariance is singular by construction because the distribution integrates to unity; full-covariance chi2 values therefore use the reduced covariance with the final bin dropped.
 
+### Regression Audit: Response Semantics and Method Adequacy
+
+The Phase 4a regression audit does not tune the correction using 10% data. It records response, semantic, and covariance diagnostics needed to decide whether Phase 4a can validly absorb the Phase 4b validation failure.
+
+| Diagnostic | Value | Interpretation |
+| --- | --- | --- |
+| Nominal t to tgen response diagonal fraction | 0.589 | entry-aligned selected MC response |
+| Nominal response condition number | 11.99 | positive singular values of column-normalized response |
+| Matched tgenBefore pairs | 731006 | not_promoted_to_nominal_without_archive_semantic_documentation |
+| Max tgenBefore minus tgen density shift | 0 | semantic cross-check only |
+
+The nominal `t` to `tgen` response remains the frozen Phase 4a correction input because `t` and `tgen` have matched entry counts. The `tgenBefore` tree has more entries and is only event-key matched for selected reconstructed events; it is not promoted to nominal without external archive documentation of the particle-level semantics.
+
 ## Validation
 
 | Test | Chi2 | NDF | p-value | Verdict |
@@ -87,6 +100,39 @@ The stress-test pull RMS values below 0.7 indicate overcoverage for these smooth
 
 Every systematic or validation variation is measured from MC or published inputs. No arbitrary flat variation, including no placeholder ±50% background variation, is introduced.
 
+### Named Covariance Decomposition
+
+The former aggregate Phase 4a model covariance is now decomposed into named machine-readable sources. The included covariance sources reconstruct the total covariance with maximum absolute matrix difference 0.
+
+| Source | Included | Reduced trace [%] | Max impact | Status |
+| --- | --- | --- | --- | --- |
+| mc statistical correction uncertainty | yes | 23.7 | 0.0566 | included_in_total |
+| correction method migration uncertainty | yes | 76.3 | 0.139 | included_in_total_as_outer_product |
+| truth branch semantics uncertainty | yes | 0 | 0 | included_in_total_as_outer_product_but_semantics_remain_blocker |
+| stress nonclosure shape dependence | validation only | 9.99 | 0.0434 | validation_only_not_in_total |
+
+The reduced-trace dominance audit status is `review_required`. The correction-method/migration source is the largest included source but remains below the 80% reduced-trace threshold; any bin-local diagonal dominance is serialized for reviewer inspection in `thrust_covariance_decomposition.json`.
+
+### Reduced-Covariance Basis Audit
+
+| Diagnostic | Drop-final chi2 | Projection chi2 | Drop-bin spread |
+| --- | --- | --- | --- |
+| Split closure stat covariance | 7.183 | 7.183 | 3.94e-13 |
+| NNLS shift stat covariance | 14.44 | 14.44 | 2.21e-13 |
+
+The drop-final-bin convention is numerically equivalent to the sum-zero projection for the split closure and NNLS-shift diagnostics. This check verifies the normalization-constraint treatment and is independent of the 10% data.
+
+### Detector-Level Cascade Diagnostic
+
+The Phase 4b 10% sample is used here only to diagnose origin, not to change Phase 4a correction factors, covariance sizes, systematic magnitudes, binning, fit ranges, or method choice.
+
+| Partition | Ratio 0.16-0.20 | Ratio 0.20-0.30 | Corrected chi2/NDF | p-value | Status |
+| --- | --- | --- | --- | --- | --- |
+| peak | 0.934 | 0.962 | 35.55/9 | 4.77e-05 | review_required_chi2_alarm |
+| 1994_near_peak | 0.932 | 0.95 | 38.14/9 | 1.64e-05 | review_required_chi2_alarm |
+
+Regression audit status: `phase3_cascade_recommended`. Recommendation: Open a Phase 3 regression before further Phase 4b approval: peak and 1994_near_peak corrected validations fail, and the peak detector-level tail deficit is already visible before applying Phase 4a correction.
+
 ## Figures
 
 ![Hadronic lineshape readiness. Each point marks whether a required input is blocked, partial, or ready for a non-circular hadronic lineshape fit. The branch remains preparation-only because exact period mapping, background inputs, off-peak acceptance, and active covariance are not complete.](figures/hadronic_lineshape_readiness.pdf){#fig:hadronic_lineshape_readiness}
@@ -97,9 +143,19 @@ Every systematic or validation variation is measured from MC or published inputs
 
 ![Thrust total covariance correlation. The matrix visualizes the normalized-density covariance after adding measured correction-method and truth-semantics outer-product components. The normalization constraint produces strong bin-to-bin correlations that are handled by the reduced-covariance chi2.](figures/thrust_covariance_correlation.pdf){#fig:thrust_covariance_correlation}
 
+![Thrust covariance source decomposition. The points show the reduced trace fraction for each named Phase 4a covariance or validation source, with filled circles indicating components included in the total covariance and the square indicating a validation-only stress source. The correction-method/migration component is the largest included source, while no included source exceeds the 80% reduced-trace audit threshold.](figures/thrust_covariance_source_trace.pdf){#fig:thrust_covariance_source_trace}
+
+![Detector-level cascade diagnostic from the frozen 10% validation sample. The ratios compare the Phase 4b peak and 1994 near-peak detector-level data densities with the Phase 4a validation-half reconstructed MC density before correction. This figure is diagnostic-only and is not used to tune the Phase 4a correction or covariance.](figures/thrust_detector_cascade_diagnostic.pdf){#fig:thrust_detector_cascade_diagnostic}
+
 ![Corrected expected thrust distribution. The corrected validation-half MC pseudo-data are compared with the statistically independent validation truth distribution using the total preparation covariance. Agreement here is a closure diagnostic, not an observed ALEPH data result.](figures/thrust_expected_distribution.pdf){#fig:thrust_expected_distribution}
 
+![Thrust correction-method comparison. The bin-by-bin corrected validation density is compared with the NNLS response-matrix density using the same statistical uncertainty scale for display. The method difference is serialized as a named covariance component rather than hidden in an aggregate model uncertainty.](figures/thrust_method_comparison.pdf){#fig:thrust_method_comparison}
+
+![Reduced-covariance basis audit. The points show the chi2 obtained when each normalized-density bin is dropped in turn for the split-closure and NNLS-shift diagnostics. The flatness of the scan verifies that the final-bin drop convention is equivalent to other valid reduced bases for these diagnostics.](figures/thrust_reduced_covariance_basis.pdf){#fig:thrust_reduced_covariance_basis}
+
 ![Thrust response matrix. The matrix is derived from the MC-only Phase 4a split using reconstructed detector-level thrust and matched `tgen` particle-level thrust, and each particle-level column is normalized to unit probability. The broad off-diagonal structure motivates keeping the response-matrix cross-check and covariance diagnostics active before any data result.](figures/thrust_response_matrix.pdf){#fig:thrust_response_matrix}
+
+![Thrust response semantics comparison. The same-bin response probabilities are shown for the nominal `t` to `tgen` response and the event-key matched `t` to `tgenBefore` response. The agreement is a numerical cross-check only; it does not prove the particle-level semantics needed for a final alpha-s extraction.](figures/thrust_response_semantics.pdf){#fig:thrust_response_semantics}
 
 ![Thrust stress-test diagnostics. The points summarize graded 5%, 10%, 20%, and 50% truth-shape deformations applied to the validation half before correction, using the reduced full-covariance p-value as the primary statistic. The test checks whether the nominal correction can recover shapes that differ from the derivation prior and exposes the limited resolving power when all validation uncertainties are included.](figures/thrust_stress_tests.pdf){#fig:thrust_stress_tests}
 
@@ -155,6 +211,10 @@ The Phase 4a expected thrust distribution still lacks a numerical published-data
 - `phase4_inference/4a_expected/outputs/results/thrust_expected_result.json`: corrected MC-only expected thrust density, correction factors, covariance matrices, and response matrix.
 - `phase4_inference/4a_expected/outputs/results/thrust_validation.json`: split closure, stress tests, alternative-method cross-check, truth-semantics comparison, and covariance diagnostics.
 - `phase4_inference/4a_expected/outputs/results/thrust_systematics.json`: per-source systematic and validation impacts.
+- `phase4_inference/4a_expected/outputs/results/thrust_response_diagnostics.json`: response semantics, particle-level definition audit, and bin-by-bin adequacy diagnostics.
+- `phase4_inference/4a_expected/outputs/results/thrust_covariance_decomposition.json`: named covariance-source matrices, trace fractions, eigenmodes, and dominance audit.
+- `phase4_inference/4a_expected/outputs/results/thrust_reduced_covariance_diagnostics.json`: drop-bin and sum-zero projection reduced-covariance checks.
+- `phase4_inference/4a_expected/outputs/results/thrust_regression_audit_from_4b.json`: diagnostic-only 10% detector-level cascade assessment and no-tuning guard.
 - `phase4_inference/4a_expected/outputs/results/hadronic_lineshape_status.json`: active vs blocked hadronic-lineshape readiness.
 - `phase4_inference/4a_expected/outputs/results/published_reference_quantities.json`: labelled external reference quantities.
 - `phase4_inference/4a_expected/outputs/results/input_provenance.json`: provenance classification for every Phase 4a input used by the corrected scope.
@@ -165,6 +225,7 @@ The Phase 4a expected thrust distribution still lacks a numerical published-data
 - Hadronic lineshape fitted values require exact local period mapping, active luminosity and beam-energy covariance, hadronic background inputs, off-peak detector acceptance, and an ISR-convoluted fit model.
 - Local independent lepton channels, local $R_l$, local $N_\nu$, and local $R_l$-based $\alpha_s(M_Z)$ remain blocked by Phase 2/3 evidence.
 - Thrust-based $\alpha_s(M_Z)$ remains unquoted until perturbative theory, fit range, hadronization correction, and particle-level semantic validation are implemented.
+- The Phase 4a regression audit recommends a Phase 3 cascade if `thrust_regression_audit_from_4b.json` has status `phase3_cascade_recommended`; this artifact does not start Phase 3 changes.
 
 ## Code Reference
 

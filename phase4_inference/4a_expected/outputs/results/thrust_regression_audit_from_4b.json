@@ -1,0 +1,74 @@
+{
+  "created_utc": "2026-05-24T01:49:25+00:00",
+  "no_tuning_guard": "The 10 percent data are used only to diagnose whether the validation failure is already visible before correction.",
+  "recommendation": "Open a Phase 3 regression before further Phase 4b approval: peak and 1994_near_peak corrected validations fail, and the peak detector-level tail deficit is already visible before applying Phase 4a correction.",
+  "rows": [
+    {
+      "corrected_chi2_vs_phase4a_truth": {
+        "chi2": 35.54895677015289,
+        "chi2_ndf": 3.9498840855725437,
+        "ndf": 9,
+        "p_value": 4.7657858758371144e-05,
+        "status": "computed"
+      },
+      "corrected_validation_status": "review_required_chi2_alarm",
+      "detector_data_mc_ratio": [
+        0.9951822977009765,
+        1.0166375301888821,
+        1.0134013848543135,
+        0.9996372594506912,
+        1.0081589243465754,
+        0.9846962793138306,
+        0.9724322265257552,
+        0.9344491250464941,
+        0.9615299114614473,
+        0.9845850373856357
+      ],
+      "max_ratio": 1.0166375301888821,
+      "min_ratio": 0.9344491250464941,
+      "partition": "peak",
+      "role": "primary_d19_aligned_validation",
+      "tail_0p16_0p30_ratios": {
+        "0.16-0.20": 0.9344491250464941,
+        "0.20-0.30": 0.9615299114614473
+      }
+    },
+    {
+      "corrected_chi2_vs_phase4a_truth": {
+        "chi2": 38.14345019943581,
+        "chi2_ndf": 4.238161133270646,
+        "ndf": 9,
+        "p_value": 1.642807796952022e-05,
+        "status": "computed"
+      },
+      "corrected_validation_status": "review_required_chi2_alarm",
+      "detector_data_mc_ratio": [
+        0.9996933796310284,
+        1.0155779211584914,
+        1.0196571223446107,
+        1.000002194705113,
+        0.9992959562769392,
+        0.9603049667213681,
+        0.9795627412371744,
+        0.931589151707906,
+        0.9497182987614535,
+        1.0041586398889795
+      ],
+      "max_ratio": 1.0196571223446107,
+      "min_ratio": 0.931589151707906,
+      "partition": "1994_near_peak",
+      "role": "response_matched_subset_diagnostic",
+      "tail_0p16_0p30_ratios": {
+        "0.16-0.20": 0.931589151707906,
+        "0.20-0.30": 0.9497182987614535
+      }
+    }
+  ],
+  "scope": "Phase 4b detector-level cascade diagnostic",
+  "source_paths": [
+    "phase4_inference/4b_partial/outputs/results/partial_validation_comparisons.json",
+    "phase4_inference/4b_partial/outputs/results/partial_thrust_partition_diagnostics.json"
+  ],
+  "status": "phase3_cascade_recommended",
+  "used_for_nominal_phase4a_model": false
+}

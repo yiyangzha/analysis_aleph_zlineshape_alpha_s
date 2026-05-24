@@ -77,6 +77,7 @@
   },
   "covariance_diagnostics": {
     "normalization_constraint_note": "The normalized-density covariance is singular by construction; closure chi2 drops the final bin.",
+    "reduced_covariance_diagnostics_path": "phase4_inference/4a_expected/outputs/results/thrust_reduced_covariance_diagnostics.json",
     "stat_density_covariance": {
       "condition_number_positive_eigenvalues": 1173.1029445134984,
       "eigenvalues": [
@@ -136,7 +137,545 @@
       "rank": 9
     }
   },
-  "created_utc": "2026-05-23T16:50:33+00:00",
+  "created_utc": "2026-05-24T01:49:25+00:00",
+  "local_shape_stress_suite": {
+    "all_pass": false,
+    "amplitude": 0.2,
+    "definition": "MC-only diagnostic: independently shift each truth tau bin by +/-20% before applying frozen bin-by-bin correction.",
+    "rows": [
+      {
+        "bin_index": 0,
+        "bin_range": [
+          0.0,
+          0.02
+        ],
+        "full_covariance_chi2": {
+          "chi2": 158.9770526342061,
+          "chi2_ndf": 17.664116959356235,
+          "ndf": 9,
+          "p_value": 1.211415606729846e-29,
+          "status": "computed"
+        },
+        "max_abs_pull": 12.404725362613851,
+        "passes": false,
+        "pull_rms_reduced": 4.427534466297889,
+        "relative_weight_shift": -0.2
+      },
+      {
+        "bin_index": 1,
+        "bin_range": [
+          0.02,
+          0.04
+        ],
+        "full_covariance_chi2": {
+          "chi2": 312.66746039611877,
+          "chi2_ndf": 34.74082893290208,
+          "ndf": 9,
+          "p_value": 5.35097675796539e-62,
+          "status": "computed"
+        },
+        "max_abs_pull": 13.519392386789857,
+        "passes": false,
+        "pull_rms_reduced": 6.48524830048713,
+        "relative_weight_shift": -0.2
+      },
+      {
+        "bin_index": 2,
+        "bin_range": [
+          0.04,
+          0.06
+        ],
+        "full_covariance_chi2": {
+          "chi2": 226.74868092859748,
+          "chi2_ndf": 25.194297880955276,
+          "ndf": 9,
+          "p_value": 7.957962741978791e-44,
+          "status": "computed"
+        },
+        "max_abs_pull": 13.625508113296078,
+        "passes": false,
+        "pull_rms_reduced": 5.60469219932178,
+        "relative_weight_shift": -0.2
+      },
+      {
+        "bin_index": 3,
+        "bin_range": [
+          0.06,
+          0.08
+        ],
+        "full_covariance_chi2": {
+          "chi2": 181.3339229396205,
+          "chi2_ndf": 20.148213659957833,
+          "ndf": 9,
+          "p_value": 2.667891453472139e-34,
+          "status": "computed"
+        },
+        "max_abs_pull": 11.690368692578977,
+        "passes": false,
+        "pull_rms_reduced": 4.75468255115518,
+        "relative_weight_shift": -0.2
+      },
+      {
+        "bin_index": 4,
+        "bin_range": [
+          0.08,
+          0.1
+        ],
+        "full_covariance_chi2": {
+          "chi2": 130.7167532575916,
+          "chi2_ndf": 14.524083695287954,
+          "ndf": 9,
+          "p_value": 8.445908912243246e-24,
+          "status": "computed"
+        },
+        "max_abs_pull": 9.502475211057751,
+        "passes": false,
+        "pull_rms_reduced": 3.9508819558612234,
+        "relative_weight_shift": -0.2
+      },
+      {
+        "bin_index": 5,
+        "bin_range": [
+          0.1,
+          0.12
+        ],
+        "full_covariance_chi2": {
+          "chi2": 90.26559921679498,
+          "chi2_ndf": 10.02951102408833,
+          "ndf": 9,
+          "p_value": 1.4400436886542115e-15,
+          "status": "computed"
+        },
+        "max_abs_pull": 7.535670417262177,
+        "passes": false,
+        "pull_rms_reduced": 3.2493619640649927,
+        "relative_weight_shift": -0.2
+      },
+      {
+        "bin_index": 6,
+        "bin_range": [
+          0.12,
+          0.16
+        ],
+        "full_covariance_chi2": {
+          "chi2": 99.12222363416566,
+          "chi2_ndf": 11.013580403796185,
+          "ndf": 9,
+          "p_value": 2.3678487776939175e-17,
+          "status": "computed"
+        },
+        "max_abs_pull": 7.282620182547906,
+        "passes": false,
+        "pull_rms_reduced": 3.4035960922564055,
+        "relative_weight_shift": -0.2
+      },
+      {
+        "bin_index": 7,
+        "bin_range": [
+          0.16,
+          0.2
+        ],
+        "full_covariance_chi2": {
+          "chi2": 51.45603629693478,
+          "chi2_ndf": 5.717337366326087,
+          "ndf": 9,
+          "p_value": 5.7273745972938825e-08,
+          "status": "computed"
+        },
+        "max_abs_pull": 6.376750256838192,
+        "passes": false,
+        "pull_rms_reduced": 2.435406951100116,
+        "relative_weight_shift": -0.2
+      },
+      {
+        "bin_index": 8,
+        "bin_range": [
+          0.2,
+          0.3
+        ],
+        "full_covariance_chi2": {
+          "chi2": 16.410434883843873,
+          "chi2_ndf": 1.8233816537604304,
+          "ndf": 9,
+          "p_value": 0.05878980882874133,
+          "status": "computed"
+        },
+        "max_abs_pull": 2.6453269190910382,
+        "passes": true,
+        "pull_rms_reduced": 1.2889130842946503,
+        "relative_weight_shift": -0.2
+      },
+      {
+        "bin_index": 9,
+        "bin_range": [
+          0.3,
+          0.5
+        ],
+        "full_covariance_chi2": {
+          "chi2": 3.8596551930869483,
+          "chi2_ndf": 0.4288505770096609,
+          "ndf": 9,
+          "p_value": 0.9204043291568678,
+          "status": "computed"
+        },
+        "max_abs_pull": 1.1557634856698318,
+        "passes": true,
+        "pull_rms_reduced": 0.6338932765174206,
+        "relative_weight_shift": -0.2
+      },
+      {
+        "bin_index": 0,
+        "bin_range": [
+          0.0,
+          0.02
+        ],
+        "full_covariance_chi2": {
+          "chi2": 102.74089743825576,
+          "chi2_ndf": 11.415655270917306,
+          "ndf": 9,
+          "p_value": 4.384912534752058e-18,
+          "status": "computed"
+        },
+        "max_abs_pull": 9.905562078371275,
+        "passes": false,
+        "pull_rms_reduced": 3.657355414910167,
+        "relative_weight_shift": 0.2
+      },
+      {
+        "bin_index": 1,
+        "bin_range": [
+          0.02,
+          0.04
+        ],
+        "full_covariance_chi2": {
+          "chi2": 195.99822821817392,
+          "chi2_ndf": 21.777580913130436,
+          "ndf": 9,
+          "p_value": 2.2844761469623965e-37,
+          "status": "computed"
+        },
+        "max_abs_pull": 11.324864461663095,
+        "passes": false,
+        "pull_rms_reduced": 5.315894518714736,
+        "relative_weight_shift": 0.2
+      },
+      {
+        "bin_index": 2,
+        "bin_range": [
+          0.04,
+          0.06
+        ],
+        "full_covariance_chi2": {
+          "chi2": 154.10130531912847,
+          "chi2_ndf": 17.122367257680942,
+          "ndf": 9,
+          "p_value": 1.2454209358793758e-28,
+          "status": "computed"
+        },
+        "max_abs_pull": 10.826581704716517,
+        "passes": false,
+        "pull_rms_reduced": 4.765724375504028,
+        "relative_weight_shift": 0.2
+      },
+      {
+        "bin_index": 3,
+        "bin_range": [
+          0.06,
+          0.08
+        ],
+        "full_covariance_chi2": {
+          "chi2": 118.38993272749364,
+          "chi2_ndf": 13.154436969721516,
+          "ndf": 9,
+          "p_value": 2.8530012075703405e-21,
+          "status": "computed"
+        },
+        "max_abs_pull": 9.058742531772895,
+        "passes": false,
+        "pull_rms_reduced": 3.921723030544844,
+        "relative_weight_shift": 0.2
+      },
+      {
+        "bin_index": 4,
+        "bin_range": [
+          0.08,
+          0.1
+        ],
+        "full_covariance_chi2": {
+          "chi2": 103.89770478795067,
+          "chi2_ndf": 11.544189420883407,
+          "ndf": 9,
+          "p_value": 2.55531148159227e-18,
+          "status": "computed"
+        },
+        "max_abs_pull": 8.59196422113443,
+        "passes": false,
+        "pull_rms_reduced": 3.56912949669031,
+        "relative_weight_shift": 0.2
+      },
+      {
+        "bin_index": 5,
+        "bin_range": [
+          0.1,
+          0.12
+        ],
+        "full_covariance_chi2": {
+          "chi2": 87.8522043138301,
+          "chi2_ndf": 9.761356034870012,
+          "ndf": 9,
+          "p_value": 4.387317740625867e-15,
+          "status": "computed"
+        },
+        "max_abs_pull": 8.213247777512438,
+        "passes": false,
+        "pull_rms_reduced": 3.2287614001439238,
+        "relative_weight_shift": 0.2
+      },
+      {
+        "bin_index": 6,
+        "bin_range": [
+          0.12,
+          0.16
+        ],
+        "full_covariance_chi2": {
+          "chi2": 37.27231830785064,
+          "chi2_ndf": 4.1413687008722935,
+          "ndf": 9,
+          "p_value": 2.353030633185023e-05,
+          "status": "computed"
+        },
+        "max_abs_pull": 4.357804083776337,
+        "passes": false,
+        "pull_rms_reduced": 2.1022915102379915,
+        "relative_weight_shift": 0.2
+      },
+      {
+        "bin_index": 7,
+        "bin_range": [
+          0.16,
+          0.2
+        ],
+        "full_covariance_chi2": {
+          "chi2": 29.940937596831617,
+          "chi2_ndf": 3.326770844092402,
+          "ndf": 9,
+          "p_value": 0.0004489892464028334,
+          "status": "computed"
+        },
+        "max_abs_pull": 4.27568871642862,
+        "passes": false,
+        "pull_rms_reduced": 1.8777105920699235,
+        "relative_weight_shift": 0.2
+      },
+      {
+        "bin_index": 8,
+        "bin_range": [
+          0.2,
+          0.3
+        ],
+        "full_covariance_chi2": {
+          "chi2": 20.62601835850647,
+          "chi2_ndf": 2.2917798176118303,
+          "ndf": 9,
+          "p_value": 0.014418549692381663,
+          "status": "computed"
+        },
+        "max_abs_pull": 4.013360553791633,
+        "passes": false,
+        "pull_rms_reduced": 1.5477646272865577,
+        "relative_weight_shift": 0.2
+      },
+      {
+        "bin_index": 9,
+        "bin_range": [
+          0.3,
+          0.5
+        ],
+        "full_covariance_chi2": {
+          "chi2": 5.903217490218161,
+          "chi2_ndf": 0.6559130544686845,
+          "ndf": 9,
+          "p_value": 0.7495642886358249,
+          "status": "computed"
+        },
+        "max_abs_pull": 1.3429087059139064,
+        "passes": true,
+        "pull_rms_reduced": 0.6956109976404194,
+        "relative_weight_shift": 0.2
+      }
+    ],
+    "status": "validation_only_not_added_to_total_covariance",
+    "worst_max_abs_pull": {
+      "bin_index": 2,
+      "bin_range": [
+        0.04,
+        0.06
+      ],
+      "full_covariance_chi2": {
+        "chi2": 226.74868092859748,
+        "chi2_ndf": 25.194297880955276,
+        "ndf": 9,
+        "p_value": 7.957962741978791e-44,
+        "status": "computed"
+      },
+      "max_abs_pull": 13.625508113296078,
+      "passes": false,
+      "pull_rms_reduced": 5.60469219932178,
+      "relative_weight_shift": -0.2
+    },
+    "worst_p_value": {
+      "bin_index": 1,
+      "bin_range": [
+        0.02,
+        0.04
+      ],
+      "full_covariance_chi2": {
+        "chi2": 312.66746039611877,
+        "chi2_ndf": 34.74082893290208,
+        "ndf": 9,
+        "p_value": 5.35097675796539e-62,
+        "status": "computed"
+      },
+      "max_abs_pull": 13.519392386789857,
+      "passes": false,
+      "pull_rms_reduced": 6.48524830048713,
+      "relative_weight_shift": -0.2
+    }
+  },
+  "migration_stress_tests": [
+    {
+      "closure_difference_density": [
+        -0.7398925565827748,
+        0.3413005437743788,
+        0.1286840977411945,
+        0.061802873050889495,
+        0.0442736670938122,
+        -0.008123587237351515,
+        0.03835823982930897,
+        0.027606532345971324,
+        0.009233677943439711,
+        -0.0006142971907908898
+      ],
+      "corrected_density": [
+        5.846134834678733,
+        15.994114661988144,
+        8.619756210546775,
+        5.250350435535151,
+        3.581490531002376,
+        2.5489962796380534,
+        1.6879783530290065,
+        1.0289832114565762,
+        0.46972326116273416,
+        0.03766176118259294
+      ],
+      "definition": "MC-only diagnostic: scale validation reco-minus-truth tau residuals before applying frozen bin-by-bin correction.",
+      "full_covariance_chi2": {
+        "chi2": 243.60080739658673,
+        "chi2_ndf": 27.066756377398526,
+        "ndf": 9,
+        "p_value": 2.235830201051738e-47,
+        "status": "computed"
+      },
+      "label": "migration_residual_scale_-0.20",
+      "max_abs_pull": 15.476855697033663,
+      "max_weight": 1.0,
+      "min_weight": 1.0,
+      "passes": false,
+      "pull_rms_reduced": 5.502294213202584,
+      "pulls": [
+        -15.476855697033663,
+        4.349879492281131,
+        2.014937848228737,
+        1.189490375754824,
+        1.0120962078297333,
+        -0.21771940312484617,
+        1.795923589149246,
+        1.626845548730033,
+        1.2665268562050391,
+        -0.40112277608609764
+      ],
+      "response_diagonal_fraction": 0.6579486112783683,
+      "scale": -0.2,
+      "truth_density": [
+        6.586027391261508,
+        15.652814118213765,
+        8.49107211280558,
+        5.188547562484262,
+        3.5372168639085637,
+        2.557119866875405,
+        1.6496201131996975,
+        1.001376679110605,
+        0.46048958321929445,
+        0.03827605837338383
+      ]
+    },
+    {
+      "closure_difference_density": [
+        0.7510153746573929,
+        -0.41736164733414327,
+        -0.10060595459074406,
+        -0.05562725342907715,
+        -0.0744707479551372,
+        -0.06331223022589905,
+        -0.0059054969280263325,
+        0.0025312523596696668,
+        -0.005221357704517149,
+        -0.0006782263463093671
+      ],
+      "corrected_density": [
+        7.337042765918901,
+        15.235452470879622,
+        8.390466158214837,
+        5.1329203090551845,
+        3.4627461159534265,
+        2.493807636649506,
+        1.6437146162716711,
+        1.0039079314702746,
+        0.4552682255147773,
+        0.037597832027074465
+      ],
+      "definition": "MC-only diagnostic: scale validation reco-minus-truth tau residuals before applying frozen bin-by-bin correction.",
+      "full_covariance_chi2": {
+        "chi2": 198.07858790565578,
+        "chi2_ndf": 22.008731989517308,
+        "ndf": 9,
+        "p_value": 8.373861536273656e-38,
+        "status": "computed"
+      },
+      "label": "migration_residual_scale_+0.20",
+      "max_abs_pull": 13.836946855823767,
+      "max_weight": 1.0,
+      "min_weight": 1.0,
+      "passes": false,
+      "pull_rms_reduced": 5.06077300387472,
+      "pulls": [
+        13.836946855823767,
+        -5.3740071867724915,
+        -1.5846186342171844,
+        -1.075515654350832,
+        -1.721723626699713,
+        -1.7045407780921287,
+        -0.278545596051179,
+        0.1501751033124117,
+        -0.7239317481914271,
+        -0.4396573393535287
+      ],
+      "response_diagonal_fraction": 0.534252761569031,
+      "scale": 0.2,
+      "truth_density": [
+        6.586027391261508,
+        15.652814118213765,
+        8.49107211280558,
+        5.188547562484262,
+        3.5372168639085637,
+        2.557119866875405,
+        1.6496201131996975,
+        1.001376679110605,
+        0.46048958321929445,
+        0.03827605837338383
+      ]
+    }
+  ],
   "remediation_attempts": [
     {
       "attempt": "independent_even_odd_split",
@@ -157,6 +696,16 @@
       "attempt": "graded_shape_stress_tests",
       "outcome": "implemented and serialized",
       "purpose": "test 5, 10, 20, and 50 percent truth-shape deformations"
+    },
+    {
+      "attempt": "migration_and_local_shape_stress_suite",
+      "outcome": "implemented as validation-only diagnostics",
+      "purpose": "test MC-only migration broadening/narrowing and bin-local deformations without tuning to 10 percent data"
+    },
+    {
+      "attempt": "named_covariance_decomposition",
+      "outcome": "implemented in thrust_covariance_decomposition.json",
+      "purpose": "replace aggregate Phase 4a model covariance with named machine-readable source matrices and dominance audit"
     }
   ],
   "scope": "Phase 4a MC-only thrust validation",
