@@ -1027,3 +1027,21 @@ Residual warnings are the previously accepted small overfull hboxes at
   `pixi run p4b-check`, `pixi run lint-plots`, and `git diff --check`.
   `pixi run d19-thrust-downstream-gate` failed as expected with
   `unsupported_downscope_required`.
+
+## 2026-05-24 UTC - Hadronic applicability fixer start
+
+- Fixer role started from `agents/fixer.md` for the targeted Phase 4a hadronic applicability review iteration.
+- Process limitation: repository instructions require subagents to run as `model: "opus"`, but this execution tool exposes no opus selector. This fixer proceeds under the inherited model and records the limitation in `phase4_inference/logs/fixer_hadronic_applicability_20260524T.md`.
+- Tooling limitation: no dedicated Read tool is exposed and `rg` is unavailable; complete-file shell reads and grep/find fallbacks are used. Analysis scripts will be run only through pixi.
+- Finding B1 means the existing forbidden-result guard protects `INFERENCE_EXPECTED.md` but not the new hadronic applicability markdown; fixed means the applicability artifact fails the check if accidental final `M_Z`, `Gamma_Z`, `sigma0_had`, local lepton-channel, local `R_l`, local `N_nu`, or local `R_l` alpha_s result quotes appear while allowing blocked/status/null mentions.
+- Finding B2 means the diagnostic rate denominator uses published luminosity but the local pull uncertainty currently omits the published luminosity statistical relative uncertainty; fixed means rows with ALEPH Table 4 `stat_error_per_mil` include that term, and rows without it are explicitly labelled missing/diagnostic rather than treated as zero.
+- Scope guard: no final `M_Z`, `Gamma_Z`, `sigma0_had`, local lepton-channel quantity, local `R_l`, local `N_nu`, local `R_l` alpha_s, or D19 continuation will be activated or quoted.
+
+## 2026-05-24 UTC - Hadronic applicability fixer completion
+
+- Resolved B1 by extending `phase4_inference/src/check_expected_artifact.py` so `pixi run p4a-check` scans `HADRONIC_APPLICABILITY.md` for forbidden final/local result quotes and requires explicit blocked-status phrases. Allowed blocked/status mentions remain accepted.
+- Resolved B2 by extending `phase4_inference/src/p4a_hadronic_applicability.py` so the diagnostic local rate uncertainty includes ALEPH Table 4 `stat_error_per_mil` as a published luminosity statistical relative uncertainty when available. Rows without that field are explicitly labelled `missing_table4_stat_error_per_mil_diagnostic_only`; no zero luminosity uncertainty is silently substituted.
+- Regenerated `hadronic_applicability_diagnostics.json`, `.csv`, `HADRONIC_APPLICABILITY.md`, and `hadronic_applicability_cross_sections.{pdf,png}` with `pixi run p4a-hadronic-applicability`. The ratio-panel y-axis label is now `Candidate / Table 21`.
+- Updated diagnostic conclusion: unchanged, `no_local_candidate_clears_semantic_review`. Mean ratios remain unchanged; max diagonal pulls are now 156.70 for archive/ISR/paired candidates, 102.05 for generated-before, and 187.43 for raw selected rate. D19 remains blocked.
+- Verification passed: `pixi run p4a-hadronic-applicability`, `pixi run p4a-check`, `pixi run p4b-check`, and `pixi run lint-plots`. `pixi run d19-thrust-downstream-gate` failed as expected with `D19 unsupported_downscope_required`. A first `git diff --check` found only a trailing blank line introduced during logging; cleanup is in progress before final commit.
+- Final whitespace and guard verification: synthetic forbidden-result probe was rejected by the new scanner, and `git diff --check` passed after log cleanup.

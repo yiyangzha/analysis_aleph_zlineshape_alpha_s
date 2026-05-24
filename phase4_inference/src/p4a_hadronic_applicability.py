@@ -92,12 +92,27 @@ def diagnostic_category(row: dict[str, Any], table21: dict[str, Any] | None) -> 
     return "independent_absolute_validation"
 
 
-def local_rate_uncertainty(rate: float, selected_count: int, efficiency: float | None, efficiency_unc: float | None) -> float:
+def luminosity_relative_uncertainty(base_row: dict[str, Any]) -> float | None:
+    per_mil = base_row["published_scan_point"].get("stat_error_per_mil")
+    if per_mil is None:
+        return None
+    return float(per_mil) / 1000.0
+
+
+def local_rate_uncertainty(
+    rate: float,
+    selected_count: int,
+    efficiency: float | None,
+    efficiency_unc: float | None,
+    luminosity_rel_unc: float | None,
+) -> float:
     if selected_count <= 0:
         return math.nan
     terms = [1.0 / float(selected_count)]
     if efficiency is not None and efficiency > 0.0 and efficiency_unc is not None:
         terms.append((efficiency_unc / efficiency) ** 2)
+    if luminosity_rel_unc is not None:
+        terms.append(luminosity_rel_unc**2)
     return rate * math.sqrt(sum(terms))
 
 
@@ -116,13 +131,24 @@ def rate_row(
 ) -> dict[str, Any]:
     denominator = luminosity_nb_inv if efficiency is None else luminosity_nb_inv * efficiency
     rate = selected_count / denominator if denominator > 0.0 else math.nan
-    local_unc = local_rate_uncertainty(rate, selected_count, efficiency, efficiency_unc)
+    luminosity_rel_unc = luminosity_relative_uncertainty(base_row)
+    local_unc = local_rate_uncertainty(rate, selected_count, efficiency, efficiency_unc, luminosity_rel_unc)
     reference = float(table21["sigma_had_nb"])
     reference_unc = total_uncertainty(table21["sigma_had_stat_nb"], table21["sigma_had_syst_nb"])
     residual = rate - reference
     combined_unc = math.hypot(local_unc, reference_unc)
     ratio = rate / reference if reference > 0.0 else math.nan
     ratio_unc = ratio * math.sqrt((local_unc / rate) ** 2 + (reference_unc / reference) ** 2)
+    luminosity_uncertainty_status = (
+        "included_table4_stat_error_per_mil"
+        if luminosity_rel_unc is not None
+        else "missing_table4_stat_error_per_mil_diagnostic_only"
+    )
+    uncertainty_model = (
+        "diagonal_count_efficiency_table4_luminosity_stat_plus_reference_no_full_covariance"
+        if luminosity_rel_unc is not None
+        else "diagonal_count_efficiency_reference_missing_table4_luminosity_stat_no_full_covariance"
+    )
     return {
         "row_id": base_row["row_id"],
         "year": base_row["published_scan_point"]["year"],
@@ -130,6 +156,9 @@ def rate_row(
         "sqrt_s_gev": base_row["published_scan_point"]["sqrt_s_gev"],
         "luminosity_nb_inv": luminosity_nb_inv,
         "luminosity_status": base_row["published_scan_point"]["luminosity_status"],
+        "luminosity_stat_error_per_mil": base_row["published_scan_point"].get("stat_error_per_mil"),
+        "luminosity_relative_uncertainty": luminosity_rel_unc,
+        "luminosity_uncertainty_status": luminosity_uncertainty_status,
         "selected_count": selected_count,
         "model_name": model_name,
         "model_label": model_label,
@@ -148,7 +177,7 @@ def rate_row(
         "validation_category": diagnostic_category(base_row, table21),
         "ratio_only_due_luminosity": bool(table21.get("ratio_only_due_luminosity")),
         "anti_tautology_status": "external_reference_only_not_calibration",
-        "uncertainty_model": "diagonal_stat_plus_reference_only_no_covariance",
+        "uncertainty_model": uncertainty_model,
     }
 
 
@@ -318,11 +347,13 @@ def build_diagnostics() -> dict[str, Any]:
             "raw_selected_rate": "sigma_raw_nb = N_selected / L_pub_nb_inv",
             "mc_candidate_corrected_rate": "sigma_candidate_nb = N_selected / (L_pub_nb_inv * epsilon_candidate)",
             "residual": "delta_nb = sigma_candidate_nb - sigma_ALEPH_Table21_nb",
-            "pull": "delta_nb / sqrt(local_diagonal_uncertainty_nb^2 + Table21_reference_uncertainty_nb^2)",
+            "pull": "delta_nb / sqrt(local_diagonal_count_efficiency_luminosity_uncertainty_nb^2 + Table21_reference_uncertainty_nb^2)",
         },
         "uncertainty_assumptions": [
             "selected-count statistical uncertainty is sqrt(N_selected)",
             "local MC efficiency uncertainty is the serialized binomial uncertainty for each candidate",
+            "published luminosity statistical relative uncertainty uses ALEPH Table 4 stat_error_per_mil when available",
+            "rows without ALEPH Table 4 stat_error_per_mil are labelled missing_table4_stat_error_per_mil_diagnostic_only instead of using a zero luminosity uncertainty",
             "ALEPH Table 21 reference uncertainty is sqrt(stat^2 + experimental systematic^2)",
             "full covariance is missing, so all pulls and summaries are diagonal diagnostics only and not a final chi2",
         ],
@@ -362,6 +393,9 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         "sqrt_s_gev",
         "luminosity_nb_inv",
         "luminosity_status",
+        "luminosity_stat_error_per_mil",
+        "luminosity_relative_uncertainty",
+        "luminosity_uncertainty_status",
         "selected_count",
         "model_name",
         "efficiency",
@@ -376,6 +410,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         "validation_category",
         "ratio_only_due_luminosity",
         "anti_tautology_status",
+        "uncertainty_model",
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as handle:
@@ -482,10 +517,14 @@ them would weaken the anti-tautology guard.
 
 Uncertainties are diagonal diagnostics only. The local selected-yield
 uncertainty uses sqrt(N), local MC efficiency uncertainty uses the serialized
-binomial uncertainty, and the Table 21 reference uncertainty uses the
-quadrature of the published statistical and experimental systematic terms.
-No full covariance is available here, so the pull summaries are not final
-chi2 values.
+binomial uncertainty, and the published luminosity statistical relative
+uncertainty uses ALEPH Table 4 `stat_error_per_mil` where available. Rows
+without a Table 4 row uncertainty are labelled
+`missing_table4_stat_error_per_mil_diagnostic_only`; this diagnostic does not
+silently set that term to zero. The Table 21 reference uncertainty uses the
+quadrature of the published statistical and experimental systematic terms. No
+full covariance is available here, so the pull summaries are not final chi2
+values.
 
 ## Candidate Comparison
 

@@ -44,14 +44,33 @@ FIGURES = OUT / "figures"
 
 
 FORBIDDEN_RESULT_PATTERNS = [
-    r"expected\s+\$?M_Z\$?\s*[=:]",
-    r"\$?M_Z\$?\s*=\s*\d",
-    r"\$?\\Gamma_Z\$?\s*=\s*\d",
-    r"sigma0?_?had\s*=\s*\d",
-    r"\$?R_l\$?\s*=\s*\d",
-    r"\$?N_\\nu\$?\s*=\s*\d",
-    r"alpha_s(?:_M_Z|\(M_Z\))?\s*=\s*\d",
+    r"expected\s+`?\$?M_Z\$?`?\s*[=:]\s*\d",
+    r"`?\$?M_Z\$?`?\s*[=:]\s*\d",
+    r"`?\$?\\?Gamma_Z\$?`?\s*[=:]\s*\d",
+    r"`?sigma0?_?had`?\s*[=:]\s*\d",
+    r"`?\$?R_l\$?`?\s*[=:]\s*\d",
+    r"`?\$?N_(?:\\nu|nu)\$?`?\s*[=:]\s*\d",
+    r"(?:`?\$?R_l\$?`?[- ]?based\s+)?`?alpha_s(?:_M_Z|\(M_Z\))?`?\s*[=:]\s*\d",
+    r"`?sigma_(?:ee|mumu|tautau|e|mu|tau)`?\s*[=:]\s*\d",
+    r"(?:local\s+)?(?:e\+e-|mu\+mu-|tau\+tau-)\s+(?:cross[- ]section|rate|yield|result)\s*[=:]\s*\d",
 ]
+
+
+def scan_forbidden_result_claims(path: Path) -> None:
+    text = path.read_text()
+    hits = []
+    for pattern in FORBIDDEN_RESULT_PATTERNS:
+        if re.search(pattern, text, flags=re.IGNORECASE):
+            hits.append(pattern)
+    if hits:
+        raise RuntimeError(f"{path.name} contains forbidden result-claim pattern(s): {hits}")
+
+
+def require_phrases(path: Path, phrases: list[str]) -> None:
+    text = " ".join(path.read_text().split())
+    missing = [phrase for phrase in phrases if phrase not in text]
+    if missing:
+        raise RuntimeError(f"{path.name} is missing required blocked-status phrase(s): {missing}")
 
 
 def main() -> None:
@@ -158,13 +177,8 @@ def main() -> None:
     if thrust["alpha_s_status"]["quoted"]:
         raise RuntimeError("Thrust alpha_s is quoted even though theory/hadronization inputs are blocked")
 
-    artifact = ARTIFACT.read_text()
-    hits = []
-    for pattern in FORBIDDEN_RESULT_PATTERNS:
-        if re.search(pattern, artifact, flags=re.IGNORECASE):
-            hits.append(pattern)
-    if hits:
-        raise RuntimeError(f"Artifact contains forbidden result-claim pattern(s): {hits}")
+    scan_forbidden_result_claims(ARTIFACT)
+    scan_forbidden_result_claims(HADRONIC_APPLICABILITY)
 
     required_phrases = [
         "does not quote local e+e-",
@@ -179,9 +193,19 @@ def main() -> None:
         "published_reference_quantities.json",
         "pixi run p4a",
     ]
-    missing = [phrase for phrase in required_phrases if phrase not in artifact]
-    if missing:
-        raise RuntimeError(f"Artifact is missing required blocked-status phrase(s): {missing}")
+    artifact = ARTIFACT.read_text()
+    require_phrases(ARTIFACT, required_phrases)
+
+    applicability_required_phrases = [
+        "does not quote final `M_Z`, `Gamma_Z`, or `sigma0_had`",
+        "local lepton-channel",
+        "local `R_l`",
+        "local `N_nu`",
+        "local `R_l` alpha_s path is revived by this diagnostic",
+        "No D19 thrust",
+        "not final",
+    ]
+    require_phrases(HADRONIC_APPLICABILITY, applicability_required_phrases)
 
     table4_rows = aleph_inputs["tables"]["table4_data_sample"]
     if len(table4_rows) < 27:

@@ -119,7 +119,7 @@ def plot_applicability(payload: dict[str, Any]) -> None:
         )
 
     ax.set_ylabel(r"$\sigma_{had}$ candidate [nb]")
-    rax.set_ylabel("Ratio")
+    rax.set_ylabel("Candidate / Table 21")
     rax.set_xlabel(r"$\sqrt{s}$ [GeV]")
     ax.tick_params(labelbottom=False)
     ax.set_xlim(89.2, 93.2)

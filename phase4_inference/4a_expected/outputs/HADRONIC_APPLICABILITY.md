@@ -34,20 +34,24 @@ them would weaken the anti-tautology guard.
 
 Uncertainties are diagonal diagnostics only. The local selected-yield
 uncertainty uses sqrt(N), local MC efficiency uncertainty uses the serialized
-binomial uncertainty, and the Table 21 reference uncertainty uses the
-quadrature of the published statistical and experimental systematic terms.
-No full covariance is available here, so the pull summaries are not final
-chi2 values.
+binomial uncertainty, and the published luminosity statistical relative
+uncertainty uses ALEPH Table 4 `stat_error_per_mil` where available. Rows
+without a Table 4 row uncertainty are labelled
+`missing_table4_stat_error_per_mil_diagnostic_only`; this diagnostic does not
+silently set that term to zero. The Table 21 reference uncertainty uses the
+quadrature of the published statistical and experimental systematic terms. No
+full covariance is available here, so the pull summaries are not final chi2
+values.
 
 ## Candidate Comparison
 
 | Candidate | Independent rows | Mean ratio | Max |pull| | Status |
 | --- | --- | --- | --- | --- |
-| archive selection retention conditional on reconstructed t | 10 | 0.8742 | 161.69 | incompatible_or_requires_additional_acceptance_semantics |
-| generated before to reconstructed selected efficiency candidate | 10 | 1.1032 | 132.66 | incompatible_or_requires_additional_acceptance_semantics |
-| isr selected reconstructed candidate | 10 | 0.8742 | 161.69 | incompatible_or_requires_additional_acceptance_semantics |
-| paired tgen to reconstructed selected efficiency candidate | 10 | 0.8742 | 161.69 | incompatible_or_requires_additional_acceptance_semantics |
-| Raw selected rate | 10 | 0.8282 | 193.07 | incompatible_or_requires_additional_acceptance_semantics |
+| archive selection retention conditional on reconstructed t | 10 | 0.8742 | 156.70 | incompatible_or_requires_additional_acceptance_semantics |
+| generated before to reconstructed selected efficiency candidate | 10 | 1.1032 | 102.05 | incompatible_or_requires_additional_acceptance_semantics |
+| isr selected reconstructed candidate | 10 | 0.8742 | 156.70 | incompatible_or_requires_additional_acceptance_semantics |
+| paired tgen to reconstructed selected efficiency candidate | 10 | 0.8742 | 156.70 | incompatible_or_requires_additional_acceptance_semantics |
+| Raw selected rate | 10 | 0.8282 | 187.43 | incompatible_or_requires_additional_acceptance_semantics |
 
 The generated-before-to-selected local MC candidate is the closest local-MC option by mean scale, but it still fails the diagonal residual/pull diagnostic. This supports the interpretation that the compact aftercut archive has additional acceptance, subsampling, period-mapping, or denominator-semantics effects that are not captured by a simple `N_selected / (L * epsilon)` correction. The archive-retention and paired-`tgen` options remain
 lower than the Table 21 reference scale because their denominator is already
