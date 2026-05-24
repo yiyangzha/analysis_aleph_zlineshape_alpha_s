@@ -1,5 +1,31 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 4b v3 arbiter
+
+- Arbiter role started from `/sandbox/work/jfc/src/agents/arbiter.md` for the
+  completed Phase 4b v3 review cycle after plot-label rereview.
+- Process limitation: repository instructions require analysis subagents to
+  run as `model: "opus"`, but this execution tool exposes no opus selector.
+  This arbiter proceeded under the inherited model and records the limitation
+  in `phase4_inference/logs/arbiter_phase4b_v3_20260524T.md`.
+- Tooling limitation: no dedicated Read tool is exposed in this session, so
+  complete-file local reads were used without chunk-limited
+  `cat`/`sed`/`head`/`tail` inspection patterns.
+- Adjudication result: the initial plot-validator Category A label findings
+  were resolved by commit `47d9f49` and verified by the plot rereview. Physics,
+  critical, constructive, plot rereview, and BibTeX reviews have no open
+  Category A or B findings for the limited v3 package.
+- Verdict written to
+  `phase4_inference/4b_partial/review/arbiter/phase4b_arbiter_v3_20260524T.md`:
+  PASS only as a blocked/downscope status package. This is not Phase 4b
+  human-gate approval, Phase 4c remains blocked, and no full-data unblinding is
+  authorized.
+- Verification passed: `pixi run p4b-check`, `pixi run
+  p3-regression-check-from-4a`, `pixi run lint-plots`, and `git diff --check`.
+  The downstream gate intentionally failed with `D19
+  unsupported_downscope_required: downstream Phase 4 rerun is blocked by the
+  Phase 3 gate`.
+
 ## 2026-05-24 UTC - Phase 4b v3 plot-label fixer
 
 - Fixer role started from `/sandbox/work/jfc/src/agents/fixer.md` for the
