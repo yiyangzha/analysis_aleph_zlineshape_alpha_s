@@ -1,5 +1,25 @@
 # Experiment Log
 
+## 2026-05-24 UTC - Phase 4a hadronic covariance-contract executor start
+
+- Started a targeted executor pass for the hadronic-only lineshape covariance
+  contract/preparation branch. The goal is to reduce the active
+  beam-energy, luminosity, correction, and statistical covariance blocker only
+  as far as recovered sources allow, without producing final fit covariance or
+  final physics results.
+- Process limitation: repository instructions require subagents to run as
+  `model: "opus"`, but this spawn interface exposes no opus override. This
+  pass proceeds under the inherited model and records the limitation in
+  `phase4_inference/4a_expected/plan_hadronic_covariance.md`,
+  `phase4_inference/logs/executor_hadronic_covariance_20260524T.md`, this
+  experiment log, and the final response.
+- Tooling limitation: no dedicated Read tool is exposed in this session, and
+  `rg` is unavailable. Local inspection uses available shell fallbacks and
+  `pixi run py ...` for script execution.
+- Wrote the required plan artifact
+  `phase4_inference/4a_expected/plan_hadronic_covariance.md` before code or
+  final covariance-contract artifacts.
+
 ## 2026-05-24 UTC - Run-period public source-recovery executor
 
 - Started a focused executor-style source-recovery pass for the ALEPH
@@ -1189,3 +1209,39 @@ Residual warnings are the previously accepted small overfull hboxes at
   in `phase4_inference/logs/fixer_unblocking_json_20260524T.md`.
 - No physics conclusions, final results, D19, local lepton, `R_l`, or `N_nu`
   paths were changed or revived.
+
+## 2026-05-24 UTC - Hadronic ISR model contract executor start
+
+- Started the ALEPH hadronic ISR-convoluted Breit-Wigner model contract pass.
+- Process limitation: repository instructions request analysis subagents with
+  `model: "opus"`, but this spawn interface exposes no opus model override.
+  This executor proceeds under the inherited model and records the limitation
+  in `phase4_inference/4a_expected/plan_hadronic_isr_model.md`,
+  `phase4_inference/logs/executor_hadronic_isr_model_20260524T.md`, this
+  experiment log, and the final response.
+- Wrote the required plan artifact before any contract artifact or script.
+- Public source lookup note: re-opened the CERN CDS ALEPH EP-99-104 record/PDF
+  to confirm the citable source target for Section 13 model-contract recovery;
+  the contract will rely on local ALEPH transcriptions plus this cited public
+  source record, not on LLM memory.
+- Scope guard: this pass will not fit local archived yields, published
+  Table 21 cross sections, or any final result, and will not quote final
+  `M_Z`, `Gamma_Z`, `sigma0_had`, `R_l`, `N_nu`, or `alpha_s`.
+
+## 2026-05-24 UTC - Hadronic ISR model contract executor completion
+
+- Added `phase4_inference/src/p4a_hadronic_isr_model_contract.py`, pixi task
+  `p4a-hadronic-isr-model`, and inserted the task into `p4a` and `all`.
+- Produced
+  `phase4_inference/4a_expected/outputs/HADRONIC_ISR_MODEL_CONTRACT.md` and
+  `phase4_inference/4a_expected/outputs/hadronic_isr_model_contract.json`.
+- Updated `phase4_inference/src/check_expected_artifact.py` so `pixi run
+  p4a-check` requires the new contract files, readiness statuses, anti-fit
+  guards, and `toy_not_fit_authorized` provenance checks.
+- Executive status: `contract_recovered` and `toy_sanity_only`; final fit
+  remains `blocked_for_final_fit` because `missing_zfitter_equivalent` and
+  `missing_full_covariance` remain true and local corrected hadronic inputs
+  remain non-circularly incomplete.
+- Verification passed: py_compile, `pixi run p4a-hadronic-isr-model`, JSON
+  validation, `pixi run p4a-check`, `pixi run p4b-check`, and
+  `git diff --check`.

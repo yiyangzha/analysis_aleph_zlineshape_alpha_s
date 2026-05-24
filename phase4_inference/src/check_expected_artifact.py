@@ -39,6 +39,8 @@ HADRONIC_APPLICABILITY = OUT / "HADRONIC_APPLICABILITY.md"
 HADRONIC_PERIOD_MAPPING_JSON = OUT / "hadronic_period_mapping_diagnostics.json"
 HADRONIC_PERIOD_MAPPING_CSV = OUT / "hadronic_period_mapping_diagnostics.csv"
 HADRONIC_PERIOD_MAPPING = OUT / "HADRONIC_PERIOD_MAPPING.md"
+HADRONIC_ISR_MODEL_JSON = OUT / "hadronic_isr_model_contract.json"
+HADRONIC_ISR_MODEL = OUT / "HADRONIC_ISR_MODEL_CONTRACT.md"
 D19_THRUST_STATUS = RESULTS / "d19_thrust_status.json"
 PHASE4C_HADRONIC_STATUS = RESULTS / "phase4c_hadronic_status.json"
 PHASE4C_THRUST_STATUS = RESULTS / "phase4c_thrust_status.json"
@@ -100,6 +102,8 @@ def main() -> None:
         HADRONIC_PERIOD_MAPPING_JSON,
         HADRONIC_PERIOD_MAPPING_CSV,
         HADRONIC_PERIOD_MAPPING,
+        HADRONIC_ISR_MODEL_JSON,
+        HADRONIC_ISR_MODEL,
         D19_THRUST_STATUS,
         PHASE4C_HADRONIC_STATUS,
         PHASE4C_THRUST_STATUS,
@@ -122,6 +126,7 @@ def main() -> None:
     hadronic_input_table = json.loads(HADRONIC_INPUT_TABLE.read_text())
     hadronic_applicability = json.loads(HADRONIC_APPLICABILITY_JSON.read_text())
     hadronic_period_mapping = json.loads(HADRONIC_PERIOD_MAPPING_JSON.read_text())
+    hadronic_isr_model = json.loads(HADRONIC_ISR_MODEL_JSON.read_text())
     d19_thrust_status = json.loads(D19_THRUST_STATUS.read_text())
     phase4c_hadronic_status = json.loads(PHASE4C_HADRONIC_STATUS.read_text())
     phase4c_thrust_status = json.loads(PHASE4C_THRUST_STATUS.read_text())
@@ -176,6 +181,28 @@ def main() -> None:
         raise RuntimeError("Hadronic period mapping diagnostic uses Table 21 as a calibration")
     if not hadronic_period_mapping["denominator_semantics"]["diagnostic_archive_fraction_rows"]:
         raise RuntimeError("Hadronic period mapping diagnostic has no archive-fraction rows")
+    isr_status = hadronic_isr_model["executive_status"]
+    for required_status in [
+        "contract_recovered",
+        "toy_sanity_only",
+        "missing_zfitter_equivalent",
+        "missing_full_covariance",
+        "blocked_for_final_fit",
+    ]:
+        if not isr_status.get(required_status):
+            raise RuntimeError(f"Hadronic ISR model status {required_status} is not true")
+    if isr_status.get("fit_performed") or isr_status.get("final_results_quoted"):
+        raise RuntimeError("Hadronic ISR model contract performed a fit or quoted final results")
+    if hadronic_isr_model["anti_tautology_guard"]["fit_local_archived_data"]:
+        raise RuntimeError("Hadronic ISR model contract fits local archived data")
+    if hadronic_isr_model["anti_tautology_guard"]["fit_published_table21_data"]:
+        raise RuntimeError("Hadronic ISR model contract fits published Table 21 data")
+    if hadronic_isr_model["toy_not_fit_authorized"]["uses_archived_data_yields"]:
+        raise RuntimeError("Hadronic ISR toy uses archived data yields")
+    if hadronic_isr_model["toy_not_fit_authorized"]["uses_final_lineshape_parameters"]:
+        raise RuntimeError("Hadronic ISR toy uses final lineshape parameters")
+    if hadronic_isr_model["toy_not_fit_authorized"]["uses_local_or_published_cross_sections"]:
+        raise RuntimeError("Hadronic ISR toy uses local or published cross sections")
     generated_before_status = [
         item["status"]
         for item in hadronic_applicability["model_summaries"]
@@ -197,6 +224,7 @@ def main() -> None:
     scan_forbidden_result_claims(ARTIFACT)
     scan_forbidden_result_claims(HADRONIC_APPLICABILITY)
     scan_forbidden_result_claims(HADRONIC_PERIOD_MAPPING)
+    scan_forbidden_result_claims(HADRONIC_ISR_MODEL)
 
     required_phrases = [
         "does not quote local e+e-",
@@ -233,6 +261,15 @@ def main() -> None:
         "D19 thrust remains `unsupported_downscope_required`",
     ]
     require_phrases(HADRONIC_PERIOD_MAPPING, period_mapping_required_phrases)
+
+    isr_required_phrases = [
+        "blocked_for_final_fit",
+        "missing_zfitter_equivalent",
+        "missing_full_covariance",
+        "toy_not_fit_authorized",
+        "Final `M_Z`, `Gamma_Z`, `sigma0_had`, `R_l`, `N_nu`, and `alpha_s` values are deliberately unquoted.",
+    ]
+    require_phrases(HADRONIC_ISR_MODEL, isr_required_phrases)
 
     table4_rows = aleph_inputs["tables"]["table4_data_sample"]
     if len(table4_rows) < 27:

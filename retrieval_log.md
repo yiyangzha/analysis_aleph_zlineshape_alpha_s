@@ -152,3 +152,15 @@
   The slides give 1995 low/peak/high run ranges and CLAS 16 hadronic-cut
   context, but do not define local archive sampling fractions or full ALEPH
   Table 4 mapping.
+
+## 2026-05-24 UTC - Hadronic ISR model contract source check
+
+- Re-opened the public CERN CDS record for ALEPH CERN-EP-99-104:
+  https://cds.cern.ch/record/396345 and
+  https://cds.cern.ch/record/396345/files/ep-99-104.pdf.
+- Purpose: confirm the public source target for the Section 13 hadronic
+  lineshape model contract already transcribed in
+  `phase4_inference/src/aleph_ep_99_104_inputs.py` and
+  `phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json`.
+- No new numerical constants were taken from memory. No final lineshape,
+  `R_l`, `N_nu`, or `alpha_s` values were recorded for this task.

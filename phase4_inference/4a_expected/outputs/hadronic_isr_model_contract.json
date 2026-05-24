@@ -1,0 +1,205 @@
+{
+  "anti_tautology_guard": {
+    "derive_efficiency_from_published_cross_sections": false,
+    "derive_luminosity_from_counts": false,
+    "fit_local_archived_data": false,
+    "fit_published_table21_data": false
+  },
+  "authorized_future_implementation_must_include": [
+    {
+      "component": "fit_observables",
+      "requirement": "Use reviewed non-circular corrected hadronic cross-section points or a direct count-level likelihood with published luminosities, efficiencies, backgrounds, beam energies, and nuisance/covariance terms."
+    },
+    {
+      "component": "isr_radiator_convolution",
+      "requirement": "Convolve the electroweak cross section with the initial-state radiator over the source-defined fermion invariant-mass range; no no-ISR shortcut is authorized for final fits."
+    },
+    {
+      "component": "s_dependent_width_breit_wigner",
+      "requirement": "Use the ALEPH/LEP improved-Born s-dependent-width convention."
+    },
+    {
+      "component": "gamma_z_interference_or_zfitter_equivalent",
+      "requirement": "Include photon exchange, gamma/Z interference, and electroweak corrections with ZFITTER 6.10 or a reviewed maintained equivalent."
+    },
+    {
+      "component": "beam_energy_treatment",
+      "requirement": "Propagate beam-energy uncertainties and apply the beam-energy spread treatment from the ALEPH contract."
+    },
+    {
+      "component": "covariance",
+      "requirement": "Use the full input error matrix including statistical, experimental systematic, luminosity, beam-energy, and Bhabha-theory components."
+    },
+    {
+      "component": "local_correction_applicability",
+      "requirement": "Resolve local compact-aftercut denominator semantics before activating ALEPH Table 9 efficiencies/backgrounds or any local MC generated-to-selected efficiency."
+    }
+  ],
+  "created_utc": "2026-05-24T11:42:36+00:00",
+  "executive_status": {
+    "blocked_for_final_fit": true,
+    "contract_recovered": true,
+    "final_results_quoted": false,
+    "fit_performed": false,
+    "missing_full_covariance": true,
+    "missing_zfitter_equivalent": true,
+    "toy_sanity_only": true
+  },
+  "model_contract": {
+    "beam_energy_spread": {
+      "cross_section_change_at_mz_percent": 0.16,
+      "gamma_z_decrease_about_mev": 5.0,
+      "source_location": "CERN-EP-99-104 Section 13.1.1, paper page 74."
+    },
+    "fit_covariance": {
+      "input_error_matrix_components": [
+        "statistical errors of input measurements",
+        "experimental systematic errors and correlations",
+        "statistical and systematic luminosity errors",
+        "LEP beam-energy uncertainties",
+        "small-angle Bhabha theoretical uncertainties",
+        "wide-angle Bhabha t-channel theoretical uncertainties"
+      ],
+      "local_status": "missing_full_covariance",
+      "missing_source": "ALEPH Ref. 41 or equivalent full covariance/source package",
+      "source_location": "CERN-EP-99-104 Section 13.1, paper page 73."
+    },
+    "gamma_z_and_electroweak_terms": {
+      "description": "The future implementation must include photon exchange, gamma/Z interference, and electroweak corrections through ZFITTER 6.10 or an explicitly reviewed equivalent.",
+      "source_location": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72."
+    },
+    "isr_convolution": {
+      "authorized_implementation_requirement": "Implement ALEPH Eq. 11 or a maintained ZFITTER-equivalent radiative convolution, including the source-defined s_min contract matched to detector-acceptance generation.",
+      "description": "Measured cross sections are described as an electroweak cross section convolved with a radiator function H(s,s') for initial-state photon radiation.",
+      "s_min_contract": "The minimum invariant-mass-squared of the fermion system is set to the same value used in MC generation for detector acceptances.",
+      "source_location": "CERN-EP-99-104 Eq. 11 and surrounding text, paper page 71."
+    },
+    "peak_cross_section_contract": {
+      "description": "The peak cross section is written in terms of the initial and final partial widths.",
+      "source_location": "CERN-EP-99-104 Eq. 13, paper page 72."
+    },
+    "s_dependent_width_breit_wigner": {
+      "authorized_implementation_requirement": "Use the ALEPH improved-Born convention with s-dependent width, not a fixed-width or pure non-radiative curve unless an explicit cited conversion is supplied.",
+      "description": "The electroweak cross section near the Z is parametrised by a Breit-Wigner shape with s-dependent width in the improved Born approximation, including photon exchange and gamma-Z interference terms.",
+      "source_location": "CERN-EP-99-104 Eq. 12 and surrounding text, paper pages 71-72."
+    },
+    "tool_parity": {
+      "cross_checks": [
+        {
+          "name": "TOPAZ0",
+          "version": "4.4"
+        },
+        {
+          "name": "MIZA",
+          "version": null
+        }
+      ],
+      "primary": {
+        "name": "ZFITTER",
+        "version": "6.10"
+      },
+      "source_location": "CERN-EP-99-104 Section 13.1, paper page 73."
+    }
+  },
+  "process_limitation": "Repository instructions request subagents with model: \"opus\", but this spawn interface exposes no opus model override.",
+  "remaining_blockers": [
+    {
+      "request": "Provide a maintained ZFITTER/TOPAZ0-equivalent implementation or an officially reviewed ALEPH/LEP radiator and EW-correction module with source equations and validation targets.",
+      "status": "missing_zfitter_equivalent"
+    },
+    {
+      "request": "Provide ALEPH Ref. 41, ALEPH 99-086 / PHYSIC 99-033, or an equivalent official covariance package for cross sections, luminosity, beam energy, and correction correlations.",
+      "status": "missing_full_covariance"
+    },
+    {
+      "request": "Provide reviewed non-circular corrected hadronic inputs: period mapping, luminosity denominators, generated-to-selected efficiency or validated correction applicability, backgrounds, off-peak acceptance, and covariance.",
+      "status": "blocked_for_final_fit"
+    }
+  ],
+  "source_inventory": [
+    {
+      "collaboration": "ALEPH Collaboration",
+      "doi": "10.1007/s100520000319",
+      "key": "ALEPHZedometry1999",
+      "report_number": "CERN-EP-99-104",
+      "role": "primary ALEPH model-contract source",
+      "title": "Measurement of the Z Resonance Parameters at LEP",
+      "url": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf",
+      "used_items": [
+        "Section 13 Eq. 11 ISR convolution contract",
+        "Section 13 Eq. 12 improved-Born s-dependent-width Breit-Wigner contract",
+        "Section 13 Eq. 13 peak cross-section/partial-width contract",
+        "Section 13.1 ZFITTER/TOPAZ0/MIZA tool contract",
+        "Section 13.1 input error matrix contract",
+        "Section 13.1.1 beam-energy spread correction contract",
+        "Table 4 energy grid for software-only toy limiting checks"
+      ]
+    },
+    {
+      "description": "ALEPH Collaboration, Complementary information on the paper 'Measurement of the Z Resonance Parameters at LEP', ALEPH 99-086, PHYSIC 99-033.",
+      "key": "ALEPHRef41ComplementaryInformation",
+      "printed_url": "http://alephwww.cern.ch/ALPUB/paper/paper 99.html",
+      "retrieval_status": "not_recovered",
+      "role": "needed full covariance/source package"
+    }
+  ],
+  "toy_not_fit_authorized": {
+    "checks": {
+      "delta_radiator_returns_input": {
+        "max_abs_difference": 0.0,
+        "passed": true
+      },
+      "nonnegative_output_for_positive_input": {
+        "passed": true
+      },
+      "normalized_radiator_preserves_constant": {
+        "max_abs_difference": 0.0,
+        "passed": true
+      }
+    },
+    "limitations": [
+      "This is an algebraic software sanity harness only.",
+      "It is not a ZFITTER, TOPAZ0, or MIZA implementation.",
+      "It has no photon-exchange, gamma/Z-interference, electroweak, beam-energy, or covariance content.",
+      "It is not authorized for ALEPH final-model use or parameter extraction."
+    ],
+    "numeric_inputs": {
+      "delta_radiator_weight": {
+        "meaning": "software limiting-case representation of no ISR smearing",
+        "source": "mathematical identity element of convolution",
+        "unit": "dimensionless",
+        "value": 1.0
+      },
+      "sqrt_s_values_from_table4_count": 27,
+      "toy_constant_cross_section_value": {
+        "meaning": "software limiting-case input, not a physics cross section",
+        "source": "mathematical identity for constant-function preservation test",
+        "unit": "dimensionless",
+        "value": 1.0
+      }
+    },
+    "source_for_energy_grid": {
+      "field": "sqrt_s_gev",
+      "source": {
+        "collaboration": "ALEPH Collaboration",
+        "doi": "10.1007/s100520000319",
+        "extraction_date_utc": "2026-05-22",
+        "extraction_method": "Manual transcription from the PDF text extracted with pixi exec --spec poppler pdftotext -layout.",
+        "key": "ALEPHZedometry1999",
+        "notes": [
+          "No Z-lineshape fit is performed from these inputs in Phase 4a.",
+          "The transcribed inputs are source-recovery evidence and mapping-test inputs only.",
+          "Table 2 entries are stored with the printed superscript-square convention preserved; no covariance algebra is applied in Phase 4a."
+        ],
+        "report_number": "CERN-EP-99-104",
+        "title": "Measurement of the Z Resonance Parameters at LEP",
+        "url": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf"
+      },
+      "table": "Table 4 data sample"
+    },
+    "status": "toy_not_fit_authorized",
+    "uses_archived_data_yields": false,
+    "uses_final_lineshape_parameters": false,
+    "uses_local_or_published_cross_sections": false
+  }
+}
