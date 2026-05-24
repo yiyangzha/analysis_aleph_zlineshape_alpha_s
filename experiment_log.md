@@ -2163,3 +2163,31 @@ compliance.
 - No Phase 4b 10 percent validation, AN/PDF update, local fit, human gate,
   Phase 4c, full unblinding, final hadronic lineshape result, local `R_l`,
   local `N_nu`, or alpha-s result was produced or authorized.
+
+## 2026-05-24 UTC - Phase 4b input-recovery readiness rollup
+
+- Executed a compact Phase 4b input-recovery readiness aggregation from the
+  newly reviewed period/luminosity mapping, ISR activation feasibility,
+  correction/background applicability, generated-efficiency semantics, and
+  selected-yield readiness artifacts.
+- Process limitation recorded: repository instructions require subagents to use
+  `model: "opus"`, but this API exposes no opus option. This execution cannot
+  claim opus compliance.
+- Tooling limitation recorded: no dedicated Read tool is exposed in this
+  interface, and `rg` is unavailable. Required context was read with
+  non-mutating full-file shell fallbacks.
+- Wrote
+  `phase4_inference/4b_partial/plan_input_recovery_readiness_rollup_20260524T.md`
+  before execution, then wrote
+  `phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_ROLLUP_20260524T233406Z.md`
+  and matching JSON under
+  `phase4_inference/4b_partial/outputs/results/`.
+- All six hadronic lineshape blockers remain non-passing:
+  `blocked_exact_mapping_not_recovered`, `candidate_only_not_activated`,
+  `still_blocked_near_peak_candidate_only`, `STILL BLOCKED`,
+  `row_level_candidate_covariance_not_final_fit_covariance`, and
+  `activation_plan_ready_not_implemented`.
+- No Phase 4b 10 percent validation, AN/PDF update, local fit, cross-section
+  derivation, human gate, Phase 4c, full unblinding, final hadronic lineshape
+  result, event-shape result, local `R_l`, local `N_nu`, or alpha-s result was
+  produced or authorized.
