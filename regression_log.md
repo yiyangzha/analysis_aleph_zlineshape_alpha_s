@@ -114,3 +114,38 @@ semantics, archive selection behavior, period/sample-composition matching, and
 data/MC thrust-tail modeling. Do not tune selections or Phase 4 correction
 choices using the 10 percent data. This fixer stopped without modifying Phase
 3. Phase 4b human gate and Phase 4c remain blocked.
+
+## 2026-05-24 UTC - Phase 3 regression investigation from Phase 4a audit
+
+Investigator: `investigator_phase3_from_phase4a_20260524T`.
+
+Process limitation: the analysis process requires subagents to use
+`model: "opus"`, but this execution tool exposes no model override. The
+investigator proceeded with the inherited model and recorded the limitation in
+the ticket and session log.
+
+Trigger: Phase 4a regression audit committed in `d1d6abb` recommends a Phase 3
+cascade after finding that the Phase 4b tail deficit is already visible at
+detector level before Phase 4a correction. The 10 percent `peak` detector-level
+ratios are 0.9344491250464941 in tau 0.16-0.20 and 0.9615299114614473 in tau
+0.20-0.30; `1994_near_peak` has 0.931589151707906 and 0.9497182987614535.
+
+Diagnosis: the scoped origin hypothesis is Phase 3 selected detector-level
+thrust and selection-input modeling, not Phase 4a correction tuning. Phase 3
+already records selected `Thrust` as poor diagnostic modeling with chi2/ndf =
+6.571503312047378, and selected event/input variables including `nParticle`,
+visible momentum, charged multiplicity, missing momentum, and aplanarity have
+large normalized-shape discrepancies. The corrected-scope Phase 3 handoff
+validates branch mechanics and prepares `t -> tgen`, but it does not settle
+full selected detector-level thrust modeling, `passesAll` versus component-flag
+behavior, year/file/energy composition matching, or whether thrust must be
+unsupported/downscoped if the local archive cannot validate it.
+
+Ticket:
+`phase3_selection/review/regression/REGRESSION_TICKET_PHASE3_FROM_PHASE4A_AUDIT.md`.
+
+Required cascade: re-run and re-review Phase 3 with explicit D19
+support/downscope status; rebuild and re-review Phase 4a expected inference;
+rerun Phase 4b fixed-seed validation with the same 10 percent split and full
+review; present the compiled Phase 4b PDF to the human gate only after PASS.
+Phase 4c remains blocked.
