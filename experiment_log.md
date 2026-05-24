@@ -1920,3 +1920,29 @@ Residual warnings are the previously accepted small overfull hboxes at
 - 2026-05-24T21:05:00Z: Wrote `phase4_inference/4b_partial/plan_scope_reopen_readiness_20260524T.md` before implementation. The plan is limited to readiness/acceptance-criteria aggregation and explicitly blocks Phase 4b execution or human-gate validation until all six hadronic lineshape blockers are resolved by reviewed evidence.
 - 2026-05-24T21:10:00Z: Produced the Phase 4b scope-reopen readiness artifact and JSON status. All six hadronic lineshape blockers remain non-passing, Table 21 remains validation-only, D19 remains `unsupported_downscope_required`, D22 remains support-only with `approved_for_phase4a=false`, and the readiness flags keep Phase 4b execution, human gate, Phase 4c, full unblinding, and final results unauthorized.
 - 2026-05-24T21:08:22Z: Verification passed for the readiness package: `pixi run p4b-scope-reopen-readiness-check`, `pixi run p4a-scope-reopen-check`, `pixi run p4a-check`, `pixi run lint-plots`, Pixi-managed `py_compile` for the new checker, `git diff --check`, and `git diff --cached --check`.
+
+## 2026-05-24 UTC - Phase 3 D22 support scan
+
+- Process limitation: repository instructions require subagents with
+  `model: "opus"`, but this execution interface exposes no subagent spawn API
+  or model override. The Phase 3 D22 support-scan executor-equivalent pass used
+  the inherited model as instructed.
+- Tooling limitation: this API exposes no dedicated Read tool for full-file
+  reads, and `rg` is not installed. Required context was read with scoped shell
+  fallbacks.
+- Wrote the plan artifact
+  `phase3_selection/outputs/PHASE3_D22_SUPPORT_SCAN_PLAN_20260524T.md` before
+  implementation.
+- Non-destructive decision: this scan will not overwrite
+  `phase3_selection/outputs/replacement_event_shape_support.json`; it will
+  produce new versioned support-scan outputs under the `20260524T` label.
+- Ran D22 support scan and wrote `/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase3_selection/outputs/replacement_event_shape_support_scan_20260524T.json` plus `/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase3_selection/outputs/REPLACEMENT_EVENT_SHAPE_SUPPORT_SCAN_20260524T.md`. Detector support gate passing branches: none. All candidates remain support-only with `approved_for_phase4a=false`.
+- Ran D22 support scan and wrote `/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase3_selection/outputs/replacement_event_shape_support_scan_20260524T.json` plus `/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase3_selection/outputs/REPLACEMENT_EVENT_SHAPE_SUPPORT_SCAN_20260524T.md`. Detector support gate passing branches: none. All candidates remain support-only with `approved_for_phase4a=false`.
+- Ran D22 support scan and wrote `/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase3_selection/outputs/replacement_event_shape_support_scan_20260524T.json` plus `/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/phase3_selection/outputs/REPLACEMENT_EVENT_SHAPE_SUPPORT_SCAN_20260524T.md`. Detector support gate passing branches: none. All candidates remain support-only with `approved_for_phase4a=false`.
+- Verification passed for the D22 support scan: `pixi run p3-d22-support-scan`,
+  `pixi run p3-d22-support-scan-check`, Pixi-managed `py_compile` for the new
+  scripts, `pixi run lint-plots`, and `git diff --check`. The scan evaluated
+  7 shared detector-level branches; no branch passed the detector support gate
+  in both required partitions. Existing
+  `phase3_selection/outputs/replacement_event_shape_support.json` was not
+  modified.
