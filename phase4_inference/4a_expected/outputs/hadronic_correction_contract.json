@@ -1,0 +1,696 @@
+{
+  "anti_circularity_guards": {
+    "allowed_use_of_table21_or_archive_fraction": "external_diagnostic_only_not_correction",
+    "derive_correction_from_local_archive_fraction": false,
+    "derive_correction_from_table21_agreement": false,
+    "derive_luminosity_from_counts": false,
+    "fit_mz_gamma_z_sigma0_had": false,
+    "quote_final_corrected_cross_sections": false
+  },
+  "background_applicability_components": [
+    {
+      "activated_for_subtraction": false,
+      "component_id": "charged_track_hadronic_selection",
+      "final_cross_section_status": "blocked_for_final_cross_sections",
+      "local_background_channel_status": "missing_background_channel_labels",
+      "local_denominator_status": "local_denominator_not_proven",
+      "published_background_fields": {
+        "bhabha_background_status": "negligible",
+        "mu_pair_background_status": "negligible",
+        "tau_pair_background_percent": 0.32,
+        "two_photon_background_pb": 78.0,
+        "two_photon_background_percent_of_peak": 0.26,
+        "two_photon_background_uncertainty_pb": 12.0
+      },
+      "published_status": "published_candidate_only",
+      "reason": "Local `process` is not a usable channel label, and no current source supplies local tau, two-photon, Bhabha, muon, beam-gas, or cosmic background yields in the local compact archive denominator.",
+      "source_location": "CERN-EP-99-104 Sections 8.1 and Table 9, paper pages 23-26"
+    },
+    {
+      "activated_for_subtraction": false,
+      "component_id": "calorimeter_hadronic_selection",
+      "final_cross_section_status": "blocked_for_final_cross_sections",
+      "local_background_channel_status": "missing_background_channel_labels",
+      "local_denominator_status": "local_denominator_not_proven",
+      "published_background_fields": {
+        "bhabha_background_pb": 23.0,
+        "bhabha_background_percent_of_peak": 0.08,
+        "bhabha_background_uncertainty_pb": 8.0,
+        "mu_pair_background_status": "negligible",
+        "tau_pair_background_percent": 0.44,
+        "two_photon_background_pb": 48.0,
+        "two_photon_background_percent_of_peak": 0.16,
+        "two_photon_background_uncertainty_pb": 9.0
+      },
+      "published_status": "published_candidate_only",
+      "reason": "Local `process` is not a usable channel label, and no current source supplies local tau, two-photon, Bhabha, muon, beam-gas, or cosmic background yields in the local compact archive denominator.",
+      "source_location": "CERN-EP-99-104 Section 8.2 and Table 9, paper pages 26-28"
+    },
+    {
+      "activated_for_subtraction": false,
+      "component_id": "combined_hadronic_selection_systematics",
+      "final_cross_section_status": "blocked_for_final_cross_sections",
+      "local_background_channel_status": "missing_background_channel_labels",
+      "local_denominator_status": "local_denominator_not_proven",
+      "published_background_fields": {
+        "non_resonant_background_systematic_correlation_percent": 28.0,
+        "tau_background_systematic_correlation_percent": 72.0
+      },
+      "published_status": "published_candidate_only",
+      "reason": "Local `process` is not a usable channel label, and no current source supplies local tau, two-photon, Bhabha, muon, beam-gas, or cosmic background yields in the local compact archive denominator.",
+      "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29"
+    }
+  ],
+  "blocked_statuses": [
+    "published_candidate_only",
+    "local_denominator_not_proven",
+    "missing_background_channel_labels",
+    "missing_selection_equivalence_source",
+    "blocked_for_final_cross_sections"
+  ],
+  "correction_activation_matrix": [
+    {
+      "activated": false,
+      "blocking_status": "blocked_for_final_cross_sections",
+      "candidate_status": "published_candidate_only",
+      "component_id": "hadronic_trigger_efficiency",
+      "local_applicability_status": "local_denominator_not_proven"
+    },
+    {
+      "activated": false,
+      "blocking_status": "blocked_for_final_cross_sections",
+      "candidate_status": "published_candidate_only",
+      "component_id": "charged_track_hadronic_selection",
+      "local_applicability_status": "local_denominator_not_proven"
+    },
+    {
+      "activated": false,
+      "blocking_status": "blocked_for_final_cross_sections",
+      "candidate_status": "published_candidate_only",
+      "component_id": "calorimeter_hadronic_selection",
+      "local_applicability_status": "local_denominator_not_proven"
+    },
+    {
+      "activated": false,
+      "blocking_status": "blocked_for_final_cross_sections",
+      "candidate_status": "published_candidate_only",
+      "component_id": "combined_hadronic_selection_systematics",
+      "local_applicability_status": "local_denominator_not_proven"
+    },
+    {
+      "activated": false,
+      "blocking_status": "blocked_for_final_cross_sections",
+      "candidate_status": "source_evidence_only",
+      "component_id": "offpeak_acceptance_and_detector_mc",
+      "local_applicability_status": "local_denominator_not_proven"
+    },
+    {
+      "activated": false,
+      "blocking_status": "blocked_for_final_cross_sections",
+      "candidate_status": "future_model_contract_only",
+      "component_id": "isr_convoluted_breit_wigner_fit_contract",
+      "local_applicability_status": "local_denominator_not_proven"
+    }
+  ],
+  "covariance_link": {
+    "hadronic_correction_background_covariance_status": "missing_required_source",
+    "implication": "Even if a correction candidate were accepted, final corrected cross sections would still require source-specific correction and background covariance.",
+    "source": "phase4_inference/4a_expected/outputs/hadronic_covariance_contract.json"
+  },
+  "created_utc": "2026-05-24T12:17:30+00:00",
+  "denominator_equivalence_checks": [
+    {
+      "can_perform_with_current_sources": "partial_semantic_inventory_only",
+      "check_id": "official_selection_definition_match",
+      "finding": "Local flags resemble a hadronic aftercut chain, but no source maps them one-to-one to the official ALEPH charged-track or calorimeter selections.",
+      "status": "missing_selection_equivalence_source"
+    },
+    {
+      "can_perform_with_current_sources": false,
+      "check_id": "complete_generated_to_selected_denominator",
+      "finding": "The local compact files are aftercut ntuples. They do not supply a full generated event denominator for data or a source proving selected-event completeness.",
+      "status": "local_denominator_not_proven"
+    },
+    {
+      "can_perform_with_current_sources": "nearest_energy_candidate_only",
+      "check_id": "period_luminosity_denominator_match",
+      "finding": "Local year and energy metadata support diagnostic nearest-energy grouping, but no official run-boundary or luminosity-denominator mapping is recovered.",
+      "status": "local_denominator_not_proven"
+    },
+    {
+      "can_perform_with_current_sources": false,
+      "check_id": "background_denominator_match",
+      "finding": "The current local metadata do not provide source-specific background channel labels or local background yields.",
+      "status": "missing_background_channel_labels"
+    },
+    {
+      "can_perform_with_current_sources": false,
+      "check_id": "offpeak_acceptance_match",
+      "finding": "EP-99-104 documents official off-peak MC/acceptance treatment, but local detector-level MC is not matched to the full off-peak scan archive.",
+      "status": "missing_offpeak_detector_mc_or_closure"
+    }
+  ],
+  "executive_status": {
+    "all_published_correction_components_candidate_only": true,
+    "any_component_activated_for_local_final_correction": false,
+    "blocked_for_final_cross_sections": true,
+    "final_corrected_cross_sections_quoted": false,
+    "final_lineshape_parameters_quoted": false,
+    "status": "nonfinal_applicability_contract_source_traced"
+  },
+  "external_source_request": "Please provide the official ALEPH 1990-1995 Z-scan run-period mapping and local archive metadata needed to connect `RunNo`, file names, and energy metadata in the archived selected hadronic ROOT files to ALEPH Table 4 period labels and luminosity denominators. The needed package should include run-number ranges for each Table 4 row, the run-number namespace or conversion needed to compare DPHEP run context with local ROOT `RunNo` values, any file-provenance mapping, any prescale/skim/archive sampling fraction or MIT-format subsample semantics, treatment of `peak-no-sical` and `peak-pre-scan` rows whose luminosities are indicative from selected hadrons, and the ALEPH Ref. 41 covariance/source package or equivalent correction and covariance metadata. If EP-99-104 Table 9 hadronic efficiency/background corrections are intended to apply to the archived aftercut ROOT files, please provide the selection-equivalence or closure documentation establishing that denominator match, including source-specific background applicability for tau-pair, two-photon, Bhabha, muon, beam-gas, and cosmic backgrounds and the uncertainty/correlation model for the local compact archive.",
+  "final_result_guard": "No hadronic correction/background component is active for final local corrected cross sections. Final cross sections and fitted `M_Z`, `Gamma_Z`, and `sigma0_had` remain blocked until local selection-equivalence, denominator completeness, background applicability, off-peak acceptance, and covariance sources are recovered and reviewed.",
+  "local_field_inventory_for_equivalence": [
+    {
+      "branch": "Energy",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local centre-of-mass energy metadata. It supports nearest-energy candidate matching to transcribed Table 4 rows, but the matching is diagnostic without official run/period boundaries.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "EventNo",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local event identifier. Useful for deduplication/provenance, but it does not encode period, luminosity, prescale, or archive-fraction semantics.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "RunNo",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local run identifier. Useful for provenance, but no local or transcribed official ALEPH Table 4 run-boundary table is available, so it does not establish official period labels.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "artificAcceptEffCorrection",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local acceptance flag/correction candidate. No recovered source ties it to official Table 4 periods or compact-archive sampling semantics.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "isMC",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Data/MC flag only. It does not establish period, luminosity, or subsample semantics.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "nChargedHadrons",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Event-content diagnostic. It supports hadronic-aftercut interpretation but does not provide period/luminosity/subsample semantics.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "particleWeight",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "BoostedWTAR8Evt",
+        "BoostedWTAktN2Evt",
+        "genBoostedWTAR8BeforeEvt",
+        "genBoostedWTAR8Evt",
+        "genBoostedWTAktN2BeforeEvt",
+        "genBoostedWTAktN2Evt",
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Per-event scalar weight field. Local summaries do not identify it as an archive sampling, luminosity, or prescale correction.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "passesAll",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local selection flag. It can define selected-event subsets inside the compact archive, but it does not establish official ALEPH luminosity denominators, period labels, or archive sampling fractions.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "passesISR",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local selection flag. It can define selected-event subsets inside the compact archive, but it does not establish official ALEPH luminosity denominators, period labels, or archive sampling fractions.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "passesLEP1TwoPC",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local selection flag. It can define selected-event subsets inside the compact archive, but it does not establish official ALEPH luminosity denominators, period labels, or archive sampling fractions.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "passesMissP",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local selection flag. It can define selected-event subsets inside the compact archive, but it does not establish official ALEPH luminosity denominators, period labels, or archive sampling fractions.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "passesNTrkMin",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local selection flag. It can define selected-event subsets inside the compact archive, but it does not establish official ALEPH luminosity denominators, period labels, or archive sampling fractions.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "passesNTupleAfterCut",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local selection flag. It can define selected-event subsets inside the compact archive, but it does not establish official ALEPH luminosity denominators, period labels, or archive sampling fractions.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "passesNeuNch",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local selection flag. It can define selected-event subsets inside the compact archive, but it does not establish official ALEPH luminosity denominators, period labels, or archive sampling fractions.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "passesSTheta",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local selection flag. It can define selected-event subsets inside the compact archive, but it does not establish official ALEPH luminosity denominators, period labels, or archive sampling fractions.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "passesTotalChgEnergyMin",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local selection flag. It can define selected-event subsets inside the compact archive, but it does not establish official ALEPH luminosity denominators, period labels, or archive sampling fractions.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "passesWW",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local selection flag. It can define selected-event subsets inside the compact archive, but it does not establish official ALEPH luminosity denominators, period labels, or archive sampling fractions.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "process",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local process field is not a usable channel/sample label in prior recovery; observed values do not encode official periods or subsampling.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "subDir",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local production/subdirectory code candidate. No local source maps it to official ALEPH periods, luminosity rows, or archive sampling fractions.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    },
+    {
+      "branch": "year",
+      "establishes_luminosity_denominator": false,
+      "establishes_official_period_semantics": false,
+      "establishes_prescale_or_archive_fraction": false,
+      "present_in_trees": [
+        "t",
+        "tgen",
+        "tgenBefore"
+      ],
+      "sample_kinds": [
+        "data",
+        "mc"
+      ],
+      "semantic_assessment": "Local year metadata. It narrows candidate Table 4 rows but does not split same-year periods or define luminosity denominators.",
+      "sufficiency_reason": "The field is local metadata or a local selection flag; no current source maps it to the official ALEPH generated denominator, Table 9 selection denominator, or background subtraction denominator.",
+      "sufficient_for_selection_equivalence": false
+    }
+  ],
+  "process_limitations": [
+    "Repository instructions request subagents with model: \"opus\", but this spawn interface exposes no model override.",
+    "No dedicated Read tool is exposed in this interface; local repository discovery used shell reads after `rg` was unavailable."
+  ],
+  "published_correction_candidates": [
+    {
+      "activated_for_local_correction": false,
+      "background_channel_status": "not_background_component",
+      "component_id": "hadronic_trigger_efficiency",
+      "final_cross_section_status": "blocked_for_final_cross_sections",
+      "local_applicability_status": "local_denominator_not_proven",
+      "published_status": "published_candidate_only",
+      "reason": "The value is a citable official ALEPH candidate, but the current sources do not prove that the local compact aftercut archive has the same generated-to-selected denominator or background subtraction denominator.",
+      "selection_equivalence_status": "missing_selection_equivalence_source",
+      "source_location": "CERN-EP-99-104 trigger discussion, paper page 9",
+      "values": {
+        "combined_efficiency_greater_than_percent": 99.999,
+        "combined_uncertainty_less_than_percent": 0.001,
+        "each_basic_hadronic_trigger_efficiency_greater_than_percent": 99.7
+      }
+    },
+    {
+      "activated_for_local_correction": false,
+      "background_channel_status": "missing_background_channel_labels",
+      "component_id": "charged_track_hadronic_selection",
+      "final_cross_section_status": "blocked_for_final_cross_sections",
+      "local_applicability_status": "local_denominator_not_proven",
+      "published_status": "published_candidate_only",
+      "reason": "The value is a citable official ALEPH candidate, but the current sources do not prove that the local compact aftercut archive has the same generated-to-selected denominator or background subtraction denominator.",
+      "selection_equivalence_status": "missing_selection_equivalence_source",
+      "source_location": "CERN-EP-99-104 Sections 8.1 and Table 9, paper pages 23-26",
+      "values": {
+        "bhabha_background_status": "negligible",
+        "efficiency_percent": 97.48,
+        "mu_pair_background_status": "negligible",
+        "tau_pair_background_percent": 0.32,
+        "total_systematic_uncertainty_percent": 0.087,
+        "two_photon_background_pb": 78.0,
+        "two_photon_background_percent_of_peak": 0.26,
+        "two_photon_background_uncertainty_pb": 12.0
+      }
+    },
+    {
+      "activated_for_local_correction": false,
+      "background_channel_status": "missing_background_channel_labels",
+      "component_id": "calorimeter_hadronic_selection",
+      "final_cross_section_status": "blocked_for_final_cross_sections",
+      "local_applicability_status": "local_denominator_not_proven",
+      "published_status": "published_candidate_only",
+      "reason": "The value is a citable official ALEPH candidate, but the current sources do not prove that the local compact aftercut archive has the same generated-to-selected denominator or background subtraction denominator.",
+      "selection_equivalence_status": "missing_selection_equivalence_source",
+      "source_location": "CERN-EP-99-104 Section 8.2 and Table 9, paper pages 26-28",
+      "values": {
+        "bhabha_background_pb": 23.0,
+        "bhabha_background_percent_of_peak": 0.08,
+        "bhabha_background_uncertainty_pb": 8.0,
+        "efficiency_percent": 99.07,
+        "mu_pair_background_status": "negligible",
+        "tau_pair_background_percent": 0.44,
+        "total_systematic_uncertainty_percent": 0.116,
+        "two_photon_background_pb": 48.0,
+        "two_photon_background_percent_of_peak": 0.16,
+        "two_photon_background_uncertainty_pb": 9.0
+      }
+    },
+    {
+      "activated_for_local_correction": false,
+      "background_channel_status": "missing_background_channel_labels",
+      "component_id": "combined_hadronic_selection_systematics",
+      "final_cross_section_status": "blocked_for_final_cross_sections",
+      "local_applicability_status": "local_denominator_not_proven",
+      "published_status": "published_candidate_only",
+      "reason": "The value is a citable official ALEPH candidate, but the current sources do not prove that the local compact aftercut archive has the same generated-to-selected denominator or background subtraction denominator.",
+      "selection_equivalence_status": "missing_selection_equivalence_source",
+      "source_location": "CERN-EP-99-104 Section 8.3 and Table 9, paper pages 26 and 28-29",
+      "values": {
+        "combined_systematic_uncertainty_percent": 0.071,
+        "event_overlap_percent": 96.0,
+        "non_resonant_background_systematic_correlation_percent": 28.0,
+        "tau_background_systematic_correlation_percent": 72.0,
+        "typical_peak_different_year_correlation_percent": 68.0,
+        "typical_same_year_correlation_percent": 95.0
+      }
+    },
+    {
+      "activated_for_local_correction": false,
+      "background_channel_status": "not_background_component",
+      "component_id": "offpeak_acceptance_and_detector_mc",
+      "final_cross_section_status": "blocked_for_final_cross_sections",
+      "local_applicability_status": "local_denominator_not_proven",
+      "published_status": "source_evidence_only",
+      "reason": "The value is a citable official ALEPH candidate, but the current sources do not prove that the local compact aftercut archive has the same generated-to-selected denominator or background subtraction denominator.",
+      "selection_equivalence_status": "missing_selection_equivalence_source",
+      "source_location": "CERN-EP-99-104 Sections 6.2 and 8.1, paper pages 12-13 and 23-24",
+      "values": {
+        "ariadne_alternative_events_approx": 200000,
+        "hadronic_offpeak_mc_events_approx": 300000,
+        "hadronic_peak_mc_events_approx": 1000000,
+        "herwig_alternative_events_approx": 200000,
+        "track_efficiency_decrease_offpeak_less_than_percent": 0.1
+      }
+    },
+    {
+      "activated_for_local_correction": false,
+      "background_channel_status": "not_background_component",
+      "component_id": "isr_convoluted_breit_wigner_fit_contract",
+      "final_cross_section_status": "blocked_for_final_cross_sections",
+      "local_applicability_status": "local_denominator_not_proven",
+      "published_status": "future_model_contract_only",
+      "reason": "The value is a citable official ALEPH candidate, but the current sources do not prove that the local compact aftercut archive has the same generated-to-selected denominator or background subtraction denominator.",
+      "selection_equivalence_status": "missing_selection_equivalence_source",
+      "source_location": "CERN-EP-99-104 Section 13 and 13.1, paper pages 71-74",
+      "values": {
+        "energy_spread_cross_section_change_at_mz_percent": 0.16,
+        "energy_spread_gamma_z_decrease_about_mev": 5.0,
+        "topaz0_version": "4.4",
+        "zfitter_version": "6.10"
+      }
+    }
+  ],
+  "source_basis": [
+    {
+      "path": "phase4_inference/input_recovery/outputs/hadronic_correction_candidates_ep_99_104.json",
+      "role": "official ALEPH hadronic correction/background candidates",
+      "status": "published_candidates_not_activated_for_local_aftercut_selection"
+    },
+    {
+      "path": "phase4_inference/input_recovery/outputs/run_period_source_recovery.json",
+      "role": "external source recovery for period and correction applicability",
+      "status": "partial_source_found"
+    },
+    {
+      "path": "phase4_inference/input_recovery/outputs/run_period_local_metadata.json",
+      "role": "local compact archive field inventory",
+      "status": "local_metadata_insufficient"
+    },
+    {
+      "path": "phase4_inference/4a_expected/outputs/hadronic_covariance_contract.json",
+      "role": "correction/background covariance readiness",
+      "status": "partial_covariance_contract_recovered_not_fit_ready"
+    },
+    {
+      "path": "phase4_inference/src/aleph_ep_99_104_inputs.py",
+      "role": "transcribed EP-99-104 Tables 4, 9, and fit/covariance source inputs",
+      "status": "published_external_input_transcription"
+    }
+  ],
+  "source_constants": {
+    "ep_99_104_source": {
+      "collaboration": "ALEPH Collaboration",
+      "doi": "10.1007/s100520000319",
+      "extraction_date_utc": "2026-05-22",
+      "extraction_method": "Manual transcription from the PDF text extracted with pixi exec --spec poppler pdftotext -layout.",
+      "key": "ALEPHZedometry1999",
+      "notes": [
+        "No Z-lineshape fit is performed from these inputs in Phase 4a.",
+        "The transcribed inputs are source-recovery evidence and mapping-test inputs only.",
+        "Table 2 entries are stored with the printed superscript-square convention preserved; no covariance algebra is applied in Phase 4a."
+      ],
+      "report_number": "CERN-EP-99-104",
+      "title": "Measurement of the Z Resonance Parameters at LEP",
+      "url": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf"
+    },
+    "note": "Numeric correction/background candidates are copied only from the transcribed EP-99-104 source artifacts and are not used to compute local corrected cross sections."
+  }
+}

@@ -1284,3 +1284,53 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Verification passed: `pixi run py -m py_compile
   phase4_inference/src/check_expected_artifact.py`, `pixi run p4a-check`,
   `pixi run p4b-check`, and `git diff --check`.
+## 2026-05-24 UTC - Hadronic correction applicability executor start
+
+- Started executor pass for the hadronic correction/background applicability
+  contract.
+- Wrote plan artifact
+  `phase4_inference/4a_expected/plan_hadronic_corrections.md` before code or
+  final contract content.
+- Opened session log
+  `phase4_inference/logs/executor_hadronic_corrections_20260524T.md`.
+- Process limitation: repository instructions request subagents with
+  `model: "opus"`, but this spawn interface exposes no model override.
+- Tooling limitation: no dedicated Read tool is exposed in this interface, and
+  `rg` is unavailable locally; repository discovery used `find` and shell
+  reads.
+- Initial guard: do not activate final corrections, derive correction factors
+  from Table 21 agreement, or quote final corrected cross sections or fitted
+  `M_Z`, `Gamma_Z`, `sigma0_had`.
+
+## 2026-05-24 UTC - Hadronic correction applicability script
+
+- Added `phase4_inference/src/p4a_hadronic_correction_contract.py` to generate
+  the non-final correction/background applicability contract from existing
+  source-recovery JSON and the transcribed ALEPH EP-99-104 inputs.
+- The generator explicitly separates official ALEPH correction candidates from
+  local compact archive applicability and preserves the anti-circularity guard:
+  no Table 21 agreement, implied archive fraction, or local selected-rate
+  comparison is used to derive a correction.
+
+## 2026-05-24 UTC - Hadronic correction applicability contract output
+
+- Generated
+  `phase4_inference/4a_expected/outputs/HADRONIC_CORRECTION_CONTRACT.md` and
+  `phase4_inference/4a_expected/outputs/hadronic_correction_contract.json`.
+- Contract status: `nonfinal_applicability_contract_source_traced`.
+- All official ALEPH hadronic trigger, charged-track, calorimeter, combined
+  selection, off-peak acceptance, and fit-contract items remain
+  candidate-only or source-evidence-only for the local compact archive.
+- No correction/background component became active for final corrected cross
+  sections because local denominator equivalence, source-specific background
+  channel applicability, off-peak detector closure, and correction/background
+  covariance remain unrecovered.
+- Verification passed: py_compile, generator execution, JSON validation,
+  `pixi run p4a-check`, `pixi run p4b-check`, and `git diff --check`.
+## 2026-05-24T12:14:15Z — executor_hadronic_offpeak plan
+
+- Started scoped executor pass for the Phase 4a hadronic off-peak acceptance/detector-MC coverage blocker.
+- Required context was read from the executor definition, `prompt.md`, `AGENTS.md`, `phase4_inference/CLAUDE.md`, current hadronic Phase 4a artifacts, input recovery summaries, EP-99-104 source transcription, `COMMITMENTS.md`, and `phase1_strategy/outputs/STRATEGY.md`.
+- Process limitation: repository instructions request subagents with `model: "opus"`, but this spawn interface exposes no opus model override.
+- Tooling limitation: repository instructions ask subagents to use a dedicated Read tool, but this interface exposes no such tool; required context was read with non-mutating shell commands.
+- Wrote `phase4_inference/4a_expected/plan_hadronic_offpeak.md` before final contract artifact content or code.
