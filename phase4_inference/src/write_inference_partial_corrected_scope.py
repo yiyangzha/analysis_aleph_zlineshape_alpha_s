@@ -72,6 +72,9 @@ def main() -> None:
     commitments = read_json(RESULTS / "partial_commitment_status.json")
     blinding = read_json(RESULTS / "blinding_guard.json")
     scope_status = read_json(RESULTS / "hadronic_phase4b_scope_status.json")
+    gate_inputs = read_json(RESULTS / "hadronic_lineshape_gate_inputs.json")
+    gate_status = read_json(RESULTS / "hadronic_lineshape_gate_status.json")
+    gate_fit = read_json(RESULTS / "hadronic_lineshape_fit_diagnostic.json")
     lineshape = read_json(P4A_RESULTS / "hadronic_lineshape_status.json")
     captions = read_json(OUT / "figure_captions.json")
 
@@ -188,6 +191,32 @@ def main() -> None:
             row["evidence"],
         ]
         for row in scope_status["remaining_blockers"]
+    ]
+    gate_input_rows = [
+        [
+            row["row_id"],
+            row["published_scan_point"]["sqrt_s_gev"],
+            row["fixed_seed_selected_yields"]["partial_selected_count"],
+            row["published_scan_point"]["luminosity_nb_inv_partial"],
+            row["cross_section_candidates"]["local_aftercut_retention_candidate"]["sigma_nb"],
+            row["row_status"],
+        ]
+        for row in gate_inputs["rows"]
+    ]
+    gate_blocker_rows = [
+        [
+            row["blocker"],
+            row["status"],
+            row["needed_before_human_gate"],
+        ]
+        for row in gate_status["remaining_blockers"]
+    ]
+    gate_fit_rows = [
+        ["gate status", gate_status["phase4b_gate_attempt_status"]],
+        ["human gate ready", gate_status["human_gate_package_ready"]],
+        ["fit diagnostic", gate_fit["fit_status"]],
+        ["fit scenario", gate_fit["scenario_id"]],
+        ["reason not final", gate_fit["final_result_authorization"]["reason_not_final"]],
     ]
     covariance_rows = [
         [
@@ -345,6 +374,22 @@ The current Phase 4b blocker table is consolidated from the reviewed Phase 4a v4
 
 No luminosity is derived from selected counts. Published ALEPH luminosity and beam-energy inputs remain preparation inputs only until their covariance and local-period mapping are reviewed.
 
+## Hadronic Lineshape Gate Attempt
+
+This continuation adds a candidate hadronic cross-section input table and a non-final toy fit diagnostic under the same fixed-seed 10 percent Phase 4b boundary. It moves beyond the previous status-only package, but the gate status remains human-gate blocked because correction/background applicability, off-peak acceptance, full covariance, and a ZFITTER-equivalent ISR-convoluted model remain incomplete.
+
+{md_table(["Row", "sqrt(s) GeV", "Selected", "10 percent lumi nb^-1", "Local-eff candidate sigma nb", "Status"], gate_input_rows)}
+
+{figure_markdown(captions, "candidate_hadronic_cross_sections")}
+
+{figure_markdown(captions, "candidate_hadronic_fit_residuals")}
+
+{figure_markdown(captions, "candidate_hadronic_covariance_correlation")}
+
+{md_table(["Item", "Value"], gate_fit_rows)}
+
+{md_table(["Blocker", "Status", "Needed before human gate"], gate_blocker_rows)}
+
 ## Blocked And External-Reference Quantities
 
 The independent local e+e-, mu+mu-, and tau+tau- paths remain blocked by the archived aftercut ntuple organization. Consequently, local `R_l`, local `N_nu`, local `R_l`-based alpha_s, and local lepton-channel covariance are not computed in Phase 4b.
@@ -367,6 +412,11 @@ Published-input-derived `R_l`, `N_nu`, and width quantities remain external refe
 - {list_file(RESULTS / "partial_commitment_status.json")}: commitment status and D19 downscope block for Phase 4b.
 - {list_file(RESULTS / "blinding_guard.json")}: fixed-seed partial-unblinding guard and forbidden-output checklist.
 - {list_file(RESULTS / "hadronic_phase4b_scope_status.json")}: current hadronic-preparation status guard, hadronic split/yield validation verdict, and blocker table.
+- {list_file(RESULTS / "hadronic_lineshape_gate_inputs.json")}: candidate hadronic cross-section inputs, correction choices, and provenance classes.
+- {list_file(RESULTS / "hadronic_lineshape_gate_covariance.json")}: candidate covariance components and missing final-covariance ledger.
+- {list_file(RESULTS / "hadronic_lineshape_fit_diagnostic.json")}: non-final toy fit diagnostic and residuals.
+- {list_file(RESULTS / "hadronic_lineshape_gate_status.json")}: gate attempt status, blockers removed, blockers retained, and authorization guards.
+- {list_file(OUT / "HADRONIC_LINESHAPE_GATE.md")}: focused hadronic-lineshape gate artifact.
 - {list_file(OUT / "arrays" / "partial_thrust_arrays.npz")}: compact numerical arrays for the note writer and reviewers.
 
 Reproduction commands:
@@ -374,6 +424,8 @@ Reproduction commands:
 ```bash
 pixi run p4b-partial
 pixi run p4b-plots
+pixi run p4b-hadronic-lineshape-gate
+pixi run p4b-hadronic-lineshape-plots
 pixi run p4b-artifact
 pixi run p4b-check
 ```

@@ -1,0 +1,154 @@
+{
+  "chi2": 8849.91852080653,
+  "created_utc": "2026-05-24T15:29:23+00:00",
+  "diagnostic_parameters_not_final_results": {
+    "toy_peak_cross_section_nb": 24.656257729758945,
+    "toy_peak_energy_gev": 91.42224463247105,
+    "toy_width_scale_gev": 2.816757592226175
+  },
+  "failure_reason": null,
+  "final_result_authorization": {
+    "final_results_authorized": false,
+    "human_gate_package_ready": false,
+    "phase4c_authorized": false,
+    "quotes_final_mz_gamma_sigma0_had": false,
+    "reason_not_final": "This is not final: the fit uses candidate cross sections, incomplete covariance, and a toy Lorentzian model rather than a ZFITTER-equivalent ISR-convoluted Breit-Wigner. Parameters are diagnostic plumbing checks only."
+  },
+  "fit_status": "computed_diagnostic_not_final",
+  "model": {
+    "formula": "sigma = A * (w^2 / 4) / ((sqrt_s - e0)^2 + w^2 / 4)",
+    "name": "toy_lorentzian_in_sqrt_s_not_isr_convoluted_breit_wigner",
+    "provenance": "theory_input",
+    "source_status": "analytic diagnostic formula implemented locally; not ALEPH ZFITTER/TOPAZ0 and not ISR-convoluted"
+  },
+  "ndf": 9,
+  "p_value": 0.0,
+  "parameter_covariance_diagnostic": [
+    [
+      6.34048876216416e-05,
+      -3.7743663866800793e-05,
+      0.00028734626989186706
+    ],
+    [
+      -3.774366386680079e-05,
+      0.00023522438264784434,
+      -0.00048658499205205284
+    ],
+    [
+      0.00028734626989186706,
+      -0.0004865849920520529,
+      0.004025888030893693
+    ]
+  ],
+  "row_residuals": [
+    {
+      "candidate_sigma_nb": 27.791768873461002,
+      "diagonal_uncertainty_nb": 0.16251931526446392,
+      "pull_diagonal": 20.911558055476597,
+      "residual_nb": 3.3985320962891414,
+      "row_id": "1992:lcal",
+      "sqrt_s_gev": 91.276,
+      "toy_fit_sigma_nb": 24.39323677717186
+    },
+    {
+      "candidate_sigma_nb": 23.768372398402583,
+      "diagonal_uncertainty_nb": 0.17184189572811964,
+      "pull_diagonal": -3.5095868191789164,
+      "residual_nb": -0.6030940522301265,
+      "row_id": "1992:sical",
+      "sqrt_s_gev": 91.27,
+      "toy_fit_sigma_nb": 24.37146645063271
+    },
+    {
+      "candidate_sigma_nb": 26.930494411766084,
+      "diagonal_uncertainty_nb": 0.23490523589865633,
+      "pull_diagonal": 10.428593638331357,
+      "residual_nb": 2.449731248703454,
+      "row_id": "1993:peak-pre-scan",
+      "sqrt_s_gev": 91.303,
+      "toy_fit_sigma_nb": 24.48076316306263
+    },
+    {
+      "candidate_sigma_nb": 8.353077199643772,
+      "diagonal_uncertainty_nb": 0.1050312720733725,
+      "pull_diagonal": 1.2000798745371104,
+      "residual_nb": 0.12604591581228597,
+      "row_id": "1993:peak-2",
+      "sqrt_s_gev": 89.432,
+      "toy_fit_sigma_nb": 8.227031283831487
+    },
+    {
+      "candidate_sigma_nb": 25.43207493887829,
+      "diagonal_uncertainty_nb": 0.17382184901913464,
+      "pull_diagonal": 8.313393887621407,
+      "residual_nb": 1.445049497170725,
+      "row_id": "1993:peak",
+      "sqrt_s_gev": 91.187,
+      "toy_fit_sigma_nb": 23.987025441707566
+    },
+    {
+      "candidate_sigma_nb": 11.394203080573806,
+      "diagonal_uncertainty_nb": 0.11847254259979578,
+      "pull_diagonal": 4.85472154946688,
+      "residual_nb": 0.5751512055793615,
+      "row_id": "1993:peak+2",
+      "sqrt_s_gev": 93.015,
+      "toy_fit_sigma_nb": 10.819051874994445
+    },
+    {
+      "candidate_sigma_nb": 30.76002298557735,
+      "diagonal_uncertainty_nb": 0.16176792425121292,
+      "pull_diagonal": 40.84105774251783,
+      "residual_nb": 6.6067731352310375,
+      "row_id": "1994:peak-no-sical",
+      "sqrt_s_gev": 91.219,
+      "toy_fit_sigma_nb": 24.153249850346313
+    },
+    {
+      "candidate_sigma_nb": 23.089480569733105,
+      "diagonal_uncertainty_nb": 0.0766806335781096,
+      "pull_diagonal": -12.41308750080095,
+      "residual_nb": -0.9518434142219299,
+      "row_id": "1994:peak",
+      "sqrt_s_gev": 91.197,
+      "toy_fit_sigma_nb": 24.041323983955035
+    },
+    {
+      "candidate_sigma_nb": 17.55551168278358,
+      "diagonal_uncertainty_nb": 0.1223552750275513,
+      "pull_diagonal": -56.35097479940919,
+      "residual_nb": -6.8948390196523235,
+      "row_id": "1995:peak-pre-scan",
+      "sqrt_s_gev": 91.293,
+      "toy_fit_sigma_nb": 24.450350702435905
+    },
+    {
+      "candidate_sigma_nb": 7.8722025766119454,
+      "diagonal_uncertainty_nb": 0.10239015255462038,
+      "pull_diagonal": -3.897317056560662,
+      "residual_nb": -0.39904688797497023,
+      "row_id": "1995:peak-2",
+      "sqrt_s_gev": 89.44,
+      "toy_fit_sigma_nb": 8.271249464586916
+    },
+    {
+      "candidate_sigma_nb": 42.743180788101974,
+      "diagonal_uncertainty_nb": 0.32564478761858145,
+      "pull_diagonal": 56.285293027146004,
+      "residual_nb": 18.329012293874584,
+      "row_id": "1995:peak",
+      "sqrt_s_gev": 91.282,
+      "toy_fit_sigma_nb": 24.41416849422739
+    },
+    {
+      "candidate_sigma_nb": 10.884688330867505,
+      "diagonal_uncertainty_nb": 0.11287483692710983,
+      "pull_diagonal": -2.651794427485196,
+      "residual_nb": -0.29932086356661003,
+      "row_id": "1995:peak+2",
+      "sqrt_s_gev": 92.968,
+      "toy_fit_sigma_nb": 11.184009194434115
+    }
+  ],
+  "scenario_id": "local_aftercut_retention_candidate"
+}

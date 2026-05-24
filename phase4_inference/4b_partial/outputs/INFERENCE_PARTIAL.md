@@ -237,6 +237,51 @@ The current Phase 4b blocker table is consolidated from the reviewed Phase 4a v4
 
 No luminosity is derived from selected counts. Published ALEPH luminosity and beam-energy inputs remain preparation inputs only until their covariance and local-period mapping are reviewed.
 
+## Hadronic Lineshape Gate Attempt
+
+This continuation adds a candidate hadronic cross-section input table and a non-final toy fit diagnostic under the same fixed-seed 10 percent Phase 4b boundary. It moves beyond the previous status-only package, but the gate status remains human-gate blocked because correction/background applicability, off-peak acceptance, full covariance, and a ZFITTER-equivalent ISR-convoluted model remain incomplete.
+
+| Row | sqrt(s) GeV | Selected | 10 percent lumi nb^-1 | Local-eff candidate sigma nb | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1992:lcal | 91.28 | 32,379 | 1230 | 27.79 | candidate_input_not_final_measurement |
+| 1992:sical | 91.27 | 19,701 | 874.9 | 23.77 | candidate_input_not_final_measurement |
+| 1993:peak-pre-scan | 91.3 | 13,557 | 531.4 | 26.93 | candidate_input_not_final_measurement |
+| 1993:peak-2 | 89.43 | 6,386 | 807 | 8.353 | candidate_input_not_final_measurement |
+| 1993:peak | 91.19 | 22,011 | 913.5 | 25.43 | candidate_input_not_final_measurement |
+| 1993:peak+2 | 93.02 | 9,381 | 869 | 11.39 | candidate_input_not_final_measurement |
+| 1994:peak-no-sical | 91.22 | 36,251 | 1244 | 30.76 | candidate_input_not_final_measurement |
+| 1994:peak | 91.2 | 93,395 | 4270 | 23.09 | candidate_input_not_final_measurement |
+| 1995:peak-pre-scan | 91.29 | 20,617 | 1240 | 17.56 | candidate_input_not_final_measurement |
+| 1995:peak-2 | 89.44 | 6,057 | 812.1 | 7.872 | candidate_input_not_final_measurement |
+| 1995:peak | 91.28 | 19,731 | 487.2 | 42.74 | candidate_input_not_final_measurement |
+| 1995:peak+2 | 92.97 | 9,665 | 937.2 | 10.88 | candidate_input_not_final_measurement |
+
+![Candidate hadronic cross sections. The points show fixed-seed 10 percent selected archived hadronic yields divided by published ALEPH luminosities under explicitly labelled correction scenarios. These are candidate diagnostics, not final corrected cross sections, because correction/background applicability and full covariance remain incomplete.](figures/candidate_hadronic_cross_sections.pdf)
+
+
+![Candidate fit residuals. The residuals compare candidate cross-section inputs to the non-final toy diagnostic fit and are shown only to test plumbing and identify scale problems. This is not an ISR-convoluted Breit-Wigner validation and does not authorize final resonance-parameter results.](figures/candidate_hadronic_fit_residuals.pdf)
+
+
+![Candidate covariance correlation. The matrix visualizes the current candidate covariance for the local aftercut-retention scenario, including the common candidate-efficiency component. The matrix is a diagnostic covariance only and is not the final hadronic lineshape fit covariance.](figures/candidate_hadronic_covariance_correlation.pdf)
+
+
+| Item | Value |
+| --- | --- |
+| gate status | candidate_diagnostics_human_gate_blocked |
+| human gate ready | 0 |
+| fit diagnostic | computed_diagnostic_not_final |
+| fit scenario | local_aftercut_retention_candidate |
+| reason not final | This is not final: the fit uses candidate cross sections, incomplete covariance, and a toy Lorentzian model rather than a ZFITTER-equivalent ISR-convoluted Breit-Wigner. Parameters are diagnostic plumbing checks only. |
+
+| Blocker | Status | Needed before human gate |
+| --- | --- | --- |
+| exact_local_period_and_luminosity_denominator_mapping | blocked | 1 |
+| correction_background_applicability | candidate_only_not_activated | 1 |
+| full_generated_to_selected_efficiency | blocked_by_local_aftercut_denominator_semantics | 1 |
+| offpeak_acceptance_or_detector_mc | blocked | 1 |
+| full_fit_covariance | incomplete | 1 |
+| isr_convoluted_fit_implementation | toy_diagnostic_only_not_zfitter_equivalent | 1 |
+
 ## Blocked And External-Reference Quantities
 
 The independent local e+e-, mu+mu-, and tau+tau- paths remain blocked by the archived aftercut ntuple organization. Consequently, local `R_l`, local `N_nu`, local `R_l`-based alpha_s, and local lepton-channel covariance are not computed in Phase 4b.
@@ -276,6 +321,11 @@ Published-input-derived `R_l`, `N_nu`, and width quantities remain external refe
 - `phase4_inference/4b_partial/outputs/results/partial_commitment_status.json`: commitment status and D19 downscope block for Phase 4b.
 - `phase4_inference/4b_partial/outputs/results/blinding_guard.json`: fixed-seed partial-unblinding guard and forbidden-output checklist.
 - `phase4_inference/4b_partial/outputs/results/hadronic_phase4b_scope_status.json`: current hadronic-preparation status guard, hadronic split/yield validation verdict, and blocker table.
+- `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_inputs.json`: candidate hadronic cross-section inputs, correction choices, and provenance classes.
+- `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_covariance.json`: candidate covariance components and missing final-covariance ledger.
+- `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_fit_diagnostic.json`: non-final toy fit diagnostic and residuals.
+- `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_status.json`: gate attempt status, blockers removed, blockers retained, and authorization guards.
+- `phase4_inference/4b_partial/outputs/HADRONIC_LINESHAPE_GATE.md`: focused hadronic-lineshape gate artifact.
 - `phase4_inference/4b_partial/outputs/arrays/partial_thrust_arrays.npz`: compact numerical arrays for the note writer and reviewers.
 
 Reproduction commands:
@@ -283,6 +333,8 @@ Reproduction commands:
 ```bash
 pixi run p4b-partial
 pixi run p4b-plots
+pixi run p4b-hadronic-lineshape-gate
+pixi run p4b-hadronic-lineshape-plots
 pixi run p4b-artifact
 pixi run p4b-check
 ```

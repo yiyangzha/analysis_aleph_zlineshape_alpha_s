@@ -1,0 +1,1129 @@
+{
+  "anti_tautology_guards": {
+    "derive_correction_from_archive_fraction": false,
+    "derive_correction_from_table21_agreement": false,
+    "derive_luminosity_from_counts": false,
+    "fabricate_local_leptonic_channels": false,
+    "fabricate_local_r_l_n_nu_alpha_s": false,
+    "fit_or_quote_final_mz_gamma_sigma0_had": false
+  },
+  "correction_scenarios": {
+    "local_aftercut_retention_candidate": {
+      "background_fraction": 0.0,
+      "candidate_relative_systematic": 0.00026826198841839823,
+      "denominator_semantics": "conditional on events already present in reconstructed aftercut ntuples; not a full generated-to-selected efficiency",
+      "efficiency": 0.9473935227845625,
+      "efficiency_uncertainty": 0.0002541496702368978,
+      "label": "Local aftercut-retention candidate",
+      "provenance": "measured_from_MC",
+      "source": "phase3_selection/outputs/hadronic_efficiency_inputs_corrected_scope.json",
+      "status": "candidate_only_not_full_generated_to_selected_efficiency"
+    },
+    "published_calorimeter_candidate": {
+      "background_fraction": 0.0068,
+      "candidate_relative_systematic": 0.00116,
+      "denominator_semantics": "official ALEPH calorimeter selection, candidate-only for the local compact aftercut archive",
+      "efficiency": 0.9906999999999999,
+      "efficiency_uncertainty": 0.0,
+      "label": "Published calorimeter candidate",
+      "provenance": "published_external_input",
+      "source": "ALEPH CERN-EP-99-104 Table 9 calorimeter selection",
+      "status": "candidate_only_not_activated_for_final_cross_sections"
+    },
+    "published_charged_track_candidate": {
+      "background_fraction": 0.0058000000000000005,
+      "candidate_relative_systematic": 0.0008699999999999999,
+      "denominator_semantics": "official ALEPH charged-track selection, candidate-only for the local compact aftercut archive",
+      "efficiency": 0.9748,
+      "efficiency_uncertainty": 0.0,
+      "label": "Published charged-track candidate",
+      "provenance": "published_external_input",
+      "source": "ALEPH CERN-EP-99-104 Table 9 charged-track selection",
+      "status": "candidate_only_not_activated_for_final_cross_sections"
+    },
+    "raw_selected_rate": {
+      "background_fraction": 0.0,
+      "candidate_relative_systematic": 0.0,
+      "denominator_semantics": "selected archived aftercut events per published luminosity; not a corrected hadronic cross section",
+      "efficiency": 1.0,
+      "efficiency_uncertainty": 0.0,
+      "label": "Raw selected rate",
+      "provenance": "measured_from_archived_data",
+      "source": "fixed-seed selected archived data divided by published ALEPH Table 4 luminosity",
+      "status": "diagnostic_only_no_efficiency_or_background_correction"
+    }
+  },
+  "created_utc": "2026-05-24T15:29:23+00:00",
+  "description": "Candidate fixed-seed 10 percent hadronic cross-section inputs for Phase 4b gate diagnostics.",
+  "input_sources": {
+    "archived_selected_yields": "fixed-seed 10 percent rescan of local archived data using p4b_partial_data split contract",
+    "correction_candidates": "ALEPH CERN-EP-99-104 Table 9 and phase3 local MC efficiency candidates",
+    "published_luminosities": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py"
+  },
+  "provenance_classes": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "row_labels": [
+    "1992:lcal",
+    "1992:sical",
+    "1993:peak-pre-scan",
+    "1993:peak-2",
+    "1993:peak",
+    "1993:peak+2",
+    "1994:peak-no-sical",
+    "1994:peak",
+    "1995:peak-pre-scan",
+    "1995:peak-2",
+    "1995:peak",
+    "1995:peak+2"
+  ],
+  "rows": [
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.007455475179659196,
+          "luminosity_stat_uncertainty_nb": 0.050025183972229804,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": 0.0018,
+            "selected_count_statistical": 0.005557356842751219,
+            "total_candidate": 0.005847749958069684
+          },
+          "sigma_nb": 27.791768873461002,
+          "stat_count_uncertainty_nb": 0.15444877692108883,
+          "total_candidate_uncertainty_nb": 0.16251931526446392
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.030619573538687186,
+          "luminosity_stat_uncertainty_nb": 0.047513131353135285,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": 0.0018,
+            "selected_count_statistical": 0.005557356842751219,
+            "total_candidate": 0.005955654042812913
+          },
+          "sigma_nb": 26.39618408507516,
+          "stat_count_uncertainty_nb": 0.14669301424771325,
+          "total_candidate_uncertainty_nb": 0.15720654046111177
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.023362756979856604,
+          "luminosity_stat_uncertainty_nb": 0.04833673857901367,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": 0.0018,
+            "selected_count_statistical": 0.005557356842751219,
+            "total_candidate": 0.005906023626575989
+          },
+          "sigma_nb": 26.853743655007595,
+          "stat_count_uncertainty_nb": 0.14923583605464358,
+          "total_candidate_uncertainty_nb": 0.1585988444884899
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": 0.04739353527139663,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": 0.0018,
+            "selected_count_statistical": 0.005557356842751219,
+            "total_candidate": 0.0058415935392385696
+          },
+          "sigma_nb": 26.32974181744257,
+          "stat_count_uncertainty_nb": 0.14632377085703738,
+          "total_candidate_uncertainty_nb": 0.1538076496905921
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 32413.5,
+        "full_selected_count_from_rescan": 324135,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 32379,
+        "partial_total_count": 34198,
+        "phase4a_assigned_selected_count": 324135,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 12297.5,
+        "luminosity_nb_inv_partial": 1229.75,
+        "luminosity_status": "measured",
+        "name": "lcal",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.276,
+        "stat_error_per_mil": 1.8,
+        "year": 1992
+      },
+      "row_id": "1992:lcal",
+      "row_status": "candidate_input_not_final_measurement"
+    },
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.00637615084106445,
+          "luminosity_stat_uncertainty_nb": 0.028522046878083098,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.007124524175598956,
+            "total_candidate": 0.0072298554081754755
+          },
+          "sigma_nb": 23.768372398402583,
+          "stat_count_uncertainty_nb": 0.16933834376705814,
+          "total_candidate_uncertainty_nb": 0.17184189572811961
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.026186797604047508,
+          "luminosity_stat_uncertainty_nb": 0.02708979062487673,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.007124524175598956,
+            "total_candidate": 0.007317406967546221
+          },
+          "sigma_nb": 22.57482552073061,
+          "stat_count_uncertainty_nb": 0.1608348901823735,
+          "total_candidate_uncertainty_nb": 0.16518918555653442
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.01998054570325945,
+          "luminosity_stat_uncertainty_nb": 0.02755937338380614,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.007124524175598956,
+            "total_candidate": 0.007277069790011223
+          },
+          "sigma_nb": 22.96614448650512,
+          "stat_count_uncertainty_nb": 0.16362285161440437,
+          "total_candidate_uncertainty_nb": 0.1671262362357792
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": 0.02702160246885358,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.007124524175598956,
+            "total_candidate": 0.007224876796783041
+          },
+          "sigma_nb": 22.518002057377984,
+          "stat_count_uncertainty_nb": 0.16043005004397648,
+          "total_candidate_uncertainty_nb": 0.16268979057426297
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 19839.100000000002,
+        "full_selected_count_from_rescan": 198391,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 19701,
+        "partial_total_count": 20783,
+        "phase4a_assigned_selected_count": 198391,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 8749.0,
+        "luminosity_nb_inv_partial": 874.9000000000001,
+        "luminosity_status": "measured",
+        "name": "sical",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.27,
+        "stat_error_per_mil": 1.2,
+        "year": 1992
+      },
+      "row_id": "1992:sical",
+      "row_status": "candidate_input_not_final_measurement"
+    },
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.0072244279799909316,
+          "luminosity_stat_uncertainty_nb": 0.040395741617649125,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": 0.0015,
+            "selected_count_statistical": 0.00858851744195146,
+            "total_candidate": 0.008722648470799144
+          },
+          "sigma_nb": 26.930494411766084,
+          "stat_count_uncertainty_nb": 0.23129302097582935,
+          "total_candidate_uncertainty_nb": 0.23490523589865633
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.029670664642785862,
+          "luminosity_stat_uncertainty_nb": 0.038367238762223095,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": 0.0015,
+            "selected_count_statistical": 0.00858851744195146,
+            "total_candidate": 0.0087953528553836
+          },
+          "sigma_nb": 25.578159174815397,
+          "stat_count_uncertainty_nb": 0.2196784662059128,
+          "total_candidate_uncertainty_nb": 0.22496893533366882
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.022638738799036526,
+          "luminosity_stat_uncertainty_nb": 0.039032308274200914,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": 0.0015,
+            "selected_count_statistical": 0.00858851744195146,
+            "total_candidate": 0.008761822404654436
+          },
+          "sigma_nb": 26.021538849467277,
+          "stat_count_uncertainty_nb": 0.22348644027506723,
+          "total_candidate_uncertainty_nb": 0.2279961020948482
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": 0.03827066395663956,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": 0.0015,
+            "selected_count_statistical": 0.00858851744195146,
+            "total_candidate": 0.008718522343304768
+          },
+          "sigma_nb": 25.513775971093043,
+          "stat_count_uncertainty_nb": 0.21912550993777466,
+          "total_candidate_uncertainty_nb": 0.22244242586604698
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 13561.900000000001,
+        "full_selected_count_from_rescan": 135619,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 13557,
+        "partial_total_count": 14312,
+        "phase4a_assigned_selected_count": 135619,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 5313.6,
+        "luminosity_nb_inv_partial": 531.36,
+        "luminosity_status": "measured",
+        "name": "peak-pre-scan",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.303,
+        "stat_error_per_mil": 1.5,
+        "year": 1993
+      },
+      "row_id": "1993:peak-pre-scan",
+      "row_status": "candidate_input_not_final_measurement"
+    },
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.002240813098988824,
+          "luminosity_stat_uncertainty_nb": 0.010023692639572526,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.012513694346387126,
+            "total_candidate": 0.01257396161475099
+          },
+          "sigma_nb": 8.353077199643772,
+          "stat_count_uncertainty_nb": 0.10452785492811749,
+          "total_candidate_uncertainty_nb": 0.10503127207337248
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.009203000455039844,
+          "luminosity_stat_uncertainty_nb": 0.009520345298317077,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.012513694346387126,
+            "total_candidate": 0.012624505780219722
+          },
+          "sigma_nb": 7.933621081930899,
+          "stat_count_uncertainty_nb": 0.0992789092793364,
+          "total_candidate_uncertainty_nb": 0.10015804520690967
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.007021896070660426,
+          "luminosity_stat_uncertainty_nb": 0.009685373890566106,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.012513694346387126,
+            "total_candidate": 0.012601168445616507
+          },
+          "sigma_nb": 8.071144908805088,
+          "stat_count_uncertainty_nb": 0.10099984041418547,
+          "total_candidate_uncertainty_nb": 0.101705856544833
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": 0.009496381481114305,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.012513694346387126,
+            "total_candidate": 0.012571099641431579
+          },
+          "sigma_nb": 7.913651234261921,
+          "stat_count_uncertainty_nb": 0.0990290127094629,
+          "total_candidate_uncertainty_nb": 0.0994832981934446
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 6298.1,
+        "full_selected_count_from_rescan": 62981,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 6386,
+        "partial_total_count": 6739,
+        "phase4a_assigned_selected_count": 62981,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 8069.6,
+        "luminosity_nb_inv_partial": 806.96,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 89.432,
+        "stat_error_per_mil": 1.2,
+        "year": 1993
+      },
+      "row_id": "1993:peak-2",
+      "row_status": "candidate_input_not_final_measurement"
+    },
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.006822458992709204,
+          "luminosity_stat_uncertainty_nb": 0.027975282432766122,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": 0.0011,
+            "selected_count_statistical": 0.006740313756775389,
+            "total_candidate": 0.006834749010329915
+          },
+          "sigma_nb": 25.43207493887829,
+          "stat_count_uncertainty_nb": 0.17142016457386397,
+          "total_candidate_uncertainty_nb": 0.17382184901913464
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.028019781410027637,
+          "luminosity_stat_uncertainty_nb": 0.02657048237157793,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": 0.0011,
+            "selected_count_statistical": 0.006740313756775389,
+            "total_candidate": 0.006927295976048343
+          },
+          "sigma_nb": 24.154983974161755,
+          "stat_count_uncertainty_nb": 0.16281217077573154,
+          "total_candidate_uncertainty_nb": 0.16732872328572293
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.02137911368635104,
+          "luminosity_stat_uncertainty_nb": 0.027031063281593274,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": 0.0011,
+            "selected_count_statistical": 0.006740313756775389,
+            "total_candidate": 0.006884673524559866
+          },
+          "sigma_nb": 24.57369389235752,
+          "stat_count_uncertainty_nb": 0.16563440699744478,
+          "total_candidate_uncertainty_nb": 0.1691818597413523
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": 0.026503601374871382,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": 0.0011,
+            "selected_count_statistical": 0.006740313756775389,
+            "total_candidate": 0.006829482377148034
+          },
+          "sigma_nb": 24.09418306806489,
+          "stat_count_uncertainty_nb": 0.16240235359194244,
+          "total_candidate_uncertainty_nb": 0.1645507986551277
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 21888.0,
+        "full_selected_count_from_rescan": 218880,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 22011,
+        "partial_total_count": 23239,
+        "phase4a_assigned_selected_count": 218880,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 9135.4,
+        "luminosity_nb_inv_partial": 913.54,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.187,
+        "stat_error_per_mil": 1.1,
+        "year": 1993
+      },
+      "row_id": "1993:peak",
+      "row_status": "candidate_input_not_final_measurement"
+    },
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.003056631574837768,
+          "luminosity_stat_uncertainty_nb": 0.013673043696688567,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.010324652229626068,
+            "total_candidate": 0.010397615503429271
+          },
+          "sigma_nb": 11.394203080573806,
+          "stat_count_uncertainty_nb": 0.11764118424065857,
+          "total_candidate_uncertainty_nb": 0.11847254259979577
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.012553560038905067,
+          "luminosity_stat_uncertainty_nb": 0.012986441419556963,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.010324652229626068,
+            "total_candidate": 0.010458682692515466
+          },
+          "sigma_nb": 10.822034516297471,
+          "stat_count_uncertainty_nb": 0.11173374279778095,
+          "total_candidate_uncertainty_nb": 0.11318422509340534
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.009578375480978464,
+          "luminosity_stat_uncertainty_nb": 0.013211552387556502,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.010324652229626068,
+            "total_candidate": 0.010430500642956815
+          },
+          "sigma_nb": 11.00962698963042,
+          "stat_count_uncertainty_nb": 0.11367056984583905,
+          "total_candidate_uncertainty_nb": 0.1148359213940548
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": 0.012953753034993036,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": 0.0012,
+            "selected_count_statistical": 0.010324652229626068,
+            "total_candidate": 0.010394154302429926
+          },
+          "sigma_nb": 10.794794195827532,
+          "stat_count_uncertainty_nb": 0.11145249596230526,
+          "total_candidate_uncertainty_nb": 0.11220275653440633
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 9257.6,
+        "full_selected_count_from_rescan": 92576,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 9381,
+        "partial_total_count": 9926,
+        "phase4a_assigned_selected_count": 92576,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 8690.3,
+        "luminosity_nb_inv_partial": 869.03,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 93.015,
+        "stat_error_per_mil": 1.2,
+        "year": 1993
+      },
+      "row_id": "1993:peak+2",
+      "row_status": "candidate_input_not_final_measurement"
+    },
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.008251744929906615,
+          "luminosity_stat_uncertainty_nb": null,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": null,
+            "selected_count_statistical": 0.0052521848709592535,
+            "total_candidate": 0.005259031318899277
+          },
+          "sigma_nb": 30.76002298557735,
+          "stat_count_uncertainty_nb": 0.16155732735520825,
+          "total_candidate_uncertainty_nb": 0.16176792425121292
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.0338898466717603,
+          "luminosity_stat_uncertainty_nb": null,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": null,
+            "selected_count_statistical": 0.0052521848709592535,
+            "total_candidate": 0.005378758771197429
+          },
+          "sigma_nb": 29.215385061862328,
+          "stat_count_uncertainty_nb": 0.15344460342116228,
+          "total_candidate_uncertainty_nb": 0.15714250865540233
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.025857977769565135,
+          "luminosity_stat_uncertainty_nb": null,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": null,
+            "selected_count_statistical": 0.0052521848709592535,
+            "total_candidate": 0.005323752991897095
+          },
+          "sigma_nb": 29.721813528235792,
+          "stat_count_uncertainty_nb": 0.1561044593504721,
+          "total_candidate_uncertainty_nb": 0.15823159369555284
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": null,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": null,
+            "selected_count_statistical": 0.0052521848709592535,
+            "total_candidate": 0.0052521848709592535
+          },
+          "sigma_nb": 29.14184653724024,
+          "stat_count_uncertainty_nb": 0.1530583654947095,
+          "total_candidate_uncertainty_nb": 0.1530583654947095
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 36029.200000000004,
+        "full_selected_count_from_rescan": 360292,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 36251,
+        "partial_total_count": 38333,
+        "phase4a_assigned_selected_count": 360292,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 12439.5,
+        "luminosity_nb_inv_partial": 1243.95,
+        "luminosity_status": "indicative_from_selected_hadrons",
+        "name": "peak-no-sical",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.219,
+        "stat_error_per_mil": null,
+        "year": 1994
+      },
+      "row_id": "1994:peak-no-sical",
+      "row_status": "candidate_input_not_final_measurement"
+    },
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.006194029969184573,
+          "luminosity_stat_uncertainty_nb": 0.011544740284866553,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": 0.0005,
+            "selected_count_statistical": 0.0032721875415102878,
+            "total_candidate": 0.00332102029521732
+          },
+          "sigma_nb": 23.089480569733105,
+          "stat_count_uncertainty_nb": 0.07555311066022452,
+          "total_candidate_uncertainty_nb": 0.0766806335781096
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.025438828722778882,
+          "luminosity_stat_uncertainty_nb": 0.010965012380508139,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": 0.0005,
+            "selected_count_statistical": 0.0032721875415102878,
+            "total_candidate": 0.0035075363585877683
+          },
+          "sigma_nb": 21.930024761016277,
+          "stat_count_uncertainty_nb": 0.07175915380800958,
+          "total_candidate_uncertainty_nb": 0.07692035919399463
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.019409844900405506,
+          "luminosity_stat_uncertainty_nb": 0.01115508327609512,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": 0.0005,
+            "selected_count_statistical": 0.0032721875415102878,
+            "total_candidate": 0.00342258839284176
+          },
+          "sigma_nb": 22.31016655219024,
+          "stat_count_uncertainty_nb": 0.07300304904109643,
+          "total_candidate_uncertainty_nb": 0.07635851708389278
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": 0.010937412168112576,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": 0.0005,
+            "selected_count_statistical": 0.0032721875415102878,
+            "total_candidate": 0.0033101678668634223
+          },
+          "sigma_nb": 21.874824336225153,
+          "stat_count_uncertainty_nb": 0.071578527665722,
+          "total_candidate_uncertainty_nb": 0.07240934061105449
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 93287.5,
+        "full_selected_count_from_rescan": 932875,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 93395,
+        "partial_total_count": 98601,
+        "phase4a_assigned_selected_count": 932875,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 42695.2,
+        "luminosity_nb_inv_partial": 4269.5199999999995,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.197,
+        "stat_error_per_mil": 0.5,
+        "year": 1994
+      },
+      "row_id": "1994:peak",
+      "row_status": "candidate_input_not_final_measurement"
+    },
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.0047094764717259445,
+          "luminosity_stat_uncertainty_nb": null,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": null,
+            "selected_count_statistical": 0.006964457051808346,
+            "total_candidate": 0.006969621691377028
+          },
+          "sigma_nb": 17.55551168278358,
+          "stat_count_uncertainty_nb": 0.12226460713726592,
+          "total_candidate_uncertainty_nb": 0.12235527502755128
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.019341780058252624,
+          "luminosity_stat_uncertainty_nb": null,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": null,
+            "selected_count_statistical": 0.006964457051808346,
+            "total_candidate": 0.007060400981989833
+          },
+          "sigma_nb": 16.67394832607985,
+          "stat_count_uncertainty_nb": 0.11612499700105477,
+          "total_candidate_uncertainty_nb": 0.1177247611351019
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.014757792315031928,
+          "luminosity_stat_uncertainty_nb": null,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": null,
+            "selected_count_statistical": 0.006964457051808346,
+            "total_candidate": 0.0070185868966967276
+          },
+          "sigma_nb": 16.962979672450494,
+          "stat_count_uncertainty_nb": 0.11813794339947947,
+          "total_candidate_uncertainty_nb": 0.11905614685799398
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": null,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": null,
+            "selected_count_statistical": 0.006964457051808346,
+            "total_candidate": 0.006964457051808346
+          },
+          "sigma_nb": 16.63197805743788,
+          "stat_count_uncertainty_nb": 0.11583269686764493,
+          "total_candidate_uncertainty_nb": 0.11583269686764493
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 20908.2,
+        "full_selected_count_from_rescan": 209082,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 20617,
+        "partial_total_count": 21807,
+        "phase4a_assigned_selected_count": 209082,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 12396.0,
+        "luminosity_nb_inv_partial": 1239.6000000000001,
+        "luminosity_status": "indicative_from_selected_hadrons",
+        "name": "peak-pre-scan",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.293,
+        "stat_error_per_mil": null,
+        "year": 1995
+      },
+      "row_id": "1995:peak-pre-scan",
+      "row_status": "candidate_input_not_final_measurement"
+    },
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.0021118127164343583,
+          "luminosity_stat_uncertainty_nb": 0.01574440515322389,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": 0.002,
+            "selected_count_statistical": 0.012849055741528328,
+            "total_candidate": 0.013006544427453907
+          },
+          "sigma_nb": 7.8722025766119454,
+          "stat_count_uncertainty_nb": 0.10115036971548981,
+          "total_candidate_uncertainty_nb": 0.10239015255462039
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.00867319697438151,
+          "luminosity_stat_uncertainty_nb": 0.014953787886864675,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": 0.002,
+            "selected_count_statistical": 0.012849055741528328,
+            "total_candidate": 0.013055413951648645
+          },
+          "sigma_nb": 7.476893943432337,
+          "stat_count_uncertainty_nb": 0.09607102705265766,
+          "total_candidate_uncertainty_nb": 0.0976139455040838
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.006617655627857923,
+          "luminosity_stat_uncertainty_nb": 0.01521300144335155,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": 0.002,
+            "selected_count_statistical": 0.012849055741528328,
+            "total_candidate": 0.013032848247750839
+          },
+          "sigma_nb": 7.606500721675775,
+          "stat_count_uncertainty_nb": 0.09773635177078749,
+          "total_candidate_uncertainty_nb": 0.09913436960200761
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": 0.014916147462260202,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": 0.002,
+            "selected_count_statistical": 0.012849055741528328,
+            "total_candidate": 0.013003777660699297
+          },
+          "sigma_nb": 7.458073731130101,
+          "stat_count_uncertainty_nb": 0.09582920509571882,
+          "total_candidate_uncertainty_nb": 0.09698313257671787
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 6063.200000000001,
+        "full_selected_count_from_rescan": 60632,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 6057,
+        "partial_total_count": 6400,
+        "phase4a_assigned_selected_count": 60632,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 8121.4,
+        "luminosity_nb_inv_partial": 812.14,
+        "luminosity_status": "measured",
+        "name": "peak-2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 89.44,
+        "stat_error_per_mil": 2.0,
+        "year": 1995
+      },
+      "row_id": "1995:peak-2",
+      "row_status": "candidate_input_not_final_measurement"
+    },
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.011466370669543313,
+          "luminosity_stat_uncertainty_nb": 0.11540658812787534,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": 0.0027,
+            "selected_count_statistical": 0.007119105873670166,
+            "total_candidate": 0.007618637209826654
+          },
+          "sigma_nb": 42.743180788101974,
+          "stat_count_uncertainty_nb": 0.3042932294079226,
+          "total_candidate_uncertainty_nb": 0.32564478761858145
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.04709228740990546,
+          "luminosity_stat_uncertainty_nb": 0.10961135862650409,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": 0.0027,
+            "selected_count_statistical": 0.007119105873670166,
+            "total_candidate": 0.00770177047441204
+          },
+          "sigma_nb": 40.59679949129781,
+          "stat_count_uncertainty_nb": 0.28901291371070825,
+          "total_candidate_uncertainty_nb": 0.3126672316777032
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.035931449698118595,
+          "luminosity_stat_uncertainty_nb": 0.11151139561485084,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": 0.0027,
+            "selected_count_statistical": 0.007119105873670166,
+            "total_candidate": 0.007663456690066505
+          },
+          "sigma_nb": 41.3005168943892,
+          "stat_count_uncertainty_nb": 0.2940227524084601,
+          "total_candidate_uncertainty_nb": 0.3165047224975116
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": 0.10933545407901489,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": 0.0027,
+            "selected_count_statistical": 0.007119105873670166,
+            "total_candidate": 0.007613912820654375
+          },
+          "sigma_nb": 40.494612621857364,
+          "stat_count_uncertainty_nb": 0.28828543456826283,
+          "total_candidate_uncertainty_nb": 0.30832245020899224
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 19635.5,
+        "full_selected_count_from_rescan": 196355,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 19731,
+        "partial_total_count": 20858,
+        "phase4a_assigned_selected_count": 196355,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 4872.5,
+        "luminosity_nb_inv_partial": 487.25,
+        "luminosity_status": "measured",
+        "name": "peak",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 91.282,
+        "stat_error_per_mil": 2.7,
+        "year": 1995
+      },
+      "row_id": "1995:peak",
+      "row_status": "candidate_input_not_final_measurement"
+    },
+    {
+      "cross_section_candidates": {
+        "local_aftercut_retention_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.002919948134953053,
+          "luminosity_stat_uncertainty_nb": 0.02176937666173501,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00026826198841839823,
+            "published_luminosity_statistical": 0.002,
+            "selected_count_statistical": 0.01017182947396325,
+            "total_candidate": 0.010370056862998276
+          },
+          "sigma_nb": 10.884688330867505,
+          "stat_count_uncertainty_nb": 0.11071719357882193,
+          "total_candidate_uncertainty_nb": 0.11287483692710981
+        },
+        "published_calorimeter_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.01199220230673942,
+          "luminosity_stat_uncertainty_nb": 0.020676210873688657,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.00116,
+            "published_luminosity_statistical": 0.002,
+            "selected_count_statistical": 0.01017182947396325,
+            "total_candidate": 0.010431285388071188
+          },
+          "sigma_nb": 10.338105436844328,
+          "stat_count_uncertainty_nb": 0.10515744558743285,
+          "total_candidate_uncertainty_nb": 0.10783972818369356
+        },
+        "published_charged_track_candidate": {
+          "candidate_correction_background_uncertainty_nb": 0.009150059121223186,
+          "luminosity_stat_uncertainty_nb": 0.021034618669478596,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0008699999999999999,
+            "published_luminosity_statistical": 0.002,
+            "selected_count_statistical": 0.01017182947396325,
+            "total_candidate": 0.010403029118837814
+          },
+          "sigma_nb": 10.517309334739297,
+          "stat_count_uncertainty_nb": 0.10698027707788998,
+          "total_candidate_uncertainty_nb": 0.10941187526111766
+        },
+        "raw_selected_rate": {
+          "candidate_correction_background_uncertainty_nb": 0.0,
+          "luminosity_stat_uncertainty_nb": 0.02062416644438517,
+          "relative_uncertainties": {
+            "candidate_correction_background": 0.0,
+            "published_luminosity_statistical": 0.002,
+            "selected_count_statistical": 0.01017182947396325,
+            "total_candidate": 0.010366586460710559
+          },
+          "sigma_nb": 10.312083222192586,
+          "stat_count_uncertainty_nb": 0.10489275205746046,
+          "total_candidate_uncertainty_nb": 0.10690110231290217
+        }
+      },
+      "fixed_seed_selected_yields": {
+        "expected_partial_selected_from_phase4a": 9772.5,
+        "full_selected_count_from_rescan": 97725,
+        "partial_data_seed": 2026052304,
+        "partial_fraction": 0.1,
+        "partial_selected_count": 9665,
+        "partial_total_count": 10217,
+        "phase4a_assigned_selected_count": 97725,
+        "provenance": "measured_from_archived_data",
+        "selection": "stored passesAll with finite Energy/Thrust/nParticle/nChargedHadrons"
+      },
+      "missing_for_final": [
+        "official local period/run-boundary denominator mapping",
+        "activated local correction/background applicability",
+        "off-peak detector acceptance correction with covariance",
+        "full luminosity/correction/background/beam-energy covariance",
+        "ZFITTER-equivalent ISR-convoluted fit implementation"
+      ],
+      "published_scan_point": {
+        "luminosity_nb_inv_full": 9372.5,
+        "luminosity_nb_inv_partial": 937.25,
+        "luminosity_status": "measured",
+        "name": "peak+2",
+        "provenance": "published_external_input",
+        "source": "ALEPH CERN-EP-99-104 Table 4, transcribed in phase4_inference/src/aleph_ep_99_104_inputs.py",
+        "sqrt_s_gev": 92.968,
+        "stat_error_per_mil": 2.0,
+        "year": 1995
+      },
+      "row_id": "1995:peak+2",
+      "row_status": "candidate_input_not_final_measurement"
+    }
+  ]
+}

@@ -33,6 +33,10 @@ REQUIRED_JSON = [
     "partial_commitment_status.json",
     "blinding_guard.json",
     "hadronic_phase4b_scope_status.json",
+    "hadronic_lineshape_gate_inputs.json",
+    "hadronic_lineshape_gate_covariance.json",
+    "hadronic_lineshape_fit_diagnostic.json",
+    "hadronic_lineshape_gate_status.json",
 ]
 REQUIRED_FIGURES = [
     "partial_split_fraction_by_file",
@@ -48,6 +52,9 @@ REQUIRED_FIGURES = [
     "partial_whitened_residuals_peak",
     "partial_whitened_residuals_all_scan",
     "partial_lineshape_readiness",
+    "candidate_hadronic_cross_sections",
+    "candidate_hadronic_fit_residuals",
+    "candidate_hadronic_covariance_correlation",
 ]
 FORBIDDEN_KEY_PARTS = [
     "inference_observed",
@@ -100,6 +107,10 @@ def main() -> None:
     partitions = read_json(RESULTS / "partial_thrust_partition_diagnostics.json")
     commitments = read_json(RESULTS / "partial_commitment_status.json")
     hadronic_scope = read_json(RESULTS / "hadronic_phase4b_scope_status.json")
+    gate_inputs = read_json(RESULTS / "hadronic_lineshape_gate_inputs.json")
+    gate_covariance = read_json(RESULTS / "hadronic_lineshape_gate_covariance.json")
+    gate_fit = read_json(RESULTS / "hadronic_lineshape_fit_diagnostic.json")
+    gate_status = read_json(RESULTS / "hadronic_lineshape_gate_status.json")
 
     require(split["partial_data_seed"] == 2026052304, "Unexpected Phase 4b split seed")
     require(abs(split["partial_fraction"] - 0.10) < 1e-12, "Unexpected Phase 4b split fraction")
@@ -165,6 +176,95 @@ def main() -> None:
     require(
         len(hadronic_scope["remaining_blockers"]) >= 5,
         "Hadronic status does not carry the full blocker table",
+    )
+    require(
+        gate_status["phase4b_gate_attempt_status"] == "candidate_diagnostics_human_gate_blocked",
+        "Hadronic lineshape gate status is not blocked candidate diagnostics",
+    )
+    require(gate_status["moves_beyond_status_only"] is True, "Hadronic lineshape gate did not move beyond status-only")
+    require(gate_status["human_gate_package_ready"] is False, "Hadronic lineshape gate claims human-gate readiness")
+    require(gate_status["phase4c_authorized"] is False, "Hadronic lineshape gate authorizes Phase 4c")
+    require(gate_status["final_results_authorized"] is False, "Hadronic lineshape gate authorizes final results")
+    require(gate_status["full_unblinding_performed"] is False, "Hadronic lineshape gate claims full unblinding")
+    gate_guards = gate_status["global_guards"]
+    require(gate_guards["derives_luminosity_from_counts"] is False, "Gate derives luminosity from counts")
+    require(
+        gate_guards["uses_table21_or_archive_fraction_for_correction"] is False,
+        "Gate uses Table 21 or archive fraction for correction",
+    )
+    require(gate_guards["quotes_final_mz_gamma_sigma0_had"] is False, "Gate quotes final hadronic parameters")
+    require(gate_guards["quotes_local_leptonic_results"] is False, "Gate quotes local lepton results")
+    require(gate_guards["quotes_local_r_l"] is False, "Gate quotes local R_l")
+    require(gate_guards["quotes_local_n_nu"] is False, "Gate quotes local N_nu")
+    require(gate_guards["quotes_alpha_s"] is False, "Gate quotes alpha_s")
+    require(gate_guards["d19_thrust_revived"] is False, "Gate revives D19 thrust")
+    require(
+        gate_status["validation"]["row_level_full_rescan_matches_phase4a_assignments"] is True,
+        "Gate row-level full rescan does not match Phase 4a assignments",
+    )
+    require(
+        gate_status["validation"]["covariance_psd_with_tolerance"] is True,
+        "Gate candidate covariance is not PSD",
+    )
+    require(
+        gate_status["validation"]["fit_diagnostic_status"] == "computed_diagnostic_not_final",
+        "Gate fit diagnostic did not run as a non-final diagnostic",
+    )
+    require(len(gate_status["blockers_removed"]) >= 3, "Gate does not document removed status-only blockers")
+    require(len(gate_status["remaining_blockers"]) >= 6, "Gate does not document remaining blockers")
+    require(
+        "isr_convoluted_fit_implementation"
+        in {item["blocker"] for item in gate_status["remaining_blockers"]},
+        "Gate does not keep ISR-convoluted fit implementation blocked",
+    )
+    require(
+        gate_inputs["anti_tautology_guards"]["derive_luminosity_from_counts"] is False,
+        "Gate inputs derive luminosity from counts",
+    )
+    require(
+        gate_inputs["anti_tautology_guards"]["derive_correction_from_table21_agreement"] is False,
+        "Gate inputs derive correction from Table 21 agreement",
+    )
+    require(
+        gate_inputs["anti_tautology_guards"]["fabricate_local_leptonic_channels"] is False,
+        "Gate inputs fabricate local leptonic channels",
+    )
+    require(len(gate_inputs["rows"]) == 12, "Gate input table does not contain the 12 assigned hadronic rows")
+    scenario_statuses = {item["status"] for item in gate_inputs["correction_scenarios"].values()}
+    require(
+        all("candidate" in status or "diagnostic" in status for status in scenario_statuses),
+        "Gate correction scenarios are not all candidate or diagnostic",
+    )
+    require(
+        any(
+            scenario["status"] == "candidate_only_not_full_generated_to_selected_efficiency"
+            for scenario in gate_inputs["correction_scenarios"].values()
+        ),
+        "Gate does not preserve local MC denominator limitation",
+    )
+    require(
+        gate_covariance["diagnostics"]["is_psd_with_tolerance"] is True,
+        "Gate covariance diagnostics are not PSD",
+    )
+    require(
+        len(gate_covariance["missing_components_for_final_covariance"]) >= 5,
+        "Gate covariance does not serialize missing final-covariance components",
+    )
+    require(
+        gate_fit["model"]["name"] == "toy_lorentzian_in_sqrt_s_not_isr_convoluted_breit_wigner",
+        "Gate fit diagnostic is not labelled as a toy non-ISR model",
+    )
+    require(
+        gate_fit["final_result_authorization"]["final_results_authorized"] is False,
+        "Gate fit diagnostic authorizes final results",
+    )
+    require(
+        gate_fit["final_result_authorization"]["quotes_final_mz_gamma_sigma0_had"] is False,
+        "Gate fit diagnostic quotes final hadronic parameters",
+    )
+    require(
+        "not final" in gate_fit["final_result_authorization"]["reason_not_final"].lower(),
+        "Gate fit diagnostic does not state why it is not final",
     )
 
     frac = split["totals"]["partial_entry_fraction"]
@@ -239,6 +339,14 @@ def main() -> None:
     require("hadronic lineshape branch remains active" in text.lower(), "Artifact does not preserve hadronic continuation")
     require("status-only phase 4b package" in text.lower(), "Artifact does not instruct note writer to preserve status-only scope")
     require("all_scan" in text, "Artifact does not document the all_scan cross-check")
+    gate_artifact = OUT / "HADRONIC_LINESHAPE_GATE.md"
+    require(gate_artifact.exists(), f"Missing hadronic lineshape gate artifact: {gate_artifact}")
+    gate_text = gate_artifact.read_text()
+    require("moves beyond the previous status-only package" in gate_text, "Gate artifact lacks beyond-status-only framing")
+    require("not a Phase 4b human-gate approval package" in gate_text, "Gate artifact does not block human gate")
+    require("No final local" in gate_text, "Gate artifact lacks final-result guard")
+    require("toy Lorentzian" in gate_text, "Gate artifact does not label the fit as toy")
+    require("must not be quoted as final" in gate_text, "Gate artifact does not block final parameter quoting")
     log.info("Phase 4b partial artifact checks passed")
 
 

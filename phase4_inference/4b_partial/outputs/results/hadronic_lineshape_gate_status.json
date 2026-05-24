@@ -1,0 +1,77 @@
+{
+  "blockers_removed": [
+    "status-only package now has candidate cross-section input table",
+    "status-only package now has row-level candidate covariance serialization",
+    "status-only package now has a fit-plumbing diagnostic that is explicitly not a final measurement"
+  ],
+  "created_utc": "2026-05-24T15:29:23+00:00",
+  "final_results_authorized": false,
+  "full_unblinding_performed": false,
+  "global_guards": {
+    "d19_thrust_revived": false,
+    "derives_luminosity_from_counts": false,
+    "fixed_seed_10_percent_only": true,
+    "quotes_alpha_s": false,
+    "quotes_final_mz_gamma_sigma0_had": false,
+    "quotes_local_leptonic_results": false,
+    "quotes_local_n_nu": false,
+    "quotes_local_r_l": false,
+    "uses_table21_or_archive_fraction_for_correction": false
+  },
+  "human_gate_package_ready": false,
+  "implemented": [
+    "row-level fixed-seed 10 percent selected hadronic yields for 12 archived-data-assigned ALEPH Table 4 rows",
+    "published ALEPH Table 4 luminosities scaled by the fixed split fraction",
+    "candidate raw, published-correction, and local-MC correction scenarios with provenance",
+    "candidate covariance with selected-count statistics, published luminosity statistical errors where available, and candidate correction/background terms",
+    "non-final toy lineshape fit diagnostic with explicit no-final-result authorization guard"
+  ],
+  "moves_beyond_status_only": true,
+  "phase4b_gate_attempt_status": "candidate_diagnostics_human_gate_blocked",
+  "phase4c_authorized": false,
+  "remaining_blockers": [
+    {
+      "blocker": "exact_local_period_and_luminosity_denominator_mapping",
+      "needed_before_human_gate": true,
+      "status": "blocked"
+    },
+    {
+      "blocker": "correction_background_applicability",
+      "needed_before_human_gate": true,
+      "status": "candidate_only_not_activated"
+    },
+    {
+      "blocker": "full_generated_to_selected_efficiency",
+      "needed_before_human_gate": true,
+      "status": "blocked_by_local_aftercut_denominator_semantics"
+    },
+    {
+      "blocker": "offpeak_acceptance_or_detector_mc",
+      "needed_before_human_gate": true,
+      "status": "blocked"
+    },
+    {
+      "blocker": "full_fit_covariance",
+      "missing_components": [
+        "published luminosity correlated systematic covariance from ALEPH Tables 5-7 is not activated",
+        "beam-energy covariance semantics from ALEPH Table 2 are not activated",
+        "correction/background covariance for the local compact aftercut denominator is not activated",
+        "off-peak acceptance covariance is not available for the local archive",
+        "final corrected-cross-section covariance is not reviewed"
+      ],
+      "needed_before_human_gate": true,
+      "status": "incomplete"
+    },
+    {
+      "blocker": "isr_convoluted_fit_implementation",
+      "needed_before_human_gate": true,
+      "status": "toy_diagnostic_only_not_zfitter_equivalent"
+    }
+  ],
+  "validation": {
+    "covariance_psd_with_tolerance": true,
+    "fit_diagnostic_status": "computed_diagnostic_not_final",
+    "full_count_mismatches": [],
+    "row_level_full_rescan_matches_phase4a_assignments": true
+  }
+}

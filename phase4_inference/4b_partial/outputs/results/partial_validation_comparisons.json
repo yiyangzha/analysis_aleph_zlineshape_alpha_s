@@ -352,7 +352,7 @@
       "reduced_trace": 0.050894329332584136
     }
   },
-  "created_utc": "2026-05-24T12:55:31+00:00",
+  "created_utc": "2026-05-24T15:29:13+00:00",
   "cross_check_partition": "all_scan",
   "diagnostic_thresholds": {
     "chi2_ndf_high_alarm": 3.0,

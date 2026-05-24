@@ -1,5 +1,56 @@
 # Experiment Log
 
+## 2026-05-24T15:14:40Z - Phase 4b hadronic-lineshape gate executor start
+
+- Executor role started from `/sandbox/work/jfc/src/agents/executor.md` for a
+  Phase 4b hadronic-lineshape continuation beyond the previous status-only
+  package.
+- Process limitation: repository instructions require all analysis subagents
+  to run with `model: "opus"`, but this spawn interface exposes no opus/model
+  override. This pass proceeds under the inherited model and records the
+  limitation in
+  `phase4_inference/logs/executor_phase4b_hadronic_lineshape_gate_20260524T.md`.
+- Tooling limitation: no dedicated Read tool is exposed in this interface and
+  `rg` is unavailable locally; complete-file shell reads and Pixi-managed
+  Python inspection are used as fallbacks.
+- Wrote the required plan artifact
+  `phase4_inference/4b_partial/hadronic_lineshape_plan.md` before
+  implementation edits.
+- Scope guard: this pass may produce candidate 10 percent hadronic
+  cross-section inputs, covariance diagnostics, and a non-final fit
+  diagnostic. It will not fabricate local leptonic channels, local `R_l`,
+  local `N_nu`, local alpha-s, revive D19 thrust, derive luminosity from
+  counts, tune to ALEPH Table 21, produce Phase 4c full-data outputs, or quote
+  final local `M_Z`, `Gamma_Z`, or `sigma0_had`.
+
+## 2026-05-24T15:29:45Z - Phase 4b hadronic-lineshape gate executor completion
+
+- Implemented the Phase 4b hadronic-lineshape gate attempt with row-level
+  fixed-seed 10 percent candidate cross-section inputs for the 12
+  archived-data-assigned ALEPH Table 4 rows.
+- Added candidate raw, published charged-track, published calorimeter, and
+  local aftercut-retention correction scenarios. All non-raw corrections
+  remain candidate-only; no Table 21 agreement, archive fraction, or
+  count-derived luminosity is used.
+- Built candidate covariance with selected-count statistics, published
+  luminosity statistical errors where available, and candidate
+  correction/background terms. The final fit covariance remains incomplete.
+- Added a toy Lorentzian diagnostic fit for plumbing only. It is explicitly
+  not a ZFITTER-equivalent ISR-convoluted Breit-Wigner and does not authorize
+  final local `M_Z`, `Gamma_Z`, or `sigma0_had`.
+- Produced `HADRONIC_LINESHAPE_GATE.md`, new JSON/CSV outputs under
+  `phase4_inference/4b_partial/outputs/results/`, and three PDF/PNG figures
+  under `phase4_inference/4b_partial/outputs/figures/`.
+- Updated `INFERENCE_PARTIAL.md`, `pixi.toml`, and `p4b-check` so the new
+  gate attempt is reproducible and guarded.
+- Human gate remains blocked. Remaining blockers are exact period/luminosity
+  denominator mapping, correction/background applicability, full
+  generated-to-selected efficiency semantics, off-peak acceptance or detector
+  MC, full fit covariance, and ISR-convoluted final fit implementation.
+- Verification passed: `pixi run p4b-hadronic-lineshape-gate`, `pixi run
+  p4b-hadronic-lineshape-plots`, `pixi run p4b`, `pixi run p4b-check`,
+  `pixi run p4a-check`, `pixi run lint-plots`, and `git diff --check`.
+
 ## 2026-05-24T14:44Z - Phase 4b v4 status note writer
 
 - Started from `/sandbox/work/jfc/src/agents/note_writer.md` and wrote the
