@@ -1586,3 +1586,13 @@ Residual warnings are the previously accepted small overfull hboxes at
 - Explicit boundary: this PASS does not authorize the human gate, Phase 4c, full unblinding, final hadronic lineshape parameters, D19 thrust, local lepton channels, local `R_l`, local `N_nu`, or alpha-s.
 - Checks run: `pixi run p4b-check`, `pixi run p4a-check`, `pixi run lint-plots`, `git diff --check`, figure-reference smoke check, guard/status grep, TeX log smoke check, and PDF file smoke check.
 - Process limitation recorded: this spawn interface exposes no `model: "opus"` override and no dedicated Read tool.
+
+## 2026-05-24T15:42Z - Phase 4b hadronic-lineshape generated-before fixer
+
+- Recorded spawn limitation in `phase4_inference/logs/fixer_phase4b_hadronic_lineshape_generated_before_20260524T.md`: this interface exposes no `model: "opus"` override despite repository instructions requiring it.
+- Added the Phase 3 `generated_before_to_reconstructed_selected_efficiency_candidate` as an explicit candidate-only correction scenario in the Phase 4b hadronic-lineshape gate. The `tgenBefore` denominator limitation remains active and is not promoted to final.
+- Added three scan-group aggregation for `low_scan`, `peak`, and `high_scan`: summed fixed-seed 10 percent selected yields, summed scaled ALEPH Table 4 luminosities, luminosity-weighted `sqrt(s)`, candidate cross sections for every correction scenario, and `hadronic_lineshape_scan_group_inputs.{json,csv}`.
+- Added Table 21 comparison as validation-only overlay with ratios and diagonal pulls; `table21_used_for_calibration=false` is serialized and Table 21 is not used to tune or choose the efficiency.
+- Switched the primary toy diagnostic scenario to the generated-before scan aggregate and added `fit_triviality_alarm=true` because three scan points with three toy parameters are algebraically underconstrained. No final local `M_Z`, `Gamma_Z`, or `sigma0_had` is authorized.
+- Current generated-before scan aggregate candidates are 10.237 nb (`low_scan`), 31.808 nb (`peak`), and 14.046 nb (`high_scan`) versus luminosity-weighted Table 21 references 9.935 nb, 30.514 nb, and 14.170 nb. This validates scale plausibility only; the human gate remains blocked by denominator semantics, correction/background applicability, off-peak acceptance, full covariance, and ISR-convoluted fit implementation.
+- Verification passed: `pixi run p4b-hadronic-lineshape-gate`, `pixi run p4b-hadronic-lineshape-plots`, `pixi run p4b`, `pixi run p4b-check`, `pixi run p4a-check`, `pixi run lint-plots`, and `git diff --check`.

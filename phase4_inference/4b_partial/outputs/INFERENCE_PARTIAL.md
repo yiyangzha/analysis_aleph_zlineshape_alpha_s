@@ -239,7 +239,7 @@ No luminosity is derived from selected counts. Published ALEPH luminosity and be
 
 ## Hadronic Lineshape Gate Attempt
 
-This continuation adds a candidate hadronic cross-section input table and a non-final toy fit diagnostic under the same fixed-seed 10 percent Phase 4b boundary. It moves beyond the previous status-only package, but the gate status remains human-gate blocked because correction/background applicability, off-peak acceptance, full covariance, and a ZFITTER-equivalent ISR-convoluted model remain incomplete.
+This continuation adds a candidate hadronic cross-section input table, a user-requested three scan-point generated-before MC efficiency path, and a non-final toy fit diagnostic under the same fixed-seed 10 percent Phase 4b boundary. It moves beyond the previous status-only package, but the gate status remains human-gate blocked because correction/background applicability, off-peak acceptance, full covariance, and a ZFITTER-equivalent ISR-convoluted model remain incomplete.
 
 | Row | sqrt(s) GeV | Selected | 10 percent lumi nb^-1 | Local-eff candidate sigma nb | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -256,13 +256,30 @@ This continuation adds a candidate hadronic cross-section input table and a non-
 | 1995:peak | 91.28 | 19,731 | 487.2 | 42.74 | candidate_input_not_final_measurement |
 | 1995:peak+2 | 92.97 | 9,665 | 937.2 | 10.88 | candidate_input_not_final_measurement |
 
-![Candidate hadronic cross sections. The points show fixed-seed 10 percent selected archived hadronic yields divided by published ALEPH luminosities under explicitly labelled correction scenarios. These are candidate diagnostics, not final corrected cross sections, because correction/background applicability and full covariance remain incomplete.](figures/candidate_hadronic_cross_sections.pdf)
+![Candidate hadronic cross sections. The points show fixed-seed 10 percent selected archived hadronic yields divided by published ALEPH luminosities under explicitly labelled correction scenarios, including the generated-before MC candidate. These are candidate diagnostics, not final corrected cross sections, because correction/background applicability and full covariance remain incomplete.](figures/candidate_hadronic_cross_sections.pdf)
 
 
-![Candidate fit residuals. The residuals compare candidate cross-section inputs to the non-final toy diagnostic fit and are shown only to test plumbing and identify scale problems. This is not an ISR-convoluted Breit-Wigner validation and does not authorize final resonance-parameter results.](figures/candidate_hadronic_fit_residuals.pdf)
+The scan-aggregate path sums fixed-seed selected yields and scaled published ALEPH Table 4 luminosities into `low_scan`, `peak`, and `high_scan`. The generated-before MC efficiency candidate brings the three aggregate cross sections near the published hadronic scale, but it remains candidate-only because the `tgenBefore` denominator semantics, correction/background applicability, off-peak acceptance, and full covariance are not reviewed as final. Table 21 is used only as a validation overlay; `table21_used_for_calibration=false` is serialized in every comparison.
+
+| Scan group | sqrt(s) GeV | Selected | 10 percent lumi nb^-1 | Generated-before sigma nb | Table 21 reference nb | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| low_scan | 89.44 | 12,443 | 1619 | 10.24 | 9.935 | scan_aggregate_candidate_input_not_final_measurement |
+| peak | 91.23 | 257,642 | 1.079e+04 | 31.81 | 30.51 | scan_aggregate_candidate_input_not_final_measurement |
+| high_scan | 92.99 | 19,046 | 1806 | 14.05 | 14.17 | scan_aggregate_candidate_input_not_final_measurement |
+
+| Scan group | Ratio to Table 21 | Pull | Table 21 used for calibration |
+| --- | --- | --- | --- |
+| low_scan | 1.03 | 3.117 | 0 |
+| peak | 1.042 | 18.61 | 0 |
+| high_scan | 0.9913 | -1.134 | 0 |
+
+![Scan-aggregate generated-before hadronic cross sections. The markers show the three scan-group candidate inputs built from summed fixed-seed selected yields and summed scaled published ALEPH Table 4 luminosities. Published Table 21 hadronic cross sections are overlaid only as validation references and are not used to choose, tune, or calibrate the generated-before efficiency.](figures/candidate_hadronic_scan_group_cross_sections.pdf)
 
 
-![Candidate covariance correlation. The matrix visualizes the current candidate covariance for the local aftercut-retention scenario, including the common candidate-efficiency component. The matrix is a diagnostic covariance only and is not the final hadronic lineshape fit covariance.](figures/candidate_hadronic_covariance_correlation.pdf)
+![Candidate fit residuals. The residuals compare candidate cross-section inputs to the non-final toy diagnostic fit and are shown only to test plumbing and identify scale problems. The three-point scan-aggregate fit is underconstrained by construction and does not authorize final resonance-parameter results.](figures/candidate_hadronic_fit_residuals.pdf)
+
+
+![Candidate covariance correlation. The matrix visualizes the current scan-aggregate candidate covariance for the generated-before scenario, including the common candidate-efficiency component. The matrix is a diagnostic covariance only and is not the final hadronic lineshape fit covariance.](figures/candidate_hadronic_covariance_correlation.pdf)
 
 
 | Item | Value |
@@ -270,14 +287,15 @@ This continuation adds a candidate hadronic cross-section input table and a non-
 | gate status | candidate_diagnostics_human_gate_blocked |
 | human gate ready | 0 |
 | fit diagnostic | computed_diagnostic_not_final |
-| fit scenario | local_aftercut_retention_candidate |
-| reason not final | This is not final: the fit uses candidate cross sections, incomplete covariance, and a toy Lorentzian model rather than a ZFITTER-equivalent ISR-convoluted Breit-Wigner. Parameters are diagnostic plumbing checks only. |
+| fit scenario | generated_before_to_reconstructed_selected_efficiency_candidate |
+| fit triviality alarm | 1 |
+| reason not final | This is not final: the fit uses candidate cross sections, incomplete covariance, and a toy Lorentzian model rather than a ZFITTER-equivalent ISR-convoluted Breit-Wigner. Parameters are diagnostic plumbing checks only; for three scan groups and three toy parameters the fit is algebraically underconstrained and must not be treated as validation. |
 
 | Blocker | Status | Needed before human gate |
 | --- | --- | --- |
 | exact_local_period_and_luminosity_denominator_mapping | blocked | 1 |
 | correction_background_applicability | candidate_only_not_activated | 1 |
-| full_generated_to_selected_efficiency | blocked_by_local_aftercut_denominator_semantics | 1 |
+| full_generated_to_selected_efficiency | candidate_serialized_generated_before_semantics_require_review | 1 |
 | offpeak_acceptance_or_detector_mc | blocked | 1 |
 | full_fit_covariance | incomplete | 1 |
 | isr_convoluted_fit_implementation | toy_diagnostic_only_not_zfitter_equivalent | 1 |
@@ -322,6 +340,7 @@ Published-input-derived `R_l`, `N_nu`, and width quantities remain external refe
 - `phase4_inference/4b_partial/outputs/results/blinding_guard.json`: fixed-seed partial-unblinding guard and forbidden-output checklist.
 - `phase4_inference/4b_partial/outputs/results/hadronic_phase4b_scope_status.json`: current hadronic-preparation status guard, hadronic split/yield validation verdict, and blocker table.
 - `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_inputs.json`: candidate hadronic cross-section inputs, correction choices, and provenance classes.
+- `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_scan_group_inputs.json`: three scan-group aggregate candidate inputs and Table 21 validation-only comparisons.
 - `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_covariance.json`: candidate covariance components and missing final-covariance ledger.
 - `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_fit_diagnostic.json`: non-final toy fit diagnostic and residuals.
 - `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_status.json`: gate attempt status, blockers removed, blockers retained, and authorization guards.

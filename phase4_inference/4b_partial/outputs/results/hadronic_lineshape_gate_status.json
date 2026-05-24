@@ -2,9 +2,10 @@
   "blockers_removed": [
     "status-only package now has candidate cross-section input table",
     "status-only package now has row-level candidate covariance serialization",
-    "status-only package now has a fit-plumbing diagnostic that is explicitly not a final measurement"
+    "status-only package now has a fit-plumbing diagnostic that is explicitly not a final measurement",
+    "generated-before MC efficiency candidate is now serialized and scan-aggregate validated as candidate-only"
   ],
-  "created_utc": "2026-05-24T15:29:23+00:00",
+  "created_utc": "2026-05-24T15:48:09+00:00",
   "final_results_authorized": false,
   "full_unblinding_performed": false,
   "global_guards": {
@@ -23,8 +24,11 @@
     "row-level fixed-seed 10 percent selected hadronic yields for 12 archived-data-assigned ALEPH Table 4 rows",
     "published ALEPH Table 4 luminosities scaled by the fixed split fraction",
     "candidate raw, published-correction, and local-MC correction scenarios with provenance",
+    "generated-before MC efficiency candidate serialized explicitly as semantically candidate-only",
+    "three scan-group aggregate candidate cross sections using summed fixed-seed yields and summed scaled published Table 4 luminosities",
+    "validation-only Table 21 scan-aggregate ratios and pulls with table21_used_for_calibration=false",
     "candidate covariance with selected-count statistics, published luminosity statistical errors where available, and candidate correction/background terms",
-    "non-final toy lineshape fit diagnostic with explicit no-final-result authorization guard"
+    "non-final toy lineshape fit diagnostic with explicit no-final-result and fit-triviality guards"
   ],
   "moves_beyond_status_only": true,
   "phase4b_gate_attempt_status": "candidate_diagnostics_human_gate_blocked",
@@ -43,7 +47,7 @@
     {
       "blocker": "full_generated_to_selected_efficiency",
       "needed_before_human_gate": true,
-      "status": "blocked_by_local_aftercut_denominator_semantics"
+      "status": "candidate_serialized_generated_before_semantics_require_review"
     },
     {
       "blocker": "offpeak_acceptance_or_detector_mc",
@@ -71,7 +75,208 @@
   "validation": {
     "covariance_psd_with_tolerance": true,
     "fit_diagnostic_status": "computed_diagnostic_not_final",
+    "fit_triviality_alarm": true,
     "full_count_mismatches": [],
-    "row_level_full_rescan_matches_phase4a_assignments": true
+    "primary_diagnostic_scenario": "generated_before_to_reconstructed_selected_efficiency_candidate",
+    "row_level_full_rescan_matches_phase4a_assignments": true,
+    "scan_groups_available_for_primary_scenario": true,
+    "table21_used_for_calibration": false,
+    "table21_validation_comparisons": [
+      {
+        "candidate_sigma_nb": 7.685133716262121,
+        "candidate_uncertainty_nb": 0.06947742581411837,
+        "pull_diagonal_validation_only": -29.910021305546653,
+        "ratio_candidate_to_table21": 0.7735694859999988,
+        "scan_group": "low_scan",
+        "scenario_id": "raw_selected_rate",
+        "table21_luminosity_weighted_sigma_had_nb": 9.93463916990921,
+        "table21_luminosity_weighted_uncertainty_nb": 0.028797471535962245,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 7.838079545248052,
+        "candidate_uncertainty_nb": 0.07118749075825001,
+        "pull_diagonal_validation_only": -27.301931778823537,
+        "ratio_candidate_to_table21": 0.7889646932511272,
+        "scan_group": "low_scan",
+        "scenario_id": "published_charged_track_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 9.93463916990921,
+        "table21_luminosity_weighted_uncertainty_nb": 0.028797471535962245,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 7.704526907228768,
+        "candidate_uncertainty_nb": 0.07022378533539801,
+        "pull_diagonal_validation_only": -29.382589077111362,
+        "ratio_candidate_to_table21": 0.7755215640407782,
+        "scan_group": "low_scan",
+        "scenario_id": "published_calorimeter_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 9.93463916990921,
+        "table21_luminosity_weighted_uncertainty_nb": 0.028797471535962245,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 8.111870655051673,
+        "candidate_uncertainty_nb": 0.07336761879239401,
+        "pull_diagonal_validation_only": -23.12662372440815,
+        "ratio_candidate_to_table21": 0.8165239337148272,
+        "scan_group": "low_scan",
+        "scenario_id": "local_aftercut_retention_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 9.93463916990921,
+        "table21_luminosity_weighted_uncertainty_nb": 0.028797471535962245,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 10.237323597550294,
+        "candidate_uncertainty_nb": 0.0927433833713241,
+        "pull_diagonal_validation_only": 3.116877515096791,
+        "ratio_candidate_to_table21": 1.030467581405259,
+        "scan_group": "low_scan",
+        "scenario_id": "generated_before_to_reconstructed_selected_efficiency_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 9.93463916990921,
+        "table21_luminosity_weighted_uncertainty_nb": 0.028797471535962245,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 23.878137549386604,
+        "candidate_uncertainty_nb": 0.04704268686535913,
+        "pull_diagonal_validation_only": -125.85904359898389,
+        "ratio_candidate_to_table21": 0.7825371093044836,
+        "scan_group": "peak",
+        "scenario_id": "raw_selected_rate",
+        "table21_luminosity_weighted_sigma_had_nb": 30.513744671622554,
+        "table21_luminosity_weighted_uncertainty_nb": 0.023804426381036903,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 24.353348739844236,
+        "candidate_uncertainty_nb": 0.052448852001679834,
+        "pull_diagonal_validation_only": -106.95498059298096,
+        "ratio_candidate_to_table21": 0.7981107858745564,
+        "scan_group": "peak",
+        "scenario_id": "published_charged_track_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 30.513744671622554,
+        "table21_luminosity_weighted_uncertainty_nb": 0.023804426381036903,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 23.9383932714755,
+        "candidate_uncertainty_nb": 0.05472923373541333,
+        "pull_diagonal_validation_only": -110.17312886684685,
+        "ratio_candidate_to_table21": 0.7845118168579926,
+        "scan_group": "peak",
+        "scenario_id": "published_calorimeter_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 30.513744671622554,
+        "table21_luminosity_weighted_uncertainty_nb": 0.023804426381036903,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 25.204032933647674,
+        "candidate_uncertainty_nb": 0.05011306683041936,
+        "pull_diagonal_validation_only": -95.70590622597088,
+        "ratio_candidate_to_table21": 0.8259895075115821,
+        "scan_group": "peak",
+        "scenario_id": "local_aftercut_retention_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 30.513744671622554,
+        "table21_luminosity_weighted_uncertainty_nb": 0.023804426381036903,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 31.807933345729918,
+        "candidate_uncertainty_nb": 0.06536042698682204,
+        "pull_diagonal_validation_only": 18.605275822120294,
+        "ratio_candidate_to_table21": 1.0424133022031525,
+        "scan_group": "peak",
+        "scenario_id": "generated_before_to_reconstructed_selected_efficiency_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 30.513744671622554,
+        "table21_luminosity_weighted_uncertainty_nb": 0.023804426381036903,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 10.54432313926966,
+        "candidate_uncertainty_nb": 0.07742344457635043,
+        "pull_diagonal_validation_only": -42.86195169310367,
+        "ratio_candidate_to_table21": 0.7441561061719718,
+        "scan_group": "high_scan",
+        "scenario_id": "raw_selected_rate",
+        "table21_luminosity_weighted_sigma_had_nb": 14.169504290586179,
+        "table21_luminosity_weighted_uncertainty_nb": 0.03404497257369467,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 10.754171178766818,
+        "candidate_uncertainty_nb": 0.07951663998183928,
+        "pull_diagonal_validation_only": -39.48439502206763,
+        "ratio_candidate_to_table21": 0.7589659425073598,
+        "scan_group": "high_scan",
+        "scenario_id": "published_charged_track_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 14.169504290586179,
+        "table21_luminosity_weighted_uncertainty_nb": 0.03404497257369467,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 10.570931403979637,
+        "candidate_uncertainty_nb": 0.07858145307632745,
+        "pull_diagonal_validation_only": -42.02006733477591,
+        "ratio_candidate_to_table21": 0.7460339604824897,
+        "scan_group": "high_scan",
+        "scenario_id": "published_calorimeter_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 14.169504290586179,
+        "table21_luminosity_weighted_uncertainty_nb": 0.03404497257369467,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 11.129823970379245,
+        "candidate_uncertainty_nb": 0.08177710448335425,
+        "pull_diagonal_validation_only": -34.315347468167595,
+        "ratio_candidate_to_table21": 0.7854772998497618,
+        "scan_group": "high_scan",
+        "scenario_id": "local_aftercut_retention_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 14.169504290586179,
+        "table21_luminosity_weighted_uncertainty_nb": 0.03404497257369467,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      },
+      {
+        "candidate_sigma_nb": 14.046033820520593,
+        "candidate_uncertainty_nb": 0.10346101652421513,
+        "pull_diagonal_validation_only": -1.1336040919338286,
+        "ratio_candidate_to_table21": 0.9912861828096826,
+        "scan_group": "high_scan",
+        "scenario_id": "generated_before_to_reconstructed_selected_efficiency_candidate",
+        "table21_luminosity_weighted_sigma_had_nb": 14.169504290586179,
+        "table21_luminosity_weighted_uncertainty_nb": 0.03404497257369467,
+        "table21_reference_uncertainty_model": "luminosity-weighted diagonal stat+syst reference for overlay only",
+        "table21_used_for_calibration": false,
+        "validation_only_not_correction": true
+      }
+    ]
   }
 }

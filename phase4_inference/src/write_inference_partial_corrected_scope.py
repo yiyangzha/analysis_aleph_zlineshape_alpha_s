@@ -73,6 +73,7 @@ def main() -> None:
     blinding = read_json(RESULTS / "blinding_guard.json")
     scope_status = read_json(RESULTS / "hadronic_phase4b_scope_status.json")
     gate_inputs = read_json(RESULTS / "hadronic_lineshape_gate_inputs.json")
+    scan_gate_inputs = read_json(RESULTS / "hadronic_lineshape_scan_group_inputs.json")
     gate_status = read_json(RESULTS / "hadronic_lineshape_gate_status.json")
     gate_fit = read_json(RESULTS / "hadronic_lineshape_fit_diagnostic.json")
     lineshape = read_json(P4A_RESULTS / "hadronic_lineshape_status.json")
@@ -203,6 +204,28 @@ def main() -> None:
         ]
         for row in gate_inputs["rows"]
     ]
+    scan_gate_rows = [
+        [
+            row["scan_group"],
+            row["sqrt_s_luminosity_weighted_gev"],
+            row["fixed_seed_selected_yields"]["partial_selected_count"],
+            row["published_luminosity_nb_inv_partial_sum"],
+            row["cross_section_candidates"]["generated_before_to_reconstructed_selected_efficiency_candidate"]["sigma_nb"],
+            row["table21_validation_reference"]["luminosity_weighted_sigma_had_nb"],
+            row["row_status"],
+        ]
+        for row in scan_gate_inputs["rows"]
+    ]
+    scan_gate_validation_rows = [
+        [
+            item["scan_group"],
+            item["ratio_candidate_to_table21"],
+            item["pull_diagonal_validation_only"],
+            item["table21_used_for_calibration"],
+        ]
+        for item in scan_gate_inputs["table21_validation_comparisons"]
+        if item["scenario_id"] == "generated_before_to_reconstructed_selected_efficiency_candidate"
+    ]
     gate_blocker_rows = [
         [
             row["blocker"],
@@ -216,6 +239,7 @@ def main() -> None:
         ["human gate ready", gate_status["human_gate_package_ready"]],
         ["fit diagnostic", gate_fit["fit_status"]],
         ["fit scenario", gate_fit["scenario_id"]],
+        ["fit triviality alarm", gate_fit["fit_triviality_alarm"]],
         ["reason not final", gate_fit["final_result_authorization"]["reason_not_final"]],
     ]
     covariance_rows = [
@@ -376,11 +400,19 @@ No luminosity is derived from selected counts. Published ALEPH luminosity and be
 
 ## Hadronic Lineshape Gate Attempt
 
-This continuation adds a candidate hadronic cross-section input table and a non-final toy fit diagnostic under the same fixed-seed 10 percent Phase 4b boundary. It moves beyond the previous status-only package, but the gate status remains human-gate blocked because correction/background applicability, off-peak acceptance, full covariance, and a ZFITTER-equivalent ISR-convoluted model remain incomplete.
+This continuation adds a candidate hadronic cross-section input table, a user-requested three scan-point generated-before MC efficiency path, and a non-final toy fit diagnostic under the same fixed-seed 10 percent Phase 4b boundary. It moves beyond the previous status-only package, but the gate status remains human-gate blocked because correction/background applicability, off-peak acceptance, full covariance, and a ZFITTER-equivalent ISR-convoluted model remain incomplete.
 
 {md_table(["Row", "sqrt(s) GeV", "Selected", "10 percent lumi nb^-1", "Local-eff candidate sigma nb", "Status"], gate_input_rows)}
 
 {figure_markdown(captions, "candidate_hadronic_cross_sections")}
+
+The scan-aggregate path sums fixed-seed selected yields and scaled published ALEPH Table 4 luminosities into `low_scan`, `peak`, and `high_scan`. The generated-before MC efficiency candidate brings the three aggregate cross sections near the published hadronic scale, but it remains candidate-only because the `tgenBefore` denominator semantics, correction/background applicability, off-peak acceptance, and full covariance are not reviewed as final. Table 21 is used only as a validation overlay; `table21_used_for_calibration=false` is serialized in every comparison.
+
+{md_table(["Scan group", "sqrt(s) GeV", "Selected", "10 percent lumi nb^-1", "Generated-before sigma nb", "Table 21 reference nb", "Status"], scan_gate_rows)}
+
+{md_table(["Scan group", "Ratio to Table 21", "Pull", "Table 21 used for calibration"], scan_gate_validation_rows)}
+
+{figure_markdown(captions, "candidate_hadronic_scan_group_cross_sections")}
 
 {figure_markdown(captions, "candidate_hadronic_fit_residuals")}
 
@@ -413,6 +445,7 @@ Published-input-derived `R_l`, `N_nu`, and width quantities remain external refe
 - {list_file(RESULTS / "blinding_guard.json")}: fixed-seed partial-unblinding guard and forbidden-output checklist.
 - {list_file(RESULTS / "hadronic_phase4b_scope_status.json")}: current hadronic-preparation status guard, hadronic split/yield validation verdict, and blocker table.
 - {list_file(RESULTS / "hadronic_lineshape_gate_inputs.json")}: candidate hadronic cross-section inputs, correction choices, and provenance classes.
+- {list_file(RESULTS / "hadronic_lineshape_scan_group_inputs.json")}: three scan-group aggregate candidate inputs and Table 21 validation-only comparisons.
 - {list_file(RESULTS / "hadronic_lineshape_gate_covariance.json")}: candidate covariance components and missing final-covariance ledger.
 - {list_file(RESULTS / "hadronic_lineshape_fit_diagnostic.json")}: non-final toy fit diagnostic and residuals.
 - {list_file(RESULTS / "hadronic_lineshape_gate_status.json")}: gate attempt status, blockers removed, blockers retained, and authorization guards.

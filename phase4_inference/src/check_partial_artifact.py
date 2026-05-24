@@ -34,6 +34,7 @@ REQUIRED_JSON = [
     "blinding_guard.json",
     "hadronic_phase4b_scope_status.json",
     "hadronic_lineshape_gate_inputs.json",
+    "hadronic_lineshape_scan_group_inputs.json",
     "hadronic_lineshape_gate_covariance.json",
     "hadronic_lineshape_fit_diagnostic.json",
     "hadronic_lineshape_gate_status.json",
@@ -53,6 +54,7 @@ REQUIRED_FIGURES = [
     "partial_whitened_residuals_all_scan",
     "partial_lineshape_readiness",
     "candidate_hadronic_cross_sections",
+    "candidate_hadronic_scan_group_cross_sections",
     "candidate_hadronic_fit_residuals",
     "candidate_hadronic_covariance_correlation",
 ]
@@ -210,6 +212,19 @@ def main() -> None:
         gate_status["validation"]["fit_diagnostic_status"] == "computed_diagnostic_not_final",
         "Gate fit diagnostic did not run as a non-final diagnostic",
     )
+    require(
+        gate_status["validation"]["primary_diagnostic_scenario"]
+        == "generated_before_to_reconstructed_selected_efficiency_candidate",
+        "Gate primary diagnostic scenario is not the generated-before MC candidate",
+    )
+    require(
+        gate_status["validation"]["table21_used_for_calibration"] is False,
+        "Gate Table 21 validation is marked as calibration",
+    )
+    require(
+        gate_status["validation"]["fit_triviality_alarm"] is True,
+        "Gate does not flag the three-point/three-parameter fit triviality alarm",
+    )
     require(len(gate_status["blockers_removed"]) >= 3, "Gate does not document removed status-only blockers")
     require(len(gate_status["remaining_blockers"]) >= 6, "Gate does not document remaining blockers")
     require(
@@ -230,6 +245,10 @@ def main() -> None:
         "Gate inputs fabricate local leptonic channels",
     )
     require(len(gate_inputs["rows"]) == 12, "Gate input table does not contain the 12 assigned hadronic rows")
+    require(
+        "generated_before_to_reconstructed_selected_efficiency_candidate" in gate_inputs["correction_scenarios"],
+        "Gate does not serialize the generated-before MC efficiency candidate",
+    )
     scenario_statuses = {item["status"] for item in gate_inputs["correction_scenarios"].values()}
     require(
         all("candidate" in status or "diagnostic" in status for status in scenario_statuses),
@@ -262,6 +281,7 @@ def main() -> None:
         gate_fit["final_result_authorization"]["quotes_final_mz_gamma_sigma0_had"] is False,
         "Gate fit diagnostic quotes final hadronic parameters",
     )
+    require(gate_fit["fit_triviality_alarm"] is True, "Gate fit diagnostic does not flag triviality")
     require(
         "not final" in gate_fit["final_result_authorization"]["reason_not_final"].lower(),
         "Gate fit diagnostic does not state why it is not final",
@@ -345,6 +365,8 @@ def main() -> None:
     require("moves beyond the previous status-only package" in gate_text, "Gate artifact lacks beyond-status-only framing")
     require("not a Phase 4b human-gate approval package" in gate_text, "Gate artifact does not block human gate")
     require("No final local" in gate_text, "Gate artifact lacks final-result guard")
+    require("generated-before" in gate_text, "Gate artifact does not document the generated-before candidate path")
+    require("table21_used_for_calibration=false" in gate_text, "Gate artifact lacks Table 21 validation-only guard")
     require("toy Lorentzian" in gate_text, "Gate artifact does not label the fit as toy")
     require("must not be quoted as final" in gate_text, "Gate artifact does not block final parameter quoting")
     log.info("Phase 4b partial artifact checks passed")
