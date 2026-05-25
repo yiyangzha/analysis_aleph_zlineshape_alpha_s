@@ -2500,6 +2500,27 @@ compliance.
   `Gamma_l`, local `N_nu`, and local alpha_s remain unauthorized until the
   relevant downstream gate passes.
 
+## 2026-05-25 UTC - Reference-input Phase 4b hadronic validation
+
+- Implemented `reference_input_hadronic_20260525T`, the active
+  three-energy-point reference-input hadronic lineshape validation path.
+- Added `phase4_inference/src/p4b_reference_input_lineshape.py` and
+  `phase4_inference/src/plot_p4b_reference_input_lineshape.py`.
+- Reused the fixed-seed 10 percent selected archived hadronic yields and the
+  three scan-group inputs from `p4b_hadronic_lineshape_gate.py`.
+- Retired the v6 row-level fit from the active `pixi run p4b` and `pixi run
+  all` chains; the v6 tasks remain callable manually as audit history.
+- Nominal reference-input validation uses published effective
+  correction/coverage inputs and a leading-log ISR-convolved Breit-Wigner
+  template with published ALEPH `M_Z` and `Gamma_Z` fixed. It gives chi2/ndf =
+  4.04865/2 and p = 0.132083. The fitted normalization is an ISR-template
+  amplitude, not the deconvolved LEP `sigma0_had` pseudo-observable.
+- Local generated-before MC alone gives chi2/ndf = 55.8236/2 and p =
+  7.55e-13, so the output explicitly records the required published external
+  correction factors instead of claiming the local MC candidate is sufficient.
+- Updated `INFERENCE_PARTIAL.md`, the Phase 4b checker, and `pixi.toml` for
+  the corrected reference-input contract. `pixi run p4b-check` passes.
+
 ## 2026-05-25 UTC - Targeted EDM4hep/Mini-DST schema bridge extension
 
 - Executed targeted Phase 4b input-recovery executor extension session

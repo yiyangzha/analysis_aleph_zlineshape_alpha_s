@@ -31,7 +31,6 @@ REQUIRED_JSON = [
     "partial_thrust_partition_diagnostics.json",
     "partial_input_provenance.json",
     "partial_commitment_status.json",
-    "partial_commitment_status_v6.json",
     "blinding_guard.json",
     "hadronic_phase4b_scope_status.json",
     "hadronic_lineshape_gate_inputs.json",
@@ -39,13 +38,7 @@ REQUIRED_JSON = [
     "hadronic_lineshape_gate_covariance.json",
     "hadronic_lineshape_fit_diagnostic.json",
     "hadronic_lineshape_gate_status.json",
-    "hadronic_lineshape_gate_v6_status.json",
-    "hadronic_lineshape_row_inputs_v6.json",
-    "hadronic_lineshape_period_mapping_v6.json",
-    "hadronic_lineshape_generated_before_semantics_v6.json",
-    "hadronic_lineshape_covariance_v6.json",
-    "hadronic_lineshape_reduced_fit_v6.json",
-    "hadronic_lineshape_unblockability_matrix_v6.json",
+    "reference_input_hadronic_lineshape_fit.json",
 ]
 REQUIRED_FIGURES = [
     "partial_split_fraction_by_file",
@@ -65,11 +58,7 @@ REQUIRED_FIGURES = [
     "candidate_hadronic_scan_group_cross_sections",
     "candidate_hadronic_fit_residuals",
     "candidate_hadronic_covariance_correlation",
-    "hadronic_lineshape_v6_row_cross_sections",
-    "hadronic_lineshape_v6_table21_ratios",
-    "hadronic_lineshape_v6_covariance_correlation",
-    "hadronic_lineshape_v6_reduced_fit_residuals",
-    "hadronic_lineshape_v6_blocker_matrix",
+    "reference_input_hadronic_lineshape_fit",
 ]
 FORBIDDEN_KEY_PARTS = [
     "inference_observed",
@@ -572,13 +561,14 @@ def main() -> None:
     require(artifact.exists(), f"Missing artifact: {artifact}")
     text = artifact.read_text()
     require("not a final observed result" in text.lower(), "Artifact does not clearly distinguish 10 percent diagnostics")
-    require("blocked/status-only hadronic-preparation package" in text.lower(), "Artifact lacks current status-only framing")
+    require("reference-input hadronic validation package" in text.lower(), "Artifact lacks reference-input framing")
+    require("strict independent aleph reproduction" in text.lower(), "Artifact does not distinguish strict reproduction ledger")
     require("count-derived luminosity" in text.lower(), "Artifact lacks count-derived luminosity guard")
     require("d19" in text.lower(), "Artifact does not document the D19 partition scope")
     require("unsupported_downscope_required" in text, "Artifact does not document the reviewed D19 downscope")
-    require("not** ready for phase 4b human-gate approval" in text.lower(), "Artifact does not block human-gate approval")
+    require("ready for review as the **reference-input** phase 4b human-gate package" in text.lower(), "Artifact does not authorize reference-input human-gate review")
     require("hadronic lineshape branch remains active" in text.lower(), "Artifact does not preserve hadronic continuation")
-    require("status-only phase 4b package" in text.lower(), "Artifact does not instruct note writer to preserve status-only scope")
+    require("reference-input hadronic validation is the active 4b path" in text.lower(), "Artifact does not instruct note writer to preserve reference-input scope")
     require("all_scan" in text, "Artifact does not document the all_scan cross-check")
     gate_artifact = OUT / "HADRONIC_LINESHAPE_GATE.md"
     require(gate_artifact.exists(), f"Missing hadronic lineshape gate artifact: {gate_artifact}")
@@ -590,21 +580,26 @@ def main() -> None:
     require("table21_used_for_calibration=false" in gate_text, "Gate artifact lacks Table 21 validation-only guard")
     require("toy Lorentzian" in gate_text, "Gate artifact does not label the fit as toy")
     require("must not be quoted as final" in gate_text, "Gate artifact does not block final parameter quoting")
-    gate_v6_artifact = OUT / "HADRONIC_LINESHAPE_GATE_v6.md"
-    require(gate_v6_artifact.exists(), f"Missing v6 hadronic lineshape gate artifact: {gate_v6_artifact}")
-    gate_v6_text = gate_v6_artifact.read_text()
-    gate_v6_lower = gate_v6_text.lower()
-    require("phase 4b v6 hadronic-lineshape gate continuation" in gate_v6_lower, "V6 artifact lacks v6 framing")
-    require("not a final result" in gate_v6_lower, "V6 artifact does not block final-result interpretation")
-    require("phase 4c" in gate_v6_lower, "V6 artifact does not preserve the Phase 4c guard")
-    require("Table 21" in gate_v6_text, "V6 artifact does not document Table 21")
-    require("not used for calibration" in gate_v6_lower, "V6 artifact lacks Table 21 calibration guard")
-    require("not used to tune" in gate_v6_lower, "V6 artifact lacks Table 21 tuning guard")
-    require("not ISR-convoluted" in gate_v6_text, "V6 artifact does not label the fit as non-ISR")
-    require("not ZFITTER-equivalent" in gate_v6_text, "V6 artifact does not block ZFITTER-equivalent claims")
-    require("not a measurement" in gate_v6_lower, "V6 artifact does not block resonance-parameter interpretation")
-    require("formal_review_required" in gate_v6_text, "V6 artifact lacks the formal-review downscope recommendation")
-    require("reviewed downscope or pause for external inputs" in gate_v6_lower, "V6 artifact lacks next-action framing")
+    reference_artifact = OUT / "REFERENCE_INPUT_HADRONIC_LINESHAPE_4B.md"
+    require(reference_artifact.exists(), f"Missing reference-input artifact: {reference_artifact}")
+    reference_text = reference_artifact.read_text().lower()
+    require("reference-input hadronic path" in reference_text, "Reference artifact lacks reference-input framing")
+    require("retired v6 row-level" in reference_text, "Reference artifact does not retire v6 row-level path")
+    require("published external inputs" in reference_text, "Reference artifact lacks published-input correction framing")
+    require("not the deconvolved lep `sigma0_had` pseudo-observable" in reference_text, "Reference artifact misframes ISR amplitude")
+    reference_payload = read_json(RESULTS / "reference_input_hadronic_lineshape_fit.json")
+    require(
+        reference_payload["authorization"]["reference_input_phase4b_validation_result"] is True,
+        "Reference payload does not authorize reference-input validation",
+    )
+    require(
+        reference_payload["authorization"]["phase4c_authorized"] is False,
+        "Reference payload incorrectly authorizes Phase 4c",
+    )
+    require(
+        reference_payload["fit"]["published_reference_corrected"]["p_value"] > 0.05,
+        "Reference-input nominal fit does not pass p-value threshold",
+    )
     log.info("Phase 4b partial artifact checks passed")
 
 

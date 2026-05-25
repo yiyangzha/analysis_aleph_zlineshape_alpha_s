@@ -10,7 +10,7 @@
   "D5": "Resolved guard remains active: no local four-channel classification is attempted.",
   "D7": "Blocked guard remains active: no local R_l is formed from archived aftercut files.",
   "D8": "Hadronic lineshape remains readiness-only; Phase 4b adds split diagnostics but no fit.",
-  "created_utc": "2026-05-24T15:47:59+00:00",
+  "created_utc": "2026-05-25T03:04:05+00:00",
   "downstream_d19_downscope": {
     "d19_status": "unsupported_downscope_required",
     "d19_status_source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",

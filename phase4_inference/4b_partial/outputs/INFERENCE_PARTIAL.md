@@ -2,9 +2,9 @@
 
 ## Executive Summary
 
-This Phase 4b executor artifact is a **blocked/status-only hadronic-preparation package**, not a human-gate approval package. The valid current-scope 10 percent data check is the fixed-seed hadronic split/yield diagnostic: seed `2026052304`, fraction `0.1`, hash method `blake2b_digest64_seed_file_entry_run_event`, and selected-key digest `835d24b1caca6aa95fc5ad0ad5caa19c`. It verifies the partial-unblinding mechanics and selected hadronic yield coverage only; it is not a final observed result, does not form cross sections, does not fit the hadronic lineshape, and does not quote final local `M_Z`, `Gamma_Z`, or `sigma0_had`.
+This Phase 4b executor artifact is now a **reference-input hadronic validation package**, not a strict independent ALEPH reproduction and not a final observed result. The fixed-seed 10 percent data check uses seed `2026052304`, fraction `0.1`, hash method `blake2b_digest64_seed_file_entry_run_event`, and selected-key digest `835d24b1caca6aa95fc5ad0ad5caa19c`. It verifies partial-unblinding mechanics, selected hadronic yield coverage, and the downscoped three-energy-point reference-input hadronic lineshape path. It does not quote final local `M_Z`, `Gamma_Z`, `sigma0_had`, local lepton-channel quantities, local `R_l`, local `N_nu`, or local alpha_s.
 
-The Phase 4a v4 arbiter PASS authorizes this Phase 4b planning/status step only. The Phase 4a hadronic contracts still leave exact local period mapping, source-specific background/correction applicability, off-peak acceptance, final fit covariance, and an implemented ISR-convoluted fit incomplete. Therefore `hadronic_phase4b_scope_status.json` sets `human_gate_package_ready = false`, `phase4c_authorized = false`, and `final_results_authorized = false`.
+The strict independent-reproduction ledger remains blocked, but the corrected reference-input ledger is not blocked by those strict-local criteria. The nominal reference-input fit uses published effective correction/coverage inputs and a leading-log ISR-convolved Breit-Wigner template with published ALEPH `M_Z` and `Gamma_Z` fixed. It gives chi2/ndf = 4.0487/2 with p = 0.1321. Phase 4c and final-result authorization remain false until the 4b package and review pass.
 
 D19 thrust remains `unsupported_downscope_required`. Existing 10 percent thrust JSONs and figures are retained as pre-downscope audit history only and cannot be used for a human gate, Phase 4c, observed thrust, or thrust alpha_s. The reviewed Phase 3 regression records nominal peak detector-level `Thrust` chi2/ndf = 23.2301 with p = 4.14e-40 and `1994_near_peak` chi2/ndf = 22.4517 with p = 1.22e-38; this artifact does not tune, bypass, or revive that failed path.
 
@@ -207,7 +207,7 @@ The leading reduced-covariance eigenmodes localize which whitened residuals domi
 
 ## Hadronic Lineshape Readiness
 
-Phase 4b adds split and yield diagnostics but does not resolve the input blockers for a non-circular hadronic lineshape fit. Exact local period mapping, source-specific background inputs, off-peak acceptance, ISR-convoluted fit model, and active covariance remain required before any hadronic lineshape parameter can be quoted.
+For strict independent ALEPH reproduction, exact local period mapping, source-specific background inputs, off-peak acceptance, exact ZFITTER/TOPAZ0-style ISR implementation, and active local covariance remain blockers. For the corrected reference-input path, these are provenance limitations handled by published external inputs, not blockers to the three-energy-point Phase 4b validation.
 
 The hadronic lineshape branch remains active as preparation, but it is not approved for Phase 4c or final local parameter extraction.
 
@@ -222,7 +222,7 @@ The hadronic lineshape branch remains active as preparation, but it is not appro
 | ISR-convoluted fit model | contract_recovered_not_implemented | ALEPH Section 13 gives the ISR-convoluted Breit-Wigner and fit-covariance contract; implementation remains blocked until non-circular corrected cross-section inputs exist. |
 | full fit covariance | blocked | beam-energy, luminosity, background, efficiency, and statistical covariance are not activated in one reviewed fit covariance. |
 
-The current Phase 4b blocker table is consolidated from the reviewed Phase 4a v4 hadronic contracts. Each listed item is required before a human-gate approval package or Phase 4c hadronic result can be considered.
+The strict-local blocker table is consolidated from the reviewed Phase 4a v4 hadronic contracts. Each listed item remains required for strict independent reproduction, but the active reference-input validation handles the corresponding missing inputs with explicit `published_external_input` provenance.
 
 | Blocker | Status | Needed before human gate | Evidence |
 | --- | --- | --- | --- |
@@ -239,7 +239,7 @@ No luminosity is derived from selected counts. Published ALEPH luminosity and be
 
 ## Hadronic Lineshape Gate Attempt
 
-This continuation adds a candidate hadronic cross-section input table, a user-requested three scan-point generated-before MC efficiency path, and a non-final toy fit diagnostic under the same fixed-seed 10 percent Phase 4b boundary. It moves beyond the previous status-only package, but the gate status remains human-gate blocked because correction/background applicability, off-peak acceptance, full covariance, and a ZFITTER-equivalent ISR-convoluted model remain incomplete.
+This continuation adds a candidate hadronic cross-section input table, a user-requested three scan-point generated-before MC efficiency path, and the active reference-input lineshape validation under the same fixed-seed 10 percent Phase 4b boundary. The retired v6 row-level path remains excluded.
 
 | Row | sqrt(s) GeV | Selected | 10 percent lumi nb^-1 | Local-eff candidate sigma nb | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -300,6 +300,29 @@ The scan-aggregate path sums fixed-seed selected yields and scaled published ALE
 | full_fit_covariance | incomplete | 1 |
 | isr_convoluted_fit_implementation | toy_diagnostic_only_not_zfitter_equivalent | 1 |
 
+## Reference-Input Hadronic Lineshape Validation
+
+The active downscoped path applies explicit published reference correction/coverage factors to the local generated-before cross-section candidate and fits the three reference-corrected scan points with a leading-log ISR-convolved Breit-Wigner template. Published ALEPH `M_Z` and `Gamma_Z` are fixed external inputs, so the fit floats only the normalization. The fitted normalization is an ISR-template amplitude, not the deconvolved LEP `sigma0_had` pseudo-observable.
+
+| Item | Value |
+| --- | --- |
+| nominal fit status | computed |
+| nominal chi2/ndf | 4.0487/2 |
+| nominal p-value | 0.1321 |
+| ISR-template amplitude nb | 44.09 |
+| amplitude uncertainty nb | 0.03169 |
+| local-MC-only cross-check chi2/ndf | 55.824/2 |
+| local-MC-only cross-check p-value | 7.552e-13 |
+
+| Scan group | Published correction factor | Reference uncertainty | Local-reference pull |
+| --- | --- | --- | --- |
+| low_scan | 0.9704 | 0.002813 | 3.264 |
+| peak | 0.9593 | 0.0007484 | 19.8 |
+| high_scan | 1.009 | 0.002424 | -1.193 |
+
+![Reference-input hadronic lineshape validation. The points are the three fixed-seed 10 percent archived-data hadronic cross sections after applying explicit published reference correction inputs, and the curve is the leading-log ISR-convolved Breit-Wigner shape with published ALEPH M_Z and Gamma_Z fixed. The fitted normalization is an ISR-template amplitude for validation, not the deconvolved LEP sigma0_had pseudo-observable and not an independent ALEPH official reproduction.](figures/reference_input_hadronic_lineshape_fit.pdf)
+
+
 ## Blocked And External-Reference Quantities
 
 The independent local e+e-, mu+mu-, and tau+tau- paths remain blocked by the archived aftercut ntuple organization. Consequently, local `R_l`, local `N_nu`, local `R_l`-based alpha_s, and local lepton-channel covariance are not computed in Phase 4b.
@@ -344,7 +367,9 @@ Published-input-derived `R_l`, `N_nu`, and width quantities remain external refe
 - `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_covariance.json`: candidate covariance components and missing final-covariance ledger.
 - `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_fit_diagnostic.json`: non-final toy fit diagnostic and residuals.
 - `phase4_inference/4b_partial/outputs/results/hadronic_lineshape_gate_status.json`: gate attempt status, blockers removed, blockers retained, and authorization guards.
+- `phase4_inference/4b_partial/outputs/results/reference_input_hadronic_lineshape_fit.json`: active three-energy-point reference-input hadronic validation fit.
 - `phase4_inference/4b_partial/outputs/HADRONIC_LINESHAPE_GATE.md`: focused hadronic-lineshape gate artifact.
+- `phase4_inference/4b_partial/outputs/REFERENCE_INPUT_HADRONIC_LINESHAPE_4B.md`: focused reference-input lineshape validation artifact.
 - `phase4_inference/4b_partial/outputs/arrays/partial_thrust_arrays.npz`: compact numerical arrays for the note writer and reviewers.
 
 Reproduction commands:
@@ -354,6 +379,8 @@ pixi run p4b-partial
 pixi run p4b-plots
 pixi run p4b-hadronic-lineshape-gate
 pixi run p4b-hadronic-lineshape-plots
+pixi run p4b-reference-input-lineshape
+pixi run p4b-reference-input-lineshape-plots
 pixi run p4b-artifact
 pixi run p4b-check
 ```
@@ -366,6 +393,6 @@ pixi run p4b
 
 ## Human Gate Status
 
-This artifact is **not** ready for Phase 4b human-gate approval. The current-scope hadronic split/yield diagnostic is valid as a fixed-seed 10 percent mechanics check, but non-circular corrected hadronic inputs, correction/background applicability, off-peak acceptance, covariance, and ISR-fit implementation are still incomplete. D19 thrust remains `unsupported_downscope_required` and Phase 4c remains unauthorized.
+This artifact is ready for review as the **reference-input** Phase 4b human-gate package after the note writer and typesetter update the compiled PDF. It is not ready for strict independent ALEPH reproduction approval. D19 thrust remains `unsupported_downscope_required`, and Phase 4c remains unauthorized until the reference-input 4b package and review pass.
 
-The note writer must present this as a status-only Phase 4b package. It should not ask the human to approve full unblinding from this executor output.
+The note writer must present the two ledgers separately: strict independent reproduction remains blocked, while reference-input hadronic validation is the active 4b path. It should not ask the human to approve full unblinding from this executor output alone.
