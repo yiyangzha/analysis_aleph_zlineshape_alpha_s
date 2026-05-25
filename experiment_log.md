@@ -2496,6 +2496,26 @@ compliance.
   local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final alpha_s was
   produced or authorized.
 
+## Phase 5 Sub-task 2: Final AN Writing, 2026-05-25
+
+- Wrote `phase5_documentation/outputs/ANALYSIS_NOTE_5_PLAN.md` before drafting
+  the final note.
+- Produced `phase5_documentation/outputs/ANALYSIS_NOTE_5_v1.md` for the
+  corrected reference-input hadronic archived-data analysis. The active result
+  remains the local selected-yield full-data check plus published-reference
+  ISR-convolved Breit-Wigner closure. Strict independent ALEPH reproduction
+  remains a documented limitation; the v6 row-level candidate fit is retired;
+  D19 thrust remains blocked/audit-only.
+- Updated `phase5_documentation/outputs/references.bib` by copying the complete
+  relevant existing Phase 4 reference entries. No new references were invented.
+- Updated `phase5_documentation/logs/note_writer_5_v1_20260525T.md` with the
+  plan, draft, checks, and residual limitation notes.
+- Checks run: Phase 5 automated markdown content gates PASS; figure reference
+  check PASS with 28 unique figure references and 0 missing files; figure
+  caption sentence-count check PASS; `git diff --check` PASS.
+- PDF compilation was not run in this sub-task by design; typesetting and PDF
+  visual review are deferred to the Phase 5 typesetter sub-task.
+
 ## 2026-05-25 - Phase 5 figure aggregation
 
 - Produced the Phase 5 Sub-task 1 plan at
