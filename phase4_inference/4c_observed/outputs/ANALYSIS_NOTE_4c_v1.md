@@ -24,6 +24,13 @@ full counts with split pulls of 0.775, 0.164, and 0.121 respectively. The
 nominal line-shape fit remains a published-reference closure with
 $\chi^2/\mathrm{ndf}=4.04865/2$ and $p=0.132083$; it is not an independent
 archived-data cross-section validation and not an ALEPH official reproduction.
+The corrected-scope Codex ref-method branch additionally fits locally
+corrected hadronic cross sections and obtains
+$M_Z=91.17942$ ± 0.00290 GeV, $\Gamma_Z=2.47105$ ± 0.00430 GeV, and
+$\sigma^0_{had}=41.4817$ ± 0.0297 nb. The derived
+$N_\nu=2.994$ ± 0.008 and $\alpha_s(M_Z)=0.1213$ ± 0.0064 use published
+$R_l$ inputs, not a local lepton-channel measurement. The separate Codex
+thrust-template result gives $\alpha_s(M_Z)=0.12556$ ± 0.00298.
 
 # Change Log {-}
 
@@ -33,27 +40,39 @@ archived-data cross-section validation and not an ALEPH official reproduction.
 - Compares full selected yields to the fixed-seed 10 percent Phase 4b sample.
 - Keeps the nominal line-shape fit as a published-reference closure rather
   than an independent archived-data cross-section measurement.
-- Keeps strict independent reproduction, local lepton quantities, local
-  alpha-s, D19 thrust, full final unblinding, and final physics results
-  unauthorized.
+- Adds the Codex ref-method hadronic lineshape result and its published-input
+  derived $N_\nu$ and $R_l$ alpha-s values.
+- Adds the Codex hadronic thrust-template alpha-s result from the reopened
+  peak-partition unfolding.
+- Keeps strict independent reproduction, local lepton quantities, independent
+  local `R_l`, independent local `Gamma_l`, and official-style D19
+  event-shape reproduction unauthorized.
 
 # Scope And Authorization
 
 Phase 4c proceeds under the recorded Phase 4b human-gate approval for the
 reference-input hadronic path. This approval is narrow: it authorizes the
 full-data selected-yield check and the corresponding published-reference
-closure only. It does not authorize strict independent reproduction, local
-e+e-, mu+mu-, or tau+tau- channels, local `R_l`, local `Gamma_l`, local `N_nu`,
-local alpha-s, D19 thrust, or final physics results.
+closure only. The corrected-scope continuation also records a Codex
+ref-method hadronic measurement and a Codex thrust-template measurement. It
+does not authorize strict independent reproduction, local e+e-, mu+mu-, or
+tau+tau- channels, local `R_l`, local `Gamma_l`, local lepton-derived `N_nu`,
+or independent local `R_l` alpha-s.
 
 | Quantity | Provenance | Role |
 |---|---|---|
-| Full selected hadronic yields | archived data | Three scan-group data vector |
-| Local generated-before MC candidate | MC | Cross-check of local correction support |
-| Published luminosities and reference cross sections | published input | Reference-input normalization and closure |
-| Fixed ALEPH $M_Z$ and $\Gamma_Z$ | published input | Fixed line-shape shape parameters |
-| ISR-convolved Breit-Wigner template | theory | Closure model |
-| CODATA 2018 constants | theory | Alpha(0) and electron mass in the leading-log radiator |
+| Full selected hadronic yields | measured_from_archived_data | Three scan-group data vector |
+| Thrust detector-level distribution | measured_from_archived_data | Codex thrust-template input |
+| Local generated-before MC candidate | measured_from_MC | Cross-check of local correction support |
+| Local MC selection efficiency | measured_from_MC | Codex ref-method correction input |
+| MC thrust response and model covariance | measured_from_MC | Codex thrust unfolding input |
+| Published luminosities and reference cross sections | published_external_input | Reference-input normalization and closure |
+| Published background and ISR-acceptance inputs | published_external_input | Codex ref-method correction input |
+| Published $R_l$ and $R_\nu/R_l$ | published_external_input | Derived $N_\nu$ and $R_l$ alpha-s inputs |
+| Fixed ALEPH $M_Z$ and $\Gamma_Z$ | published_external_input | Fixed line-shape closure parameters |
+| ISR-convolved Breit-Wigner template | theory_input | Closure and Codex ref-method model |
+| CODATA 2018 constants | theory_input | Alpha(0) and electron mass in the leading-log radiator |
+| QCD $R_l$ inversion | theory_input | Published-input alpha-s transformation |
 
 : Provenance ledger for the Phase 4c reference-input full-data check. The
 machine-readable labels are `measured_from_archived_data`, `measured_from_MC`,
@@ -139,14 +158,86 @@ fit is a published-reference model-plumbing closure, not an independent
 archived-data cross-section validation or final ALEPH
 reproduction.](figures/reference_input_hadronic_lineshape_fit_full.pdf){#fig:p4c-lineshape}
 
+# Codex Ref-Method Hadronic Measurement
+
+The Codex ref-method branch applies the method specified in `ref.pdf` to local
+selected hadronic yields. Claude denotes the result transcribed from `ref.pdf`;
+Codex denotes the result computed in this analysis. This branch uses local
+selected counts and local MC selection efficiency, with published luminosities,
+background fractions, ISR-acceptance convention, and $R_l$ inputs.
+
+| Scan group | $\sqrt{s}$ GeV | Selected | $\sigma_{had}$ nb |
+|---|---:|---:|---:|
+| low scan | 89.436 | 123,613 | 8.86372 ± 0.02521 |
+| peak | 91.234 | 2,575,629 | 27.48787 ± 0.01713 |
+| high scan | 92.991 | 190,301 | 12.97012 ± 0.02973 |
+
+: Codex corrected cross sections using the method specified in `ref.pdf`.
+The selected counts are measured from archived data; luminosities,
+backgrounds, and ISR-acceptance factors are published external inputs.
+{#tbl:p4c-codex-cross-sections}
+
+| Quantity | Codex value |
+|---|---:|
+| $M_Z$ | 91.17942 ± 0.00290 GeV |
+| $\Gamma_Z$ | 2.47105 ± 0.00430 GeV |
+| $\sigma^0_{had}$ | 41.4817 ± 0.0297 nb |
+| $N_\nu$ | 2.994 ± 0.008 |
+| $\alpha_s(M_Z)$ from $R_l$ | 0.1213 ± 0.0064 |
+
+: Codex ref-method lineshape and derived quantities. The three-parameter
+lineshape fit has three points and three floating parameters, so it has
+`ndf = 0`; the derived $N_\nu$ and $R_l$ alpha-s rows use published $R_l$
+inputs and are not independent local lepton-channel results.
+{#tbl:p4c-codex-ref-method}
+
+# Codex Hadronic Thrust-Template Measurement
+
+The reopened hadronic thrust path uses the peak-partition detector-level
+$\tau=1-T$ distribution from archived data and the Phase 4a MC
+detector-to-particle response. Four iterations of iterative Bayesian
+unfolding define the nominal corrected shape, and an OPAL-style bin-by-bin
+correction is retained as the method cross-check. The alpha-s result is a
+linearized local thrust-template estimate, not an NNLO+NLLA precision
+event-shape fit.
+
+| Quantity | Codex value |
+|---|---:|
+| selected peak thrust entries | 2,444,238 |
+| unfolded mean $\tau$ | 0.06869 |
+| MC truth reference mean $\tau$ | 0.06948 |
+| bin-by-bin corrected mean $\tau$ | 0.06860 |
+| $\alpha_s(M_Z)$ thrust template | 0.12556 ± 0.00298 |
+
+: Codex observed thrust-template result. The dominant uncertainty is the
+effective PYTHIA6/JETSET-like template alpha-s input, not the data-statistical
+component. {#tbl:p4c-codex-thrust}
+
+![Full-data observed thrust unfolding. The detector-level peak-partition
+distribution from archived ALEPH data is unfolded with the Phase 4a MC
+response using four iterations of iterative Bayesian unfolding. The bin-by-bin
+corrected curve is shown as a method cross-check, and the ratio panel displays
+the IBU-to-bin-by-bin comparison.](figures/observed_thrust_unfolded_distribution.pdf){#fig:p4c-observed-thrust-unfolded}
+
+![Observed thrust unfolding method shift. Points show the difference between
+the IBU unfolded density and the OPAL-style bin-by-bin corrected density in
+each tau bin. The uncertainties are the total covariance diagonal from data
+unfolding toys plus the carried Phase 4a MC model covariance.](figures/observed_thrust_unfolding_method_shift.pdf){#fig:p4c-observed-thrust-method}
+
+![Thrust-template alpha-s context. The first row is Codex's linearized template
+estimate from the unfolded mean tau using local archived data and local MC. The
+remaining rows are published external comparison values and are not used as
+Codex fitted inputs.](figures/observed_thrust_alpha_s_context.pdf){#fig:p4c-observed-thrust-alpha-s}
+
 # Boundaries For Phase 5
 
 Phase 4c establishes that the approved reference-input full-data selected-yield
-check is internally consistent with the Phase 4b split and with the published
-reference closure. It does not establish a strict independent ALEPH
-reproduction. Phase 5 may document this result as a reference-input validation
-only, with the strict-local blockers preserved as limitations and not silently
-converted into final physics claims.
+check is internally consistent with the Phase 4b split and with the
+published-reference closure. It also records the Codex ref-method hadronic
+lineshape result, the published-input-derived $N_\nu$ and $R_l$ alpha-s rows,
+and the Codex thrust-template alpha-s result. It does not establish a strict
+independent ALEPH reproduction. Phase 5 may document these results only with
+their provenance labels and strict-local blockers preserved as limitations.
 
 # Reproduction
 

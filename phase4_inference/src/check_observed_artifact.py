@@ -44,6 +44,8 @@ def main() -> None:
     require((RESULTS / "full_hadronic_scan_group_inputs.json").exists(), "Missing full scan-group JSON")
     require((RESULTS / "full_hadronic_candidate_covariance.json").exists(), "Missing covariance JSON")
     require((RESULTS / "reference_input_observed_hadronic.csv").exists(), "Missing compact CSV")
+    ref_method_path = RESULTS / "codex_ref_method_measurement.json"
+    require(ref_method_path.exists(), "Missing Codex ref-method measurement JSON")
     require((OUT / "INFERENCE_OBSERVED.md").exists(), "Missing INFERENCE_OBSERVED.md")
     require((OUT / "figure_captions.json").exists(), "Missing figure captions")
 
@@ -98,6 +100,30 @@ def main() -> None:
     local_fit = payload["fit"]["local_generated_before_candidate"]
     require(local_fit["full_covariance_used"] is True, "Local candidate cross-check does not use candidate covariance")
 
+    ref_method = read_json(ref_method_path)
+    require(ref_method["result_label"] == "Codex", "Ref-method result is not labelled Codex")
+    require(ref_method["ref_pdf_result_label"] == "Claude", "ref.pdf comparison result is not labelled Claude")
+    ref_scope = ref_method["scope"]
+    require(ref_scope["hadronic_lineshape_parameters_measured"] is True, "Codex lineshape measurement not declared")
+    require(
+        ref_scope["lineshape_fit_uses_local_selected_hadronic_yields"] is True,
+        "Codex lineshape fit does not declare local selected-yield input",
+    )
+    for key in [
+        "independent_local_lepton_measurement",
+        "independent_local_R_l_measurement",
+        "independent_local_Gamma_l_measurement",
+        "independent_ALEPH_official_reproduction",
+    ]:
+        require(ref_scope[key] is False, f"Forbidden ref-method scope claim: {key}")
+    ref_provenance = set(ref_method["input_provenance"].values())
+    require(ref_provenance.issubset(allowed), f"Unexpected ref-method provenance labels: {ref_provenance - allowed}")
+    for key in ["M_Z", "Gamma_Z", "sigma0_had"]:
+        require(ref_method["lineshape_fit"]["parameters"][key]["value"] > 0, f"Missing positive {key}")
+        require(ref_method["lineshape_fit"]["parameters"][key]["stat_uncertainty"] > 0, f"Missing {key} uncertainty")
+    require(ref_method["derived_N_nu"]["value"] > 0, "Missing positive derived N_nu")
+    require(ref_method["alpha_s_from_R_l"]["value"] > 0, "Missing positive R_l alpha-s")
+
     captions = read_json(OUT / "figure_captions.json")
     for name in REQUIRED_FIGURES:
         require((FIG / f"{name}.pdf").exists(), f"Missing PDF figure {name}")
@@ -110,6 +136,8 @@ def main() -> None:
     require("not an independent" in lower, "Artifact lacks independent-validation guard")
     require("not an official aleph reproduction" in lower or "not an official" in lower, "Artifact lacks ALEPH guard")
     require("local alpha-s" in lower, "Artifact lacks alpha-s guard")
+    require("codex" in lower, "Artifact lacks Codex result label")
+    require("claude" in lower, "Artifact lacks Claude comparison label")
     log.info("Phase 4c observed artifact checks passed")
 
 

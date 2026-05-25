@@ -52,6 +52,8 @@ def figure(name: str, captions: dict[str, str]) -> str:
 def main() -> None:
     payload = read_json(RESULTS / "reference_input_observed_hadronic.json")
     captions = read_json(OUT / "figure_captions.json")
+    ref_method_path = RESULTS / "codex_ref_method_measurement.json"
+    ref_method = read_json(ref_method_path) if ref_method_path.exists() else None
     thrust_path = RESULTS / "observed_thrust_result.json"
     thrust = read_json(thrust_path) if thrust_path.exists() else None
     scan_inputs = payload["scan_inputs"]
@@ -97,6 +99,67 @@ def main() -> None:
         ["local generated-before cross-check chi2/ndf", f"{fmt(local_fit['chi2'])}/{local_fit['ndf']}"],
         ["local generated-before cross-check p-value", local_fit["p_value"]],
     ]
+    ref_method_section = ""
+    if ref_method is not None:
+        ref_fit = ref_method["lineshape_fit"]
+        nnu = ref_method["derived_N_nu"]
+        alpha_rl = ref_method["alpha_s_from_R_l"]
+        input_rows = [
+            [
+                row["scan_group"],
+                row["sqrt_s_gev"],
+                row["selected_count"],
+                row["luminosity_nb_inv"],
+                row["total_efficiency"],
+                row["background_fraction"],
+                row["sigma_had_nb"],
+                row["stat_uncertainty_nb"],
+            ]
+            for row in ref_method["ref_method_inputs"]["rows"]
+        ]
+        result_rows = [
+            [
+                "M_Z",
+                f"{fmt(ref_fit['parameters']['M_Z']['value'])} +/- {fmt(ref_fit['parameters']['M_Z']['stat_uncertainty'])} GeV",
+            ],
+            [
+                "Gamma_Z",
+                f"{fmt(ref_fit['parameters']['Gamma_Z']['value'])} +/- {fmt(ref_fit['parameters']['Gamma_Z']['stat_uncertainty'])} GeV",
+            ],
+            [
+                "sigma0_had",
+                f"{fmt(ref_fit['parameters']['sigma0_had']['value'])} +/- {fmt(ref_fit['parameters']['sigma0_had']['stat_uncertainty'])} nb",
+            ],
+            ["N_nu published-input derived", f"{fmt(nnu['value'])} +/- {fmt(nnu['total_uncertainty'])}"],
+            [
+                "alpha_s(M_Z) from published R_l",
+                f"{fmt(alpha_rl['value'])} +/- {fmt(alpha_rl['total_uncertainty'])}",
+            ],
+        ]
+        ref_method_section = f"""
+## Codex Ref-Method Hadronic Measurement
+
+Codex also applies the method specified in `ref.pdf` to the local selected
+hadronic yields. Claude denotes the results transcribed from `ref.pdf`; Codex
+denotes the results computed here. This branch uses archived selected hadronic
+counts and the local MC selection-retention efficiency, with published
+luminosities, background fractions, ISR-acceptance convention, and `R_l` inputs.
+It is therefore a reference-input hadronic measurement, not a strict
+independent ALEPH four-channel reproduction.
+
+{md_table(["Scan group", "sqrt(s) GeV", "Selected", "L nb^-1", "Efficiency", "Background", "Sigma nb", "Stat unc nb"], input_rows)}
+
+The three-parameter ISR-convolved Breit-Wigner fit has three data points and
+three floating parameters, so `ndf = 0` and the fit has no goodness-of-fit
+degree of freedom. The parameter values are still the Codex method-matched
+lineshape extraction from the corrected cross-section vector.
+
+{md_table(["Quantity", "Codex value"], result_rows)}
+
+The `N_nu` and `alpha_s(M_Z)` rows are derived quantities using published `R_l`
+and related electroweak/QCD inputs. They are not independent local lepton,
+`R_l`, or `Gamma_l` measurements.
+"""
     thrust_section = ""
     if thrust is not None:
         alpha_s = thrust["alpha_s_M_Z_from_thrust"]
@@ -144,18 +207,19 @@ event-shape fit.
 
 This Phase 4c artifact executes the human-approved full-data counterpart of
 the Phase 4b reference-input hadronic path. The local full-data content is the
-selected-yield accounting at three scan aggregates. The nominal lineshape fit
-remains a published-reference cross-section/model-plumbing closure: it fits
-published Table-21/reference cross sections with the ISR-convolved
-Breit-Wigner template and fixed published ALEPH `M_Z` and `Gamma_Z`. The
-corrected-scope addendum also includes a full-data hadronic thrust unfolding
-and thrust-template alpha-s estimate from the archived hadronic data and MC
-response.
+selected-yield accounting at three scan aggregates. The nominal
+published-reference closure remains a cross-section/model-plumbing check. The
+Codex ref-method branch also fits locally corrected hadronic cross sections
+with a three-parameter ISR-convolved Breit-Wigner to extract `M_Z`, `Gamma_Z`,
+and `sigma0_had`, and derives `N_nu` and `alpha_s(M_Z)` only from published
+`R_l` inputs. The corrected-scope addendum also includes a full-data hadronic
+thrust unfolding and thrust-template alpha-s estimate from the archived
+hadronic data and MC response.
 
 The strict independent ALEPH reproduction remains blocked. This artifact does
 not quote independent local lepton-channel quantities, local `R_l`, local
-`Gamma_l`, local lepton-derived `N_nu`, or local `R_l`-based alpha-s. The
-lineshape branch is not a local alpha-s extraction from `R_l`. The quoted
+`Gamma_l`, local lepton-derived `N_nu`, or independent local alpha-s from a
+local `R_l` measurement. The quoted `R_l` alpha-s is published-input derived, and the quoted
 thrust alpha-s is a separate hadronic event-shape/template result.
 
 ## Authorization And Scope
@@ -202,6 +266,8 @@ data cross-section extraction.
 
 {figure("reference_input_hadronic_lineshape_fit_full", captions)}
 
+{ref_method_section}
+
 {thrust_section}
 
 ## Machine-Readable Outputs
@@ -215,6 +281,9 @@ data cross-section extraction.
   covariance for the local generated-before cross-check only.
 - `{rel(RESULTS / "reference_input_observed_hadronic.csv")}`: compact review
   table.
+- `{rel(RESULTS / "codex_ref_method_measurement.json")}`: Codex ref-method
+  hadronic lineshape measurement plus published-input-derived `N_nu` and
+  `alpha_s(M_Z)`.
 - `{rel(RESULTS / "observed_thrust_result.json")}`: full-data observed
   hadronic thrust unfolding and thrust-template alpha-s payload.
 

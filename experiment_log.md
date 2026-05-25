@@ -2515,6 +2515,21 @@ compliance.
   build-pdf`, `git diff --check`, PDF log warning grep, and a pypdfium2 page
   render smoke test.
 
+## 2026-05-25 UTC - Phase 4c Codex ref-method measurement promotion
+
+- Added `phase4_inference/src/p4c_codex_ref_method_measurement.py` and the
+  `p4c-codex-ref-method` pixi task so the Codex method-matched
+  `M_Z`, `Gamma_Z`, `sigma0_had`, published-input-derived `N_nu`, and
+  published-`R_l` alpha_s values are Phase 4c inference artifacts, not only
+  Phase 5 comparison-plot side products.
+- Wrote `phase4_inference/4c_observed/outputs/results/codex_ref_method_measurement.json`
+  with explicit provenance classes: `measured_from_archived_data`,
+  `measured_from_MC`, `published_external_input`, and `theory_input`.
+- Updated `INFERENCE_OBSERVED.md`, `ANALYSIS_NOTE_4c_v1.md`, and the Phase 5
+  machine-readable ledger so the active state distinguishes Codex results
+  from Claude (`ref.pdf`) comparison values.
+- Rebuilt the Phase 4c PDF. The only TeX warning was an underfull hbox.
+
 ## 2026-05-25 UTC - Phase 5 ref.pdf-style comparison figures
 
 - Added `phase5_documentation/src/plot_ref_style_comparisons.py` and pixi task

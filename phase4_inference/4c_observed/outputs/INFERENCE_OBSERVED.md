@@ -4,18 +4,19 @@
 
 This Phase 4c artifact executes the human-approved full-data counterpart of
 the Phase 4b reference-input hadronic path. The local full-data content is the
-selected-yield accounting at three scan aggregates. The nominal lineshape fit
-remains a published-reference cross-section/model-plumbing closure: it fits
-published Table-21/reference cross sections with the ISR-convolved
-Breit-Wigner template and fixed published ALEPH `M_Z` and `Gamma_Z`. The
-corrected-scope addendum also includes a full-data hadronic thrust unfolding
-and thrust-template alpha-s estimate from the archived hadronic data and MC
-response.
+selected-yield accounting at three scan aggregates. The nominal
+published-reference closure remains a cross-section/model-plumbing check. The
+Codex ref-method branch also fits locally corrected hadronic cross sections
+with a three-parameter ISR-convolved Breit-Wigner to extract `M_Z`, `Gamma_Z`,
+and `sigma0_had`, and derives `N_nu` and `alpha_s(M_Z)` only from published
+`R_l` inputs. The corrected-scope addendum also includes a full-data hadronic
+thrust unfolding and thrust-template alpha-s estimate from the archived
+hadronic data and MC response.
 
 The strict independent ALEPH reproduction remains blocked. This artifact does
 not quote independent local lepton-channel quantities, local `R_l`, local
-`Gamma_l`, local lepton-derived `N_nu`, or local `R_l`-based alpha-s. The
-lineshape branch is not a local alpha-s extraction from `R_l`. The quoted
+`Gamma_l`, local lepton-derived `N_nu`, or independent local alpha-s from a
+local `R_l` measurement. The quoted `R_l` alpha-s is published-input derived, and the quoted
 thrust alpha-s is a separate hadronic event-shape/template result.
 
 ## Authorization And Scope
@@ -88,6 +89,41 @@ data cross-section extraction.
 ![Full-data reference-input hadronic lineshape closure. The fitted points remain the published Table-21/reference cross sections, while the open squares show the full-data local generated-before candidate as a cross-check only. The fit is a published-reference model-plumbing closure, not an independent archived-data cross-section validation or final ALEPH reproduction.](figures/reference_input_hadronic_lineshape_fit_full.pdf){#fig:reference-input-hadronic-lineshape-fit-full}
 
 
+## Codex Ref-Method Hadronic Measurement
+
+Codex also applies the method specified in `ref.pdf` to the local selected
+hadronic yields. Claude denotes the results transcribed from `ref.pdf`; Codex
+denotes the results computed here. This branch uses archived selected hadronic
+counts and the local MC selection-retention efficiency, with published
+luminosities, background fractions, ISR-acceptance convention, and `R_l` inputs.
+It is therefore a reference-input hadronic measurement, not a strict
+independent ALEPH four-channel reproduction.
+
+| Scan group | sqrt(s) GeV | Selected | L nb^-1 | Efficiency | Background | Sigma nb | Stat unc nb |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| low_scan | 89.436 | 123613 | 1.619e+04 | 0.85419 | 0.0083 | 8.8637 | 0.025211 |
+| peak | 91.234 | 2575629 | 9.546e+04 | 0.97893 | 0.0027 | 27.488 | 0.017128 |
+| high_scan | 92.991 | 190301 | 1.806e+04 | 0.80929 | 0.0037 | 12.97 | 0.029732 |
+
+The three-parameter ISR-convolved Breit-Wigner fit has three data points and
+three floating parameters, so `ndf = 0` and the fit has no goodness-of-fit
+degree of freedom. The parameter values are still the Codex method-matched
+lineshape extraction from the corrected cross-section vector.
+
+| Quantity | Codex value |
+| --- | --- |
+| M_Z | 91.179 +/- 0.0028954 GeV |
+| Gamma_Z | 2.4711 +/- 0.0043011 GeV |
+| sigma0_had | 41.482 +/- 0.029748 nb |
+| N_nu published-input derived | 2.9941 +/- 0.0078688 |
+| alpha_s(M_Z) from published R_l | 0.12126 +/- 0.0064198 |
+
+The `N_nu` and `alpha_s(M_Z)` rows are derived quantities using published `R_l`
+and related electroweak/QCD inputs. They are not independent local lepton,
+`R_l`, or `Gamma_l` measurements.
+
+
+
 ## Observed Hadronic Thrust Reopening
 
 The user-corrected scope reopens the hadronic event-shape branch without
@@ -133,6 +169,9 @@ event-shape fit.
   covariance for the local generated-before cross-check only.
 - `phase4_inference/4c_observed/outputs/results/reference_input_observed_hadronic.csv`: compact review
   table.
+- `phase4_inference/4c_observed/outputs/results/codex_ref_method_measurement.json`: Codex ref-method
+  hadronic lineshape measurement plus published-input-derived `N_nu` and
+  `alpha_s(M_Z)`.
 - `phase4_inference/4c_observed/outputs/results/observed_thrust_result.json`: full-data observed
   hadronic thrust unfolding and thrust-template alpha-s payload.
 

@@ -794,7 +794,8 @@ for audit but are not active result inputs.
 | scan-group JSON | full selected-yield inputs by scan group | selected-yield accounting |
 | candidate-covariance JSON | local candidate covariance | diagnostic covariance only |
 | compact CSV | compact review table | review convenience |
-| ref-style comparison JSON | Claude/Codex lineshape, $N_\nu$, $\alpha_s$, comparison context | source of Codex derived values and Claude comparison values |
+| Codex ref-method JSON | corrected cross sections, $M_Z$, $\Gamma_Z$, $\sigma^0_{had}$, $N_\nu$, and $R_l$ alpha-s | authoritative inference source for Codex derived values |
+| ref-style comparison JSON | Claude/Codex plotting values and comparison context | source of Claude comparison values and final comparison figures |
 | observed thrust result JSON | Codex peak-partition unfolding and thrust-template $\alpha_s$ | source of observed thrust-template values |
 | figure inventory | phase-prefixed figure inventory | final AN figure source |
 
