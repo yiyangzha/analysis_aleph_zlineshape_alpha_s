@@ -1,0 +1,6 @@
+parameter,unit,value,total_error,shift_when_exp_errors_halved
+MZ,GeV,91.1893,0.0031,
+GZ,GeV,2.4959,0.0043,
+S0had,nb,41.559,0.057,
+Rlept,dimensionless,20.729,0.039,
+AFB0lept,dimensionless,0.0173,0.0016,

@@ -1,0 +1,17 @@
+row_parameter,column_parameter,unit_or_mixed_unit_note,signed_sqrt_covariance_entry
+MZ,MZ,GeV,0.0017
+GZ,MZ,GeV^2_signed_sqrt_mixed,-0.0004
+GZ,GZ,GeV,0.0012
+S0had,MZ,signed_sqrt_mixed_nb_GeV,-0.0028
+S0had,GZ,signed_sqrt_mixed_nb_GeV,-0.0024
+S0had,S0had,nb,0.011
+Re,MZ,signed_sqrt_mixed_dimensionless_GeV,0.0013
+Re,GZ,signed_sqrt_mixed_dimensionless_GeV,-0.0015
+Re,S0had,signed_sqrt_mixed_dimensionless_nb,0.007
+Re,Re,dimensionless,0.012
+AFB0e,AFB0e,dimensionless,0.0003
+AFB0mu,AFB0e,dimensionless,-0.0003
+AFB0mu,AFB0mu,dimensionless,0.0003
+AFB0tau,AFB0e,dimensionless,-0.0003
+AFB0tau,AFB0mu,dimensionless,0.0003
+AFB0tau,AFB0tau,dimensionless,0.0003

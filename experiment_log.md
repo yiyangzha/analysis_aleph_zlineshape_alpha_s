@@ -2309,3 +2309,37 @@ compliance.
   derivation, human gate, Phase 4c, full unblinding, final hadronic lineshape
   result, event-shape result, local `R_l`, local `N_nu`, or alpha-s result was
   produced or authorized.
+
+## 2026-05-25 UTC - Ref. 41 covariance package recovery extension
+
+- Executed a targeted Phase 4b input-recovery executor extension for the
+  `full_fit_covariance` blocker, following the executor role definition and
+  writing the plan before retrieval/extraction.
+- Process limitation recorded: repository instructions require subagents to use
+  `model: "opus"`, but this API exposes no opus option. This execution cannot
+  claim opus compliance, and standards were not softened because of that.
+- Tooling limitation recorded: no dedicated Read tool is exposed in this
+  interface, and `rg` is unavailable. Required context was inspected with
+  non-mutating full-file shell fallbacks and pixi-managed Python checks.
+- Retrieved CDS record 647436 and attached Ref. 41 files
+  `ewnote.ps.gz`, `ewnote1.ps.gz`, `ewnote.txt`, and `ewnote1.txt` into
+  `/tmp/ref41_covariance_package_20260525T`. Retrieved auxiliary
+  `xafits.ps.gz` from CDS record 647419 for cross-check context only.
+  Raw third-party files were not added to the repository.
+- Wrote source checksums, extracted text, recovered table/matrix inventory,
+  compact ZFITTER 6.23 fit-result/correlation CSV transcriptions, derived
+  published-fit covariance CSVs, and source manifest under
+  `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/`.
+- Wrote
+  `phase4_inference/input_recovery/outputs/ref41_covariance_package_recovery_20260525T.md`
+  and matching JSON. The blocker status improves to
+  `ref41_published_fit_and_input_correlation_package_recovered_local_covariance_not_constructable`
+  with `current_passes=false`.
+- EP-99-104 Table 21 remains validation-only and was not used for tuning,
+  calibration, luminosity mapping, efficiency/correction choice, covariance
+  construction, or fit input.
+- No Phase 4b 10 percent validation, AN/PDF update, local fit, cross-section
+  derivation, final fit, human gate, Phase 4c, full unblinding, final hadronic
+  lineshape result, event-shape/thrust result, local lepton result, local
+  `R_l`, local `Gamma_l`, local `N_nu`, local alpha_s, or final alpha_s result
+  was produced or authorized.

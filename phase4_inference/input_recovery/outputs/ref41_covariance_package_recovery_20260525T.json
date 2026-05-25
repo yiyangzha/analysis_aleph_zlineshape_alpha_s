@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "artifact": "phase4_inference/input_recovery/outputs/ref41_covariance_package_recovery_20260525T.md",
+  "created_utc": "2026-05-25T00:00:00Z",
+  "scope": "targeted_phase4b_input_recovery_full_fit_covariance_ref41_package_followup",
+  "process_limitations": {
+    "opus_required_by_repository": true,
+    "opus_option_exposed_by_api": false,
+    "opus_compliance_claimed": false,
+    "standards_softened_due_to_model_limitation": false,
+    "read_tool_exposed_by_interface": false,
+    "read_fallback": "non_mutating_full_file_shell_fallbacks_and_pixi_managed_python_structured_checks",
+    "rg_available_locally": false,
+    "requested_rollup_json_exact_path_exists": false,
+    "available_rollup_json_used": "phase4_inference/4b_partial/outputs/results/phase4b_input_recovery_readiness_rollup_20260525T001341Z.json"
+  },
+  "allowed_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "provenance_labels_used": [
+    "measured_from_archived_data",
+    "published_external_input"
+  ],
+  "authorization": {
+    "phase4b_execution_authorized": false,
+    "phase4b_10_percent_validation_authorized": false,
+    "ten_percent_validation_executed": false,
+    "analysis_note_update_authorized": false,
+    "analysis_note_updated": false,
+    "pdf_update_authorized": false,
+    "pdf_updated": false,
+    "human_gate_authorized": false,
+    "human_gate_package_ready": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "full_unblinding_authorized": false,
+    "full_unblinding_performed": false,
+    "final_results_authorized": false,
+    "final_hadronic_lineshape_results_authorized": false,
+    "final_physics_results_quoted": false,
+    "cross_sections_authorized": false,
+    "cross_sections_derived": false,
+    "fits_authorized": false,
+    "final_fits_authorized": false,
+    "local_fit_executed": false,
+    "event_shape_measurement_path_open": false,
+    "thrust_path_open": false,
+    "local_lepton_results_authorized": false,
+    "local_R_l_authorized": false,
+    "local_Gamma_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "local_R_l_Gamma_l_N_nu_authorized": false,
+    "local_R_l_N_nu_authorized": false,
+    "local_alpha_s_authorized": false,
+    "alpha_s_authorized": false,
+    "final_alpha_s_authorized": false
+  },
+  "table21_policy": {
+    "role": "validation_only",
+    "used_for_tuning": false,
+    "used_for_calibration": false,
+    "used_for_luminosity_mapping": false,
+    "used_for_efficiency_or_correction_choice": false,
+    "used_for_covariance_construction": false,
+    "used_for_fit_input": false
+  },
+  "source_manifest": {
+    "cache_policy": "raw third-party files downloaded to documented /tmp work area; only small derived text/tables are in repo outputs",
+    "tmp_cache_dir": "/tmp/ref41_covariance_package_20260525T",
+    "sources": [
+      {
+        "file_name": "cds_record.html",
+        "url": "https://cds.cern.ch/record/647436",
+        "tmp_path": "/tmp/ref41_covariance_package_20260525T/cds_record.html",
+        "exists_in_tmp": true,
+        "bytes": 20676,
+        "sha256": "e374f2170cba951cc55a8bac3df897af3a5f8b99848437570250da44b61e938a",
+        "http_status": 200,
+        "final_url": "https://cds.cern.ch/record/647436",
+        "downloaded_bytes_reported_by_curl": 20676,
+        "repo_raw_file_committed": false,
+        "provenance_label": "published_external_input"
+      },
+      {
+        "file_name": "ewnote.ps.gz",
+        "url": "https://cds.cern.ch/record/647436/files/ewnote.ps.gz?version=1",
+        "tmp_path": "/tmp/ref41_covariance_package_20260525T/ewnote.ps.gz",
+        "exists_in_tmp": true,
+        "bytes": 80518,
+        "sha256": "1a8c820114d38c2c90362f66feaa6b1f323c49319f034803f4b0a65ef70cd622",
+        "http_status": 200,
+        "final_url": "https://cds.cern.ch/record/647436/files/ewnote.ps.gz?version=1",
+        "downloaded_bytes_reported_by_curl": 80518,
+        "repo_raw_file_committed": false,
+        "provenance_label": "published_external_input"
+      },
+      {
+        "file_name": "ewnote1.ps.gz",
+        "url": "https://cds.cern.ch/record/647436/files/ewnote1.ps.gz?version=1",
+        "tmp_path": "/tmp/ref41_covariance_package_20260525T/ewnote1.ps.gz",
+        "exists_in_tmp": true,
+        "bytes": 67744,
+        "sha256": "6c980c4dd2c9af0daefd177f1152cb4d603bdba5d8fc8f4c3a9c3cfc8f322fef",
+        "http_status": 200,
+        "final_url": "https://cds.cern.ch/record/647436/files/ewnote1.ps.gz?version=1",
+        "downloaded_bytes_reported_by_curl": 67744,
+        "repo_raw_file_committed": false,
+        "provenance_label": "published_external_input"
+      },
+      {
+        "file_name": "ewnote.txt",
+        "url": "https://cds.cern.ch/record/647436/files/ewnote.txt?version=1",
+        "tmp_path": "/tmp/ref41_covariance_package_20260525T/ewnote.txt",
+        "exists_in_tmp": true,
+        "bytes": 482,
+        "sha256": "9d05d907c8fb694f363adf3c9d71a8e1aa791a9680368f538b01523f002f5ab4",
+        "http_status": 200,
+        "final_url": "https://cds.cern.ch/record/647436/files/ewnote.txt?version=1",
+        "downloaded_bytes_reported_by_curl": 482,
+        "repo_raw_file_committed": false,
+        "provenance_label": "published_external_input"
+      },
+      {
+        "file_name": "ewnote1.txt",
+        "url": "https://cds.cern.ch/record/647436/files/ewnote1.txt?version=1",
+        "tmp_path": "/tmp/ref41_covariance_package_20260525T/ewnote1.txt",
+        "exists_in_tmp": true,
+        "bytes": 433,
+        "sha256": "5e9bb5e5816804af0c14ca72ac1b0618385dc8f1a0725dd611436c0e88f17b66",
+        "http_status": 200,
+        "final_url": "https://cds.cern.ch/record/647436/files/ewnote1.txt?version=1",
+        "downloaded_bytes_reported_by_curl": 433,
+        "repo_raw_file_committed": false,
+        "provenance_label": "published_external_input"
+      },
+      {
+        "file_name": "xafits.ps.gz",
+        "url": "https://cds.cern.ch/record/647419/files/xafits.ps.gz?version=1",
+        "tmp_path": "/tmp/ref41_covariance_package_20260525T/xafits.ps.gz",
+        "exists_in_tmp": true,
+        "bytes": 212678,
+        "sha256": "462697b771caa401eb6bcb7df3c48854f516e9811d9183ff2effa3949c66c8c6",
+        "http_status": 200,
+        "final_url": "https://cds.cern.ch/record/647419/files/xafits.ps.gz?version=1",
+        "downloaded_bytes_reported_by_curl": 212678,
+        "repo_raw_file_committed": false,
+        "provenance_label": "published_external_input"
+      }
+    ]
+  },
+  "source_existence_checks": {
+    "cds_record.html": {
+      "exists": true,
+      "path": "/tmp/ref41_covariance_package_20260525T/cds_record.html"
+    },
+    "ewnote.ps.gz": {
+      "exists": true,
+      "path": "/tmp/ref41_covariance_package_20260525T/ewnote.ps.gz"
+    },
+    "ewnote1.ps.gz": {
+      "exists": true,
+      "path": "/tmp/ref41_covariance_package_20260525T/ewnote1.ps.gz"
+    },
+    "ewnote.txt": {
+      "exists": true,
+      "path": "/tmp/ref41_covariance_package_20260525T/ewnote.txt"
+    },
+    "ewnote1.txt": {
+      "exists": true,
+      "path": "/tmp/ref41_covariance_package_20260525T/ewnote1.txt"
+    },
+    "xafits.ps.gz": {
+      "exists": true,
+      "path": "/tmp/ref41_covariance_package_20260525T/xafits.ps.gz"
+    }
+  },
+  "extraction": {
+    "raw_cache_location": "/tmp/ref41_covariance_package_20260525T",
+    "repo_raw_third_party_files_committed": false,
+    "text_attachments": [
+      "ewnote.txt",
+      "ewnote1.txt"
+    ],
+    "postscript_attachments": [
+      "ewnote.ps.gz",
+      "ewnote1.ps.gz"
+    ],
+    "auxiliary_cross_check": "xafits.ps.gz",
+    "method": "curl download to /tmp; gzip integrity check; gzip decompression in /tmp; PostScript literal-string extraction with pixi-managed Python because ps2ascii/Ghostscript were unavailable",
+    "quality_summary": "Ref. 41 package recovered. Text extraction is sufficient to inventory systematic tables and manually transcribe compact fit-result correlations. Large input-data/systematic matrices are not activated as final local covariance because layout-preserving independent validation was not performed."
+  },
+  "recovered_table_matrix_inventory_path": "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/recovered_table_matrix_inventory.json",
+  "derived_file_paths": [
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ewnote.ps.extracted_pages.json",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ewnote.ps.extracted_text.txt",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ewnote1.ps.extracted_pages.json",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ewnote1.ps.extracted_text.txt",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/recovered_table_matrix_inventory.csv",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/recovered_table_matrix_inventory.json",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_table1_systematic_breakdown_zfitter623.csv",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_table2_energy_errors_signed_sqrt_covariance.csv",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_zfitter623_5_parameter_correlation.csv",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_zfitter623_5_parameter_covariance_derived.csv",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_zfitter623_5_parameter_fit_results.csv",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_zfitter623_9_parameter_correlation.csv",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_zfitter623_9_parameter_covariance_derived.csv",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_zfitter623_9_parameter_fit_results.csv",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/source_manifest.json",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/xafits.ps.extracted_pages.json",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/xafits.ps.extracted_text.txt"
+  ],
+  "evidence": {
+    "ref41_report_numbers": [
+      "CERN-ALEPH-99-086",
+      "CERN-ALEPH-PHYSIC-99-033",
+      "ALEPH-99/086",
+      "PHYSIC-99/033"
+    ],
+    "ref41_cds_record": "https://cds.cern.ch/record/647436",
+    "ref41_primary_note": "ewnote.ps.gz revised 20 January 2000 with ZFITTER 6.23 update",
+    "ref41_earlier_note": "ewnote1.ps.gz 10 August 1999 with ZFITTER 6.10",
+    "auxiliary_cross_check_source": "https://cds.cern.ch/record/647419/files/xafits.ps.gz?version=1",
+    "provides_published_final_fit_covariance_semantics": true,
+    "provides_published_final_fit_correlations_and_errors": true,
+    "published_fit_covariance_derived_for_ref41_tables": true,
+    "provides_cross_section_asymmetry_input_data": true,
+    "provides_systematic_error_correlation_matrices": true,
+    "provides_row_definitions_and_units_for_published_tables": true,
+    "large_line_shape_input_matrices_layout_validated": false,
+    "solves_local_compact_archive_covariance": false,
+    "solves_exact_local_period_luminosity_mapping": false,
+    "solves_correction_background_applicability": false,
+    "solves_offpeak_acceptance_or_detector_mc": false,
+    "sufficient_for_non_circular_hadronic_lineshape_likelihood": false
+  },
+  "blocker_verdict": {
+    "name": "full_fit_covariance",
+    "previous_status": "row_level_candidate_covariance_not_final_fit_covariance",
+    "current_status": "ref41_published_fit_and_input_correlation_package_recovered_local_covariance_not_constructable",
+    "current_passes": false,
+    "blocker_promoted_to_passing": false,
+    "status_improved_from_prior": true,
+    "reason": "The exact CDS Ref. 41 package was recovered and contains published external input data, systematic correlation matrices, and final published fit correlations/errors. It still does not provide a reviewed local compact-archive covariance with exact row/luminosity mapping, correction/background/off-peak applicability, and local non-circular fit semantics."
+  },
+  "no_products_created": {
+    "phase4b_validation": true,
+    "analysis_note_or_pdf_update": true,
+    "local_fit": true,
+    "cross_sections": true,
+    "event_shape_or_thrust_result": true,
+    "local_lepton_results": true,
+    "local_R_l_Gamma_l_N_nu": true,
+    "local_alpha_s": true,
+    "alpha_s": true,
+    "final_physics_results": true
+  },
+  "source_artifact_paths": [
+    "phase4_inference/input_recovery/plan_ref41_covariance_package_recovery_20260525T.md",
+    "phase4_inference/input_recovery/logs/executor_ref41_covariance_package_recovery_20260525T.md",
+    "phase4_inference/input_recovery/outputs/full_covariance_extension_20260525T000000Z.md",
+    "phase4_inference/input_recovery/outputs/full_covariance_extension_20260525T000000Z.json",
+    "phase4_inference/input_recovery/review/critical/full_covariance_extension_critical_review_20260525T000000Z.md",
+    "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.md",
+    "phase4_inference/input_recovery/outputs/ref41_period_covariance_recovery_20260524T.json",
+    "phase4_inference/input_recovery/review/critical/ref41_period_covariance_recovery_critical_review_20260524T.md",
+    "phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_ROLLUP_20260525T001341Z.md",
+    "phase4_inference/4b_partial/outputs/results/phase4b_input_recovery_readiness_rollup_20260525T001341Z.json"
+  ],
+  "artifact_id": "ref41_covariance_package_recovery_20260525T",
+  "artifact_path": "phase4_inference/input_recovery/outputs/ref41_covariance_package_recovery_20260525T.md"
+}

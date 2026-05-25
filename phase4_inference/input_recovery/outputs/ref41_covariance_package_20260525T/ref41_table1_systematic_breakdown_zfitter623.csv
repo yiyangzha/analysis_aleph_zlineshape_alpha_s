@@ -1,0 +1,12 @@
+parameter,unit,stat,exp_syst,beam_energy,energy_spread,luminosity,bhabha_t_channel,qed_isr,sm_parametric,fit_theory
+MZ,GeV,0.0024,0.0002,0.0017,0.0001,,,0.0002,0.0003,0.0002
+GZ,GeV,0.0038,0.0009,0.0013,0.0003,,,0.0001,0.0001,
+S0had,nb,0.03,0.026,0.01,0.004,0.025,,0.008,0.001,
+Re,dimensionless,0.062,0.033,,,0.013,0.026,0.002,,
+Rmu,dimensionless,0.053,0.021,,,0.006,,0.003,,
+Rtau,dimensionless,0.054,0.033,,,0.006,,0.005,,
+AFB0e,dimensionless,0.0031,0.0006,,,,0.0002,0.0013,0.0001,
+AFB0mu,dimensionless,0.0024,0.0005,,,,,0.0002,0.0001,
+AFB0tau,dimensionless,0.0026,0.0011,,,,,0.0002,0.0003,
+Rlept,dimensionless,0.033,0.02,,,0.002,0.005,0.003,,
+AFB0lept,dimensionless,0.0015,0.0004,,,,0.0001,0.0002,0.0001,

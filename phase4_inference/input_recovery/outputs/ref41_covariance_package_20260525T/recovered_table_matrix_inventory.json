@@ -1,0 +1,58 @@
+[
+  {
+    "source": "ewnote.ps.gz",
+    "page": "1-3",
+    "item": "full line-shape and lepton forward-backward asymmetry input data",
+    "contains": "cross sections/asymmetries, statistical errors, systematic errors, energy-spread correction convention",
+    "machine_transcription_status": "text_extracted_not_layout_certified",
+    "quality": "medium; row tables visible in extracted text but not fully layout-validated"
+  },
+  {
+    "source": "ewnote.ps.gz",
+    "page": "4-6",
+    "item": "systematic-error correlation matrices",
+    "contains": "hadron/electron/muon/tau cross-section systematic correlations and inter-channel/electron-asymmetry correlations",
+    "machine_transcription_status": "inventory_only_large_matrices_not_activated",
+    "quality": "medium for existence and semantics; insufficient for final local covariance activation without independent table validation"
+  },
+  {
+    "source": "ewnote.ps.gz",
+    "page": "7",
+    "item": "electron cross-section/asymmetry common-error correlations and Table 1 systematic breakdown",
+    "contains": "t-channel common errors, same-energy statistical correlation, updated systematic errors",
+    "machine_transcription_status": "partial_csv_transcription_for_Table_1",
+    "quality": "medium; sparse cells represented as null"
+  },
+  {
+    "source": "ewnote.ps.gz",
+    "page": "8",
+    "item": "ZFITTER 6.23 9-parameter and 5-parameter fit results and correlations",
+    "contains": "published fit central values, total errors, shifts, and correlation matrices",
+    "machine_transcription_status": "csv_transcribed_and_covariance_derived",
+    "quality": "high for compact fit tables after manual verification against extracted text"
+  },
+  {
+    "source": "ewnote.ps.gz",
+    "page": "9",
+    "item": "Table 2 energy calibration signed square-root covariance entries",
+    "contains": "energy-related errors for fitted parameters",
+    "machine_transcription_status": "partial_csv_transcription",
+    "quality": "medium; extracted visible entries only and source convention is signed square root of covariance, not direct covariance"
+  },
+  {
+    "source": "ewnote1.ps.gz",
+    "page": "1-9",
+    "item": "August 1999 earlier version using ZFITTER 6.10",
+    "contains": "same general package class before January 2000 update",
+    "machine_transcription_status": "extracted_text_for_cross_check_only",
+    "quality": "medium; not used as primary Ref. 41 final package"
+  },
+  {
+    "source": "xafits.ps.gz",
+    "page": "all",
+    "item": "auxiliary ALEPH 99-043 / PHYSIC 99-021 cross-check source",
+    "contains": "fit method and older line-shape/asymmetry fit details",
+    "machine_transcription_status": "extracted_text_for_cross_check_only",
+    "quality": "medium; not substituted for Ref. 41"
+  }
+]
