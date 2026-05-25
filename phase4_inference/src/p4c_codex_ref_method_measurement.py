@@ -31,6 +31,7 @@ from plot_ref_style_comparisons import (  # noqa: E402
     PDG_ALPHA_S_2024,
     REF_PDF_FULL_DATA,
     alpha_s_from_r_l,
+    alpha_s_from_r_l_ref_effective,
     build_ref_method_inputs,
     fit_lineshape,
     nnu_from_lineshape,
@@ -58,6 +59,7 @@ def build_payload() -> dict[str, Any]:
     fit = fit_lineshape(inputs)
     nnu = nnu_from_lineshape(fit)
     alpha_s = alpha_s_from_r_l()
+    alpha_s_ref_effective = alpha_s_from_r_l_ref_effective()
     return {
         "created_utc": created_utc(),
         "artifact_type": "phase4c_codex_ref_method_hadronic_measurement",
@@ -73,6 +75,7 @@ def build_payload() -> dict[str, Any]:
             "local_mc_hadronic_selection_efficiency": True,
             "derived_N_nu_uses_published_R_l": True,
             "alpha_s_from_R_l_uses_published_R_l": True,
+            "alpha_s_from_R_l_uses_N4LO_QCD": True,
             "independent_local_lepton_measurement": False,
             "independent_local_R_l_measurement": False,
             "independent_local_Gamma_l_measurement": False,
@@ -101,6 +104,7 @@ def build_payload() -> dict[str, Any]:
         "lineshape_fit": fit,
         "derived_N_nu": nnu,
         "alpha_s_from_R_l": alpha_s,
+        "alpha_s_from_R_l_ref_effective": alpha_s_ref_effective,
         "comparison_references": {
             "Claude": REF_PDF_FULL_DATA,
             "ALEPH": ALEPH_REFERENCE,

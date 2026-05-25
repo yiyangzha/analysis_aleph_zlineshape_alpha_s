@@ -116,11 +116,15 @@ lineshape extraction from the corrected cross-section vector.
 | Gamma_Z | 2.4711 +/- 0.0043011 GeV |
 | sigma0_had | 41.482 +/- 0.029748 nb |
 | N_nu published-input derived | 2.9941 +/- 0.0078688 |
-| alpha_s(M_Z) from published R_l | 0.12126 +/- 0.0064198 |
+| alpha_s(M_Z) from published R_l, N4LO | 0.12592 +/- 0.0061458 |
+| alpha_s(M_Z) ref.pdf effective cross-check | 0.12126 +/- 0.0064198 |
 
-The `N_nu` and `alpha_s(M_Z)` rows are derived quantities using published `R_l`
-and related electroweak/QCD inputs. They are not independent local lepton,
-`R_l`, or `Gamma_l` measurements.
+The `N_nu` and nominal `alpha_s(M_Z)` rows are derived quantities using
+published `R_l` and related electroweak/QCD inputs. The nominal `R_l`
+alpha-s row uses the N4LO massless non-singlet QCD coefficients recorded in
+the machine-readable payload; the ref.pdf effective formula is retained as a
+method-comparison cross-check. Neither row is an independent local lepton,
+`R_l`, or `Gamma_l` measurement.
 
 
 

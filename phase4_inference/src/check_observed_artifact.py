@@ -123,6 +123,14 @@ def main() -> None:
         require(ref_method["lineshape_fit"]["parameters"][key]["stat_uncertainty"] > 0, f"Missing {key} uncertainty")
     require(ref_method["derived_N_nu"]["value"] > 0, "Missing positive derived N_nu")
     require(ref_method["alpha_s_from_R_l"]["value"] > 0, "Missing positive R_l alpha-s")
+    require(
+        ref_method["alpha_s_from_R_l"]["inputs"]["coefficients"] == [1.0, 1.4092, -12.7671, -79.9806],
+        "Nominal R_l alpha-s is not the N4LO coefficient implementation",
+    )
+    require(
+        ref_method["alpha_s_from_R_l_ref_effective"]["inputs"]["coefficients"] == [1.06, 0.85, -15.0],
+        "Missing ref.pdf effective alpha-s cross-check",
+    )
 
     captions = read_json(OUT / "figure_captions.json")
     for name in REQUIRED_FIGURES:

@@ -185,3 +185,15 @@
   `published_offpeak_context_candidate`, `missing_local_offpeak_mc`,
   `missing_schema_matched_acceptance_model`, and
   `blocked_for_final_cross_sections`.
+
+## 2026-05-25 UTC - N4LO R_l alpha-s coefficient check
+
+- Rechecked the already-cited Baikov, Chetyrkin, Kuehn, and Rittinger
+  N4LO source, arXiv:1201.5804, using `curl` plus
+  `pixi exec --spec poppler pdftotext`.
+- Extracted the published massless non-singlet coefficient line
+  `r_NS = 1 + a_s + 1.4092 a_s^2 - 12.7671 a_s^3 - 79.9806 a_s^4`.
+- The Codex nominal published-input-derived `R_l` alpha-s result now uses
+  these N4LO coefficients. The ref.pdf effective coefficient formula is kept
+  separately as a method cross-check because it uses a different
+  electroweak-factorisation convention.

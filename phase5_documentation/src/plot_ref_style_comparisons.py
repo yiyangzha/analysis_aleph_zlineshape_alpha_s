@@ -47,6 +47,8 @@ R_L_ALPHA_S_ZERO_UNCERTAINTY = 0.03
 R_NU_OVER_L = 1.992
 R_NU_OVER_L_UNCERTAINTY = 0.003
 ALPHA_S_QCD_TRUNCATION = 0.0024
+ALPHA_S_EFFECTIVE_COEFFICIENTS = [1.060, 0.85, -15.0]
+ALPHA_S_N4LO_COEFFICIENTS = [1.0, 1.4092, -12.7671, -79.9806]
 
 REF_METHOD_TOTAL_EFFICIENCIES = {
     "low_scan": 0.856,
@@ -320,37 +322,72 @@ def nnu_from_lineshape(fit: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def alpha_s_from_r_l() -> dict[str, Any]:
-    def invert(r_l: float, r0: float) -> float:
-        def equation(alpha_s: float) -> float:
-            x = alpha_s / math.pi
-            return r0 * (1.0 + 1.060 * x + 0.85 * x * x - 15.0 * x * x * x) - r_l
+def invert_alpha_s_from_r_l(r_l: float, r0: float, coefficients: list[float]) -> float:
+    def equation(alpha_s: float) -> float:
+        x = alpha_s / math.pi
+        correction = sum(coefficient * x ** (index + 1) for index, coefficient in enumerate(coefficients))
+        return r0 * (1.0 + correction) - r_l
 
-        return float(brentq(equation, 0.0, 0.30))
+    return float(brentq(equation, 0.0, 0.30))
 
-    central = invert(R_L_INPUT, R_L_ALPHA_S_ZERO)
-    stat = abs(invert(R_L_INPUT + R_L_UNCERTAINTY, R_L_ALPHA_S_ZERO) - invert(R_L_INPUT - R_L_UNCERTAINTY, R_L_ALPHA_S_ZERO)) / 2.0
+
+def alpha_s_from_r_l_with_coefficients(
+    coefficients: list[float],
+    method: str,
+    coefficient_source: str,
+    qcd_truncation: float,
+) -> dict[str, Any]:
+    central = invert_alpha_s_from_r_l(R_L_INPUT, R_L_ALPHA_S_ZERO, coefficients)
+    stat = (
+        abs(
+            invert_alpha_s_from_r_l(R_L_INPUT + R_L_UNCERTAINTY, R_L_ALPHA_S_ZERO, coefficients)
+            - invert_alpha_s_from_r_l(R_L_INPUT - R_L_UNCERTAINTY, R_L_ALPHA_S_ZERO, coefficients)
+        )
+        / 2.0
+    )
     ew = abs(
-        invert(R_L_INPUT, R_L_ALPHA_S_ZERO + R_L_ALPHA_S_ZERO_UNCERTAINTY)
-        - invert(R_L_INPUT, R_L_ALPHA_S_ZERO - R_L_ALPHA_S_ZERO_UNCERTAINTY)
+        invert_alpha_s_from_r_l(R_L_INPUT, R_L_ALPHA_S_ZERO + R_L_ALPHA_S_ZERO_UNCERTAINTY, coefficients)
+        - invert_alpha_s_from_r_l(R_L_INPUT, R_L_ALPHA_S_ZERO - R_L_ALPHA_S_ZERO_UNCERTAINTY, coefficients)
     ) / 2.0
-    total = math.sqrt(stat * stat + ew * ew + ALPHA_S_QCD_TRUNCATION * ALPHA_S_QCD_TRUNCATION)
+    total = math.sqrt(stat * stat + ew * ew + qcd_truncation * qcd_truncation)
     return {
+        "method": method,
         "value": central,
         "total_uncertainty": total,
         "uncertainty_components": {
             "R_l_input": stat,
             "EW_parametric_R_l_alpha_s_zero": ew,
-            "QCD_truncation": ALPHA_S_QCD_TRUNCATION,
+            "QCD_truncation": qcd_truncation,
         },
         "inputs": {
             "R_l": R_L_INPUT,
             "R_l_uncertainty": R_L_UNCERTAINTY,
             "R_l_alpha_s_zero": R_L_ALPHA_S_ZERO,
             "R_l_alpha_s_zero_uncertainty": R_L_ALPHA_S_ZERO_UNCERTAINTY,
-            "coefficients": [1.060, 0.85, -15.0],
+            "coefficients": coefficients,
+            "coefficient_source": coefficient_source,
         },
     }
+
+
+def alpha_s_from_r_l_ref_effective() -> dict[str, Any]:
+    return alpha_s_from_r_l_with_coefficients(
+        ALPHA_S_EFFECTIVE_COEFFICIENTS,
+        "ref.pdf factorised effective O(alpha_s^3) formula",
+        "ref.pdf Eq. 12 / LEP alpha-s working-group effective parametrisation",
+        ALPHA_S_QCD_TRUNCATION,
+    )
+
+
+def alpha_s_from_r_l() -> dict[str, Any]:
+    cubic = invert_alpha_s_from_r_l(R_L_INPUT, R_L_ALPHA_S_ZERO, ALPHA_S_N4LO_COEFFICIENTS[:-1])
+    n4lo = invert_alpha_s_from_r_l(R_L_INPUT, R_L_ALPHA_S_ZERO, ALPHA_S_N4LO_COEFFICIENTS)
+    return alpha_s_from_r_l_with_coefficients(
+        ALPHA_S_N4LO_COEFFICIENTS,
+        "N4LO massless non-singlet QCD correction to R_l with published electroweak baseline",
+        "Baikov-Chetyrkin-Kuehn-Rittinger 2012: r_NS = 1 + a_s + 1.4092 a_s^2 - 12.7671 a_s^3 - 79.9806 a_s^4",
+        abs(n4lo - cubic),
+    )
 
 
 def add_pull_guides(ax: plt.Axes) -> None:
@@ -421,9 +458,10 @@ def plot_pull_comparison(fit: dict[str, Any]) -> None:
     save_figure(fig, "ref_style_pull_comparison")
 
 
-def plot_alpha_s_context(alpha_s: dict[str, Any]) -> None:
+def plot_alpha_s_context(alpha_s: dict[str, Any], alpha_s_ref_effective: dict[str, Any]) -> None:
     rows = [
-        ("Codex\nfrom $R_l$", alpha_s["value"], alpha_s["total_uncertainty"], "#4c5be8"),
+        ("Codex\nN4LO $R_l$", alpha_s["value"], alpha_s["total_uncertainty"], "#4c5be8"),
+        ("Codex\nref-eff.", alpha_s_ref_effective["value"], alpha_s_ref_effective["total_uncertainty"], "#6f7bff"),
         ("Claude", REF_PDF_FULL_DATA["alpha_s"]["value"], REF_PDF_FULL_DATA["alpha_s"]["uncertainty"], "#e2b23d"),
         ("ALEPH", ALEPH_REFERENCE["alpha_s"]["value"], ALEPH_REFERENCE["alpha_s"]["uncertainty"], "0.45"),
         ("LEP combined", LEP_REFERENCE["alpha_s"]["value"], LEP_REFERENCE["alpha_s"]["uncertainty"], "0.55"),
@@ -467,7 +505,13 @@ def plot_nnu_context(nnu: dict[str, Any]) -> None:
     save_figure(fig, "ref_style_nnu_context")
 
 
-def write_values(inputs: dict[str, Any], fit: dict[str, Any], nnu: dict[str, Any], alpha_s: dict[str, Any]) -> None:
+def write_values(
+    inputs: dict[str, Any],
+    fit: dict[str, Any],
+    nnu: dict[str, Any],
+    alpha_s: dict[str, Any],
+    alpha_s_ref_effective: dict[str, Any],
+) -> None:
     values = {
         "created_utc": created_utc(),
         "source": "Local data/MC inputs recomputed with the method specified in user-supplied ref.pdf.",
@@ -479,6 +523,7 @@ def write_values(inputs: dict[str, Any], fit: dict[str, Any], nnu: dict[str, Any
         "lineshape_fit": fit,
         "derived_N_nu": nnu,
         "alpha_s_from_R_l": alpha_s,
+        "alpha_s_from_R_l_ref_effective": alpha_s_ref_effective,
         "comparison_references": {
             "LEP": LEP_REFERENCE,
             "ALEPH": ALEPH_REFERENCE,
@@ -497,11 +542,12 @@ def main() -> None:
     fit = fit_lineshape(inputs)
     nnu = nnu_from_lineshape(fit)
     alpha_s = alpha_s_from_r_l()
+    alpha_s_ref_effective = alpha_s_from_r_l_ref_effective()
     plot_lineshape(fit)
     plot_pull_comparison(fit)
-    plot_alpha_s_context(alpha_s)
+    plot_alpha_s_context(alpha_s, alpha_s_ref_effective)
     plot_nnu_context(nnu)
-    write_values(inputs, fit, nnu, alpha_s)
+    write_values(inputs, fit, nnu, alpha_s, alpha_s_ref_effective)
 
 
 if __name__ == "__main__":

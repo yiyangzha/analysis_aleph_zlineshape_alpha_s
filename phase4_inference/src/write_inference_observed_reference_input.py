@@ -104,6 +104,7 @@ def main() -> None:
         ref_fit = ref_method["lineshape_fit"]
         nnu = ref_method["derived_N_nu"]
         alpha_rl = ref_method["alpha_s_from_R_l"]
+        alpha_rl_effective = ref_method["alpha_s_from_R_l_ref_effective"]
         input_rows = [
             [
                 row["scan_group"],
@@ -132,8 +133,12 @@ def main() -> None:
             ],
             ["N_nu published-input derived", f"{fmt(nnu['value'])} +/- {fmt(nnu['total_uncertainty'])}"],
             [
-                "alpha_s(M_Z) from published R_l",
+                "alpha_s(M_Z) from published R_l, N4LO",
                 f"{fmt(alpha_rl['value'])} +/- {fmt(alpha_rl['total_uncertainty'])}",
+            ],
+            [
+                "alpha_s(M_Z) ref.pdf effective cross-check",
+                f"{fmt(alpha_rl_effective['value'])} +/- {fmt(alpha_rl_effective['total_uncertainty'])}",
             ],
         ]
         ref_method_section = f"""
@@ -156,9 +161,12 @@ lineshape extraction from the corrected cross-section vector.
 
 {md_table(["Quantity", "Codex value"], result_rows)}
 
-The `N_nu` and `alpha_s(M_Z)` rows are derived quantities using published `R_l`
-and related electroweak/QCD inputs. They are not independent local lepton,
-`R_l`, or `Gamma_l` measurements.
+The `N_nu` and nominal `alpha_s(M_Z)` rows are derived quantities using
+published `R_l` and related electroweak/QCD inputs. The nominal `R_l`
+alpha-s row uses the N4LO massless non-singlet QCD coefficients recorded in
+the machine-readable payload; the ref.pdf effective formula is retained as a
+method-comparison cross-check. Neither row is an independent local lepton,
+`R_l`, or `Gamma_l` measurement.
 """
     thrust_section = ""
     if thrust is not None:

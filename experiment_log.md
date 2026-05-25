@@ -2530,6 +2530,17 @@ compliance.
   from Claude (`ref.pdf`) comparison values.
 - Rebuilt the Phase 4c PDF. The only TeX warning was an underfull hbox.
 
+## 2026-05-25 UTC - N4LO R_l alpha-s activation
+
+- Updated the Codex published-input-derived `R_l` alpha_s calculation so the
+  nominal row uses the N4LO massless non-singlet QCD coefficients
+  `[1.0, 1.4092, -12.7671, -79.9806]` from the cited
+  Baikov-Chetyrkin-Kuehn-Rittinger source.
+- Kept the previous ref.pdf effective `[1.060, 0.85, -15.0]` formula as an
+  explicitly labelled method cross-check instead of the nominal result.
+- New nominal Codex `R_l` alpha_s(M_Z) is 0.12592 +/- 0.00615. The ref.pdf
+  effective cross-check remains 0.12126 +/- 0.00642.
+
 ## 2026-05-25 UTC - Phase 5 ref.pdf-style comparison figures
 
 - Added `phase5_documentation/src/plot_ref_style_comparisons.py` and pixi task

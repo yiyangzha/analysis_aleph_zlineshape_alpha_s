@@ -250,10 +250,11 @@ labelled Codex in the comparison figures. That method gives
 \(M_Z=91.17942\) ± 0.00290 GeV, \(\Gamma_Z=2.47105\) ± 0.00430 GeV, and
 \(\sigma^0_{had}=41.4817\) ± 0.0297 nb from the three corrected scan
 points. Using the same derived-width method gives \(N_\nu=2.994\) ±
-0.008, and the factorised \(R_l\) inversion gives
-\(\alpha_s(M_Z)=0.1213\) ± 0.0064. The local hadronic thrust-template
-result gives \(\alpha_s(M_Z)=0.1256\) ± 0.0030 from the peak-partition
-unfolded mean \(\tau=1-T\).
+0.008, and the N4LO \(R_l\) inversion gives \(\alpha_s(M_Z)=0.1259\) ±
+0.0061. The ref.pdf effective factorised formula gives
+\(\alpha_s(M_Z)=0.1213\) ± 0.0064 as a method cross-check. The local
+hadronic thrust-template result gives \(\alpha_s(M_Z)=0.1256\) ± 0.0030
+from the peak-partition unfolded mean \(\tau=1-T\).
 
 \needspace{4\baselineskip}
 \section*{Change Log}\label{change-log}
@@ -1400,8 +1401,10 @@ extended as Claude 4a, Claude 4b, Codex 4a, or Codex 4b.
 \caption{Codex local derived results using the method specified in
 \protect\texttt{ref.pdf}. The three-parameter fit has ndf = 0, as in
 \protect\texttt{ref.pdf}, so the curve passes through the three
-corrected points by
-construction.}\label{tbl:ref-method-results}
+corrected points by construction. The nominal \(R_l\) alpha-s row uses
+the N4LO massless non-singlet QCD coefficients; the ref.pdf effective
+formula is retained as a method
+cross-check.}\label{tbl:ref-method-results}
 \begin{tabular}{@{}
 lr@{}}
 \toprule\noalign{}
@@ -1414,7 +1417,8 @@ high-scan \(\sigma_{had}\) nb & 12.97012 ± 0.02973 \\
 \(\Gamma_Z\) GeV & 2.47105 ± 0.00430 \\
 \(\sigma^0_{had}\) nb & 41.4817 ± 0.0297 \\
 \(N_\nu\) & 2.994 ± 0.008 \\
-\(\alpha_s(M_Z)\) from \(R_l\) & 0.1213 ± 0.0064 \\
+\(\alpha_s(M_Z)\) from \(R_l\), N4LO & 0.1259 ± 0.0061 \\
+\(\alpha_s(M_Z)\) ref.pdf effective cross-check & 0.1213 ± 0.0064 \\
 \end{tabular}
 \end{table}
 
@@ -1456,10 +1460,10 @@ reference.}\label{fig:ref-style-pull-comparison}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Claude/Codex alpha-s comparison context. The first row is the Codex numerical inversion of the factorised R\_l formula using the same coefficient structure as ref.pdf. The Claude, ALEPH, LEP, and PDG rows provide comparison context, so the plotted Codex point is computed here rather than copied as the result.}]{figures/ref_style_alpha_s_context.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Claude/Codex alpha-s comparison context. The first row is the Codex N4LO numerical inversion of the published R\_l input, and the second row is the Codex ref.pdf-effective cross-check. The Claude, ALEPH, LEP, and PDG rows provide comparison context, so the plotted Codex point is computed here rather than copied as the result.}]{figures/ref_style_alpha_s_context.pdf}}
 \caption{Claude/Codex alpha-s comparison context. The first row is the
-Codex numerical inversion of the factorised \(R_l\) formula using the
-same coefficient structure as \protect\texttt{ref.pdf}. The Claude,
+Codex N4LO numerical inversion of the published \(R_l\) input, and the
+second row is the Codex ref.pdf-effective cross-check. The Claude,
 ALEPH, LEP, and PDG rows provide comparison context, so the plotted
 Codex point is computed here rather than copied as the
 result.}\label{fig:ref-style-alpha-s-context}
@@ -1657,13 +1661,14 @@ ISR-template implementation against the published reference vector. The
 separate Codex local/reference-input fit using the method specified in
 \texttt{ref.pdf} gives \(M_Z=91.17942\) ± 0.00290 GeV,
 \(\Gamma_Z=2.47105\) ± 0.00430 GeV, \(\sigma^0_{had}=41.4817\) ± 0.0297
-nb, \(N_\nu=2.994\) ± 0.008, and \(\alpha_s(M_Z)=0.1213\) ± 0.0064. The
-separate Codex thrust-template result is \(\alpha_s(M_Z)=0.1256\) ±
-0.0030. These values are computed here from local selected hadronic
-yields, local MC selection efficiency, local thrust unfolding, and
-stated published reference inputs; they are not copied from
-Claude/\texttt{ref.pdf} and are not strict independent ALEPH
-reproduction results.
+nb, \(N_\nu=2.994\) ± 0.008, and \(\alpha_s(M_Z)=0.1259\) ± 0.0061 from
+the N4LO \(R_l\) inversion. The ref.pdf effective formula gives
+\(0.1213\) ± 0.0064 as a method cross-check. The separate Codex
+thrust-template result is \(\alpha_s(M_Z)=0.1256\) ± 0.0030. These
+values are computed here from local selected hadronic yields, local MC
+selection efficiency, local thrust unfolding, and stated published
+reference inputs; they are not copied from Claude/\texttt{ref.pdf} and
+are not strict independent ALEPH reproduction results.
 
 The result does not validate the local generated-before candidate, which
 fails decisively as a final local correction, and it does not authorize

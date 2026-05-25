@@ -28,8 +28,10 @@ The corrected-scope Codex ref-method branch additionally fits locally
 corrected hadronic cross sections and obtains
 $M_Z=91.17942$ ± 0.00290 GeV, $\Gamma_Z=2.47105$ ± 0.00430 GeV, and
 $\sigma^0_{had}=41.4817$ ± 0.0297 nb. The derived
-$N_\nu=2.994$ ± 0.008 and $\alpha_s(M_Z)=0.1213$ ± 0.0064 use published
-$R_l$ inputs, not a local lepton-channel measurement. The separate Codex
+$N_\nu=2.994$ ± 0.008 and nominal N4LO
+$\alpha_s(M_Z)=0.1259$ ± 0.0061 use published $R_l$ inputs, not a local
+lepton-channel measurement. The ref.pdf effective formula gives
+$\alpha_s(M_Z)=0.1213$ ± 0.0064 as a method cross-check. The separate Codex
 thrust-template result gives $\alpha_s(M_Z)=0.12556$ ± 0.00298.
 
 # Change Log {-}
@@ -183,12 +185,15 @@ backgrounds, and ISR-acceptance factors are published external inputs.
 | $\Gamma_Z$ | 2.47105 ± 0.00430 GeV |
 | $\sigma^0_{had}$ | 41.4817 ± 0.0297 nb |
 | $N_\nu$ | 2.994 ± 0.008 |
-| $\alpha_s(M_Z)$ from $R_l$ | 0.1213 ± 0.0064 |
+| $\alpha_s(M_Z)$ from $R_l$, N4LO | 0.1259 ± 0.0061 |
+| $\alpha_s(M_Z)$ ref.pdf effective cross-check | 0.1213 ± 0.0064 |
 
 : Codex ref-method lineshape and derived quantities. The three-parameter
 lineshape fit has three points and three floating parameters, so it has
 `ndf = 0`; the derived $N_\nu$ and $R_l$ alpha-s rows use published $R_l$
-inputs and are not independent local lepton-channel results.
+inputs and are not independent local lepton-channel results. The nominal
+$R_l$ alpha-s row uses the N4LO massless non-singlet QCD coefficients, while
+the ref.pdf effective row is retained for method comparison.
 {#tbl:p4c-codex-ref-method}
 
 # Codex Hadronic Thrust-Template Measurement

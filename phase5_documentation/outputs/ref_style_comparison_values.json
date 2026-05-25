@@ -5,19 +5,44 @@
       "R_l_alpha_s_zero": 19.943,
       "R_l_alpha_s_zero_uncertainty": 0.03,
       "R_l_uncertainty": 0.025,
+      "coefficient_source": "Baikov-Chetyrkin-Kuehn-Rittinger 2012: r_NS = 1 + a_s + 1.4092 a_s^2 - 12.7671 a_s^3 - 79.9806 a_s^4",
+      "coefficients": [
+        1.0,
+        1.4092,
+        -12.7671,
+        -79.9806
+      ]
+    },
+    "method": "N4LO massless non-singlet QCD correction to R_l with published electroweak baseline",
+    "total_uncertainty": 0.006145788591692894,
+    "uncertainty_components": {
+      "EW_parametric_R_l_alpha_s_zero": 0.0047742513423352645,
+      "QCD_truncation": 0.0006168148473587598,
+      "R_l_input": 0.003820573383416452
+    },
+    "value": 0.12592237144516086
+  },
+  "alpha_s_from_R_l_ref_effective": {
+    "inputs": {
+      "R_l": 20.767,
+      "R_l_alpha_s_zero": 19.943,
+      "R_l_alpha_s_zero_uncertainty": 0.03,
+      "R_l_uncertainty": 0.025,
+      "coefficient_source": "ref.pdf Eq. 12 / LEP alpha-s working-group effective parametrisation",
       "coefficients": [
         1.06,
         0.85,
         -15.0
       ]
     },
-    "total_uncertainty": 0.006419846309973521,
+    "method": "ref.pdf factorised effective O(alpha_s^3) formula",
+    "total_uncertainty": 0.006419846309973122,
     "uncertainty_components": {
-      "EW_parametric_R_l_alpha_s_zero": 0.004649000741564963,
+      "EW_parametric_R_l_alpha_s_zero": 0.004649000741564428,
       "QCD_truncation": 0.0024,
-      "R_l_input": 0.003720378844769584
+      "R_l_input": 0.003720378844769563
     },
-    "value": 0.12125947099733585
+    "value": 0.12125947099733561
   },
   "comparison_references": {
     "ALEPH": {
@@ -87,7 +112,7 @@
       "value": 0.118
     }
   },
-  "created_utc": "2026-05-25T07:32:25+00:00",
+  "created_utc": "2026-05-25T08:07:42+00:00",
   "derived_N_nu": {
     "gamma_inv_gev": 0.4957091350999623,
     "gamma_l_gev": 0.08311282562068695,
