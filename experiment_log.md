@@ -2501,6 +2501,19 @@ compliance.
   issue; the kept Tectonic log has no overfull, undefined-reference, or
   citation warnings.
 
+## 2026-05-25 UTC - Phase 4b reference-input human gate
+
+- The corrected Phase 4b v7 reference-input package passed the focused
+  physics, critical, constructive, plot/PDF, BibTeX, and arbiter reviews.
+- The user had already instructed that the Phase 4b human gate may proceed
+  without asking again if no unsolved problems remain. I therefore record this
+  as APPROVE for the corrected reference-input hadronic path.
+- Approval is limited to Phase 4c execution of the corresponding full-data
+  reference-input hadronic check. Strict independent ALEPH reproduction, local
+  lepton channels, local `R_l`, local `Gamma_l`, local `N_nu`, local alpha-s,
+  D19 thrust, full unblinding outside the approved reference-input scope, and
+  final physics results remain unauthorized.
+
 ## 2026-05-25 UTC - Reference-input Phase 4b contract correction
 
 - Human clarified that the previous blockers apply only to strict
