@@ -1,0 +1,252 @@
+{
+  "alpha_s_from_R_l": {
+    "inputs": {
+      "R_l": 20.767,
+      "R_l_alpha_s_zero": 19.943,
+      "R_l_alpha_s_zero_uncertainty": 0.03,
+      "R_l_uncertainty": 0.025,
+      "coefficients": [
+        1.06,
+        0.85,
+        -15.0
+      ]
+    },
+    "total_uncertainty": 0.006419846309973521,
+    "uncertainty_components": {
+      "EW_parametric_R_l_alpha_s_zero": 0.004649000741564963,
+      "QCD_truncation": 0.0024,
+      "R_l_input": 0.003720378844769584
+    },
+    "value": 0.12125947099733585
+  },
+  "comparison_references": {
+    "ALEPH": {
+      "Gamma_Z": {
+        "uncertainty": 0.0043,
+        "value": 2.4951
+      },
+      "M_Z": {
+        "uncertainty": 0.0031,
+        "value": 91.1885
+      },
+      "alpha_s": {
+        "uncertainty": 0.006,
+        "value": 0.121
+      },
+      "sigma0_had": {
+        "uncertainty": 0.058,
+        "value": 41.559
+      }
+    },
+    "LEP": {
+      "Gamma_Z": {
+        "uncertainty": 0.0023,
+        "value": 2.4952
+      },
+      "M_Z": {
+        "uncertainty": 0.0021,
+        "value": 91.1875
+      },
+      "N_nu": {
+        "uncertainty": 0.0082,
+        "value": 2.984
+      },
+      "alpha_s": {
+        "uncertainty": 0.005,
+        "value": 0.1202
+      },
+      "sigma0_had": {
+        "uncertainty": 0.037,
+        "value": 41.54
+      }
+    },
+    "PDG_alpha_s_2024": {
+      "uncertainty": 0.0009,
+      "value": 0.118
+    },
+    "ref_pdf_transcribed_full_data_context": {
+      "Gamma_Z": {
+        "uncertainty": 0.0043,
+        "value": 2.4882
+      },
+      "M_Z": {
+        "uncertainty": 0.0029,
+        "value": 91.1905
+      },
+      "N_nu": {
+        "uncertainty": 0.007,
+        "value": 2.999
+      },
+      "alpha_s": {
+        "uncertainty": 0.0037,
+        "value": 0.1213
+      },
+      "sigma0_had": {
+        "uncertainty": 0.039698866482558416,
+        "value": 41.447
+      }
+    }
+  },
+  "created_utc": "2026-05-25T06:35:15+00:00",
+  "derived_N_nu": {
+    "gamma_inv_gev": 0.4957091350999623,
+    "gamma_l_gev": 0.08311282562068695,
+    "inputs": {
+      "R_l": 20.767,
+      "R_l_uncertainty": 0.025,
+      "R_nu_over_l": 1.992,
+      "R_nu_over_l_uncertainty": 0.003
+    },
+    "total_uncertainty": 0.007868821360118202,
+    "uncertainty_components": {
+      "Gamma_Z": 1.5543122344752192e-15,
+      "M_Z": 0.00047395034759945,
+      "R_l": 0.003566386375759345,
+      "R_nu_over_l": 0.0045092306097176404,
+      "sigma0_had": 0.0053517705661441095
+    },
+    "value": 2.9941223338425464
+  },
+  "lineshape_fit": {
+    "chi2": 1.1142853959662051e-23,
+    "covariance": [
+      [
+        8.3832122820698e-06,
+        9.764565849850448e-07,
+        1.2485732396441081e-05
+      ],
+      [
+        9.764565849850448e-07,
+        1.849984513360964e-05,
+        -6.911413751695266e-05
+      ],
+      [
+        1.2485732396441081e-05,
+        -6.911413751695266e-05,
+        0.0008849505385532616
+      ]
+    ],
+    "fit_status": "computed_ref_pdf_method_on_local_inputs",
+    "model": {
+      "beta_scale": 1.0837228049413117,
+      "beta_scale_source": "Set from ref.pdf method statement that ISR reduces a 41.5 nb bare peak to about 27.5 nb; not fitted to this analysis's data points.",
+      "name": "ref-method ISR-convoluted s-dependent-width Breit-Wigner"
+    },
+    "n_parameters": 3,
+    "n_points": 3,
+    "ndf": 0,
+    "parameters": {
+      "Gamma_Z": {
+        "stat_uncertainty": 0.004301144630631437,
+        "unit": "GeV",
+        "value": 2.471051661626829
+      },
+      "M_Z": {
+        "stat_uncertainty": 0.0028953777442796303,
+        "unit": "GeV",
+        "value": 91.17942094111356
+      },
+      "sigma0_had": {
+        "stat_uncertainty": 0.02974811823549956,
+        "unit": "nb",
+        "value": 41.4817051136435
+      }
+    },
+    "row_fit": [
+      {
+        "background_fraction": 0.0083,
+        "efficiency_stat_uncertainty_nb": 0.002377798112071422,
+        "fit_sigma_had_nb": 8.863716123518932,
+        "local_mc_selection_efficiency": 0.9473935227845625,
+        "luminosity_nb_inv": 16191.0,
+        "pull": 2.4661216255197684e-12,
+        "ref_method_isr_acceptance_factor": 0.9016220771013271,
+        "scan_group": "low_scan",
+        "selected_count": 123613,
+        "sigma_had_nb": 8.863716123518994,
+        "sqrt_s_gev": 89.43601279723303,
+        "stat_uncertainty_nb": 0.02521063386965153,
+        "total_efficiency": 0.8541909158453607
+      },
+      {
+        "background_fraction": 0.0027,
+        "efficiency_stat_uncertainty_nb": 0.007373951606831795,
+        "fit_sigma_had_nb": 27.487873516134957,
+        "local_mc_selection_efficiency": 0.9473935227845625,
+        "luminosity_nb_inv": 95459.2,
+        "pull": 8.296992716568301e-13,
+        "ref_method_isr_acceptance_factor": 1.033284179481778,
+        "scan_group": "peak",
+        "selected_count": 2575629,
+        "sigma_had_nb": 27.48787351613497,
+        "sqrt_s_gev": 91.23370029944755,
+        "stat_uncertainty_nb": 0.017127717476266173,
+        "total_efficiency": 0.9789267388367977
+      },
+      {
+        "background_fraction": 0.0037,
+        "efficiency_stat_uncertainty_nb": 0.0034793909447118428,
+        "fit_sigma_had_nb": 12.97012284604848,
+        "local_mc_selection_efficiency": 0.9473935227845625,
+        "luminosity_nb_inv": 18062.8,
+        "pull": -2.0910995209262308e-12,
+        "ref_method_isr_acceptance_factor": 0.8542237202443649,
+        "scan_group": "high_scan",
+        "selected_count": 190301,
+        "sigma_had_nb": 12.970122846048417,
+        "sqrt_s_gev": 92.99061244657528,
+        "stat_uncertainty_nb": 0.029731960988384768,
+        "total_efficiency": 0.8092860195684434
+      }
+    ]
+  },
+  "ref_method_inputs": {
+    "efficiency_convention": "The local MC selected/reconstructed retention efficiency is recomputed locally. Off-peak ISR-acceptance factors follow the ref.pdf Table 11 method because local off-peak detector MC is unavailable.",
+    "local_mc_selection_efficiency": 0.9473935227845625,
+    "local_mc_selection_efficiency_uncertainty": 0.0002541496702368978,
+    "luminosity_convention": "Ref.pdf three-point convention: low/high use peak-2/peak+2 sums; peak uses all peak rows except the 1994 no-SiCAL luminosity row, matching the 95.459 pb^-1 peak luminosity shown in ref.pdf.",
+    "rows": [
+      {
+        "background_fraction": 0.0083,
+        "efficiency_stat_uncertainty_nb": 0.002377798112071422,
+        "local_mc_selection_efficiency": 0.9473935227845625,
+        "luminosity_nb_inv": 16191.0,
+        "ref_method_isr_acceptance_factor": 0.9016220771013271,
+        "scan_group": "low_scan",
+        "selected_count": 123613,
+        "sigma_had_nb": 8.863716123518994,
+        "sqrt_s_gev": 89.43601279723303,
+        "stat_uncertainty_nb": 0.02521063386965153,
+        "total_efficiency": 0.8541909158453607
+      },
+      {
+        "background_fraction": 0.0027,
+        "efficiency_stat_uncertainty_nb": 0.007373951606831795,
+        "local_mc_selection_efficiency": 0.9473935227845625,
+        "luminosity_nb_inv": 95459.2,
+        "ref_method_isr_acceptance_factor": 1.033284179481778,
+        "scan_group": "peak",
+        "selected_count": 2575629,
+        "sigma_had_nb": 27.48787351613497,
+        "sqrt_s_gev": 91.23370029944755,
+        "stat_uncertainty_nb": 0.017127717476266173,
+        "total_efficiency": 0.9789267388367977
+      },
+      {
+        "background_fraction": 0.0037,
+        "efficiency_stat_uncertainty_nb": 0.0034793909447118428,
+        "local_mc_selection_efficiency": 0.9473935227845625,
+        "luminosity_nb_inv": 18062.8,
+        "ref_method_isr_acceptance_factor": 0.8542237202443649,
+        "scan_group": "high_scan",
+        "selected_count": 190301,
+        "sigma_had_nb": 12.970122846048417,
+        "sqrt_s_gev": 92.99061244657528,
+        "stat_uncertainty_nb": 0.029731960988384768,
+        "total_efficiency": 0.8092860195684434
+      }
+    ]
+  },
+  "scope": "These are ref.pdf-method derived quantities from the local selected hadronic data plus published luminosity/background/R_l inputs. They are not a strict independent ALEPH reproduction.",
+  "source": "Local data/MC inputs recomputed with the method specified in user-supplied ref.pdf."
+}

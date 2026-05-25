@@ -13,8 +13,8 @@ The active result is a reference-input hadronic validation/check. It uses local 
 
 ## Summary
 
-- Total Phase 5 PDF assets: 114
-- Required main: 20
+- Total Phase 5 PDF assets: 118
+- Required main: 24
 - Required limitation/audit appendix: 42
 - Optional appendix: 52
 
@@ -27,6 +27,7 @@ By source phase:
 | phase4a | 35 |
 | phase4b | 51 |
 | phase4c | 3 |
+| phase5 | 4 |
 
 ## Required Main-Text Candidates
 
@@ -54,6 +55,10 @@ These figures should be considered required for the final AN figure story, usual
 | `figures/phase4c_full_hadronic_yields_by_scan_group.pdf` | `phase4_inference/4c_observed/outputs/figures/full_hadronic_yields_by_scan_group.pdf` | Full-data reference-input hadronic result/validation. |
 | `figures/phase4c_full_vs_partial_hadronic_yield_ratio.pdf` | `phase4_inference/4c_observed/outputs/figures/full_vs_partial_hadronic_yield_ratio.pdf` | Full-data reference-input hadronic result/validation. |
 | `figures/phase4c_reference_input_hadronic_lineshape_fit_full.pdf` | `phase4_inference/4c_observed/outputs/figures/reference_input_hadronic_lineshape_fit_full.pdf` | Full-data reference-input hadronic result/validation. |
+| `figures/ref_method_lineshape_fit.pdf` | `phase5_documentation/outputs/figures/ref_method_lineshape_fit.pdf` | User-requested `ref.pdf`-method local lineshape fit from local selected yields and local MC efficiency. |
+| `figures/ref_style_pull_comparison.pdf` | `phase5_documentation/outputs/figures/ref_style_pull_comparison.pdf` | User-requested `ref.pdf`-style pull comparison using $\sigma^0_{had}$, $\Gamma_Z$, and $M_Z$. |
+| `figures/ref_style_alpha_s_context.pdf` | `phase5_documentation/outputs/figures/ref_style_alpha_s_context.pdf` | User-requested `ref.pdf`-style alpha-s context plot with this work's computed $R_l$-inversion result. |
+| `figures/ref_style_nnu_context.pdf` | `phase5_documentation/outputs/figures/ref_style_nnu_context.pdf` | User-requested `ref.pdf`-style Nnu context plot with this work's computed derived-width result. |
 
 ## Required Limitation/Audit Appendix Candidates
 

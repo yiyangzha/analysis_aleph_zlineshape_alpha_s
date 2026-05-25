@@ -36,3 +36,26 @@ Checks passed:
   `ANALYSIS_NOTE_5_v*.md` does not exist until Sub-task 2.
 - `pixi run lint-plots`: no plotting violations in 57 files.
 - `git diff --check`: no whitespace errors.
+
+## 2026-05-25T05:57:00Z - Ref-style comparison figures
+
+Added user-requested `ref.pdf`-style comparison figures under
+`phase5_documentation/outputs/figures/`:
+
+- `ref_method_lineshape_fit.{pdf,png}` shows the local corrected cross sections
+  and the ref.pdf-method three-parameter ISR-convoluted Breit-Wigner fit.
+- `ref_style_pull_comparison.{pdf,png}` adds this work's fitted
+  `sigma0_had`, `Gamma_Z`, and `M_Z` pulls to the horizontal pull format used
+  by `ref.pdf` Figure 36.
+- `ref_style_alpha_s_context.{pdf,png}` reproduces the `ref.pdf` alpha-s
+  comparison context and adds this work's computed `R_l`-inversion
+  `alpha_s(M_Z)` result.
+- `ref_style_nnu_context.{pdf,png}` reproduces the `ref.pdf` Nnu comparison
+  context and adds this work's computed derived-width `N_nu` result.
+
+Wrote the transcription/provenance payload to
+`phase5_documentation/outputs/ref_style_comparison_values.json`. The plots use
+`ref.pdf` as the method and comparison-format source. This work's
+lineshape, alpha-s, and Nnu points are recomputed from local selected-yield
+data, local MC selection efficiency, and stated published reference inputs; the
+transcribed `ref.pdf` values are comparison rows only.

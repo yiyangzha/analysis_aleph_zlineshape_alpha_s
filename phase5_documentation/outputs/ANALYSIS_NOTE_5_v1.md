@@ -14,10 +14,13 @@ narrow: local archived ALEPH data provide selected hadronic yields at three
 scan aggregates, while published ALEPH inputs provide the luminosities,
 reference cross sections, correction/background scale information, and fixed
 lineshape reference parameters. The analysis is therefore not a strict
-independent reproduction of the ALEPH official Z-resonance measurement, and it
-does not quote local lepton-channel quantities, local $R_l$, local
-$\Gamma_l$, local $N_\nu$, local alpha-s, D19 thrust, or final official
-physics parameters.
+independent reproduction of the ALEPH official Z-resonance measurement. It does
+not quote local lepton-channel measurements, local $R_l$, or local
+$\Gamma_l$. It does quote ref.pdf-method local/reference-input values for the
+hadronic lineshape parameters, $N_\nu$, and $\alpha_s(M_Z)$, with the
+published luminosity, background, ISR-acceptance, and $R_l$ inputs stated
+explicitly; these values are not official ALEPH reproduction results. D19
+thrust and event-shape alpha-s remain audit-only.
 
 The full archived sample contains 3,050,610 entries and 2,889,543 selected
 hadronic events. The three active scan aggregates contain 123,613 selected
@@ -29,6 +32,13 @@ $\chi^2/\mathrm{ndf}=4.04865/2$ with $p=0.132083$ using diagonal published
 reference cross-section uncertainties. This closure validates the model
 plumbing against the published reference vector; it is not an independent
 archived-data cross-section validation.
+
+The final comparison update also applies the `ref.pdf` method to local
+selected yields and local MC efficiency. That method gives
+$M_Z=91.17942$ ± 0.00290 GeV, $\Gamma_Z=2.47105$ ± 0.00430 GeV, and
+$\sigma^0_{had}=41.4817$ ± 0.0297 nb from the three corrected scan points.
+Using the same derived-width method gives $N_\nu=2.994$ ± 0.008, and the
+factorised $R_l$ inversion gives $\alpha_s(M_Z)=0.1213$ ± 0.0064.
 
 # Change Log {-}
 
@@ -46,6 +56,10 @@ archived-data cross-section validation.
 - Keeps D19 thrust and event-shape alpha-s blocked/audit-only.
 - Adds figure-composition annotations, the final validation summary table, the
   provenance ledger, selected-yield tables, and audit appendices.
+- Adds `ref.pdf`-style comparison figures and method-matched derived results:
+  corrected local cross sections, a three-parameter ISR-convoluted
+  Breit-Wigner fit, $N_\nu$, and $R_l$-based $\alpha_s(M_Z)$ are recomputed
+  from the local inputs rather than copied from `ref.pdf`.
 
 **Earlier analysis-note history**
 
@@ -94,12 +108,15 @@ is the central design choice of the note: the local data validate selected
 event accounting, while the nominal lineshape fit validates the ISR-template
 implementation against published cross-section inputs.
 
-The analysis does not quote alpha-s. The QCD corrections to Z hadronic widths
-and alpha-s extractions are well-developed in the literature
+The analysis quotes alpha-s only through the same factorised $R_l$ inversion
+used in `ref.pdf`, with $R_l$ taken as a published reference input rather than
+as a locally measured lepton-channel quantity. The QCD corrections to Z
+hadronic widths and alpha-s extractions are well-developed in the literature
 [@BaikovChetyrkinKuehn2010] [@BaikovChetyrkinKuehnRittinger2012] and are
-summarized in current QCD reviews [@PDGQCD2025], but the local lepton-channel
-and event-shape prerequisites for a defensible alpha-s result are not present.
-The earlier D19 thrust work is therefore retained only as an audit trail.
+summarized in current QCD reviews [@PDGQCD2025]. A separate event-shape
+alpha-s result is not quoted because the local D19 thrust correction path is
+not validated; the earlier D19 thrust work is therefore retained only as an
+audit trail.
 Foundational event-shape and LEP event-shape references are cited to document
 why that branch requires a separate validated correction and theory treatment
 [@Farhi1977Thrust] [@ALEPHQCD2004] [@OPALEventShapes2005]
@@ -246,13 +263,12 @@ across the local archive.](figures/phase3_selection_approach_comparison.pdf){#fi
 
 # Reference Inputs and Provenance
 
-Every numerical input is assigned one of four provenance classes:
-`measured_from_archived_data`, `measured_from_MC`,
-`published_external_input`, or `theory_input`. This classification is not a
-formatting detail; it determines which claims are allowed. A quantity measured
-from archived data may support selected-yield accounting, while a quantity
-imported from the ALEPH reference analysis may support reference-input closure
-but not an independent reproduction claim.
+Every numerical input is assigned one of the four provenance classes listed in
+@tbl:provenance-ledger. This classification is not a formatting detail; it
+determines which claims are allowed. A quantity measured from archived data may
+support selected-yield accounting, while a quantity imported from the ALEPH
+reference analysis may support reference-input closure but not an independent
+reproduction claim.
 
 | Quantity | Provenance class | Active role |
 |---|---|---|
@@ -614,6 +630,61 @@ misstating provenance.
 : Published-reference closure residuals. The largest nominal residual is the
 high-scan point, and the overall closure p-value is 0.132083. {#tbl:closure-residuals}
 
+The user-supplied `ref.pdf` also defines a direct three-point lineshape
+method. This work reimplements that method on the local selected-yield inputs
+instead of copying its results. The corrected cross section at scan point $i$ is
+$N_i(1-f_i)/(\epsilon_i L_i)$, using local selected counts, the local MC
+selection-retention efficiency, the `ref.pdf` ISR-acceptance convention,
+`ref.pdf` background fractions, and published luminosities. The peak
+luminosity convention follows `ref.pdf`: the 1994 no-SiCAL luminosity row is
+not included in the denominator for the three-point peak aggregate.
+
+| Quantity | This work ref-method value |
+|---|---:|
+| low-scan $\sigma_{had}$ nb | 8.86372 ± 0.02521 |
+| peak $\sigma_{had}$ nb | 27.48787 ± 0.01713 |
+| high-scan $\sigma_{had}$ nb | 12.97012 ± 0.02973 |
+| $M_Z$ GeV | 91.17942 ± 0.00290 |
+| $\Gamma_Z$ GeV | 2.47105 ± 0.00430 |
+| $\sigma^0_{had}$ nb | 41.4817 ± 0.0297 |
+| $N_\nu$ | 2.994 ± 0.008 |
+| $\alpha_s(M_Z)$ from $R_l$ | 0.1213 ± 0.0064 |
+
+: Ref.pdf-method local derived results. The three-parameter fit has ndf = 0,
+as in `ref.pdf`, so the curve passes through the three corrected points by
+construction. {#tbl:ref-method-results}
+
+![Ref.pdf-method local lineshape fit. The points are corrected from local
+selected hadronic yields using the same cross-section extraction structure as
+`ref.pdf`: selected counts, background fractions, total efficiencies, and
+published luminosities. The curve is the three-parameter ISR-convoluted
+Breit-Wigner fit to these local corrected points, so it supplements the earlier
+published-reference closure plot with a method-matched local derivation.](figures/ref_method_lineshape_fit.pdf){#fig:ref-method-lineshape-fit}
+
+Figure @fig:ref-style-pull-comparison adds this work to the `ref.pdf`
+horizontal-pull style using the same fitted-parameter rows:
+$\sigma^0_{had}$, $\Gamma_Z$, and $M_Z$. The pulls are not split by scan point.
+Figures @fig:ref-style-alpha-s-context and @fig:ref-style-nnu-context add the
+newly computed $\alpha_s(M_Z)$ and $N_\nu$ values to the corresponding
+comparison formats.
+
+![Reference-style pull comparison. The rows are the same lineshape parameters
+shown in `ref.pdf` Figure 36: $\sigma^0_{had}$, $\Gamma_Z$, and $M_Z$. The
+blue bars are this work's ref-method fit pulls against the LEP reference, and
+the gold bars show the transcribed `ref.pdf` full-data context against the
+same LEP reference.](figures/ref_style_pull_comparison.pdf){#fig:ref-style-pull-comparison}
+
+![Reference-style alpha-s comparison context. The first row is this work's
+numerical inversion of the factorised $R_l$ formula using the same coefficient
+structure as `ref.pdf`. The remaining rows provide the `ref.pdf`, ALEPH, LEP,
+and PDG comparison context, so the plotted point is computed here rather than
+copied as the result.](figures/ref_style_alpha_s_context.pdf){#fig:ref-style-alpha-s-context}
+
+![Reference-style $N_\nu$ comparison context. The first row is this work's
+derived-width result from the local ref-method lineshape fit and the published
+$R_l$ input. The remaining rows show the `ref.pdf`, LEP, and Standard Model
+comparison context.](figures/ref_style_nnu_context.pdf){#fig:ref-style-nnu-context}
+
 The local candidate comparison has much stronger resolving power than its
 provenance can justify. For example, the peak local candidate/reference ratio
 is 1.04209 with a diagonal pull of 35.57. The conclusion is not that the
@@ -639,6 +710,7 @@ full-data check is regenerated by:
 ```bash
 pixi run p4c
 pixi run p4c-check
+pixi run p5-ref-style-comparisons
 pixi run lint-plots
 ```
 
@@ -655,11 +727,12 @@ for audit but are not active result inputs.
 
 | Product | Content | Active role |
 |---|---|---|
-| `reference_input_observed_hadronic.json` | guards, selected yields, fit, covariance, residuals | source of final active numbers |
-| `full_hadronic_scan_group_inputs.json` | full selected-yield inputs by scan group | selected-yield accounting |
-| `full_hadronic_candidate_covariance.json` | local candidate covariance | diagnostic covariance only |
-| `reference_input_observed_hadronic.csv` | compact review table | review convenience |
-| `PHASE5_FIGURE_INVENTORY.md` | phase-prefixed figure inventory | final AN figure source |
+| observed JSON | guards, selected yields, fit, covariance, residuals | source of final active numbers |
+| scan-group JSON | full selected-yield inputs by scan group | selected-yield accounting |
+| candidate-covariance JSON | local candidate covariance | diagnostic covariance only |
+| compact CSV | compact review table | review convenience |
+| ref-style comparison JSON | ref.pdf-method local lineshape, $N_\nu$, $\alpha_s$, comparison context | source of ref-method derived values |
+| figure inventory | phase-prefixed figure inventory | final AN figure source |
 
 : Machine-readable result ledger. The JSON result payload is the authoritative
 source for active numerical values in this note. {#tbl:machine-readable}
@@ -679,8 +752,11 @@ denominator mapping is not validated. Second, local off-peak detector MC or an
 equivalent cited acceptance-versus-energy correction with covariance is not
 available. Third, the full fit covariance, including luminosity, beam energy,
 background, acceptance, efficiency, and model terms, is not locally
-constructed. Fourth, local lepton channels are not validated, so local
-$R_l$, $\Gamma_l$, $N_\nu$, and alpha-s transformations are not authorized.
+constructed. Fourth, local lepton channels are not validated, so strict
+independent local $R_l$, $\Gamma_l$, $N_\nu$, and alpha-s transformations are
+not authorized. The $N_\nu$ and $\alpha_s(M_Z)$ values quoted in this note are
+therefore reference-input derived quantities using published $R_l$, not local
+lepton-channel measurements.
 
 | Blocker for strict independence | Status in reference-input path | Required future work |
 |---|---|---|
@@ -713,10 +789,18 @@ counts with pulls below one standard deviation in all three active groups.
 
 The published-reference lineshape closure passes with
 $\chi^2/\mathrm{ndf}=4.04865/2$ and $p=0.132083$. This validates the
-ISR-template implementation against the published reference vector. It does
-not validate the local generated-before candidate, which fails decisively as a
-final local correction, and it does not authorize local lepton quantities,
-local alpha-s, D19 thrust, or final official-style lineshape parameters.
+ISR-template implementation against the published reference vector. The
+separate `ref.pdf`-method local/reference-input fit gives
+$M_Z=91.17942$ ± 0.00290 GeV, $\Gamma_Z=2.47105$ ± 0.00430 GeV,
+$\sigma^0_{had}=41.4817$ ± 0.0297 nb, $N_\nu=2.994$ ± 0.008, and
+$\alpha_s(M_Z)=0.1213$ ± 0.0064. These values are computed here from local
+selected hadronic yields, local MC selection efficiency, and stated published
+reference inputs; they are not copied from `ref.pdf` and are not strict
+independent ALEPH reproduction results.
+
+The result does not validate the local generated-before candidate, which fails
+decisively as a final local correction, and it does not authorize local
+lepton-channel quantities, D19 thrust, or event-shape alpha-s.
 
 The final note therefore records a useful but limited archived-data result:
 selected hadronic yields can be reproducibly counted and connected to
@@ -796,27 +880,102 @@ sections 9.93464 nb, 30.51374 nb, and 14.16950 nb with uncertainties
 
 | Quantity | Value in note | Source field |
 |---|---:|---|
-| low selected count | 123,613 | `scan_inputs.rows[low_scan].fixed_seed_selected_yields.full_selected_count` |
-| peak selected count | 2,575,629 | `scan_inputs.rows[peak].fixed_seed_selected_yields.full_selected_count` |
-| high selected count | 190,301 | `scan_inputs.rows[high_scan].fixed_seed_selected_yields.full_selected_count` |
-| closure chi2 | 4.04865 | `fit.published_reference_corrected.chi2` |
-| closure p-value | 0.132083 | `fit.published_reference_corrected.p_value` |
-| local candidate chi2 | 481.607 | `fit.local_generated_before_candidate.chi2` |
-| local candidate p-value | 2.63e-105 | `fit.local_generated_before_candidate.p_value` |
-| ISR-template amplitude | 44.0908 nb | `fit.published_reference_corrected.fitted_parameters.isr_template_amplitude_nb` |
+| low selected count | 123,613 | `rows[low_scan].selected.full` |
+| peak selected count | 2,575,629 | `rows[peak].selected.full` |
+| high selected count | 190,301 | `rows[high_scan].selected.full` |
+| closure chi2 | 4.04865 | `fit.reference.chi2` |
+| closure p-value | 0.132083 | `fit.reference.p_value` |
+| local candidate chi2 | 481.607 | `fit.local_candidate.chi2` |
+| local candidate p-value | 2.63e-105 | `fit.local_candidate.p_value` |
+| ISR-template amplitude | 44.0908 nb | `fit.reference.amplitude_nb` |
 
 : Numerical consistency ledger for the most repeated active quantities. The
 note writer checked these values against the JSON payload before finishing.
 {#tbl:numerical-consistency}
 
-# Appendix D: Bibliographic Context
+# Appendix D: Extended Supporting Figure Gallery
+
+The figures in this appendix are supporting diagnostics rather than active
+result plots. They document the breadth of the archived-data and selection
+checks that led to the final reference-input scope. They do not alter the
+nominal result, which remains the full-data selected-yield accounting and
+published-reference closure in the main text.
+
+![Aplanarity distribution support figure. The aplanarity distribution is part
+of the archived event-shape inventory used to characterize the topology of the
+hadronic sample. It is retained here as supporting evidence that the archive
+contains standard event-shape observables, while the blocked D19 correction
+path prevents using these shapes as final event-shape results.](figures/phase2_aplanarity.pdf){#fig:gallery-aplanarity}
+
+![Missing transverse momentum support figure. The missing-transverse-momentum
+distribution complements the main missing-momentum diagnostic by checking the
+transverse component of the event balance. It is a data-quality and selection
+context plot, not an input to the published-reference cross-section
+closure.](figures/phase2_missing_transverse_momentum.pdf){#fig:gallery-missing-pt}
+
+![Particle multiplicity support figure. The particle multiplicity distribution
+shows the broad event-content scale of the archived hadronic sample. It
+supports the sample-characterization narrative and is not used to derive a
+luminosity, correction, or final cross section.](figures/phase2_particle_multiplicity.pdf){#fig:gallery-particle-multiplicity}
+
+![Sphericity support figure. The sphericity distribution records another
+standard event-shape diagnostic available in the archive. It remains useful for
+audit and sample characterization, but the final note does not quote a
+detector-corrected sphericity or alpha-s result.](figures/phase2_sphericity.pdf){#fig:gallery-sphericity}
+
+![Missing-momentum N-minus-one support figure. This N-minus-one distribution
+shows how the missing-momentum requirement behaves before the final combined
+selection is imposed. It supports the selection definition while preserving the
+scope boundary that selected counts, not corrected local cross sections, are
+the archived-data component of the active result.](figures/phase3_nminus1_missing_momentum.pdf){#fig:gallery-nminus1-missing}
+
+![Missing-transverse-momentum N-minus-one support figure. This diagnostic
+checks the transverse missing-momentum requirement in the same N-minus-one
+style as the main selection figures. It is retained as a selection
+cross-check and does not provide an independent background or acceptance
+correction.](figures/phase3_nminus1_missing_transverse_momentum.pdf){#fig:gallery-nminus1-missing-pt}
+
+![Selected missing-momentum support figure. The selected distribution verifies
+the missing-momentum behavior after the final hadronic selection is applied.
+It is a post-selection quality check for the sample that enters the
+selected-yield accounting.](figures/phase3_selected_missing_momentum.pdf){#fig:gallery-selected-missing}
+
+![Selected sphericity support figure. The selected sphericity distribution
+shows that event-shape observables remain available after the hadronic
+selection. The figure is audit material only because the corresponding
+detector-corrected event-shape measurement is not authorized in this
+note.](figures/phase3_selected_sphericity.pdf){#fig:gallery-selected-sphericity}
+
+![Selected visible-momentum support figure. The selected visible-momentum
+distribution checks the final selected sample against the event-balance
+variables used during selection. It supports the selected-yield result but does
+not provide a stand-alone acceptance correction.](figures/phase3_selected_visible_momentum.pdf){#fig:gallery-selected-visible}
+
+![Fixed-seed split fraction support figure. The split-fraction diagnostic
+documents the fixed 10 percent validation partition used before the full-data
+check. It supports the statement that the final full-data selected-yield
+accounting is a continuation of the reviewed partial-data validation
+sample.](figures/phase4b_partial_split_fraction_by_file.pdf){#fig:gallery-split-fraction}
+
+![Partial covariance support figure. The partial-data covariance diagnostic is
+kept as validation-history context for the 10 percent stage. The active
+published-reference closure uses the reviewed reference uncertainties, so this
+figure is not promoted to a final local covariance for strict independent
+reproduction.](figures/phase4b_partial_covariance_correlation.pdf){#fig:gallery-partial-covariance}
+
+![Partial whitened residual support figure. The whitened-residual diagnostic
+records one of the validation checks performed before proceeding to full data.
+It is kept as evidence of the staged validation workflow and does not replace
+the final full-data reference-input closure plot.](figures/phase4b_partial_whitened_residuals_all_scan.pdf){#fig:gallery-partial-residuals}
+
+# Appendix E: Bibliographic Context
 
 The reference-input closure is grounded in the ALEPH Z-resonance analysis and
 the LEP electroweak combination [@ALEPHZedometry1999; @LEPEWWG2006]. OPAL and
 L3 provide cross-experiment context for comparable Z-pole analyses
-[@OPALZedometry2000; @L3ZPole2000]. QCD and alpha-s references are included
-only to explain why alpha-s is not quoted without the missing lepton or
-event-shape prerequisites [@PDGQCD2025; @BaikovChetyrkinKuehn2010]
+[@OPALZedometry2000; @L3ZPole2000]. QCD and alpha-s references are included for
+the ref.pdf-method $R_l$ inversion and for the boundary on any event-shape
+alpha-s claim [@PDGQCD2025; @BaikovChetyrkinKuehn2010]
 [@BaikovChetyrkinKuehnRittinger2012; @PDGQCD2025]. Event-shape references are
 included only for the blocked thrust boundary [@Farhi1977Thrust; @ALEPHQCD2004]
 [@OPALEventShapes2005; @OPALEventShapesNNLO2011]

@@ -2496,6 +2496,50 @@ compliance.
   local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final alpha_s was
   produced or authorized.
 
+## 2026-05-25 UTC - Phase 5 ref.pdf-style comparison figures
+
+- Added `phase5_documentation/src/plot_ref_style_comparisons.py` and pixi task
+  `p5-ref-style-comparisons`.
+- Used the user-supplied `ref.pdf` as the method and comparison-format source,
+  while recomputing this work's three corrected cross sections, lineshape fit,
+  `N_nu`, and `alpha_s(M_Z)` from the local selected-yield data, local MC
+  selection efficiency, and stated published reference inputs.
+- Transcribed comparison-context values for `ref.pdf` Figure 36, Figure 34, and
+  the Nnu comparison paragraphs into
+  `phase5_documentation/outputs/ref_style_comparison_values.json`; these are
+  stored as comparison rows, not as this work's result.
+- Generated `ref_method_lineshape_fit.{pdf,png}`,
+  `ref_style_pull_comparison.{pdf,png}`,
+  `ref_style_alpha_s_context.{pdf,png}`, and
+  `ref_style_nnu_context.{pdf,png}` in
+  `phase5_documentation/outputs/figures/`.
+- Updated the Phase 5 AN draft to quote the ref.pdf-method
+  local/reference-input values: `M_Z = 91.17942 +/- 0.00290 GeV`,
+  `Gamma_Z = 2.47105 +/- 0.00430 GeV`,
+  `sigma0_had = 41.4817 +/- 0.0297 nb`,
+  `N_nu = 2.994 +/- 0.008`, and
+  `alpha_s(M_Z) = 0.1213 +/- 0.0064`. Strict independent reproduction, local
+  lepton-channel measurement, and D19/event-shape alpha-s remain blocked.
+
+## 2026-05-25 UTC - Phase 5 Sub-task 3 typesetting
+
+- Ran the Phase 5 typesetter task on
+  `phase5_documentation/outputs/ANALYSIS_NOTE_5_v1.md`.
+- Produced `ANALYSIS_NOTE_5_v1.tex` and `ANALYSIS_NOTE_5_v1.pdf` using pandoc,
+  `conventions/postprocess_tex.py`, and Tectonic through the pixi environment.
+- Applied LaTeX-only figure composition for annotated groups while preserving
+  all original figure labels and leaving detail-heavy colorbar audit figures
+  standalone.
+- Fixed LaTeX table-conversion remnants from the postprocessor and wrapped
+  long identifiers with breakable `\path{}` formatting.
+- Checks passed: unresolved references/citations, overfull hboxes, automated
+  typesetter gates, figure-reference existence, figure-label preservation, and
+  `git diff --check`.
+- Residual issue recorded in `phase5_documentation/outputs/TYPESETTING_ISSUES.md`:
+  the compiled PDF is 20 pages, below the Phase 5 under-30-page threshold; this
+  requires content expansion or an explicit review waiver, not silent
+  typesetting changes.
+
 ## Phase 5 Sub-task 2: Final AN Writing, 2026-05-25
 
 - Wrote `phase5_documentation/outputs/ANALYSIS_NOTE_5_PLAN.md` before drafting
