@@ -2496,6 +2496,24 @@ compliance.
   local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final alpha_s was
   produced or authorized.
 
+## 2026-05-25 - Phase 5 figure aggregation
+
+- Produced the Phase 5 Sub-task 1 plan at
+  `phase5_documentation/plan.md`.
+- Aggregated existing PDF figures from Phases 2, 3, 4a, 4b, and 4c into
+  `phase5_documentation/outputs/figures/` as phase-prefixed symlinks.
+  Total: 114 Phase 5 PDF assets, 0 unresolved symlinks.
+- Wrote `phase5_documentation/outputs/PHASE5_FIGURE_INVENTORY.md`.
+  Recommended main-text assets are the reference-input hadronic Phase 4c
+  full-data figures, the Phase 4b reference-input 10 percent closure
+  figures, and selected Phase 2/3 data-quality and selection figures.
+- Marked strict-independent-reproduction, retired v6 row-level, and blocked
+  D19-thrust figures as limitation/audit appendix candidates only, not
+  main-result figures.
+- Checks passed: inventory asset paths, `pixi run lint-plots`, and
+  `git diff --check`. The Phase 5 AN figure-reference check is deferred
+  until `ANALYSIS_NOTE_5_v*.md` exists in Sub-task 2.
+
 ## 2026-05-25 UTC - Phase 4c reference-input observed check
 
 - Proceeded under the approved reference-input hadronic contract, not the
