@@ -90,29 +90,48 @@ downstream re-execution agents.
   separately not authorized until a hadronic Phase 4b gate exists; it is not
   blocked by D19 thrust status.
 
-## Hadronic Lineshape v6 Blockers
+## Strict Independent Hadronic Lineshape v6 Blockers
 
+- [A] These blockers remain binding for strict independent ALEPH reproduction.
+  They are no longer hard blockers for the corrected Phase 4b
+  three-energy-point reference-input hadronic validation contract recorded in
+  `phase4_inference/input_recovery/outputs/reference_input_contract_20260525Trefinput.md`.
 - [A] `exact_local_period_and_luminosity_denominator_mapping` -- Required
-  before human gate or final results; no luminosity may be derived from
-  selected counts.
-- [A] `correction_background_applicability` -- Required before human gate or
-  final results; Table 21 remains validation-only and cannot calibrate or tune
-  the local inputs.
-- [A] `full_generated_to_selected_efficiency` -- Required before human gate or
-  final results; generated-before semantics and scan-wide applicability must
-  be reviewed.
-- [A] `offpeak_acceptance_or_detector_mc` -- Required before human gate or
-  final results; off-peak detector MC or a cited acceptance-versus-energy
-  correction with uncertainty/covariance is still needed.
-- [A] `full_fit_covariance` -- Required before human gate or final results;
+  before strict independent reproduction or final official-style results; no
+  luminosity may be derived from selected counts. For the active reference-input
+  path, do not use the row-level mapping; use three scan-point grouping and
+  published ALEPH luminosities with `published_external_input` provenance.
+- [A] `correction_background_applicability` -- Required for strict independent
+  reproduction; Table 21 remains validation-only and cannot calibrate or tune
+  the local inputs. For the active reference-input path, use published/reference
+  correction and background inputs as `published_external_input`.
+- [A] `full_generated_to_selected_efficiency` -- Required for strict
+  independent reproduction; generated-before semantics and scan-wide
+  applicability must be reviewed. For the active reference-input path, local MC
+  may be used only for appropriate hadronic selection/thrust checks, with
+  published/reference correction inputs used where normalization requires them.
+- [A] `offpeak_acceptance_or_detector_mc` -- Required for strict independent
+  reproduction; off-peak detector MC or a cited acceptance-versus-energy
+  correction with uncertainty/covariance is still needed. For the active
+  reference-input path, published ALEPH off-peak acceptance/correction inputs
+  may be used with `published_external_input` provenance.
+- [A] `full_fit_covariance` -- Required for strict independent reproduction;
   covariance must include all active statistical, luminosity, beam-energy,
-  efficiency, background, correction, acceptance, and model terms.
-- [A] `isr_convoluted_fit_implementation` -- Required before human gate or
-  final results; the v6 reduced toy diagnostic is not a ZFITTER-equivalent
-  measurement.
-- [D] Final hadronic lineshape authorization -- Still blocked. No final
-  `M_Z`, `Gamma_Z`, `sigma0_had`, human-gate, Phase 4c, full-unblinding, or
-  final-result authorization follows from v6 or this scope-reopen edit.
+  efficiency, background, correction, acceptance, and model terms. For the
+  active reference-input path, use published ALEPH/LEP covariance or reference
+  uncertainty/correlation inputs and state all approximations.
+- [A] `isr_convoluted_fit_implementation` -- Required for strict independent
+  reproduction as an exact ZFITTER/TOPAZ0-style implementation. For the active
+  reference-input path, implement a cited ISR-convoluted Breit-Wigner validation
+  fit and label model ingredients `theory_input`.
+- [D] v6 row-level candidate fit -- Retired for the active Phase 4b path. Its
+  row-level period/luminosity mapping is not validated and gives large Table 21
+  pulls; do not keep trying to make it pass.
+- [A] Reference-input Phase 4b authorization -- The three-energy-point
+  reference-input hadronic validation path is authorized for 10% Phase 4b
+  execution, analysis-note update, PDF preparation, review, and human-gate
+  package preparation. It is not an independent ALEPH official reproduction and
+  does not by itself authorize Phase 4c, full unblinding, or final results.
 
 ## Extraction Convention Commitments
 

@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "phase4b_reference_input_contract",
+  "session": "reference_input_contract_20260525Trefinput",
+  "timestamp_utc": "2026-05-25T00:00:00Z",
+  "process_limitation": {
+    "repository_requires_subagents_model": "opus",
+    "api_exposes_opus_override": false,
+    "stalled_delegated_executor_closed": true,
+    "orchestrator_direct_gate_update": true,
+    "standards_softened": false
+  },
+  "active_phase4b_contract": "three_energy_point_reference_input_hadronic_validation",
+  "allowed_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "ledgers": {
+    "strict_independent_aleph_reproduction": {
+      "status": "blocked",
+      "hard_blockers": [
+        "missing_exact_local_denominator_mapping",
+        "missing_offpeak_detector_mc",
+        "missing_full_locally_constructable_covariance",
+        "missing_local_lepton_channels"
+      ]
+    },
+    "reference_input_hadronic_archived_data_analysis": {
+      "status": "not_blocked",
+      "description": "Local selected hadronic yields are combined with published ALEPH/LEP luminosity, correction, background, acceptance, covariance, and theory/model inputs with explicit provenance."
+    }
+  },
+  "retired_paths": {
+    "v6_row_level_candidate_fit": {
+      "retired_for_active_phase4b": true,
+      "reason": "Row-level period/luminosity mapping is not validated and gives large Table 21 pulls; do not keep trying to make that mapping pass."
+    }
+  },
+  "reference_input_path": {
+    "selected_hadronic_yields": {
+      "source": "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+      "provenance": "measured_from_archived_data"
+    },
+    "three_scan_point_luminosities": {
+      "source": "published ALEPH luminosities for the three scan points",
+      "provenance": "published_external_input"
+    },
+    "background_correction_acceptance_inputs": {
+      "source": "published/reference ALEPH inputs",
+      "provenance": "published_external_input"
+    },
+    "local_mc_usage": {
+      "scope": "hadronic selection and thrust checks where appropriate",
+      "provenance": "measured_from_MC"
+    },
+    "fit_model": {
+      "scope": "ISR-convoluted Breit-Wigner fit to three-point hadronic cross sections",
+      "provenance": "theory_input"
+    },
+    "label": "reference-input hadronic validation, not independent ALEPH official reproduction"
+  },
+  "blocker_reclassification": [
+    {
+      "name": "exact_local_period_and_luminosity_denominator_mapping",
+      "strict_independent_reproduction": "hard_blocker",
+      "reference_input_path": "limitation_provenance_note_use_three_scan_point_grouping_and_published_luminosities"
+    },
+    {
+      "name": "correction_background_applicability",
+      "strict_independent_reproduction": "hard_blocker",
+      "reference_input_path": "limitation_provenance_note_use_published_reference_inputs"
+    },
+    {
+      "name": "full_generated_to_selected_efficiency",
+      "strict_independent_reproduction": "hard_blocker",
+      "reference_input_path": "limitation_provenance_note_use_local_mc_checks_only_where_appropriate_and_published_corrections_for_normalization"
+    },
+    {
+      "name": "offpeak_acceptance_or_detector_mc",
+      "strict_independent_reproduction": "hard_blocker",
+      "reference_input_path": "limitation_provenance_note_use_published_offpeak_acceptance_or_correction_inputs"
+    },
+    {
+      "name": "full_fit_covariance",
+      "strict_independent_reproduction": "hard_blocker",
+      "reference_input_path": "limitation_provenance_note_use_published_covariance_or_reference_uncertainties"
+    },
+    {
+      "name": "isr_convoluted_fit_implementation",
+      "strict_independent_reproduction": "hard_blocker_for_exact_zfitter_topaz0_reproduction",
+      "reference_input_path": "active_requirement_implement_cited_isr_convoluted_breit_wigner_validation_fit"
+    }
+  ],
+  "guards": {
+    "no_count_derived_luminosity": true,
+    "no_table21_tuning_calibration_mapping_covariance_or_fit_for_v6": true,
+    "table21_allowed_only_as_published_external_reference_or_validation_target": true,
+    "no_fabricated_lepton_channels": true,
+    "no_local_R_l_claim": true,
+    "no_local_Gamma_l_claim": true,
+    "no_local_N_nu_claim": true,
+    "no_local_alpha_s_claim": true,
+    "no_final_alpha_s_claim_from_contract": true
+  },
+  "authorization": {
+    "strict_local_phase4b_authorized": false,
+    "reference_input_phase4b_10_percent_validation_authorized": true,
+    "analysis_note_update_authorized": true,
+    "pdf_update_authorized": true,
+    "human_gate_package_can_be_prepared": true,
+    "phase4c_authorized": false,
+    "full_unblinding_authorized": false,
+    "final_physics_results_authorized": false
+  },
+  "evidence_paths": [
+    "prompt.md",
+    "COMMITMENTS.md",
+    "phase4_inference/CLAUDE.md",
+    "phase3_selection/outputs/hadronic_yields_corrected_scope.json",
+    "phase4_inference/4a_expected/outputs/aleph_ep_99_104_inputs.json",
+    "phase4_inference/4a_expected/outputs/hadronic_lineshape_input_table.json",
+    "phase4_inference/4b_partial/outputs/results/phase4b_input_recovery_readiness_rollup_20260525T0125Z.json",
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_recovery_20260525T.json",
+    "phase4_inference/input_recovery/review/critical/ref41_covariance_package_recovery_rereview_critical_review_20260525T.md",
+    "phase4_inference/input_recovery/outputs/isr_activation_build_benchmark_20260525T.json",
+    "phase4_inference/input_recovery/review/critical/isr_activation_build_benchmark_critical_review_20260525T.md",
+    "phase4_inference/input_recovery/outputs/period_luminosity_mapping_extension_20260525T0145Z.json",
+    "phase4_inference/input_recovery/review/critical/period_luminosity_mapping_extension_critical_review_20260525T0145Z.md",
+    "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z.json",
+    "phase4_inference/input_recovery/review/critical/edm4hep_minidst_schema_bridge_critical_review_20260525T0205Z.md"
+  ]
+}

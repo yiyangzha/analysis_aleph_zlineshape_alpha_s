@@ -2478,6 +2478,28 @@ compliance.
   local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final alpha_s was
   produced or authorized.
 
+## 2026-05-25 UTC - Reference-input Phase 4b contract correction
+
+- Human clarified that the previous blockers apply only to strict
+  local-independent ALEPH reproduction and must not block the corrected
+  reference-input hadronic analysis.
+- Closed stalled delegated executor before it wrote files and made a narrow
+  orchestrator gate/ledger update because this is a contract correction, not
+  statistical execution.
+- Wrote `phase4_inference/input_recovery/outputs/reference_input_contract_20260525Trefinput.md`
+  and `.json`, plus plan/log files.
+- Updated `COMMITMENTS.md` to keep strict-independent blockers for strict
+  reproduction while reclassifying them as limitations/provenance notes for the
+  active three-energy-point reference-input hadronic Phase 4b path.
+- Retired the v6 row-level candidate fit for the active path because its
+  row-level period/luminosity mapping is not validated and gives large Table 21
+  pulls.
+- Authorized preparation of the reference-input Phase 4b 10 percent validation
+  package, AN/PDF update, review, and human-gate package. Phase 4c, full
+  unblinding, final results, local lepton channels, local `R_l`, local
+  `Gamma_l`, local `N_nu`, and local alpha_s remain unauthorized until the
+  relevant downstream gate passes.
+
 ## 2026-05-25 UTC - Targeted EDM4hep/Mini-DST schema bridge extension
 
 - Executed targeted Phase 4b input-recovery executor extension session
