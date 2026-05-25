@@ -2536,6 +2536,27 @@ compliance.
   phase4_inference/src/plot_p4c_reference_input_observed.py`, and
   `git diff --check`.
 
+## 2026-05-25 UTC - Phase 4c review gate PASS
+
+- Phase 4c critical review passed for current `HEAD` `8cf95f5` with no
+  Category A, B, or C findings under the corrected reference-input hadronic
+  contract.
+- Fresh Phase 4c plot re-review passed after the plot-validation fix. The
+  original plot-validation failure is preserved in
+  `phase4_inference/4c_observed/review/validation/phase4c_reference_input_plot_validation_20260525T.md`;
+  the passing re-review is
+  `phase4_inference/4c_observed/review/validation/phase4c_reference_input_plot_rereview_20260525T.md`.
+- Orchestrator regression checklist: no unresolved validation failure after
+  remediation; no dominant systematic claim; no GoF toy inconsistency; no
+  flat-prior bin exclusion; no tautological comparison presented as
+  independent; no visually identical independent distributions; no >30%
+  relative deviation presented as a measured result; binding D-labels remain
+  respected for the active scope; primary chi2 is nonzero (`4.04865`).
+- Phase 4c remains a published-reference closure and full-data selected-yield
+  accounting check, not an official ALEPH reproduction, independent
+  archived-data cross-section validation, D19 thrust revival, local lepton
+  result, local alpha-s result, or final physics result.
+
 ## 2026-05-25 UTC - Phase 4b v7 reference-input review fixes
 
 - Addressed the Phase 4b v7 physics, critical, constructive, plot, and BibTeX
