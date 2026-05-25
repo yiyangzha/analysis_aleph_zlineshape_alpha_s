@@ -1,5 +1,23 @@
 # Experiment Log
 
+## 2026-05-25 UTC - Phase 4c reference-input hadronic executor plan
+
+- Started the human-approved Phase 4c executor pass for the corresponding
+  full-data reference-input hadronic check.
+- Scope is limited to full archived-data selected-yield accounting at the
+  three scan aggregates plus the published-reference ISR/Breit-Wigner
+  model-plumbing closure. Strict independent ALEPH reproduction, v6 row-level
+  mapping revival, D19 thrust, local lepton channels, local `R_l`,
+  local `Gamma_l`, local `N_nu`, local alpha-s, and final physics-result
+  claims remain blocked.
+- Process limitation recorded: this API does not expose opus subagent
+  spawning/model control or a dedicated Read tool; `rg` is unavailable. The
+  executor proceeds directly with non-mutating shell reads and Pixi-managed
+  commands, without lowering the review or scope standards.
+- Wrote `phase4_inference/4c_observed/plan.md` and opened
+  `phase4_inference/logs/executor_4c_reference_input_20260525T.md` before
+  code edits.
+
 ## 2026-05-25 UTC - Ref. 41 covariance package boundary re-review
 
 - Ran a fresh critical re-review of the post-ITERATE fix for Ref. 41
