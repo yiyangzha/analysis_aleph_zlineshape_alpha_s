@@ -1,0 +1,120 @@
+{
+  "branches_loaded": [
+    "RunNo",
+    "Energy",
+    "passesAll",
+    "year"
+  ],
+  "created_utc": "2026-05-25T01:45:00Z",
+  "energy_max_gev": 92.98500061035156,
+  "energy_min_gev": 89.41799926757812,
+  "input_file": "/sandbox/work/data/LEP1Data1995_recons_aftercut-MERGED.root",
+  "input_file_sha256": "a00f17e09c06a8e20cdfc4d746b748d1e3c5ef210e50a492ec896e06bef04511",
+  "luminosity_derived_from_counts": false,
+  "passesAll_entries_loaded": 563794,
+  "provenance": "measured_from_archived_data",
+  "run_max": 37853,
+  "run_min": 35482,
+  "status": "candidate_only_not_activated",
+  "subsets": {
+    "dphep_2024_89gev_runs_37202_37211": {
+      "interpretation": "RunNo overlap/count diagnostic only; not a source-supported global namespace conversion, Table 4 row mapping, luminosity denominator, archive fraction, correction, or fit input.",
+      "local_energy_value_count": 7,
+      "local_energy_values_gev": [
+        89.42900085449219,
+        89.43199920654297,
+        89.43299865722656,
+        89.43499755859375,
+        89.43599700927734,
+        89.43699645996094,
+        89.44200134277344
+      ],
+      "local_entries_in_run_ranges": 3554,
+      "local_passesAll_by_run": {
+        "37202": 255,
+        "37205": 557,
+        "37206": 562,
+        "37207": 623,
+        "37208": 587,
+        "37209": 45,
+        "37210": 430,
+        "37211": 321
+      },
+      "local_passesAll_in_run_ranges": 3380,
+      "local_runs_present_counts": {
+        "37202": 266,
+        "37205": 586,
+        "37206": 594,
+        "37207": 660,
+        "37208": 616,
+        "37209": 48,
+        "37210": 447,
+        "37211": 337
+      },
+      "ranges": [
+        [
+          37202,
+          37211
+        ]
+      ],
+      "source": "DPHEP 2024 ALEPH2EDM4hep slide text",
+      "source_context_events_before_selection": 57069,
+      "source_context_luminosity_nb_inv": 471.6,
+      "source_context_selected_clas16": 4606
+    },
+    "dphep_fcc_2024_2025_91gev_runs_37223_37230_37272_37275": {
+      "interpretation": "RunNo overlap/count diagnostic only; not a source-supported global namespace conversion, Table 4 row mapping, luminosity denominator, archive fraction, correction, or fit input.",
+      "local_energy_value_count": 7,
+      "local_energy_values_gev": [
+        91.26599884033203,
+        91.26899719238281,
+        91.27100372314453,
+        91.27200317382812,
+        91.27300262451172,
+        91.2760009765625,
+        91.2770004272461
+      ],
+      "local_entries_in_run_ranges": 4722,
+      "local_passesAll_by_run": {
+        "37223": 175,
+        "37226": 104,
+        "37228": 49,
+        "37229": 98,
+        "37230": 501,
+        "37272": 1412,
+        "37273": 352,
+        "37275": 1761
+      },
+      "local_passesAll_in_run_ranges": 4452,
+      "local_runs_present_counts": {
+        "37223": 187,
+        "37226": 115,
+        "37228": 52,
+        "37229": 109,
+        "37230": 520,
+        "37272": 1486,
+        "37273": 370,
+        "37275": 1883
+      },
+      "ranges": [
+        [
+          37223,
+          37230
+        ],
+        [
+          37272,
+          37275
+        ]
+      ],
+      "source": "DPHEP 2024 and FCC Physics Workshop 2025 ALEPH2EDM4hep slide text",
+      "source_context_events_before_selection": 34327,
+      "source_context_luminosity_nb_inv": 204.2,
+      "source_context_selected_clas16": 6230
+    }
+  },
+  "table21_used_for_mapping_or_correction": false,
+  "total_entries_loaded": 595095,
+  "year_values": {
+    "1995": 595095
+  }
+}

@@ -2441,3 +2441,39 @@ compliance.
   final physics results, event-shape/thrust work, local lepton results, local
   `R_l`, local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final
   alpha_s.
+
+## 2026-05-25 UTC - Targeted period/luminosity mapping extension
+
+- Executed targeted Phase 4b input-recovery executor extension session
+  `period_luminosity_mapping_extension_20260525T0145Z` for
+  `exact_local_period_and_luminosity_denominator_mapping`.
+- Process limitation recorded: repository instructions require subagents to use
+  `model: "opus"`, but this API exposes no opus/subagent interface. This
+  executor session cannot claim opus-subagent compliance, and standards were
+  not softened.
+- Tooling limitation recorded: no dedicated Read tool is exposed here, and
+  `rg` is unavailable. Used non-mutating full-file shell reads and
+  Pixi-managed full-file JSON loading/summarization fallbacks.
+- Audited CERN CDS/ALEPH notes, ALEPH EP-99-104, ALEPH 93-026, ALEPH 95-105
+  SEV User Guide, CERN Indico DPHEP/FCC preservation decks, and targeted LEP
+  EWWG/run-luminosity search terms for exact local period/luminosity mapping
+  evidence.
+- Wrote source manifest with source PDFs cached outside the repository under
+  `/tmp/aleph_period_lumi_20260525T0145Z` and small derived diagnostics under
+  `phase4_inference/input_recovery/outputs/period_luminosity_mapping_20260525T0145Z/`.
+- New evidence: the 2025 FCC Physics Workshop ALEPH2EDM4hep deck gives
+  Mini-DST run-record context and repeats source-mentioned 1995 CLASS 16
+  subset information. This is preservation context only, not a local compact
+  ROOT to EP-99-104 Table 4 denominator map.
+- Local diagnostic loaded only `RunNo`, `Energy`, `passesAll`, and `year` from
+  `/sandbox/work/data/LEP1Data1995_recons_aftercut-MERGED.root`. Counts were
+  used only to show candidate overlap/non-equivalence, not to derive
+  luminosity, archive fractions, corrections, cross sections, or fit inputs.
+- Result:
+  `exact_local_period_and_luminosity_denominator_mapping.current_status =
+  "blocked_exact_mapping_not_recovered"` and `current_passes=false`.
+- No Phase 4b execution or 10 percent validation, AN/PDF update, human-gate
+  package, Phase 4c, full unblinding, local or final fits, cross sections,
+  final results, event-shape/thrust path, local lepton results, local `R_l`,
+  local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final alpha_s was
+  produced or authorized.

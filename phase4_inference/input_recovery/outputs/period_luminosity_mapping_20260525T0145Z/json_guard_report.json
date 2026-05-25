@@ -1,0 +1,40 @@
+{
+  "artifact": "phase4_inference/input_recovery/outputs/period_luminosity_mapping_extension_20260525T0145Z.json",
+  "blocker_current_passes": false,
+  "blocker_status": "blocked_exact_mapping_not_recovered",
+  "checked_allowed_provenance_labels": [
+    "measured_from_MC",
+    "measured_from_archived_data",
+    "published_external_input",
+    "theory_input"
+  ],
+  "checked_authorization_flags": [
+    "alpha_s_authorized",
+    "analysis_note_modified",
+    "analysis_note_update_authorized",
+    "cross_sections_derived",
+    "event_shape_thrust_path_authorized",
+    "final_results_authorized",
+    "full_unblinding_authorized",
+    "full_unblinding_performed",
+    "human_gate_package_ready",
+    "local_Gamma_l_authorized",
+    "local_N_nu_authorized",
+    "local_R_l_authorized",
+    "local_alpha_s_authorized",
+    "local_fit_executed",
+    "local_lepton_results_authorized",
+    "pdf_modified",
+    "pdf_update_authorized",
+    "phase4b_10_percent_validation_authorized",
+    "phase4b_10_percent_validation_executed",
+    "phase4b_execution_authorized",
+    "phase4c_authorized",
+    "ten_percent_validation_executed"
+  ],
+  "checked_evidence_path_count": 12,
+  "checked_source_count": 5,
+  "errors": [],
+  "guard": "period_luminosity_mapping_extension_20260525T0145Z",
+  "passes": true
+}

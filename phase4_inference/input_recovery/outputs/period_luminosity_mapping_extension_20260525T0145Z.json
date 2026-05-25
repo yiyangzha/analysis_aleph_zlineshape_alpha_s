@@ -1,0 +1,203 @@
+{
+  "artifact": "phase4_inference/input_recovery/outputs/period_luminosity_mapping_extension_20260525T0145Z.md",
+  "created_utc": "2026-05-25T01:45:00Z",
+  "scope": "targeted Phase 4b input recovery for exact local period and luminosity-denominator mapping",
+  "process_limitations": {
+    "opus_required_by_repo": true,
+    "opus_available_in_api": false,
+    "opus_subagent_compliance_claimed": false,
+    "read_tool_available": false,
+    "rg_available": false,
+    "rag_corpus_interface_available": false
+  },
+  "exact_local_period_and_luminosity_denominator_mapping": {
+    "blocker_id": "exact_local_period_and_luminosity_denominator_mapping",
+    "current_status": "blocked_exact_mapping_not_recovered",
+    "current_passes": false,
+    "official_run_boundaries_for_all_local_table4_rows_recovered": false,
+    "local_compact_filename_to_table4_period_mapping_recovered": false,
+    "local_runno_year_energy_to_luminosity_denominator_mapping_recovered": false,
+    "local_archive_sampling_or_prescale_semantics_recovered": false,
+    "noncircular_published_luminosity_activation_recovered": false,
+    "dphep_fcc_to_local_runno_global_namespace_conversion_recovered": false,
+    "luminosity_derived_from_counts": false,
+    "table21_used_for_mapping_or_correction": false,
+    "archive_fraction_used_for_mapping_or_correction": false
+  },
+  "authorization": {
+    "phase4b_execution_authorized": false,
+    "phase4b_10_percent_validation_authorized": false,
+    "phase4b_10_percent_validation_executed": false,
+    "ten_percent_validation_executed": false,
+    "analysis_note_update_authorized": false,
+    "analysis_note_modified": false,
+    "pdf_update_authorized": false,
+    "pdf_modified": false,
+    "human_gate_package_ready": false,
+    "phase4c_authorized": false,
+    "full_unblinding_authorized": false,
+    "full_unblinding_performed": false,
+    "local_fit_executed": false,
+    "final_results_authorized": false,
+    "cross_sections_derived": false,
+    "event_shape_thrust_path_authorized": false,
+    "local_lepton_results_authorized": false,
+    "local_R_l_authorized": false,
+    "local_Gamma_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "local_alpha_s_authorized": false,
+    "alpha_s_authorized": false
+  },
+  "allowed_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "provenance_labels_used": [
+    "measured_from_archived_data",
+    "published_external_input"
+  ],
+  "table21_policy": {
+    "validation_only": true,
+    "used_for_tuning": false,
+    "used_for_calibration": false,
+    "used_for_luminosity_mapping": false,
+    "used_for_efficiency_or_correction_choice": false,
+    "used_for_covariance_construction": false,
+    "used_for_benchmark_selection": false,
+    "used_for_fit_input": false
+  },
+  "source_manifest": {
+    "path": "phase4_inference/input_recovery/outputs/period_luminosity_mapping_20260525T0145Z/source_manifest.json",
+    "cache_directory_outside_repo": "/tmp/aleph_period_lumi_20260525T0145Z",
+    "large_raw_third_party_files_committed_to_repo": false,
+    "sources": [
+      {
+        "source_id": "aleph_ep_99_104",
+        "url": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf",
+        "sha256": "d210944a2ef6ea629befcfc082743f3f9debe88848481b1f93cd8991a97e8909",
+        "provenance": "published_external_input",
+        "status": "source_confirmed_but_not_blocker_resolving"
+      },
+      {
+        "source_id": "aleph_93_026_alpha_user_guide",
+        "url": "https://cds.cern.ch/record/805894/files/aleph-93-026.pdf",
+        "sha256": "0ff0ec43a4645c2cd4fd4c88f0f7ebebe0a0f58e2e0c337bac5c23220503792f",
+        "provenance": "published_external_input",
+        "status": "source_context_not_blocker_resolving"
+      },
+      {
+        "source_id": "aleph_95_105_sev_user_guide",
+        "url": "https://cds.cern.ch/record/806212/files/aleph-95-105.pdf",
+        "sha256": "b8237fe85608b2fec0c674c5a67ffaf53e67df24480d017df19c9ee0d9dc0134",
+        "provenance": "published_external_input",
+        "status": "no_machine_readable_mapping_evidence_recovered"
+      },
+      {
+        "source_id": "aleph2edm4hep_dphep_2024",
+        "url": "https://indico.cern.ch/event/1432766/contributions/6096160/attachments/2939068/5162972/ALEPH2EDM4hep_DPHEP.pdf",
+        "sha256": "e746c20c70146672527090dddaf6993c672dd680da47c6e876116808a41b7f3c",
+        "provenance": "published_external_input",
+        "status": "source_confirmed_but_not_blocker_resolving"
+      },
+      {
+        "source_id": "aleph2edm4hep_fccphysics_2025",
+        "url": "https://indico.cern.ch/event/1439509/contributions/6289561/attachments/2996270/5278840/ALEPH2EDM4hep.pdf",
+        "sha256": "c07f0bb7db889187ff8cfdbe4e2c4342c7cbafdfc585cab57b5e589cef3f820f",
+        "provenance": "published_external_input",
+        "status": "source_confirmed_but_not_blocker_resolving",
+        "new_in_this_extension": true
+      }
+    ]
+  },
+  "local_diagnostics": {
+    "provenance": "measured_from_archived_data",
+    "status": "candidate_only_not_activated",
+    "input_file": "/sandbox/work/data/LEP1Data1995_recons_aftercut-MERGED.root",
+    "branches_loaded": [
+      "RunNo",
+      "Energy",
+      "passesAll",
+      "year"
+    ],
+    "derived_json": "phase4_inference/input_recovery/outputs/period_luminosity_mapping_20260525T0145Z/source_run_overlap_diagnostics.json",
+    "derived_csv": "phase4_inference/input_recovery/outputs/period_luminosity_mapping_20260525T0145Z/source_run_overlap_summary.csv",
+    "total_entries_loaded": 595095,
+    "passesAll_entries_loaded": 563794,
+    "run_min": 35482,
+    "run_max": 37853,
+    "energy_min_gev": 89.41799926757812,
+    "energy_max_gev": 92.98500061035156,
+    "subsets": {
+      "dphep_2024_89gev_runs_37202_37211": {
+        "source_ranges": [
+          [
+            37202,
+            37211
+          ]
+        ],
+        "local_entries_in_run_ranges": 3554,
+        "local_passesAll_in_run_ranges": 3380,
+        "source_context_events_before_selection": 57069,
+        "source_context_selected_clas16": 4606,
+        "source_context_luminosity_nb_inv": 471.6,
+        "local_energy_min_gev": 89.42900085449219,
+        "local_energy_max_gev": 89.44200134277344,
+        "status": "candidate_only_not_activated"
+      },
+      "dphep_fcc_2024_2025_91gev_runs_37223_37230_37272_37275": {
+        "source_ranges": [
+          [
+            37223,
+            37230
+          ],
+          [
+            37272,
+            37275
+          ]
+        ],
+        "local_entries_in_run_ranges": 4722,
+        "local_passesAll_in_run_ranges": 4452,
+        "source_context_events_before_selection": 34327,
+        "source_context_selected_clas16": 6230,
+        "source_context_luminosity_nb_inv": 204.2,
+        "local_energy_min_gev": 91.26599884033203,
+        "local_energy_max_gev": 91.2770004272461,
+        "status": "candidate_only_not_activated"
+      }
+    },
+    "interpretation": "Local RunNo overlap with source-mentioned Mini-DST subset identifiers; not a source-supported global namespace conversion, Table 4 row mapping, luminosity denominator, archive fraction, correction, or fit input."
+  },
+  "prior_comparison": {
+    "prior_artifact": "phase4_inference/input_recovery/outputs/period_luminosity_mapping_source_extension_20260524T224955Z.md",
+    "new_evidence": [
+      "8th FCC Physics Workshop 2025 ALEPH2EDM4hep source audited",
+      "explicit Mini-DST one-run-record-per-run context added",
+      "local overlap diagnostic added for DPHEP 2024 89 GeV run range 37202-37211",
+      "source manifest with checksums and cache paths added"
+    ],
+    "still_unproven": [
+      "official run boundaries for all local 1992-1995 Table 4 rows",
+      "local compact filename to Table 4 period mapping",
+      "local RunNo/year/Energy to luminosity-denominator mapping",
+      "archive sampling, skim, or prescale semantics",
+      "non-circular activation of published luminosities for local compact archive"
+    ]
+  },
+  "evidence_paths": [
+    "phase4_inference/input_recovery/plan_period_luminosity_mapping_extension_20260525T0145Z.md",
+    "phase4_inference/input_recovery/logs/executor_period_luminosity_mapping_extension_20260525T0145Z.md",
+    "phase4_inference/input_recovery/outputs/period_luminosity_mapping_20260525T0145Z/source_manifest.json",
+    "phase4_inference/input_recovery/outputs/period_luminosity_mapping_20260525T0145Z/source_run_overlap_diagnostics.json",
+    "phase4_inference/input_recovery/outputs/period_luminosity_mapping_20260525T0145Z/source_run_overlap_summary.csv",
+    "phase4_inference/input_recovery/outputs/period_luminosity_mapping_20260525T0145Z/json_guard_report.json",
+    "phase4_inference/input_recovery/outputs/period_luminosity_mapping_source_extension_20260524T224955Z.md",
+    "phase4_inference/input_recovery/review/critical/period_luminosity_mapping_source_extension_critical_review_20260524T224955Z.md",
+    "phase4_inference/input_recovery/outputs/run_period_local_metadata.md",
+    "phase4_inference/input_recovery/outputs/run_period_local_metadata.json",
+    "phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_ROLLUP_20260525T0125Z.md",
+    "phase4_inference/4b_partial/outputs/results/phase4b_input_recovery_readiness_rollup_20260525T0125Z.json"
+  ],
+  "blocker_verdict": "blocked_exact_mapping_not_recovered"
+}
