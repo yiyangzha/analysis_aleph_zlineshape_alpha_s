@@ -2496,6 +2496,28 @@ compliance.
   local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final alpha_s was
   produced or authorized.
 
+## 2026-05-25 UTC - Phase 4c reference-input observed check
+
+- Proceeded under the approved reference-input hadronic contract, not the
+  strict independent ALEPH reproduction contract. Strict-local blockers remain
+  limitations/provenance notes for this path.
+- Added the Phase 4c full-data selected-yield check and published-reference
+  hadronic closure artifacts under `phase4_inference/4c_observed/outputs/`.
+- Full selected archived hadronic yields: low scan 123,613, peak 2,575,629,
+  high scan 190,301. The fixed-seed 10 percent split pulls are 0.775, 0.164,
+  and 0.121.
+- Published-reference closure remains the nominal fit: chi2/ndf = 4.04865/2,
+  p = 0.132083. The local generated-before candidate is retained only as a
+  cross-check and is not promoted to an independent archived-data cross-section
+  validation.
+- Compiled `phase4_inference/4c_observed/outputs/ANALYSIS_NOTE_4c_v1.pdf`.
+  Fixed the local 4c note table to match the generated JSON and improved the
+  local TeX postprocessor so converted short tables place captions outside
+  `tabular`.
+- Verification passed: `pixi run p4c`, `pixi run p4c-check`,
+  `pixi run lint-plots`, `pixi run py -m py_compile ...`, and
+  `git diff --check`.
+
 ## 2026-05-25 UTC - Phase 4b v7 reference-input review fixes
 
 - Addressed the Phase 4b v7 physics, critical, constructive, plot, and BibTeX

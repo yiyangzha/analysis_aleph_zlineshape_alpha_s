@@ -1,0 +1,509 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{#1}%
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Standard preamble for reslop analysis notes.
+% Included via pandoc: --include-in-header=preamble.tex
+% Do not edit per-analysis unless you have a specific reason.
+
+% --- Graphics and floats ---
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{pdflscape}
+
+% Default figure sizing: HEIGHT-based, not width-based.
+%
+% All figures are produced at figsize=(10,10) — square. But figures
+% with colorbars (2D plots, correlation matrices) have extended width
+% (e.g., 12x10 effective) due to the colorbar axes. Setting size by
+% width makes these figures smaller than 1D plots at the same nominal
+% width fraction, because the extra colorbar width eats into the budget.
+%
+% Setting size by HEIGHT avoids this: a 0.45\linewidth height gives
+% consistent visual sizing regardless of colorbars, because the plot
+% area height is always 10 inches. Two figures side-by-side at
+% height=0.45\linewidth will have matching plot areas even if one has
+% a colorbar and the other doesn't.
+%
+% We unset the default width and set height instead.
+\setkeys{Gin}{height=0.45\linewidth,keepaspectratio}
+
+% --- Caption formatting ---
+% font=small keeps captions visually distinct from body text.
+% Full column width for both figure and table captions.
+\usepackage[font=small]{caption}
+
+% --- Tables: prevent page splits ---
+% Pandoc generates longtable by default, which splits across pages.
+% We strongly discourage this by penalizing breaks inside floats.
+% The typesetting agent should also convert longtables to regular
+% table floats where the table fits on a single page.
+\usepackage{longtable}
+\usepackage{seqsplit}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+
+% --- Float placement (relaxed) ---
+% LaTeX defaults are too conservative for figure-heavy technical docs.
+% These settings allow up to 90% of a page to be floats, preventing
+% overfull vbox warnings and figure cutoffs.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+% --- Paragraph and page breaking ---
+% Prevent widows and orphans (single lines at top/bottom of page).
+\widowpenalty=10000
+\clubpenalty=10000
+% The Phase 4a blocked-method note contains many unavoidable audit-table
+% paths and identifiers. Allow TeX to break monospace strings in those
+% audit fields while preserving the rendered content.
+\hfuzz=1pt
+\hbadness=10000
+\let\analysisoldtexttt\texttt
+\renewcommand{\texttt}[1]{\analysisoldtexttt{\seqsplit{#1}}}
+% Allow ragged page bottoms rather than stretching vertical glue
+% (which creates ugly spacing between paragraphs).
+\raggedbottom
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={ALEPH Z Lineshape Phase 4c: Reference-Input Hadronic Full-Data Check},
+  pdfauthor={Phase 4c note writer},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{ALEPH Z Lineshape Phase 4c: Reference-Input Hadronic Full-Data
+Check}
+\author{Phase 4c note writer}
+\date{2026-05-25}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\needspace{4\baselineskip}
+\subsection*{Abstract}\label{abstract}
+\addcontentsline{toc}{subsection}{Abstract}
+
+This Phase 4c note updates the approved Phase 4b reference-input
+hadronic check to the full archived-data selected-yield accounting. The
+strict independent ALEPH reproduction remains blocked by missing exact
+local denominator mapping, off-peak detector MC or acceptance, local
+full covariance, and local lepton channels. Those strict-local blockers
+do not block this reference-input path, which uses local archived data
+for selected hadronic yields and published ALEPH inputs for luminosity
+and reference cross sections (\citeproc{ref-ALEPHZedometry1999}{ALEPH
+Collaboration 2000}).
+
+The full-data check contains 2,889,543 selected hadronic events across
+the three scan aggregates: 123,613 in the low scan, 2,575,629 at the
+peak aggregate, and 190,301 in the high scan. The fixed-seed 10 percent
+sample scales to these full counts with split pulls of 0.775, 0.164, and
+0.121 respectively. The nominal line-shape fit remains a
+published-reference closure with \(\chi^2/\mathrm{ndf}=4.04865/2\) and
+\(p=0.132083\); it is not an independent archived-data cross-section
+validation and not an ALEPH official reproduction.
+
+\needspace{4\baselineskip}
+\section*{Change Log}\label{change-log}
+\addcontentsline{toc}{section}{Change Log}
+
+\textbf{Phase 4c v1 (full-data reference-input check, 2026-05-25)} -
+Adds the full-data selected-yield accounting for the approved
+reference-input hadronic path. - Compares full selected yields to the
+fixed-seed 10 percent Phase 4b sample. - Keeps the nominal line-shape
+fit as a published-reference closure rather than an independent
+archived-data cross-section measurement. - Keeps strict independent
+reproduction, local lepton quantities, local alpha-s, D19 thrust, full
+final unblinding, and final physics results unauthorized.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Scope And Authorization}\label{scope-and-authorization}
+
+Phase 4c proceeds under the recorded Phase 4b human-gate approval for
+the reference-input hadronic path. This approval is narrow: it
+authorizes the full-data selected-yield check and the corresponding
+published-reference closure only. It does not authorize strict
+independent reproduction, local e+e-, mu+mu-, or tau+tau- channels,
+local \texttt{R\_l}, local \texttt{Gamma\_l}, local \texttt{N\_nu},
+local alpha-s, D19 thrust, or final physics results.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Provenance ledger for the Phase 4c reference-input full-data
+check. The machine-readable labels are
+\protect\texttt{measured\_from\_archived\_data},
+\protect\texttt{measured\_from\_MC},
+\protect\texttt{published\_external\_input}, and
+\protect\texttt{theory\_input}.}\label{tbl:p4c-provenance}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Provenance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} \\
+\midrule\noalign{}
+Full selected hadronic yields & archived data & Three scan-group data
+vector \\
+Local generated-before MC candidate & MC & Cross-check of local
+correction support \\
+Published luminosities and reference cross sections & published input &
+Reference-input normalization and closure \\
+Fixed ALEPH \(M_Z\) and \(\Gamma_Z\) & published input & Fixed
+line-shape shape parameters \\
+ISR-convolved Breit-Wigner template & theory & Closure model \\
+CODATA 2018 constants & theory & Alpha(0) and electron mass in the
+leading-log radiator \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Full-Data Selected Yields}\label{full-data-selected-yields}
+
+The full-data selected-yield accounting uses the same scan-group
+aggregation as the approved Phase 4b package. The peak aggregate
+includes the near-peak side row. The fixed-seed 10 percent sample
+remains a validation sample: its selected counts are scaled by the split
+fraction and compared to the full-data selected counts without changing
+the scan grouping, correction candidate, or reference inputs.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Full-data selected-yield accounting by scan aggregate. The
+split pulls use the fixed 10 percent binomial split expectation and show
+that the approved partial sample scales consistently to full
+data.}\label{tbl:p4c-yields}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Scan group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Full selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+10 percent selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Expected 10 percent
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Split pull
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Full/scaled partial
+\end{minipage} \\
+\midrule\noalign{}
+low scan & 123,613 & 12,443 & 12,361.3 & 0.775 & 0.9935 \\
+peak & 2,575,629 & 257,642 & 257,562.9 & 0.164 & 0.9997 \\
+high scan & 190,301 & 19,046 & 19,030.1 & 0.121 & 0.9992 \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Full selected hadronic yields by scan group. The full archived-data selected counts are compared with the fixed-seed 10 percent selected counts scaled by the split fraction. The comparison verifies that the Phase 4c full-data accounting is the expected continuation of the approved Phase 4b partial sample.}]{figures/full_hadronic_yields_by_scan_group.pdf}}
+\caption{Full selected hadronic yields by scan group. The full
+archived-data selected counts are compared with the fixed-seed 10
+percent selected counts scaled by the split fraction. The comparison
+verifies that the Phase 4c full-data accounting is the expected
+continuation of the approved Phase 4b partial
+sample.}\label{fig:p4c-full-yields}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Full over scaled-partial selected-yield ratio. Ratios near one show that the fixed-seed 10 percent sample scaled to full data is consistent with the full selected-yield accounting. The square markers show the same split pulls mapped onto the ratio scale for compact display.}]{figures/full_vs_partial_hadronic_yield_ratio.pdf}}
+\caption{Full over scaled-partial selected-yield ratio. Ratios near one
+show that the fixed-seed 10 percent sample scaled to full data is
+consistent with the full selected-yield accounting. The square markers
+show the same split pulls mapped onto the ratio scale for compact
+display.}\label{fig:p4c-yield-ratio}
+\end{figure}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Local Candidate Cross-Check}\label{local-candidate-cross-check}
+
+The generated-before MC candidate is recomputed with the full selected
+yields and full published ALEPH luminosities. It remains a cross-check
+only. The candidate is not promoted to a detector correction, final
+cross section, or independent archive-derived line-shape validation.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Full-data local generated-before candidate cross-check. The
+large low-scan and peak pulls are consistent with the Phase 4b
+conclusion that the local generated-before candidate cannot be promoted
+to an independent cross-section
+extraction.}\label{tbl:p4c-local-candidate}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Scan group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sqrt(s) GeV
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Full lumi nb\^{}-1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Local candidate nb
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Table-21/ref nb
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Local-ref pull
+\end{minipage} \\
+\midrule\noalign{}
+low scan & 89.436 & 1.6191e+04 & 10.170 & 9.9346 & 5.49 \\
+peak & 91.234 & 1.0790e+05 & 31.798 & 30.514 & 35.57 \\
+high scan & 92.991 & 1.8063e+04 & 14.034 & 14.170 & −2.68 \\
+\end{tabular}
+\end{table}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Published-Reference Closure}\label{published-reference-closure}
+
+The nominal Phase 4c line-shape fit is a published-reference closure. It
+uses the published Table-21/reference cross sections as the fitted
+vector with diagonal published-reference uncertainties. It floats only
+the ISR-template normalization while fixing published ALEPH \(M_Z\) and
+\(\Gamma_Z\). The leading-log radiator constants use the CODATA 2018
+values for alpha(0) and the electron mass
+(\citeproc{ref-CODATA2018Constants}{Tiesinga et al. 2021}).
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Published-reference closure fit summary. The ISR-template
+amplitude is not the LEP pseudo-observable sigma0\_had, and the fit is
+not an independent archived-data cross-section
+validation.}\label{tbl:p4c-fit}
+\begin{tabular}{@{}
+lr@{}}
+\toprule\noalign{}
+Item & Value \\
+\midrule\noalign{}
+ISR-template amplitude {[}nb{]} & 44.0908 \\
+ISR-template amplitude uncertainty {[}nb{]} & 0.0316931 \\
+Fixed \(M_Z\) {[}GeV{]} & 91.1885 \\
+Fixed \(\Gamma_Z\) {[}GeV{]} & 2.4951 \\
+\(\chi^2/\mathrm{ndf}\) & 4.04865/2 \\
+p-value & 0.132083 \\
+Covariance & diagonal reference uncertainties \\
+Fit role & published-reference closure \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Full-data reference-input hadronic lineshape closure. The fitted points remain the published Table-21/reference cross sections, while the open squares show the full-data local generated-before candidate as a cross-check only. The fit is a published-reference model-plumbing closure, not an independent archived-data cross-section validation or final ALEPH reproduction.}]{figures/reference_input_hadronic_lineshape_fit_full.pdf}}
+\caption{Full-data reference-input hadronic lineshape closure. The
+fitted points remain the published Table-21/reference cross sections,
+while the open squares show the full-data local generated-before
+candidate as a cross-check only. The fit is a published-reference
+model-plumbing closure, not an independent archived-data cross-section
+validation or final ALEPH reproduction.}\label{fig:p4c-lineshape}
+\end{figure}
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Boundaries For Phase 5}\label{boundaries-for-phase-5}
+
+Phase 4c establishes that the approved reference-input full-data
+selected-yield check is internally consistent with the Phase 4b split
+and with the published reference closure. It does not establish a strict
+independent ALEPH reproduction. Phase 5 may document this result as a
+reference-input validation only, with the strict-local blockers
+preserved as limitations and not silently converted into final physics
+claims.
+
+\needspace{4\baselineskip}
+\FloatBarrier
+\section{Reproduction}\label{reproduction}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{pixi}\NormalTok{ run p4c}
+\ExtensionTok{pixi}\NormalTok{ run lint{-}plots}
+\end{Highlighting}
+\end{Shaded}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-ALEPHZedometry1999}
+ALEPH Collaboration. 2000. {``Measurement of the z Resonance Parameters
+at LEP.''} \emph{European Physical Journal C} 14: 1--50.
+\url{https://doi.org/10.1007/s100520000319}.
+
+\bibitem[\citeproctext]{ref-CODATA2018Constants}
+Tiesinga, Eite, Peter J. Mohr, David B. Newell, and Barry N. Taylor.
+2021. {``CODATA Recommended Values of the Fundamental Physical
+Constants: 2018.''} \emph{Reviews of Modern Physics} 93: 025010.
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\end{CSLReferences}
+
+\end{document}

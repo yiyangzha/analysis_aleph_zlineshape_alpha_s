@@ -1,0 +1,107 @@
+{
+  "candidate_correction_background_covariance_nb2": [
+    [
+      3.527415046902451e-05,
+      0.00011028925002769031,
+      4.8676807450079935e-05
+    ],
+    [
+      0.00011028925002769031,
+      0.00034483378082632445,
+      0.00015219441194270293
+    ],
+    [
+      4.8676807450079935e-05,
+      0.00015219441194270293,
+      6.71718964745257e-05
+    ]
+  ],
+  "diagnostics": {
+    "condition_number": 2.1145988098501336,
+    "is_psd_with_tolerance": true,
+    "max_eigenvalue": 0.0014269904475105457,
+    "min_eigenvalue": 0.0006748279819620627,
+    "rank": 3
+  },
+  "missing_components_for_final_covariance": [
+    "published luminosity correlated systematic covariance from ALEPH Tables 5-7 is not activated",
+    "beam-energy covariance semantics from ALEPH Table 2 are not activated",
+    "correction/background covariance for the local compact aftercut denominator is not activated",
+    "off-peak acceptance covariance is not available for the local archive",
+    "final corrected-cross-section covariance is not reviewed"
+  ],
+  "published_luminosity_statistical_covariance_nb2": [
+    [
+      0.00014109123633329338,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.00027777193326457327
+    ]
+  ],
+  "row_labels": [
+    "low_scan",
+    "peak",
+    "high_scan"
+  ],
+  "scenario_id": "generated_before_to_reconstructed_selected_efficiency_candidate",
+  "selected_count_statistical_covariance_nb2": [
+    [
+      0.0008367328257539356,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.00039257341690729234,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.00103500138281036
+    ]
+  ],
+  "total_candidate_correlation": [
+    [
+      1.0,
+      0.12760089564574906,
+      0.041168532841648786
+    ],
+    [
+      0.12760089564574906,
+      1.0,
+      0.15087389372508075
+    ],
+    [
+      0.041168532841648786,
+      0.15087389372508075,
+      0.9999999999999999
+    ]
+  ],
+  "total_candidate_covariance_nb2": [
+    [
+      0.0010130982125562535,
+      0.00011028925002769031,
+      4.8676807450079935e-05
+    ],
+    [
+      0.00011028925002769031,
+      0.0007374071977336168,
+      0.00015219441194270293
+    ],
+    [
+      4.8676807450079935e-05,
+      0.00015219441194270293,
+      0.001379945212549459
+    ]
+  ]
+}

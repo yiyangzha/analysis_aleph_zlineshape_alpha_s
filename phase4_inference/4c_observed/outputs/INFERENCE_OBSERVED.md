@@ -1,0 +1,110 @@
+# Phase 4c Inference: Reference-Input Hadronic Full-Data Check
+
+## Executive Summary
+
+This Phase 4c artifact executes the human-approved full-data counterpart of
+the Phase 4b reference-input hadronic path. The local full-data content is the
+selected-yield accounting at three scan aggregates. The nominal lineshape fit
+remains a published-reference cross-section/model-plumbing closure: it fits
+published Table-21/reference cross sections with the ISR-convolved
+Breit-Wigner template and fixed published ALEPH `M_Z` and `Gamma_Z`.
+
+The strict independent ALEPH reproduction remains blocked. This artifact does
+not quote final local `M_Z`, `Gamma_Z`, `sigma0_had`, local lepton-channel
+quantities, local `R_l`, local `Gamma_l`, local `N_nu`, local alpha-s, D19
+thrust, or final physics results.
+
+## Authorization And Scope
+
+The human-gate approval for this scope is recorded in
+`phase4_inference/4b_partial/outputs/REFERENCE_INPUT_HUMAN_GATE_APPROVAL_20260525T.md`. Full unblinding is limited to
+the reference-input hadronic check described here; it is not a blanket
+authorization for final results or strict independent reproduction.
+
+| Guard | Value |
+| --- | --- |
+| final_physics_results_authorized | False |
+| full_unblinding_limited_to_reference_input_hadronic_check | True |
+| local_Gamma_l_authorized | False |
+| local_N_nu_authorized | False |
+| local_R_l_authorized | False |
+| local_alpha_s_authorized | False |
+| local_lepton_results_authorized | False |
+| phase4c_reference_input_execution_authorized | True |
+
+## Full-Data Selected Yields
+
+The three scan aggregates reuse the reviewed scan grouping from Phase 4b. The
+`peak` aggregate includes the near-peak side row, as in the approved
+reference-input contract. The 10 percent selected-yield sample scales to the
+full-data selected counts within the fixed-split binomial pulls shown below.
+
+| Scan group | Full selected | 10 percent selected | Expected 10 percent | Split pull | Full/scaled partial |
+| --- | --- | --- | --- | --- | --- |
+| low_scan | 123613 | 12443 | 1.236e+04 | 0.77458 | 0.99343 |
+| peak | 2575629 | 257642 | 2.576e+05 | 0.16429 | 0.99969 |
+| high_scan | 190301 | 19046 | 1.903e+04 | 0.12149 | 0.99917 |
+
+![Full selected hadronic yields by scan group. The full archived-data selected counts are compared with the fixed-seed 10 percent selected counts scaled by the split fraction. The comparison verifies that the Phase 4c full-data accounting is the expected continuation of the approved Phase 4b partial sample.](figures/full_hadronic_yields_by_scan_group.pdf){#fig:full-hadronic-yields-by-scan-group}
+
+![Full over scaled-partial selected-yield ratio. Ratios near one show that the fixed-seed 10 percent sample scaled to full data is consistent with the full selected-yield accounting. The square markers show the same split pulls mapped onto the ratio scale for compact display.](figures/full_vs_partial_hadronic_yield_ratio.pdf){#fig:full-vs-partial-hadronic-yield-ratio}
+
+## Local Candidate Cross-Check
+
+The generated-before MC candidate is recomputed with the full selected yields
+and full published ALEPH luminosities. It remains a cross-check only; it is
+not promoted to a detector correction, final cross section, or independent
+archive-derived validation.
+
+| Scan group | sqrt(s) GeV | Full lumi nb^-1 | Local candidate nb | Table-21/reference nb | Local-reference pull |
+| --- | --- | --- | --- | --- | --- |
+| low_scan | 89.436 | 1.619e+04 | 10.17 | 9.9346 | 5.4858 |
+| peak | 91.234 | 1.079e+05 | 31.798 | 30.514 | 35.568 |
+| high_scan | 92.991 | 1.806e+04 | 14.034 | 14.17 | -2.6831 |
+
+## Published-Reference Closure Fit
+
+The nominal fit is unchanged in interpretation from Phase 4b. It uses the
+published Table-21/reference cross sections as the fitted vector with diagonal
+published-reference uncertainties. Agreement of this fit checks the
+ISR-template implementation against the published reference vector; it does
+not validate the local generated-before candidate or an independent archived
+data cross-section extraction.
+
+| Item | Value |
+| --- | --- |
+| published-reference closure chi2/ndf | 4.0487/2 |
+| published-reference closure p-value | 0.13208 |
+| ISR-template amplitude nb | 44.091 |
+| amplitude uncertainty nb | 0.031693 |
+| nominal covariance | diagonal published-reference cross-section uncertainties |
+| local generated-before cross-check chi2/ndf | 481.61/2 |
+| local generated-before cross-check p-value | 2.633e-105 |
+
+![Full-data reference-input hadronic lineshape closure. The fitted points remain the published Table-21/reference cross sections, while the open squares show the full-data local generated-before candidate as a cross-check only. The fit is a published-reference model-plumbing closure, not an independent archived-data cross-section validation or final ALEPH reproduction.](figures/reference_input_hadronic_lineshape_fit_full.pdf){#fig:reference-input-hadronic-lineshape-fit-full}
+
+## Machine-Readable Outputs
+
+- `phase4_inference/4c_observed/outputs/results/reference_input_observed_hadronic.json`: full-data
+  reference-input payload, guards, fit, covariance, and selected-yield
+  accounting.
+- `phase4_inference/4c_observed/outputs/results/full_hadronic_scan_group_inputs.json`: full selected
+  yields and local candidate cross-check inputs by scan group.
+- `phase4_inference/4c_observed/outputs/results/full_hadronic_candidate_covariance.json`: candidate
+  covariance for the local generated-before cross-check only.
+- `phase4_inference/4c_observed/outputs/results/reference_input_observed_hadronic.csv`: compact review
+  table.
+
+## Residual Limitations
+
+Strict independent reproduction still requires the missing local denominator
+mapping, off-peak detector MC or acceptance, full local covariance, and local
+lepton-channel information. The current result is therefore a reference-input
+full-data check, not an official ALEPH reproduction or final physics result.
+
+## Reproduction
+
+```bash
+pixi run p4c
+pixi run lint-plots
+```

@@ -122,12 +122,17 @@ def fix_longtable_short(lines):
 
         # Extract caption if present
         caption_match = re.search(
-            r'\\caption\{.*?\}(?:\\label\{[^}]*\})?\\\\',
+            r'\\caption\{.*?\}(?:\\label\{[^}]*\})?(?:\\\\|\\tabularnewline)\s*',
             new_body, re.DOTALL)
         caption = ''
         if caption_match:
-            # Remove trailing \\ from caption line
-            caption = caption_match.group(0).rstrip('\\').rstrip() + '\n'
+            # Remove the longtable row terminator; captions must live outside
+            # the tabular environment after conversion to a table float.
+            caption = re.sub(
+                r'(?:\\\\|\\tabularnewline)\s*$',
+                '',
+                caption_match.group(0),
+            ).rstrip() + '\n'
             new_body = new_body.replace(caption_match.group(0), '')
 
         # Build table float
