@@ -375,8 +375,8 @@ def plot_lineshape(fit: dict[str, Any]) -> None:
         fit["model"]["beta_scale"],
     )
     fig, ax = plt.subplots(figsize=(10, 10))
-    ax.plot(grid, yfit, color="black", linewidth=1.5, label="Ref-method fit")
-    ax.errorbar(x, y, yerr=yerr, marker="o", linestyle="none", capsize=3, label="This work")
+    ax.plot(grid, yfit, color="black", linewidth=1.5, label="Codex fit")
+    ax.errorbar(x, y, yerr=yerr, marker="o", linestyle="none", capsize=3, label="Codex")
     ax.set_xlabel(r"Luminosity-weighted $\sqrt{s}$ [GeV]")
     ax.set_ylabel("Hadronic cross section [nb]")
     ax.set_xlim(88.0, 94.0)
@@ -407,8 +407,8 @@ def plot_pull_comparison(fit: dict[str, Any]) -> None:
     y = np.arange(len(labels), dtype=np.float64)
     fig, ax = plt.subplots(figsize=(10, 10))
     add_pull_guides(ax)
-    ax.barh(y + 0.18, np.clip(this_pulls, -4.0, 4.0), height=0.32, color="#4c5be8", label="This work vs LEP")
-    ax.barh(y - 0.18, np.clip(ref_pulls, -4.0, 4.0), height=0.32, color="#e2b23d", label="ref.pdf 4c vs LEP")
+    ax.barh(y + 0.18, np.clip(this_pulls, -4.0, 4.0), height=0.32, color="#4c5be8", label="Codex vs LEP")
+    ax.barh(y - 0.18, np.clip(ref_pulls, -4.0, 4.0), height=0.32, color="#e2b23d", label="Claude vs LEP")
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
     ax.invert_yaxis()
@@ -423,8 +423,8 @@ def plot_pull_comparison(fit: dict[str, Any]) -> None:
 
 def plot_alpha_s_context(alpha_s: dict[str, Any]) -> None:
     rows = [
-        ("This work\nfrom $R_l$", alpha_s["value"], alpha_s["total_uncertainty"], "#4c5be8"),
-        ("ref.pdf $R_l$", REF_PDF_FULL_DATA["alpha_s"]["value"], REF_PDF_FULL_DATA["alpha_s"]["uncertainty"], "#e2b23d"),
+        ("Codex\nfrom $R_l$", alpha_s["value"], alpha_s["total_uncertainty"], "#4c5be8"),
+        ("Claude", REF_PDF_FULL_DATA["alpha_s"]["value"], REF_PDF_FULL_DATA["alpha_s"]["uncertainty"], "#e2b23d"),
         ("ALEPH", ALEPH_REFERENCE["alpha_s"]["value"], ALEPH_REFERENCE["alpha_s"]["uncertainty"], "0.45"),
         ("LEP combined", LEP_REFERENCE["alpha_s"]["value"], LEP_REFERENCE["alpha_s"]["uncertainty"], "0.55"),
         ("PDG 2024", PDG_ALPHA_S_2024["value"], PDG_ALPHA_S_2024["uncertainty"], "#2ca02c"),
@@ -445,8 +445,8 @@ def plot_alpha_s_context(alpha_s: dict[str, Any]) -> None:
 
 def plot_nnu_context(nnu: dict[str, Any]) -> None:
     rows = [
-        ("This work", nnu["value"], nnu["total_uncertainty"], "#4c5be8"),
-        ("ref.pdf 4c", REF_PDF_FULL_DATA["N_nu"]["value"], REF_PDF_FULL_DATA["N_nu"]["uncertainty"], "#e2b23d"),
+        ("Codex", nnu["value"], nnu["total_uncertainty"], "#4c5be8"),
+        ("Claude", REF_PDF_FULL_DATA["N_nu"]["value"], REF_PDF_FULL_DATA["N_nu"]["uncertainty"], "#e2b23d"),
         ("LEP combined", LEP_REFERENCE["N_nu"]["value"], LEP_REFERENCE["N_nu"]["uncertainty"], "0.45"),
         ("SM expectation", 3.0, 0.0, "#2ca02c"),
     ]
@@ -483,7 +483,7 @@ def write_values(inputs: dict[str, Any], fit: dict[str, Any], nnu: dict[str, Any
             "LEP": LEP_REFERENCE,
             "ALEPH": ALEPH_REFERENCE,
             "PDG_alpha_s_2024": PDG_ALPHA_S_2024,
-            "ref_pdf_transcribed_full_data_context": REF_PDF_FULL_DATA,
+            "Claude": REF_PDF_FULL_DATA,
         },
     }
     VALUES.write_text(json.dumps(values, indent=2, sort_keys=True) + "\n")

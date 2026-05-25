@@ -2496,6 +2496,25 @@ compliance.
   local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final alpha_s was
   produced or authorized.
 
+## 2026-05-25 UTC - Phase 4c/5 Codex thrust-template and Claude/Codex comparison update
+
+- Reopened the corrected-scope local hadronic thrust-template path without
+  reviving the older blocked D19 official-style reproduction branch.
+- Added the Phase 4c observed thrust payload, plots, checker, and pixi tasks.
+  The active result uses archived peak-partition hadronic thrust data, the
+  Phase 4a MC response, four IBU iterations, and a bin-by-bin method
+  cross-check.
+- Quoted Codex thrust-template alpha_s(M_Z) = 0.12556 +/- 0.00298 from the
+  unfolded mean tau. This is labelled as a local template result, not an
+  NNLO+NLLA precision event-shape extraction.
+- Updated the Phase 5 note and comparison plots so `ref.pdf` results are
+  labelled Claude and this study's results are labelled Codex. The final
+  ref.pdf result is Claude; staged labels extend as Claude 4a/Codex 4a, etc.
+- Rebuilt `ANALYSIS_NOTE_5_v1.pdf`. Checks run: `pixi run p4c-check`,
+  `pixi run p4c-observed-thrust-check`, `pixi run lint-plots`, `pixi run
+  build-pdf`, `git diff --check`, PDF log warning grep, and a pypdfium2 page
+  render smoke test.
+
 ## 2026-05-25 UTC - Phase 5 ref.pdf-style comparison figures
 
 - Added `phase5_documentation/src/plot_ref_style_comparisons.py` and pixi task

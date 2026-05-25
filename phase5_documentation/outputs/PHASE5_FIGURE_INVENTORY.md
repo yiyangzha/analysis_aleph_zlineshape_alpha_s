@@ -8,13 +8,13 @@ The active result is a reference-input hadronic validation/check. It uses local 
 
 - Strict independent ALEPH reproduction remains blocked; those blockers should be documented as limitations/provenance notes, not as blockers for the reference-input path.
 - The v6 row-level period/luminosity mapping is retired because it is not validated and gives large Table 21 pulls. v6 figures may be used only in a limitation/audit appendix, not as main-result figures.
-- D19 thrust remains blocked unless reopened by a separately approved strategy revision. D19-thrust-style figures are appendix/audit candidates only, not final-result figures.
+- The older D19 official-style thrust route remains a blocked audit branch. The reopened Codex thrust-template figures are active local template results, not precision NNLO+NLLA event-shape results.
 - Duplicate Phase 4 copies of Phase 2/3 figures are retained in the asset pool for provenance, but the recommended main-text references use original Phase 2/3 assets where possible.
 
 ## Summary
 
-- Total Phase 5 PDF assets: 118
-- Required main: 24
+- Total Phase 5 PDF assets: 121
+- Required main: 27
 - Required limitation/audit appendix: 42
 - Optional appendix: 52
 
@@ -26,7 +26,7 @@ By source phase:
 | phase3 | 16 |
 | phase4a | 35 |
 | phase4b | 51 |
-| phase4c | 3 |
+| phase4c | 6 |
 | phase5 | 4 |
 
 ## Required Main-Text Candidates
@@ -55,6 +55,9 @@ These figures should be considered required for the final AN figure story, usual
 | `figures/phase4c_full_hadronic_yields_by_scan_group.pdf` | `phase4_inference/4c_observed/outputs/figures/full_hadronic_yields_by_scan_group.pdf` | Full-data reference-input hadronic result/validation. |
 | `figures/phase4c_full_vs_partial_hadronic_yield_ratio.pdf` | `phase4_inference/4c_observed/outputs/figures/full_vs_partial_hadronic_yield_ratio.pdf` | Full-data reference-input hadronic result/validation. |
 | `figures/phase4c_reference_input_hadronic_lineshape_fit_full.pdf` | `phase4_inference/4c_observed/outputs/figures/reference_input_hadronic_lineshape_fit_full.pdf` | Full-data reference-input hadronic result/validation. |
+| `figures/phase4c_observed_thrust_unfolded_distribution.pdf` | `phase4_inference/4c_observed/outputs/figures/observed_thrust_unfolded_distribution.pdf` | Codex full-data hadronic thrust-template result. |
+| `figures/phase4c_observed_thrust_unfolding_method_shift.pdf` | `phase4_inference/4c_observed/outputs/figures/observed_thrust_unfolding_method_shift.pdf` | Codex full-data hadronic thrust-template method cross-check. |
+| `figures/phase4c_observed_thrust_alpha_s_context.pdf` | `phase4_inference/4c_observed/outputs/figures/observed_thrust_alpha_s_context.pdf` | Codex thrust-template alpha-s comparison context. |
 | `figures/ref_method_lineshape_fit.pdf` | `phase5_documentation/outputs/figures/ref_method_lineshape_fit.pdf` | User-requested `ref.pdf`-method local lineshape fit from local selected yields and local MC efficiency. |
 | `figures/ref_style_pull_comparison.pdf` | `phase5_documentation/outputs/figures/ref_style_pull_comparison.pdf` | User-requested `ref.pdf`-style pull comparison using $\sigma^0_{had}$, $\Gamma_Z$, and $M_Z$. |
 | `figures/ref_style_alpha_s_context.pdf` | `phase5_documentation/outputs/figures/ref_style_alpha_s_context.pdf` | User-requested `ref.pdf`-style alpha-s context plot with this work's computed $R_l$-inversion result. |
@@ -207,8 +210,8 @@ The Phase 5 assets use phase-prefixed names, so no Phase 5 filename collision is
 
 Checks are recorded in `phase5_documentation/logs/executor_5_figures_20260525T.md`.
 
-- Symlink resolution: PASS, 114 Phase 5 PDF assets and 0 unresolved symlinks.
-- Inventory asset references: PASS, 114 phase-prefixed figure references and 0 missing files.
+- Symlink resolution: PASS, 121 Phase 5 PDF assets and 0 unresolved symlinks.
+- Inventory asset references: PASS, 121 phase-prefixed figure references and 0 missing files.
 - Phase 5 AN figure-reference check: deferred because `ANALYSIS_NOTE_5_v*.md` does not exist until Sub-task 2.
-- Plot lint: PASS, `pixi run lint-plots` reported no plotting violations in 57 files.
+- Plot lint: PASS, `pixi run lint-plots` reported no plotting violations in 61 files.
 - Whitespace check: PASS, `git diff --check` reported no issues.

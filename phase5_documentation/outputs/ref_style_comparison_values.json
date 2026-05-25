@@ -38,6 +38,28 @@
         "value": 41.559
       }
     },
+    "Claude": {
+      "Gamma_Z": {
+        "uncertainty": 0.0043,
+        "value": 2.4882
+      },
+      "M_Z": {
+        "uncertainty": 0.0029,
+        "value": 91.1905
+      },
+      "N_nu": {
+        "uncertainty": 0.007,
+        "value": 2.999
+      },
+      "alpha_s": {
+        "uncertainty": 0.0037,
+        "value": 0.1213
+      },
+      "sigma0_had": {
+        "uncertainty": 0.039698866482558416,
+        "value": 41.447
+      }
+    },
     "LEP": {
       "Gamma_Z": {
         "uncertainty": 0.0023,
@@ -63,31 +85,9 @@
     "PDG_alpha_s_2024": {
       "uncertainty": 0.0009,
       "value": 0.118
-    },
-    "ref_pdf_transcribed_full_data_context": {
-      "Gamma_Z": {
-        "uncertainty": 0.0043,
-        "value": 2.4882
-      },
-      "M_Z": {
-        "uncertainty": 0.0029,
-        "value": 91.1905
-      },
-      "N_nu": {
-        "uncertainty": 0.007,
-        "value": 2.999
-      },
-      "alpha_s": {
-        "uncertainty": 0.0037,
-        "value": 0.1213
-      },
-      "sigma0_had": {
-        "uncertainty": 0.039698866482558416,
-        "value": 41.447
-      }
     }
   },
-  "created_utc": "2026-05-25T06:35:15+00:00",
+  "created_utc": "2026-05-25T07:16:21+00:00",
   "derived_N_nu": {
     "gamma_inv_gev": 0.4957091350999623,
     "gamma_l_gev": 0.08311282562068695,

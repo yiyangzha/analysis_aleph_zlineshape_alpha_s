@@ -52,6 +52,8 @@ def figure(name: str, captions: dict[str, str]) -> str:
 def main() -> None:
     payload = read_json(RESULTS / "reference_input_observed_hadronic.json")
     captions = read_json(OUT / "figure_captions.json")
+    thrust_path = RESULTS / "observed_thrust_result.json"
+    thrust = read_json(thrust_path) if thrust_path.exists() else None
     scan_inputs = payload["scan_inputs"]
     fit = payload["fit"]["published_reference_corrected"]
     local_fit = payload["fit"]["local_generated_before_candidate"]
@@ -95,6 +97,46 @@ def main() -> None:
         ["local generated-before cross-check chi2/ndf", f"{fmt(local_fit['chi2'])}/{local_fit['ndf']}"],
         ["local generated-before cross-check p-value", local_fit["p_value"]],
     ]
+    thrust_section = ""
+    if thrust is not None:
+        alpha_s = thrust["alpha_s_M_Z_from_thrust"]
+        primary = thrust["partitions"][thrust["primary_partition"]]
+        alpha_components = alpha_s["uncertainty_components"]
+        thrust_rows = [
+            ["primary partition", thrust["primary_partition"]],
+            ["selected thrust entries", int(sum(primary["raw_detector_selected_tau_counts"]))],
+            ["IBU iterations", thrust["unfolding"]["iterations"]],
+            ["unfolded mean tau", primary["mean_tau"]["ibu_unfolded"]],
+            ["MC truth mean tau", primary["mean_tau"]["mc_truth_reference"]],
+            ["alpha_s(M_Z) thrust template", f"{fmt(alpha_s['value'])} +/- {fmt(alpha_s['total_uncertainty'])}"],
+            ["stat component", alpha_components["data_stat_from_unfolding_toys"]],
+            ["unfolding-method component", alpha_components["unfolding_method_shift_ibu_minus_bin_by_bin"]],
+            ["template-alpha_s component", alpha_components["pythia6_effective_alpha_s_input"]],
+        ]
+        thrust_section = f"""
+## Observed Hadronic Thrust Reopening
+
+The user-corrected scope reopens the hadronic event-shape branch without
+fabricating lepton channels. The observed thrust result uses only archived
+hadronic data, the Phase 4a MC detector-to-particle response, and stated
+theory/published inputs. It does not revive an independent local `R_l`,
+`Gamma_l`, lepton-channel, or official ALEPH event-shape reproduction claim.
+
+The primary result is the peak-partition normalized distribution in
+`tau = 1 - T`, unfolded with four iterations of iterative Bayesian unfolding.
+The OPAL-style bin-by-bin correction is retained as the method cross-check. A
+linearized thrust-template alpha-s estimate is quoted from the unfolded mean
+tau; it is a local hadronic thrust-template measurement, not an NNLO+NLLA
+event-shape fit.
+
+{md_table(["Item", "Value"], thrust_rows)}
+
+{figure("observed_thrust_unfolded_distribution", captions)}
+
+{figure("observed_thrust_unfolding_method_shift", captions)}
+
+{figure("observed_thrust_alpha_s_context", captions)}
+"""
 
     text = f"""# Phase 4c Inference: Reference-Input Hadronic Full-Data Check
 
@@ -105,12 +147,16 @@ the Phase 4b reference-input hadronic path. The local full-data content is the
 selected-yield accounting at three scan aggregates. The nominal lineshape fit
 remains a published-reference cross-section/model-plumbing closure: it fits
 published Table-21/reference cross sections with the ISR-convolved
-Breit-Wigner template and fixed published ALEPH `M_Z` and `Gamma_Z`.
+Breit-Wigner template and fixed published ALEPH `M_Z` and `Gamma_Z`. The
+corrected-scope addendum also includes a full-data hadronic thrust unfolding
+and thrust-template alpha-s estimate from the archived hadronic data and MC
+response.
 
 The strict independent ALEPH reproduction remains blocked. This artifact does
-not quote final local `M_Z`, `Gamma_Z`, `sigma0_had`, local lepton-channel
-quantities, local `R_l`, local `Gamma_l`, local `N_nu`, local alpha-s, D19
-thrust, or final physics results.
+not quote independent local lepton-channel quantities, local `R_l`, local
+`Gamma_l`, local lepton-derived `N_nu`, or local `R_l`-based alpha-s. The
+lineshape branch is not a local alpha-s extraction from `R_l`. The quoted
+thrust alpha-s is a separate hadronic event-shape/template result.
 
 ## Authorization And Scope
 
@@ -156,6 +202,8 @@ data cross-section extraction.
 
 {figure("reference_input_hadronic_lineshape_fit_full", captions)}
 
+{thrust_section}
+
 ## Machine-Readable Outputs
 
 - `{rel(RESULTS / "reference_input_observed_hadronic.json")}`: full-data
@@ -167,13 +215,16 @@ data cross-section extraction.
   covariance for the local generated-before cross-check only.
 - `{rel(RESULTS / "reference_input_observed_hadronic.csv")}`: compact review
   table.
+- `{rel(RESULTS / "observed_thrust_result.json")}`: full-data observed
+  hadronic thrust unfolding and thrust-template alpha-s payload.
 
 ## Residual Limitations
 
 Strict independent reproduction still requires the missing local denominator
 mapping, off-peak detector MC or acceptance, full local covariance, and local
 lepton-channel information. The current result is therefore a reference-input
-full-data check, not an official ALEPH reproduction or final physics result.
+hadronic lineshape and local hadronic thrust-template measurement, not an official
+ALEPH reproduction.
 
 ## Reproduction
 

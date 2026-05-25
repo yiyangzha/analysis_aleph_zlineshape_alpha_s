@@ -16,11 +16,13 @@ reference cross sections, correction/background scale information, and fixed
 lineshape reference parameters. The analysis is therefore not a strict
 independent reproduction of the ALEPH official Z-resonance measurement. It does
 not quote local lepton-channel measurements, local $R_l$, or local
-$\Gamma_l$. It does quote ref.pdf-method local/reference-input values for the
-hadronic lineshape parameters, $N_\nu$, and $\alpha_s(M_Z)$, with the
-published luminosity, background, ISR-acceptance, and $R_l$ inputs stated
-explicitly; these values are not official ALEPH reproduction results. D19
-thrust and event-shape alpha-s remain audit-only.
+$\Gamma_l$. It does quote Codex local/reference-input values for the hadronic
+lineshape parameters, $N_\nu$, and $\alpha_s(M_Z)$ using the method specified
+in `ref.pdf`; the plotted results transcribed from `ref.pdf` are labelled
+Claude. The published luminosity, background, ISR-acceptance, and $R_l$ inputs
+are stated explicitly; these values are not official ALEPH reproduction
+results. The reopened Codex thrust-template result is quoted separately from
+the older blocked D19 audit branch.
 
 The full archived sample contains 3,050,610 entries and 2,889,543 selected
 hadronic events. The three active scan aggregates contain 123,613 selected
@@ -34,11 +36,15 @@ plumbing against the published reference vector; it is not an independent
 archived-data cross-section validation.
 
 The final comparison update also applies the `ref.pdf` method to local
-selected yields and local MC efficiency. That method gives
+selected yields and local MC efficiency; these results are labelled Codex in
+the comparison figures. That method gives
 $M_Z=91.17942$ ± 0.00290 GeV, $\Gamma_Z=2.47105$ ± 0.00430 GeV, and
 $\sigma^0_{had}=41.4817$ ± 0.0297 nb from the three corrected scan points.
 Using the same derived-width method gives $N_\nu=2.994$ ± 0.008, and the
 factorised $R_l$ inversion gives $\alpha_s(M_Z)=0.1213$ ± 0.0064.
+The local hadronic thrust-template result gives
+$\alpha_s(M_Z)=0.1256$ ± 0.0030 from the peak-partition unfolded mean
+$\tau=1-T$.
 
 # Change Log {-}
 
@@ -53,13 +59,15 @@ factorised $R_l$ inversion gives $\alpha_s(M_Z)=0.1213$ ± 0.0064.
 - Retires the v6 row-level candidate fit from the result path because its
   row-level period/luminosity mapping is not validated and gives large
   published-reference pulls.
-- Keeps D19 thrust and event-shape alpha-s blocked/audit-only.
+- Keeps the old D19 thrust correction route as a blocked audit branch, while
+  adding the separate reopened Codex hadronic thrust-template result.
 - Adds figure-composition annotations, the final validation summary table, the
   provenance ledger, selected-yield tables, and audit appendices.
-- Adds `ref.pdf`-style comparison figures and method-matched derived results:
-  corrected local cross sections, a three-parameter ISR-convoluted
-  Breit-Wigner fit, $N_\nu$, and $R_l$-based $\alpha_s(M_Z)$ are recomputed
-  from the local inputs rather than copied from `ref.pdf`.
+- Adds Claude/Codex comparison figures in the style of `ref.pdf` and
+  method-matched Codex derived results: corrected local cross sections, a
+  three-parameter ISR-convoluted Breit-Wigner fit, $N_\nu$, and $R_l$-based
+  $\alpha_s(M_Z)$ are recomputed from the local inputs rather than copied from
+  `ref.pdf`.
 
 **Earlier analysis-note history**
 
@@ -108,15 +116,15 @@ is the central design choice of the note: the local data validate selected
 event accounting, while the nominal lineshape fit validates the ISR-template
 implementation against published cross-section inputs.
 
-The analysis quotes alpha-s only through the same factorised $R_l$ inversion
-used in `ref.pdf`, with $R_l$ taken as a published reference input rather than
-as a locally measured lepton-channel quantity. The QCD corrections to Z
-hadronic widths and alpha-s extractions are well-developed in the literature
-[@BaikovChetyrkinKuehn2010] [@BaikovChetyrkinKuehnRittinger2012] and are
-summarized in current QCD reviews [@PDGQCD2025]. A separate event-shape
-alpha-s result is not quoted because the local D19 thrust correction path is
-not validated; the earlier D19 thrust work is therefore retained only as an
-audit trail.
+The analysis quotes a Codex $R_l$-based alpha-s through the same factorised
+inversion used in `ref.pdf`, with $R_l$ taken as a published reference input
+rather than as a locally measured lepton-channel quantity. The QCD corrections
+to Z hadronic widths and alpha-s extractions are well-developed in the
+literature [@BaikovChetyrkinKuehn2010]
+[@BaikovChetyrkinKuehnRittinger2012] and are summarized in current QCD reviews
+[@PDGQCD2025]. A separate Codex thrust-template alpha-s is also quoted from
+the locally unfolded hadronic thrust mean. It is not an NNLO+NLLA event-shape
+fit and does not revive the older blocked D19 correction path.
 Foundational event-shape and LEP event-shape references are cited to document
 why that branch requires a separate validated correction and theory treatment
 [@Farhi1977Thrust] [@ALEPHQCD2004] [@OPALEventShapes2005]
@@ -182,9 +190,9 @@ data-quality diagnostic for the archived hadronic sample. It does not supply a
 local invisible-width or lepton-channel measurement.](figures/phase2_missing_momentum.pdf){#fig:sample-missing-momentum}
 
 ![Thrust sample characterization. The thrust distribution documents event
-topology in the archived hadronic sample. Because the D19 thrust correction
-path remains unsupported, this figure is used as selection context rather
-than as a final event-shape result.](figures/phase2_thrust.pdf){#fig:sample-thrust}
+topology in the archived hadronic sample. The final Codex thrust-template
+result uses a separately reopened peak-partition unfolding; this early figure
+is sample context rather than the final corrected distribution.](figures/phase2_thrust.pdf){#fig:sample-thrust}
 
 ![Visible momentum sample characterization. The visible-momentum distribution
 checks that the selected archive is dominated by well-reconstructed hadronic
@@ -253,8 +261,9 @@ shape differences are not interpreted as a local correction because the
 published-reference contract supplies normalization inputs.](figures/phase3_selected_charged_multiplicity.pdf){#fig:selection-selected-nch}
 
 ![Selected thrust distribution. The selected thrust shape provides topology
-context for the hadronic sample. It is not used to quote a thrust result or
-alpha-s because the D19 event-shape correction branch remains blocked.](figures/phase3_selected_thrust.pdf){#fig:selection-selected-thrust}
+context for the hadronic sample. The final Codex thrust-template alpha-s is
+quoted only after the Phase 4c reopened unfolding and is not inferred from
+this selection-level diagnostic.](figures/phase3_selected_thrust.pdf){#fig:selection-selected-thrust}
 
 ![Selection approach comparison. The stored archive selection is compared with
 loose and tight diagnostic alternatives. The stored selection is retained for
@@ -610,6 +619,51 @@ precision implied by its diagnostic covariance. The nominal closure fit is
 acceptable only because it uses the published reference cross sections as the
 fitted vector.
 
+## Hadronic Thrust-Template Result
+
+The corrected scope also permits a local hadronic thrust-template measurement
+that is separate from the older blocked D19 official-style branch. Codex uses
+the peak-partition detector-level thrust distribution from archived data, the
+Phase 4a MC detector-to-particle response, four iterations of iterative
+Bayesian unfolding, and an OPAL-style bin-by-bin correction as a method
+cross-check. The quoted alpha-s is a linearized template estimate from the
+unfolded mean $\tau=1-T$; it is not an NNLO+NLLA event-shape fit.
+
+| Quantity | Codex thrust-template value |
+|---|---:|
+| selected peak thrust entries | 2,444,238 |
+| IBU iterations | 4 |
+| unfolded mean $\tau$ | 0.06869 |
+| MC truth reference mean $\tau$ | 0.06948 |
+| bin-by-bin corrected mean $\tau$ | 0.06860 |
+| $\alpha_s(M_Z)$ thrust template | 0.12556 ± 0.00298 |
+| data-stat component | 0.00024 |
+| unfolding-method component | 0.00016 |
+| template-alpha-s component | 0.00297 |
+
+: Codex observed hadronic thrust-template result. The dominant uncertainty is
+the effective PYTHIA6/JETSET-like template alpha-s input, so this result is a
+local template measurement rather than a precision QCD extraction.
+{#tbl:codex-thrust-result}
+
+![Codex full-data observed thrust unfolding. The detector-level peak-partition
+distribution from archived ALEPH data is unfolded with the Phase 4a MC
+response using four iterations of iterative Bayesian unfolding. The
+bin-by-bin corrected curve is shown as a method cross-check, and the ratio
+panel displays the IBU-to-bin-by-bin comparison.](figures/phase4c_observed_thrust_unfolded_distribution.pdf){#fig:codex-observed-thrust-unfolded}
+
+![Codex observed thrust unfolding method shift. Points show the difference
+between the IBU unfolded density and the OPAL-style bin-by-bin corrected
+density in each tau bin. The uncertainties are the total covariance diagonal
+from data unfolding toys plus the carried Phase 4a MC model covariance, which
+shows the method shift is small compared with the template-input
+uncertainty.](figures/phase4c_observed_thrust_unfolding_method_shift.pdf){#fig:codex-observed-thrust-method-shift}
+
+![Codex thrust-template alpha-s context. The first row is Codex's linearized
+template estimate from the unfolded mean tau using local archived data and
+local MC. The OPAL and PDG rows are published external comparison values and
+are not used as Codex fitted inputs.](figures/phase4c_observed_thrust_alpha_s_context.pdf){#fig:codex-observed-thrust-alpha-s}
+
 # Comparison and Resolving Power
 
 The closest published comparison is the ALEPH hadronic cross-section vector
@@ -631,15 +685,21 @@ misstating provenance.
 high-scan point, and the overall closure p-value is 0.132083. {#tbl:closure-residuals}
 
 The user-supplied `ref.pdf` also defines a direct three-point lineshape
-method. This work reimplements that method on the local selected-yield inputs
-instead of copying its results. The corrected cross section at scan point $i$ is
+method; its own results are labelled Claude in the comparison figures. Codex
+reimplements that method on the local selected-yield inputs instead of copying
+Claude's results. The corrected cross section at scan point $i$ is
 $N_i(1-f_i)/(\epsilon_i L_i)$, using local selected counts, the local MC
 selection-retention efficiency, the `ref.pdf` ISR-acceptance convention,
 `ref.pdf` background fractions, and published luminosities. The peak
 luminosity convention follows `ref.pdf`: the 1994 no-SiCAL luminosity row is
 not included in the denominator for the three-point peak aggregate.
 
-| Quantity | This work ref-method value |
+The naming convention in comparison plots is fixed: Claude denotes the final
+result from `ref.pdf`, while Codex denotes the final result of this study. If a
+phase-staged result is shown, the same convention is extended as Claude 4a,
+Claude 4b, Codex 4a, or Codex 4b.
+
+| Quantity | Codex ref-method value |
 |---|---:|
 | low-scan $\sigma_{had}$ nb | 8.86372 ± 0.02521 |
 | peak $\sigma_{had}$ nb | 27.48787 ± 0.01713 |
@@ -650,40 +710,43 @@ not included in the denominator for the three-point peak aggregate.
 | $N_\nu$ | 2.994 ± 0.008 |
 | $\alpha_s(M_Z)$ from $R_l$ | 0.1213 ± 0.0064 |
 
-: Ref.pdf-method local derived results. The three-parameter fit has ndf = 0,
-as in `ref.pdf`, so the curve passes through the three corrected points by
+: Codex local derived results using the method specified in `ref.pdf`. The
+three-parameter fit has ndf = 0, as in `ref.pdf`, so the curve passes through
+the three corrected points by
 construction. {#tbl:ref-method-results}
 
-![Ref.pdf-method local lineshape fit. The points are corrected from local
-selected hadronic yields using the same cross-section extraction structure as
-`ref.pdf`: selected counts, background fractions, total efficiencies, and
-published luminosities. The curve is the three-parameter ISR-convoluted
-Breit-Wigner fit to these local corrected points, so it supplements the earlier
-published-reference closure plot with a method-matched local derivation.](figures/ref_method_lineshape_fit.pdf){#fig:ref-method-lineshape-fit}
+![Codex local lineshape fit using the ref.pdf method. The points are corrected
+from local selected hadronic yields using the same cross-section extraction
+structure as `ref.pdf`: selected counts, background fractions, total
+efficiencies, and published luminosities. The curve is the three-parameter
+ISR-convoluted Breit-Wigner fit to these local corrected points, so it
+supplements the earlier published-reference closure plot with a method-matched
+local derivation.](figures/ref_method_lineshape_fit.pdf){#fig:ref-method-lineshape-fit}
 
-Figure @fig:ref-style-pull-comparison adds this work to the `ref.pdf`
+Figure @fig:ref-style-pull-comparison adds Codex to the `ref.pdf`
 horizontal-pull style using the same fitted-parameter rows:
-$\sigma^0_{had}$, $\Gamma_Z$, and $M_Z$. The pulls are not split by scan point.
-Figures @fig:ref-style-alpha-s-context and @fig:ref-style-nnu-context add the
-newly computed $\alpha_s(M_Z)$ and $N_\nu$ values to the corresponding
-comparison formats.
+$\sigma^0_{had}$, $\Gamma_Z$, and $M_Z$. Claude denotes the result transcribed
+from `ref.pdf`; Codex denotes the result of this study. The pulls are not split
+by scan point. Figures @fig:ref-style-alpha-s-context and
+@fig:ref-style-nnu-context add the newly computed Codex $\alpha_s(M_Z)$ and
+$N_\nu$ values to the corresponding comparison formats.
 
-![Reference-style pull comparison. The rows are the same lineshape parameters
+![Claude/Codex pull comparison. The rows are the same lineshape parameters
 shown in `ref.pdf` Figure 36: $\sigma^0_{had}$, $\Gamma_Z$, and $M_Z$. The
-blue bars are this work's ref-method fit pulls against the LEP reference, and
-the gold bars show the transcribed `ref.pdf` full-data context against the
-same LEP reference.](figures/ref_style_pull_comparison.pdf){#fig:ref-style-pull-comparison}
+blue bars are the Codex ref-method fit pulls against the LEP reference, and
+the gold bars show the Claude full-data context against the same LEP
+reference.](figures/ref_style_pull_comparison.pdf){#fig:ref-style-pull-comparison}
 
-![Reference-style alpha-s comparison context. The first row is this work's
+![Claude/Codex alpha-s comparison context. The first row is the Codex
 numerical inversion of the factorised $R_l$ formula using the same coefficient
-structure as `ref.pdf`. The remaining rows provide the `ref.pdf`, ALEPH, LEP,
-and PDG comparison context, so the plotted point is computed here rather than
+structure as `ref.pdf`. The Claude, ALEPH, LEP, and PDG rows provide
+comparison context, so the plotted Codex point is computed here rather than
 copied as the result.](figures/ref_style_alpha_s_context.pdf){#fig:ref-style-alpha-s-context}
 
-![Reference-style $N_\nu$ comparison context. The first row is this work's
+![Claude/Codex $N_\nu$ comparison context. The first row is the Codex
 derived-width result from the local ref-method lineshape fit and the published
-$R_l$ input. The remaining rows show the `ref.pdf`, LEP, and Standard Model
-comparison context.](figures/ref_style_nnu_context.pdf){#fig:ref-style-nnu-context}
+$R_l$ input. The Claude, LEP, and Standard Model rows provide the comparison
+context.](figures/ref_style_nnu_context.pdf){#fig:ref-style-nnu-context}
 
 The local candidate comparison has much stronger resolving power than its
 provenance can justify. For example, the peak local candidate/reference ratio
@@ -731,7 +794,8 @@ for audit but are not active result inputs.
 | scan-group JSON | full selected-yield inputs by scan group | selected-yield accounting |
 | candidate-covariance JSON | local candidate covariance | diagnostic covariance only |
 | compact CSV | compact review table | review convenience |
-| ref-style comparison JSON | ref.pdf-method local lineshape, $N_\nu$, $\alpha_s$, comparison context | source of ref-method derived values |
+| ref-style comparison JSON | Claude/Codex lineshape, $N_\nu$, $\alpha_s$, comparison context | source of Codex derived values and Claude comparison values |
+| observed thrust result JSON | Codex peak-partition unfolding and thrust-template $\alpha_s$ | source of observed thrust-template values |
 | figure inventory | phase-prefixed figure inventory | final AN figure source |
 
 : Machine-readable result ledger. The JSON result payload is the authoritative
@@ -764,7 +828,8 @@ lepton-channel measurements.
 | Off-peak detector MC or acceptance covariance | published-reference limitation | recover matched off-peak detector MC or cited covariance |
 | Full fit covariance | not activated | build reviewed covariance with all correlated sources |
 | Local lepton channels | blocked | recover e, mu, tau selections, efficiencies, backgrounds, and covariances |
-| D19 thrust support | audit-only blocked branch | define a new approved event-shape measurement before observed use |
+| D19 thrust official-style support | old blocked audit branch | do not revive without a validated official-style correction and theory contract |
+| Codex thrust-template path | active local template result | extend with hadronization/theory covariance before a precision event-shape claim |
 | v6 row-level candidate fit | retired | do not revive without a new validated mapping contract |
 
 : Limitation ledger. These are not blockers for the documented
@@ -774,10 +839,11 @@ strict independent reproduction. {#tbl:limitations}
 Future work should proceed non-destructively. A strict reproduction attempt
 would need a reviewed luminosity and beam-energy input package, a validated
 row-to-period denominator mapping, detector-level off-peak acceptance support,
-and a full covariance. A future event-shape analysis would need a new approved
+and a full covariance. A precision event-shape analysis would need a stronger
 particle-level definition, response matrix, closure and stress tests,
-hadronization/theory systematics, and a separate theory fit before any alpha-s
-claim could be made [@ALEPHQCD2004; @OPALEventShapes2005; @OPALEventShapesNNLO2011].
+hadronization/theory systematics, and a separate NNLO+NLLA or equivalent
+theory fit beyond the current Codex thrust-template estimate
+[@ALEPHQCD2004; @OPALEventShapes2005; @OPALEventShapesNNLO2011].
 
 # Conclusions
 
@@ -790,24 +856,27 @@ counts with pulls below one standard deviation in all three active groups.
 The published-reference lineshape closure passes with
 $\chi^2/\mathrm{ndf}=4.04865/2$ and $p=0.132083$. This validates the
 ISR-template implementation against the published reference vector. The
-separate `ref.pdf`-method local/reference-input fit gives
+separate Codex local/reference-input fit using the method specified in
+`ref.pdf` gives
 $M_Z=91.17942$ ± 0.00290 GeV, $\Gamma_Z=2.47105$ ± 0.00430 GeV,
 $\sigma^0_{had}=41.4817$ ± 0.0297 nb, $N_\nu=2.994$ ± 0.008, and
-$\alpha_s(M_Z)=0.1213$ ± 0.0064. These values are computed here from local
-selected hadronic yields, local MC selection efficiency, and stated published
-reference inputs; they are not copied from `ref.pdf` and are not strict
-independent ALEPH reproduction results.
+$\alpha_s(M_Z)=0.1213$ ± 0.0064. The separate Codex thrust-template result is
+$\alpha_s(M_Z)=0.1256$ ± 0.0030. These values are computed here from local
+selected hadronic yields, local MC selection efficiency, local thrust
+unfolding, and stated published reference inputs; they are not copied from
+Claude/`ref.pdf` and are not strict independent ALEPH reproduction results.
 
 The result does not validate the local generated-before candidate, which fails
 decisively as a final local correction, and it does not authorize local
-lepton-channel quantities, D19 thrust, or event-shape alpha-s.
+lepton-channel quantities or a precision official-style D19 event-shape
+alpha-s extraction.
 
 The final note therefore records a useful but limited archived-data result:
 selected hadronic yields can be reproducibly counted and connected to
 published ALEPH reference inputs with explicit provenance. The unresolved
 strict-independent blockers are documented plainly so that future work can
 target the actual missing information instead of forcing an invalid row-level
-mapping or unsupported thrust path.
+mapping or over-interpreting the thrust-template path.
 
 <!-- Appendices -->
 
@@ -838,19 +907,23 @@ three-point reference-input closure instead.](figures/phase4b_hadronic_lineshape
 
 # Appendix B: D19 Thrust Audit Boundary
 
-D19 thrust figures are retained only to document why an event-shape result is
-not quoted. The local D19 support path failed the required data/MC support
-checks, and no replacement event-shape measurement was approved for observed
-use. These figures are therefore audit records rather than active results.
+The older D19 official-style thrust figures are retained only to document why
+that branch is not used for a precision event-shape result. The local D19
+support path failed the required data/MC support checks. The active Codex
+thrust-template result quoted in the body is a separate reopened
+peak-partition unfolding and does not turn these older audit figures into
+active results.
 
 <!-- COMPOSE: 2x3 grid -->
 ![D19 selected thrust audit. The selected thrust distribution records the
 event-shape branch studied earlier in the workflow. It is not a final thrust
-measurement because the support and correction contract failed.](figures/phase4a_selected_thrust.pdf){#fig:audit-d19-selected-thrust}
+measurement because the old D19 support and correction contract
+failed.](figures/phase4a_selected_thrust.pdf){#fig:audit-d19-selected-thrust}
 
 ![D19 thrust response matrix audit. The response matrix is retained as a
 methodology artifact from the blocked event-shape branch. It does not
-authorize observed thrust unfolding or alpha-s extraction.](figures/phase4a_thrust_response_matrix.pdf){#fig:audit-d19-response}
+authorize a precision official-style D19 alpha-s
+extraction.](figures/phase4a_thrust_response_matrix.pdf){#fig:audit-d19-response}
 
 ![D19 thrust closure pulls audit. The closure-pull diagnostic is part of the
 blocked branch evidence. It is useful for future event-shape design but not
@@ -861,8 +934,9 @@ kind of information a valid event-shape analysis would require. They are not
 used in any final result here.](figures/phase4a_thrust_correction_factors.pdf){#fig:audit-d19-correction}
 
 ![D19 thrust systematic impacts audit. The systematic impact figure is kept as
-an audit artifact from the blocked branch. The active reference-input
-hadronic result has no final event-shape systematic budget.](figures/phase4a_thrust_systematic_impacts.pdf){#fig:audit-d19-systematics}
+an audit artifact from the blocked branch. The active Codex thrust-template
+result uses its own limited uncertainty components and is not this old
+official-style systematic budget.](figures/phase4a_thrust_systematic_impacts.pdf){#fig:audit-d19-systematics}
 
 ![D19 thrust covariance correlation audit. The covariance diagnostic documents
 the earlier correction exercise but does not make the branch a valid
@@ -974,10 +1048,12 @@ The reference-input closure is grounded in the ALEPH Z-resonance analysis and
 the LEP electroweak combination [@ALEPHZedometry1999; @LEPEWWG2006]. OPAL and
 L3 provide cross-experiment context for comparable Z-pole analyses
 [@OPALZedometry2000; @L3ZPole2000]. QCD and alpha-s references are included for
-the ref.pdf-method $R_l$ inversion and for the boundary on any event-shape
-alpha-s claim [@PDGQCD2025; @BaikovChetyrkinKuehn2010]
+the Codex $R_l$ inversion using the method specified in `ref.pdf` and for the
+boundary on the Codex thrust-template alpha-s claim
+[@PDGQCD2025; @BaikovChetyrkinKuehn2010]
 [@BaikovChetyrkinKuehnRittinger2012; @PDGQCD2025]. Event-shape references are
-included only for the blocked thrust boundary [@Farhi1977Thrust; @ALEPHQCD2004]
+included for the thrust-template context and the blocked D19 boundary
+[@Farhi1977Thrust; @ALEPHQCD2004]
 [@OPALEventShapes2005; @OPALEventShapesNNLO2011]
 [@RivetMCLeadJetUEInfo; @ALEPHQCD2004].
 

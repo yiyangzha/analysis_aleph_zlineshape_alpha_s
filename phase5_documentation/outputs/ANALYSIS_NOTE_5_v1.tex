@@ -223,12 +223,14 @@ correction/background scale information, and fixed lineshape reference
 parameters. The analysis is therefore not a strict independent
 reproduction of the ALEPH official Z-resonance measurement. It does not
 quote local lepton-channel measurements, local \(R_l\), or local
-\(\Gamma_l\). It does quote ref.pdf-method local/reference-input values
-for the hadronic lineshape parameters, \(N_\nu\), and \(\alpha_s(M_Z)\),
-with the published luminosity, background, ISR-acceptance, and \(R_l\)
-inputs stated explicitly; these values are not official ALEPH
-reproduction results. D19 thrust and event-shape alpha-s remain
-audit-only.
+\(\Gamma_l\). It does quote Codex local/reference-input values for the
+hadronic lineshape parameters, \(N_\nu\), and \(\alpha_s(M_Z)\) using
+the method specified in \texttt{ref.pdf}; the plotted results
+transcribed from \texttt{ref.pdf} are labelled Claude. The published
+luminosity, background, ISR-acceptance, and \(R_l\) inputs are stated
+explicitly; these values are not official ALEPH reproduction results.
+The reopened Codex thrust-template result is quoted separately from the
+older blocked D19 audit branch.
 
 The full archived sample contains 3,050,610 entries and 2,889,543
 selected hadronic events. The three active scan aggregates contain
@@ -243,12 +245,15 @@ the model plumbing against the published reference vector; it is not an
 independent archived-data cross-section validation.
 
 The final comparison update also applies the \texttt{ref.pdf} method to
-local selected yields and local MC efficiency. That method gives
+local selected yields and local MC efficiency; these results are
+labelled Codex in the comparison figures. That method gives
 \(M_Z=91.17942\) ± 0.00290 GeV, \(\Gamma_Z=2.47105\) ± 0.00430 GeV, and
 \(\sigma^0_{had}=41.4817\) ± 0.0297 nb from the three corrected scan
 points. Using the same derived-width method gives \(N_\nu=2.994\) ±
 0.008, and the factorised \(R_l\) inversion gives
-\(\alpha_s(M_Z)=0.1213\) ± 0.0064.
+\(\alpha_s(M_Z)=0.1213\) ± 0.0064. The local hadronic thrust-template
+result gives \(\alpha_s(M_Z)=0.1256\) ± 0.0030 from the peak-partition
+unfolded mean \(\tau=1-T\).
 
 \needspace{4\baselineskip}
 \section*{Change Log}\label{change-log}
@@ -273,17 +278,19 @@ points. Using the same derived-width method gives \(N_\nu=2.994\) ±
   its row-level period/luminosity mapping is not validated and gives
   large published-reference pulls.
 \item
-  Keeps D19 thrust and event-shape alpha-s blocked/audit-only.
+  Keeps the old D19 thrust correction route as a blocked audit branch,
+  while adding the separate reopened Codex hadronic thrust-template
+  result.
 \item
   Adds figure-composition annotations, the final validation summary
   table, the provenance ledger, selected-yield tables, and audit
   appendices.
 \item
-  Adds \texttt{ref.pdf}-style comparison figures and method-matched
-  derived results: corrected local cross sections, a three-parameter
-  ISR-convoluted Breit-Wigner fit, \(N_\nu\), and \(R_l\)-based
-  \(\alpha_s(M_Z)\) are recomputed from the local inputs rather than
-  copied from \texttt{ref.pdf}.
+  Adds Claude/Codex comparison figures in the style of \texttt{ref.pdf}
+  and method-matched Codex derived results: corrected local cross
+  sections, a three-parameter ISR-convoluted Breit-Wigner fit,
+  \(N_\nu\), and \(R_l\)-based \(\alpha_s(M_Z)\) are recomputed from the
+  local inputs rather than copied from \texttt{ref.pdf}.
 \end{itemize}
 
 \textbf{Earlier analysis-note history}
@@ -350,21 +357,21 @@ validate selected event accounting, while the nominal lineshape fit
 validates the ISR-template implementation against published
 cross-section inputs.
 
-The analysis quotes alpha-s only through the same factorised \(R_l\)
-inversion used in \texttt{ref.pdf}, with \(R_l\) taken as a published
-reference input rather than as a locally measured lepton-channel
-quantity. The QCD corrections to Z hadronic widths and alpha-s
-extractions are well-developed in the literature
+The analysis quotes a Codex \(R_l\)-based alpha-s through the same
+factorised inversion used in \texttt{ref.pdf}, with \(R_l\) taken as a
+published reference input rather than as a locally measured
+lepton-channel quantity. The QCD corrections to Z hadronic widths and
+alpha-s extractions are well-developed in the literature
 (\citeproc{ref-BaikovChetyrkinKuehn2010}{Baikov et al. 2010})
 (\citeproc{ref-BaikovChetyrkinKuehnRittinger2012}{Baikov et al. 2012})
 and are summarized in current QCD reviews
-(\citeproc{ref-PDGQCD2025}{Particle Data Group 2025}). A separate
-event-shape alpha-s result is not quoted because the local D19 thrust
-correction path is not validated; the earlier D19 thrust work is
-therefore retained only as an audit trail. Foundational event-shape and
-LEP event-shape references are cited to document why that branch
-requires a separate validated correction and theory treatment
-(\citeproc{ref-Farhi1977Thrust}{Farhi 1977})
+(\citeproc{ref-PDGQCD2025}{Particle Data Group 2025}). A separate Codex
+thrust-template alpha-s is also quoted from the locally unfolded
+hadronic thrust mean. It is not an NNLO+NLLA event-shape fit and does
+not revive the older blocked D19 correction path. Foundational
+event-shape and LEP event-shape references are cited to document why
+that branch requires a separate validated correction and theory
+treatment (\citeproc{ref-Farhi1977Thrust}{Farhi 1977})
 (\citeproc{ref-ALEPHQCD2004}{ALEPH Collaboration 2004})
 (\citeproc{ref-OPALEventShapes2005}{OPAL Collaboration 2005})
 (\citeproc{ref-OPALEventShapesNNLO2011}{OPAL Collaboration 2011})
@@ -515,12 +522,12 @@ measurement.}\label{fig:sample-missing-momentum}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust sample characterization. The thrust distribution documents event topology in the archived hadronic sample. Because the D19 thrust correction path remains unsupported, this figure is used as selection context rather than as a final event-shape result.}]{figures/phase2_thrust.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Thrust sample characterization. The thrust distribution documents event topology in the archived hadronic sample. The final Codex thrust-template result uses a separately reopened peak-partition unfolding; this early figure is sample context rather than the final corrected distribution.}]{figures/phase2_thrust.pdf}}
 \caption{Thrust sample characterization. The thrust distribution
-documents event topology in the archived hadronic sample. Because the
-D19 thrust correction path remains unsupported, this figure is used as
-selection context rather than as a final event-shape
-result.}\label{fig:sample-thrust}
+documents event topology in the archived hadronic sample. The final
+Codex thrust-template result uses a separately reopened peak-partition
+unfolding; this early figure is sample context rather than the final
+corrected distribution.}\label{fig:sample-thrust}
 \end{figure}
 
 \needspace{0.4\textheight}
@@ -649,11 +656,12 @@ normalization inputs.}\label{fig:selection-selected-nch}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected thrust distribution. The selected thrust shape provides topology context for the hadronic sample. It is not used to quote a thrust result or alpha-s because the D19 event-shape correction branch remains blocked.}]{figures/phase3_selected_thrust.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Selected thrust distribution. The selected thrust shape provides topology context for the hadronic sample. The final Codex thrust-template alpha-s is quoted only after the Phase 4c reopened unfolding and is not inferred from this selection-level diagnostic.}]{figures/phase3_selected_thrust.pdf}}
 \caption{Selected thrust distribution. The selected thrust shape
-provides topology context for the hadronic sample. It is not used to
-quote a thrust result or alpha-s because the D19 event-shape correction
-branch remains blocked.}\label{fig:selection-selected-thrust}
+provides topology context for the hadronic sample. The final Codex
+thrust-template alpha-s is quoted only after the Phase 4c reopened
+unfolding and is not inferred from this selection-level
+diagnostic.}\label{fig:selection-selected-thrust}
 \end{figure}
 
 \needspace{0.4\textheight}
@@ -1261,6 +1269,80 @@ The nominal closure fit is acceptable only because it uses the published
 reference cross sections as the fitted vector.
 
 \needspace{4\baselineskip}
+\subsection{Hadronic Thrust-Template
+Result}\label{hadronic-thrust-template-result}
+
+The corrected scope also permits a local hadronic thrust-template
+measurement that is separate from the older blocked D19 official-style
+branch. Codex uses the peak-partition detector-level thrust distribution
+from archived data, the Phase 4a MC detector-to-particle response, four
+iterations of iterative Bayesian unfolding, and an OPAL-style bin-by-bin
+correction as a method cross-check. The quoted alpha-s is a linearized
+template estimate from the unfolded mean \(\tau=1-T\); it is not an
+NNLO+NLLA event-shape fit.
+
+\vspace{1em}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Codex observed hadronic thrust-template result. The dominant
+uncertainty is the effective PYTHIA6/JETSET-like template alpha-s input,
+so this result is a local template measurement rather than a precision
+QCD extraction.}\label{tbl:codex-thrust-result}
+\begin{tabular}{@{}
+lr@{}}
+\toprule\noalign{}
+Quantity & Codex thrust-template value \\
+\midrule\noalign{}
+selected peak thrust entries & 2,444,238 \\
+IBU iterations & 4 \\
+unfolded mean \(\tau\) & 0.06869 \\
+MC truth reference mean \(\tau\) & 0.06948 \\
+bin-by-bin corrected mean \(\tau\) & 0.06860 \\
+\(\alpha_s(M_Z)\) thrust template & 0.12556 ± 0.00298 \\
+data-stat component & 0.00024 \\
+unfolding-method component & 0.00016 \\
+template-alpha-s component & 0.00297 \\
+\end{tabular}
+\end{table}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Codex full-data observed thrust unfolding. The detector-level peak-partition distribution from archived ALEPH data is unfolded with the Phase 4a MC response using four iterations of iterative Bayesian unfolding. The bin-by-bin corrected curve is shown as a method cross-check, and the ratio panel displays the IBU-to-bin-by-bin comparison.}]{figures/phase4c_observed_thrust_unfolded_distribution.pdf}}
+\caption{Codex full-data observed thrust unfolding. The detector-level
+peak-partition distribution from archived ALEPH data is unfolded with
+the Phase 4a MC response using four iterations of iterative Bayesian
+unfolding. The bin-by-bin corrected curve is shown as a method
+cross-check, and the ratio panel displays the IBU-to-bin-by-bin
+comparison.}\label{fig:codex-observed-thrust-unfolded}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Codex observed thrust unfolding method shift. Points show the difference between the IBU unfolded density and the OPAL-style bin-by-bin corrected density in each tau bin. The uncertainties are the total covariance diagonal from data unfolding toys plus the carried Phase 4a MC model covariance, which shows the method shift is small compared with the template-input uncertainty.}]{figures/phase4c_observed_thrust_unfolding_method_shift.pdf}}
+\caption{Codex observed thrust unfolding method shift. Points show the
+difference between the IBU unfolded density and the OPAL-style
+bin-by-bin corrected density in each tau bin. The uncertainties are the
+total covariance diagonal from data unfolding toys plus the carried
+Phase 4a MC model covariance, which shows the method shift is small
+compared with the template-input
+uncertainty.}\label{fig:codex-observed-thrust-method-shift}
+\end{figure}
+
+\needspace{0.4\textheight}
+\begin{figure}[htbp]
+\centering
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Codex thrust-template alpha-s context. The first row is Codex's linearized template estimate from the unfolded mean tau using local archived data and local MC. The OPAL and PDG rows are published external comparison values and are not used as Codex fitted inputs.}]{figures/phase4c_observed_thrust_alpha_s_context.pdf}}
+\caption{Codex thrust-template alpha-s context. The first row is Codex's
+linearized template estimate from the unfolded mean tau using local
+archived data and local MC. The OPAL and PDG rows are published external
+comparison values and are not used as Codex fitted
+inputs.}\label{fig:codex-observed-thrust-alpha-s}
+\end{figure}
+
+\needspace{4\baselineskip}
 \FloatBarrier
 \section{Comparison and Resolving
 Power}\label{comparison-and-resolving-power}
@@ -1296,28 +1378,34 @@ high scan & 14.16950 & 14.23397 & −0.06447 & −1.894 \\
 \end{table}
 
 The user-supplied \texttt{ref.pdf} also defines a direct three-point
-lineshape method. This work reimplements that method on the local
-selected-yield inputs instead of copying its results. The corrected
-cross section at scan point \(i\) is \(N_i(1-f_i)/(\epsilon_i L_i)\),
-using local selected counts, the local MC selection-retention
-efficiency, the \texttt{ref.pdf} ISR-acceptance convention,
-\texttt{ref.pdf} background fractions, and published luminosities. The
-peak luminosity convention follows \texttt{ref.pdf}: the 1994 no-SiCAL
-luminosity row is not included in the denominator for the three-point
-peak aggregate.
+lineshape method; its own results are labelled Claude in the comparison
+figures. Codex reimplements that method on the local selected-yield
+inputs instead of copying Claude's results. The corrected cross section
+at scan point \(i\) is \(N_i(1-f_i)/(\epsilon_i L_i)\), using local
+selected counts, the local MC selection-retention efficiency, the
+\texttt{ref.pdf} ISR-acceptance convention, \texttt{ref.pdf} background
+fractions, and published luminosities. The peak luminosity convention
+follows \texttt{ref.pdf}: the 1994 no-SiCAL luminosity row is not
+included in the denominator for the three-point peak aggregate.
+
+The naming convention in comparison plots is fixed: Claude denotes the
+final result from \texttt{ref.pdf}, while Codex denotes the final result
+of this study. If a phase-staged result is shown, the same convention is
+extended as Claude 4a, Claude 4b, Codex 4a, or Codex 4b.
 
 \vspace{1em}
 \begin{table}[htbp]
 \centering
 \small
-\caption{Ref.pdf-method local derived results. The three-parameter fit
-has ndf = 0, as in \protect\texttt{ref.pdf}, so the curve passes through
-the three corrected points by
+\caption{Codex local derived results using the method specified in
+\protect\texttt{ref.pdf}. The three-parameter fit has ndf = 0, as in
+\protect\texttt{ref.pdf}, so the curve passes through the three
+corrected points by
 construction.}\label{tbl:ref-method-results}
 \begin{tabular}{@{}
 lr@{}}
 \toprule\noalign{}
-Quantity & This work ref-method value \\
+Quantity & Codex ref-method value \\
 \midrule\noalign{}
 low-scan \(\sigma_{had}\) nb & 8.86372 ± 0.02521 \\
 peak \(\sigma_{had}\) nb & 27.48787 ± 0.01713 \\
@@ -1333,58 +1421,58 @@ high-scan \(\sigma_{had}\) nb & 12.97012 ± 0.02973 \\
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Ref.pdf-method local lineshape fit. The points are corrected from local selected hadronic yields using the same cross-section extraction structure as ref.pdf: selected counts, background fractions, total efficiencies, and published luminosities. The curve is the three-parameter ISR-convoluted Breit-Wigner fit to these local corrected points, so it supplements the earlier published-reference closure plot with a method-matched local derivation.}]{figures/ref_method_lineshape_fit.pdf}}
-\caption{Ref.pdf-method local lineshape fit. The points are corrected
-from local selected hadronic yields using the same cross-section
-extraction structure as \protect\texttt{ref.pdf}: selected counts,
-background fractions, total efficiencies, and published luminosities.
-The curve is the three-parameter ISR-convoluted Breit-Wigner fit to
-these local corrected points, so it supplements the earlier
-published-reference closure plot with a method-matched local
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Codex local lineshape fit using the ref.pdf method. The points are corrected from local selected hadronic yields using the same cross-section extraction structure as ref.pdf: selected counts, background fractions, total efficiencies, and published luminosities. The curve is the three-parameter ISR-convoluted Breit-Wigner fit to these local corrected points, so it supplements the earlier published-reference closure plot with a method-matched local derivation.}]{figures/ref_method_lineshape_fit.pdf}}
+\caption{Codex local lineshape fit using the ref.pdf method. The points
+are corrected from local selected hadronic yields using the same
+cross-section extraction structure as \protect\texttt{ref.pdf}: selected
+counts, background fractions, total efficiencies, and published
+luminosities. The curve is the three-parameter ISR-convoluted
+Breit-Wigner fit to these local corrected points, so it supplements the
+earlier published-reference closure plot with a method-matched local
 derivation.}\label{fig:ref-method-lineshape-fit}
 \end{figure}
 
-Figure~\ref{fig:ref-style-pull-comparison} adds this work to the
+Figure~\ref{fig:ref-style-pull-comparison} adds Codex to the
 \texttt{ref.pdf} horizontal-pull style using the same fitted-parameter
-rows: \(\sigma^0_{had}\), \(\Gamma_Z\), and \(M_Z\). The pulls are not
-split by scan point. Figures~\ref{fig:ref-style-alpha-s-context}
-and Figure~\ref{fig:ref-style-nnu-context} add the newly computed
+rows: \(\sigma^0_{had}\), \(\Gamma_Z\), and \(M_Z\). Claude denotes the
+result transcribed from \texttt{ref.pdf}; Codex denotes the result of
+this study. The pulls are not split by scan point. Figures~\ref{fig:ref-style-alpha-s-context} and
+Figure~\ref{fig:ref-style-nnu-context} add the newly computed Codex
 \(\alpha_s(M_Z)\) and \(N_\nu\) values to the corresponding comparison
 formats.
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Reference-style pull comparison. The rows are the same lineshape parameters shown in ref.pdf Figure 36: \textbackslash sigma\^{}0\_\{had\}, \textbackslash Gamma\_Z, and M\_Z. The blue bars are this work's ref-method fit pulls against the LEP reference, and the gold bars show the transcribed ref.pdf full-data context against the same LEP reference.}]{figures/ref_style_pull_comparison.pdf}}
-\caption{Reference-style pull comparison. The rows are the same
-lineshape parameters shown in \protect\texttt{ref.pdf} Figure 36:
-\(\sigma^0_{had}\), \(\Gamma_Z\), and \(M_Z\). The blue bars are this
-work's ref-method fit pulls against the LEP reference, and the gold bars
-show the transcribed \protect\texttt{ref.pdf} full-data context against
-the same LEP reference.}\label{fig:ref-style-pull-comparison}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Claude/Codex pull comparison. The rows are the same lineshape parameters shown in ref.pdf Figure 36: \textbackslash sigma\^{}0\_\{had\}, \textbackslash Gamma\_Z, and M\_Z. The blue bars are the Codex ref-method fit pulls against the LEP reference, and the gold bars show the Claude full-data context against the same LEP reference.}]{figures/ref_style_pull_comparison.pdf}}
+\caption{Claude/Codex pull comparison. The rows are the same lineshape
+parameters shown in \protect\texttt{ref.pdf} Figure 36:
+\(\sigma^0_{had}\), \(\Gamma_Z\), and \(M_Z\). The blue bars are the
+Codex ref-method fit pulls against the LEP reference, and the gold bars
+show the Claude full-data context against the same LEP
+reference.}\label{fig:ref-style-pull-comparison}
 \end{figure}
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Reference-style alpha-s comparison context. The first row is this work's numerical inversion of the factorised R\_l formula using the same coefficient structure as ref.pdf. The remaining rows provide the ref.pdf, ALEPH, LEP, and PDG comparison context, so the plotted point is computed here rather than copied as the result.}]{figures/ref_style_alpha_s_context.pdf}}
-\caption{Reference-style alpha-s comparison context. The first row is
-this work's numerical inversion of the factorised \(R_l\) formula using
-the same coefficient structure as \protect\texttt{ref.pdf}. The
-remaining rows provide the \protect\texttt{ref.pdf}, ALEPH, LEP, and PDG
-comparison context, so the plotted point is computed here rather than
-copied as the result.}\label{fig:ref-style-alpha-s-context}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Claude/Codex alpha-s comparison context. The first row is the Codex numerical inversion of the factorised R\_l formula using the same coefficient structure as ref.pdf. The Claude, ALEPH, LEP, and PDG rows provide comparison context, so the plotted Codex point is computed here rather than copied as the result.}]{figures/ref_style_alpha_s_context.pdf}}
+\caption{Claude/Codex alpha-s comparison context. The first row is the
+Codex numerical inversion of the factorised \(R_l\) formula using the
+same coefficient structure as \protect\texttt{ref.pdf}. The Claude,
+ALEPH, LEP, and PDG rows provide comparison context, so the plotted
+Codex point is computed here rather than copied as the
+result.}\label{fig:ref-style-alpha-s-context}
 \end{figure}
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Reference-style N\_\textbackslash nu comparison context. The first row is this work's derived-width result from the local ref-method lineshape fit and the published R\_l input. The remaining rows show the ref.pdf, LEP, and Standard Model comparison context.}]{figures/ref_style_nnu_context.pdf}}
-\caption{Reference-style \(N_\nu\) comparison context. The first row is
-this work's derived-width result from the local ref-method lineshape fit
-and the published \(R_l\) input. The remaining rows show the
-\protect\texttt{ref.pdf}, LEP, and Standard Model comparison
-context.}\label{fig:ref-style-nnu-context}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={Claude/Codex N\_\textbackslash nu comparison context. The first row is the Codex derived-width result from the local ref-method lineshape fit and the published R\_l input. The Claude, LEP, and Standard Model rows provide the comparison context.}]{figures/ref_style_nnu_context.pdf}}
+\caption{Claude/Codex \(N_\nu\) comparison context. The first row is the
+Codex derived-width result from the local ref-method lineshape fit and
+the published \(R_l\) input. The Claude, LEP, and Standard Model rows
+provide the comparison context.}\label{fig:ref-style-nnu-context}
 \end{figure}
 
 The local candidate comparison has much stronger resolving power than
@@ -1462,8 +1550,11 @@ selected-yield accounting \\
 candidate-covariance JSON & local candidate covariance & diagnostic
 covariance only \\
 compact CSV & compact review table & review convenience \\
-ref-style comparison JSON & ref.pdf-method local lineshape, \(N_\nu\),
-\(\alpha_s\), comparison context & source of ref-method derived
+ref-style comparison JSON & Claude/Codex lineshape, \(N_\nu\),
+\(\alpha_s\), comparison context & source of Codex derived values and
+Claude comparison values \\
+observed thrust result JSON & Codex peak-partition unfolding and
+thrust-template \(\alpha_s\) & source of observed thrust-template
 values \\
 figure inventory & phase-prefixed figure inventory & final AN figure
 source \\
@@ -1525,8 +1616,11 @@ Full fit covariance & not activated & build reviewed covariance with all
 correlated sources \\
 Local lepton channels & blocked & recover e, mu, tau selections,
 efficiencies, backgrounds, and covariances \\
-D19 thrust support & audit-only blocked branch & define a new approved
-event-shape measurement before observed use \\
+D19 thrust official-style support & old blocked audit branch & do not
+revive without a validated official-style correction and theory
+contract \\
+Codex thrust-template path & active local template result & extend with
+hadronization/theory covariance before a precision event-shape claim \\
 v6 row-level candidate fit & retired & do not revive without a new
 validated mapping contract \\
 \end{tabular}
@@ -1535,13 +1629,13 @@ validated mapping contract \\
 Future work should proceed non-destructively. A strict reproduction
 attempt would need a reviewed luminosity and beam-energy input package,
 a validated row-to-period denominator mapping, detector-level off-peak
-acceptance support, and a full covariance. A future event-shape analysis
-would need a new approved particle-level definition, response matrix,
-closure and stress tests, hadronization/theory systematics, and a
-separate theory fit before any alpha-s claim could be made
-(\citeproc{ref-ALEPHQCD2004}{ALEPH Collaboration 2004};
-\citeproc{ref-OPALEventShapes2005}{OPAL Collaboration 2005},
-\citeproc{ref-OPALEventShapesNNLO2011}{2011}).
+acceptance support, and a full covariance. A precision event-shape
+analysis would need a stronger particle-level definition, response
+matrix, closure and stress tests, hadronization/theory systematics, and
+a separate NNLO+NLLA or equivalent theory fit beyond the current Codex
+thrust-template estimate (\citeproc{ref-ALEPHQCD2004}{ALEPH
+Collaboration 2004}; \citeproc{ref-OPALEventShapes2005}{OPAL
+Collaboration 2005}, \citeproc{ref-OPALEventShapesNNLO2011}{2011}).
 
 \needspace{4\baselineskip}
 \FloatBarrier
@@ -1557,25 +1651,29 @@ all three active groups.
 The published-reference lineshape closure passes with
 \(\chi^2/\mathrm{ndf}=4.04865/2\) and \(p=0.132083\). This validates the
 ISR-template implementation against the published reference vector. The
-separate \texttt{ref.pdf}-method local/reference-input fit gives
-\(M_Z=91.17942\) ± 0.00290 GeV, \(\Gamma_Z=2.47105\) ± 0.00430 GeV,
-\(\sigma^0_{had}=41.4817\) ± 0.0297 nb, \(N_\nu=2.994\) ± 0.008, and
-\(\alpha_s(M_Z)=0.1213\) ± 0.0064. These values are computed here from
-local selected hadronic yields, local MC selection efficiency, and
+separate Codex local/reference-input fit using the method specified in
+\texttt{ref.pdf} gives \(M_Z=91.17942\) ± 0.00290 GeV,
+\(\Gamma_Z=2.47105\) ± 0.00430 GeV, \(\sigma^0_{had}=41.4817\) ± 0.0297
+nb, \(N_\nu=2.994\) ± 0.008, and \(\alpha_s(M_Z)=0.1213\) ± 0.0064. The
+separate Codex thrust-template result is \(\alpha_s(M_Z)=0.1256\) ±
+0.0030. These values are computed here from local selected hadronic
+yields, local MC selection efficiency, local thrust unfolding, and
 stated published reference inputs; they are not copied from
-\texttt{ref.pdf} and are not strict independent ALEPH reproduction
-results.
+Claude/\texttt{ref.pdf} and are not strict independent ALEPH
+reproduction results.
 
 The result does not validate the local generated-before candidate, which
 fails decisively as a final local correction, and it does not authorize
-local lepton-channel quantities, D19 thrust, or event-shape alpha-s.
+local lepton-channel quantities or a precision official-style D19
+event-shape alpha-s extraction.
 
 The final note therefore records a useful but limited archived-data
 result: selected hadronic yields can be reproducibly counted and
 connected to published ALEPH reference inputs with explicit provenance.
 The unresolved strict-independent blockers are documented plainly so
 that future work can target the actual missing information instead of
-forcing an invalid row-level mapping or unsupported thrust path.
+forcing an invalid row-level mapping or over-interpreting the
+thrust-template path.
 
 \needspace{4\baselineskip}
 \FloatBarrier
@@ -1632,29 +1730,30 @@ instead.}\label{fig:audit-v6-residuals}
 \section{Appendix B: D19 Thrust Audit
 Boundary}\label{appendix-b-d19-thrust-audit-boundary}
 
-D19 thrust figures are retained only to document why an event-shape
-result is not quoted. The local D19 support path failed the required
-data/MC support checks, and no replacement event-shape measurement was
-approved for observed use. These figures are therefore audit records
-rather than active results.
+The older D19 official-style thrust figures are retained only to
+document why that branch is not used for a precision event-shape result.
+The local D19 support path failed the required data/MC support checks.
+The active Codex thrust-template result quoted in the body is a separate
+reopened peak-partition unfolding and does not turn these older audit
+figures into active results.
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={D19 selected thrust audit. The selected thrust distribution records the event-shape branch studied earlier in the workflow. It is not a final thrust measurement because the support and correction contract failed.}]{figures/phase4a_selected_thrust.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={D19 selected thrust audit. The selected thrust distribution records the event-shape branch studied earlier in the workflow. It is not a final thrust measurement because the old D19 support and correction contract failed.}]{figures/phase4a_selected_thrust.pdf}}
 \caption{D19 selected thrust audit. The selected thrust distribution
 records the event-shape branch studied earlier in the workflow. It is
-not a final thrust measurement because the support and correction
-contract failed.}\label{fig:audit-d19-selected-thrust}
+not a final thrust measurement because the old D19 support and
+correction contract failed.}\label{fig:audit-d19-selected-thrust}
 \end{figure}
 
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={D19 thrust response matrix audit. The response matrix is retained as a methodology artifact from the blocked event-shape branch. It does not authorize observed thrust unfolding or alpha-s extraction.}]{figures/phase4a_thrust_response_matrix.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={D19 thrust response matrix audit. The response matrix is retained as a methodology artifact from the blocked event-shape branch. It does not authorize a precision official-style D19 alpha-s extraction.}]{figures/phase4a_thrust_response_matrix.pdf}}
 \caption{D19 thrust response matrix audit. The response matrix is
 retained as a methodology artifact from the blocked event-shape branch.
-It does not authorize observed thrust unfolding or alpha-s
+It does not authorize a precision official-style D19 alpha-s
 extraction.}\label{fig:audit-d19-response}
 \end{figure}
 
@@ -1681,10 +1780,11 @@ here.}\label{fig:audit-d19-correction}
 \needspace{0.4\textheight}
 \begin{figure}[htbp]
 \centering
-\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={D19 thrust systematic impacts audit. The systematic impact figure is kept as an audit artifact from the blocked branch. The active reference-input hadronic result has no final event-shape systematic budget.}]{figures/phase4a_thrust_systematic_impacts.pdf}}
+\pandocbounded{\includegraphics[height=0.35\textheight,width=\linewidth,keepaspectratio,alt={D19 thrust systematic impacts audit. The systematic impact figure is kept as an audit artifact from the blocked branch. The active Codex thrust-template result uses its own limited uncertainty components and is not this old official-style systematic budget.}]{figures/phase4a_thrust_systematic_impacts.pdf}}
 \caption{D19 thrust systematic impacts audit. The systematic impact
 figure is kept as an audit artifact from the blocked branch. The active
-reference-input hadronic result has no final event-shape systematic
+Codex thrust-template result uses its own limited uncertainty components
+and is not this old official-style systematic
 budget.}\label{fig:audit-d19-systematics}
 \end{figure}
 
@@ -1901,14 +2001,15 @@ LEP Electroweak Working Group and SLD Electroweak Group and SLD Heavy
 Flavour Group 2006}). OPAL and L3 provide cross-experiment context for
 comparable Z-pole analyses (\citeproc{ref-OPALZedometry2000}{OPAL
 Collaboration 2001}; \citeproc{ref-L3ZPole2000}{L3 Collaboration 2000}).
-QCD and alpha-s references are included for the ref.pdf-method \(R_l\)
-inversion and for the boundary on any event-shape alpha-s claim
+QCD and alpha-s references are included for the Codex \(R_l\) inversion
+using the method specified in \texttt{ref.pdf} and for the boundary on
+the Codex thrust-template alpha-s claim
 (\citeproc{ref-PDGQCD2025}{Particle Data Group 2025};
 \citeproc{ref-BaikovChetyrkinKuehn2010}{Baikov et al. 2010})
 (\citeproc{ref-BaikovChetyrkinKuehnRittinger2012}{Baikov et al. 2012};
 \citeproc{ref-PDGQCD2025}{Particle Data Group 2025}). Event-shape
-references are included only for the blocked thrust boundary
-(\citeproc{ref-Farhi1977Thrust}{Farhi 1977};
+references are included for the thrust-template context and the blocked
+D19 boundary (\citeproc{ref-Farhi1977Thrust}{Farhi 1977};
 \citeproc{ref-ALEPHQCD2004}{ALEPH Collaboration 2004})
 (\citeproc{ref-OPALEventShapes2005}{OPAL Collaboration 2005},
 \citeproc{ref-OPALEventShapesNNLO2011}{2011})
