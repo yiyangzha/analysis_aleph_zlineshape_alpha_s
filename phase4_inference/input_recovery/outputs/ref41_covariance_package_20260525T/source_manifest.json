@@ -1,5 +1,5 @@
 {
-  "cache_policy": "raw third-party files downloaded to documented /tmp work area; only small derived text/tables are in repo outputs",
+  "cache_policy": "raw third-party files and full extracted text/page derivatives stay in /tmp or external cache; only compact derived tables/manifests/summaries are in repo outputs",
   "tmp_cache_dir": "/tmp/ref41_covariance_package_20260525T",
   "sources": [
     {
@@ -80,5 +80,15 @@
       "repo_raw_file_committed": false,
       "provenance_label": "published_external_input"
     }
-  ]
+  ],
+  "model_limitation": "Repository instructions require subagents to use model: \"opus\", but this API does not expose opus to the orchestrator. Standards were not softened because of this limitation.",
+  "extracted_cache_manifest_path": "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_extracted_cache_manifest_20260525T.json",
+  "repo_full_extracted_text_or_page_json_committed": false,
+  "full_extracted_text_cache_paths": [
+    "/tmp/ref41_covariance_package_20260525T/ewnote.strings.txt",
+    "/tmp/ref41_covariance_package_20260525T/ewnote1.strings.txt",
+    "/tmp/ref41_covariance_package_20260525T/xafits.strings.txt"
+  ],
+  "full_extracted_page_json_cache_paths": [],
+  "full_extracted_page_json_cache_note": "The six full page/text extraction derivatives identified in review were removed from repo tracking; page JSON must remain in /tmp or external cache if regenerated."
 }

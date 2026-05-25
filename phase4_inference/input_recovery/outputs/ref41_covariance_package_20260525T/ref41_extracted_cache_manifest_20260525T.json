@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "artifact": "ref41_extracted_cache_manifest_20260525T.json",
+  "purpose": "Compact manifest for non-repository Ref. 41 raw/extracted cache files; does not embed full extracted text or page JSON.",
+  "model_limitation": "Repository instructions require subagents to use model: \"opus\", but this API does not expose opus to the orchestrator. Standards were not softened because of this limitation.",
+  "cache_policy": "Full extracted text/page derivatives and raw third-party content are not committed to the repo. Cache references point outside the repo; committed outputs are limited to compact derived tables, inventories, manifests, and summaries.",
+  "cache_dir": "/tmp/ref41_covariance_package_20260525T",
+  "repo_root": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s",
+  "page_json_cache_paths": [],
+  "page_json_cache_note": "The six full page JSON files identified by review were removed from repo tracking and are not embedded in this manifest. If regenerated, they must remain in /tmp or another non-repository cache.",
+  "cache_files": [
+    {
+      "file_name": "cds_record.html",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/cds_record.html",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 20676,
+      "sha256": "e374f2170cba951cc55a8bac3df897af3a5f8b99848437570250da44b61e938a"
+    },
+    {
+      "file_name": "ewnote.ps.gz",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/ewnote.ps.gz",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 80518,
+      "sha256": "1a8c820114d38c2c90362f66feaa6b1f323c49319f034803f4b0a65ef70cd622"
+    },
+    {
+      "file_name": "ewnote.ps",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/ewnote.ps",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 224936,
+      "sha256": "31a14cf41ffad24155286ee8d334589ad37b09973e5781e582293ebb6a6fa686"
+    },
+    {
+      "file_name": "ewnote.strings.txt",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/ewnote.strings.txt",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 224898,
+      "sha256": "7f87d2a590b50432ccc27c6881706eef0888bfb14da431ec98e5ddf9efcc0bc8"
+    },
+    {
+      "file_name": "ewnote.txt",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/ewnote.txt",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 482,
+      "sha256": "9d05d907c8fb694f363adf3c9d71a8e1aa791a9680368f538b01523f002f5ab4"
+    },
+    {
+      "file_name": "ewnote1.ps.gz",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/ewnote1.ps.gz",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 67744,
+      "sha256": "6c980c4dd2c9af0daefd177f1152cb4d603bdba5d8fc8f4c3a9c3cfc8f322fef"
+    },
+    {
+      "file_name": "ewnote1.ps",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/ewnote1.ps",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 192285,
+      "sha256": "2b50927cc7174c3aad963056e88a5d42386236488d503b1c29a85c37d75ecc5e"
+    },
+    {
+      "file_name": "ewnote1.strings.txt",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/ewnote1.strings.txt",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 192273,
+      "sha256": "830063f6c766c475a947ecc0a4335214d4c37abaa6cff42b74c300c8e69567ea"
+    },
+    {
+      "file_name": "ewnote1.txt",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/ewnote1.txt",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 433,
+      "sha256": "5e9bb5e5816804af0c14ca72ac1b0618385dc8f1a0725dd611436c0e88f17b66"
+    },
+    {
+      "file_name": "xafits.ps.gz",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/xafits.ps.gz",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 212678,
+      "sha256": "462697b771caa401eb6bcb7df3c48854f516e9811d9183ff2effa3949c66c8c6"
+    },
+    {
+      "file_name": "xafits.ps",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/xafits.ps",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 515380,
+      "sha256": "be0f5a4abdd7663750d43b5f5aaf547180c77e1d055ddf88776ef2ae3a33c04c"
+    },
+    {
+      "file_name": "xafits.strings.txt",
+      "cache_path": "/tmp/ref41_covariance_package_20260525T/xafits.strings.txt",
+      "exists_in_cache": true,
+      "repo_committed": false,
+      "content_embedded_in_repo": false,
+      "bytes": 515251,
+      "sha256": "dced067d6baff614f64994357d62d4a0ac643d08aa5f9c9f165f6dd48ec5984f"
+    }
+  ],
+  "small_committed_derived_files_policy": "The repo may retain source manifests, recovered table/matrix inventories, compact CSV fit/correlation/covariance tables, and compact cache manifests only.",
+  "removed_full_extraction_file_count": 6,
+  "removed_full_extraction_file_note": "The six full text/page extraction derivatives identified by the review were removed from repo tracking. Exact filenames are retained in the review artifact only as audit context, not in committed machine-readable outputs."
+}

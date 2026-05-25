@@ -12,7 +12,11 @@
     "read_fallback": "non_mutating_full_file_shell_fallbacks_and_pixi_managed_python_structured_checks",
     "rg_available_locally": false,
     "requested_rollup_json_exact_path_exists": false,
-    "available_rollup_json_used": "phase4_inference/4b_partial/outputs/results/phase4b_input_recovery_readiness_rollup_20260525T001341Z.json"
+    "available_rollup_json_used": "phase4_inference/4b_partial/outputs/results/phase4b_input_recovery_readiness_rollup_20260525T001341Z.json",
+    "fixer_opus_required_by_repository": true,
+    "fixer_opus_option_exposed_by_api": false,
+    "fixer_opus_compliance_claimed": false,
+    "fixer_standards_softened_due_to_model_limitation": false
   },
   "allowed_provenance_labels": [
     "measured_from_archived_data",
@@ -68,7 +72,7 @@
     "used_for_fit_input": false
   },
   "source_manifest": {
-    "cache_policy": "raw third-party files downloaded to documented /tmp work area; only small derived text/tables are in repo outputs",
+    "cache_policy": "raw third-party files and full extracted text/page derivatives stay in /tmp or external cache; only compact derived tables/manifests/summaries are in repo outputs",
     "tmp_cache_dir": "/tmp/ref41_covariance_package_20260525T",
     "sources": [
       {
@@ -149,7 +153,8 @@
         "repo_raw_file_committed": false,
         "provenance_label": "published_external_input"
       }
-    ]
+    ],
+    "extracted_cache_manifest_path": "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_extracted_cache_manifest_20260525T.json"
   },
   "source_existence_checks": {
     "cds_record.html": {
@@ -190,14 +195,20 @@
     ],
     "auxiliary_cross_check": "xafits.ps.gz",
     "method": "curl download to /tmp; gzip integrity check; gzip decompression in /tmp; PostScript literal-string extraction with pixi-managed Python because ps2ascii/Ghostscript were unavailable",
-    "quality_summary": "Ref. 41 package recovered. Text extraction is sufficient to inventory systematic tables and manually transcribe compact fit-result correlations. Large input-data/systematic matrices are not activated as final local covariance because layout-preserving independent validation was not performed."
+    "quality_summary": "Ref. 41 package recovered. Text extraction is sufficient to inventory systematic tables and manually transcribe compact fit-result correlations. Large input-data/systematic matrices are not activated as final local covariance because layout-preserving independent validation was not performed.",
+    "repo_full_extracted_text_or_page_json_committed": false,
+    "non_repo_extracted_cache_manifest_path": "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_extracted_cache_manifest_20260525T.json",
+    "cache_policy": "Full extracted text/page JSON is not a repo output. Cache references must point outside the repo, and committed outputs are limited to compact derived tables, inventories, manifests, and summaries.",
+    "full_extracted_text_cache_paths": [
+      "/tmp/ref41_covariance_package_20260525T/ewnote.strings.txt",
+      "/tmp/ref41_covariance_package_20260525T/ewnote1.strings.txt",
+      "/tmp/ref41_covariance_package_20260525T/xafits.strings.txt"
+    ],
+    "full_extracted_page_json_cache_paths": [],
+    "full_extracted_page_json_cache_note": "Removed from repo tracking; if regenerated, must remain outside the repo."
   },
   "recovered_table_matrix_inventory_path": "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/recovered_table_matrix_inventory.json",
   "derived_file_paths": [
-    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ewnote.ps.extracted_pages.json",
-    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ewnote.ps.extracted_text.txt",
-    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ewnote1.ps.extracted_pages.json",
-    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ewnote1.ps.extracted_text.txt",
     "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/recovered_table_matrix_inventory.csv",
     "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/recovered_table_matrix_inventory.json",
     "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_table1_systematic_breakdown_zfitter623.csv",
@@ -209,8 +220,7 @@
     "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_zfitter623_9_parameter_covariance_derived.csv",
     "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_zfitter623_9_parameter_fit_results.csv",
     "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/source_manifest.json",
-    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/xafits.ps.extracted_pages.json",
-    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/xafits.ps.extracted_text.txt"
+    "phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_extracted_cache_manifest_20260525T.json"
   ],
   "evidence": {
     "ref41_report_numbers": [

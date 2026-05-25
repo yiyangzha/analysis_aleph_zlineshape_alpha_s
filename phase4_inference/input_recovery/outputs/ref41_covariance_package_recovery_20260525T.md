@@ -11,7 +11,7 @@ Scope: targeted Phase 4b input-recovery executor extension for
 
 The exact CERN CDS lead for Ref. 41 was followed successfully. CDS record
 647436 and its attached Ref. 41 files were retrieved into a documented `/tmp`
-cache, and small derived text/table artifacts were written under
+cache, and small derived table/manifest/summary artifacts were written under
 `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/`.
 The recovered package is CERN-ALEPH-99-086 / CERN-ALEPH-PHYSIC-99-033,
 also printed in the note as ALEPH-99/086 / PHYSIC-99/033.
@@ -42,6 +42,10 @@ alpha_s, or final alpha_s result was produced or authorized.
   but this API does not expose opus to the orchestrator/executor surface. This
   execution cannot claim opus compliance. Standards were not softened because
   of this limitation.
+- Fixer limitation for review iteration B1: repository instructions require
+  `model: "opus"`, but this API still does not expose opus to the
+  orchestrator/fixer surface. This fixer cannot claim opus compliance, and
+  standards were not softened because of this limitation.
 - This interface exposes no Claude Read tool. Context inspection used
   non-mutating full-file shell fallbacks and pixi-managed Python for
   structured checks. `rg` is also unavailable locally.
@@ -54,8 +58,11 @@ alpha_s, or final alpha_s result was produced or authorized.
 ## Source Manifest
 
 Raw third-party files were not placed in the repository. They were downloaded
-to `/tmp/ref41_covariance_package_20260525T`; only small derived text/tables
-were written to repo outputs.
+to `/tmp/ref41_covariance_package_20260525T`; full extracted text/page JSON
+derivatives are not repo outputs. Committed outputs are limited to compact
+derived tables, inventories, manifests, and summaries. The compact non-repo
+cache manifest is
+`phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_extracted_cache_manifest_20260525T.json`.
 
 | File | URL | HTTP | Bytes | SHA256 |
 | --- | --- | --- | ---: | --- |
@@ -81,6 +88,10 @@ was not substituted for Ref. 41.
   transcription, but it is not a layout-preserving OCR certification.
 - Compact fit-result tables and correlations on the ZFITTER 6.23 pages were
   manually verified against extracted text before writing CSV files.
+- Full extracted text/page JSON files are not committed. The full text cache
+  references point outside the repository under
+  `/tmp/ref41_covariance_package_20260525T`; page JSON must remain in `/tmp`
+  or another non-repository cache if regenerated.
 - Large line-shape input and systematic-correlation matrices are inventoried
   but not activated as final covariance inputs; their full row layout still
   needs independent validation before numerical use.
@@ -99,7 +110,8 @@ was not substituted for Ref. 41.
 
 Derived files are listed in
 `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/source_manifest.json`
-and mirrored in the JSON artifact.
+and mirrored in the JSON artifact. Full extracted text/page JSON files are not
+listed as derived repo outputs.
 
 ## Blocker Criteria Comparison
 
@@ -189,6 +201,7 @@ archive covariance construction.
 
 - `phase4_inference/input_recovery/outputs/ref41_covariance_package_recovery_20260525T.json`
 - `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/source_manifest.json`
+- `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_extracted_cache_manifest_20260525T.json`
 - `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/recovered_table_matrix_inventory.{csv,json}`
 - `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_zfitter623_9_parameter_fit_results.csv`
 - `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_zfitter623_9_parameter_correlation.csv`
@@ -198,4 +211,9 @@ archive covariance construction.
 - `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_zfitter623_5_parameter_covariance_derived.csv`
 - `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_table1_systematic_breakdown_zfitter623.csv`
 - `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/ref41_table2_energy_errors_signed_sqrt_covariance.csv`
-- Extracted text/page JSON files for `ewnote.ps`, `ewnote1.ps`, and `xafits.ps`.
+
+Full extracted text/page JSON files for `ewnote.ps`, `ewnote1.ps`, and
+`xafits.ps` are intentionally excluded from the committed machine-readable
+repo outputs. The six full extraction files identified by review were removed
+from git tracking; only `/tmp` or external-cache references may be retained for
+that material.

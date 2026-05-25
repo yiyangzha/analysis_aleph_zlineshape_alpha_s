@@ -1,5 +1,31 @@
 # Experiment Log
 
+## 2026-05-25 UTC - Ref. 41 covariance package boundary fixer
+
+- Used the fixer role definition from `/sandbox/work/jfc/src/agents/fixer.md`
+  for review finding B1 on the Ref. 41 covariance-package recovery artifact.
+- Model limitation: repository instructions require subagents to use
+  `model: "opus"`, but this API does not expose opus to the orchestrator/fixer
+  surface. This limitation is recorded explicitly here, in the fixer session
+  log, and in the updated artifacts; standards were not softened because of it.
+- Removed the six full extracted text/page derivative files from git tracking
+  under `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T/`.
+  Added a compact non-repo cache manifest with `/tmp` cache paths, sizes, and
+  checksums only, without embedding full extracted text or page JSON.
+- Updated the recovery markdown, recovery JSON, and source manifest so repo
+  outputs are limited to compact derived tables, inventories, manifests, and
+  summaries. The conservative blocker status remains
+  `ref41_published_fit_and_input_correlation_package_recovered_local_covariance_not_constructable`
+  with `current_passes=false`; all authorization guards remain false.
+- No Phase 4b execution, 10 percent validation, AN/PDF update, human gate,
+  Phase 4c, full unblinding, final fit, cross-section derivation, local lepton
+  result, local `R_l`, local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s,
+  or final alpha_s result was authorized or produced.
+- Verification passed: `git ls-files` for the Ref. 41 package output no longer
+  lists the six full extraction derivatives, the pixi-managed JSON guard
+  passed the blocker/authorization/provenance/cache-boundary checks, and
+  `git diff --check` passed.
+
 ## 2026-05-25 UTC - ISR activation build/benchmark continuation
 
 - Continued the targeted Phase 4b input-recovery executor extension for the
