@@ -1,0 +1,115 @@
+Codex process summary for ALEPH Z lineshape alpha_s analysis
+============================================================
+
+This file is an audit-friendly summary of the work process and decisions.
+It is not a verbatim private chain-of-thought transcript.
+
+Repository
+----------
+Path: /sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s
+Final checked commit: 92b434d feat(phase4c): use n4lo rl alpha-s
+
+Stage reached
+-------------
+Phase 5 final-documentation audit was completed. The goal tracker was marked
+complete after confirming that the final artifacts satisfy the corrected
+reference-input hadronic analysis contract.
+
+Scope decision
+--------------
+The strict independent four-channel ALEPH reproduction remains blocked because
+the local archived files do not provide validated e/mu/tau channels, exact
+lepton-channel corrections, local R_l, local Gamma_l, or the full covariance
+package.
+
+The reference-input hadronic archived-data path is not blocked. The analysis
+therefore proceeds as:
+
+1. Measure selected hadronic yields from local archived ALEPH data.
+2. Use published ALEPH luminosities, backgrounds, ISR/acceptance conventions,
+   and R_l inputs with explicit provenance.
+3. Use local MC where appropriate for hadronic efficiency, thrust response,
+   and thrust-template inputs.
+4. Fit the three scan-point hadronic cross sections with an ISR-convoluted
+   Breit-Wigner.
+5. Quote N_nu and alpha_s(M_Z) from published-input-derived quantities, not as
+   independent local lepton-channel measurements.
+6. Keep the blocked strict-independent reproduction as a documented limitation,
+   not as a blocker for the hadronic reference-input result.
+
+Important anti-fabrication rule
+-------------------------------
+No local e, mu, or tau channel measurements were fabricated. The unavailable
+local lepton information is treated as a limitation. R_l-derived alpha_s and
+N_nu are labelled as published-input-derived quantities.
+
+Naming convention applied
+-------------------------
+The final analysis note uses the requested labels:
+
+- Claude: results transcribed from ref.pdf.
+- Codex: results from this study.
+- Claude 4a, Claude 4b, Codex 4a, Codex 4b: phase-staged labels when staged
+  comparison results are shown.
+
+This naming rule is documented in:
+phase5_documentation/outputs/ANALYSIS_NOTE_5_v1.md
+
+Key output artifacts
+--------------------
+Main final note:
+phase5_documentation/outputs/ANALYSIS_NOTE_5_v1.md
+phase5_documentation/outputs/ANALYSIS_NOTE_5_v1.tex
+phase5_documentation/outputs/ANALYSIS_NOTE_5_v1.pdf
+
+Main Codex ref-method measurement JSON:
+phase4_inference/4c_observed/outputs/results/codex_ref_method_measurement.json
+
+Observed thrust result JSON:
+phase4_inference/4c_observed/outputs/results/observed_thrust_result.json
+
+Claude/Codex comparison payload:
+phase5_documentation/outputs/ref_style_comparison_values.json
+
+Main numerical results
+----------------------
+Codex ref-method hadronic lineshape:
+- M_Z = 91.1794209411 +/- 0.0028953777 GeV
+- Gamma_Z = 2.4710516616 +/- 0.0043011446 GeV
+- sigma0_had = 41.4817051136 +/- 0.0297481182 nb
+
+Corrected hadronic cross sections:
+- low: 8.8637161235 +/- 0.0252106339 nb
+- peak: 27.4878735161 +/- 0.0171277175 nb
+- high: 12.9701228460 +/- 0.0297319610 nb
+
+Derived published-input quantities:
+- N_nu = 2.9941223338 +/- 0.0078688214
+- alpha_s(M_Z) from R_l, N4LO inversion = 0.1259223714 +/- 0.0061457886
+- ref.pdf effective-formula cross-check alpha_s(M_Z) = 0.1212594710 +/- 0.0064198463
+
+Codex thrust-template result:
+- selected peak thrust entries = 2,444,238
+- unfolded mean tau = 0.0686897252
+- MC truth mean tau = 0.0694786957
+- thrust-template alpha_s(M_Z) = 0.1255578421 +/- 0.0029803653
+
+Verification already performed
+------------------------------
+The previous run reported these checks as passing:
+
+- pixi run p4c
+- pixi run p4c-check
+- pixi run p4c-observed-thrust-check
+- pixi run p5-ref-style-comparisons
+- pixi run build-pdf
+- pixi run lint-plots
+- git diff --check
+- PDF smoke render with pypdfium2
+
+Final audit observations
+------------------------
+The working tree was clean after the final audit. The final markdown, generated
+TeX/PDF text, and comparison JSON use the Claude/Codex naming convention. The
+Phase 4c review files record PASS after resolving the corrected-scope plot and
+critical review issues.
