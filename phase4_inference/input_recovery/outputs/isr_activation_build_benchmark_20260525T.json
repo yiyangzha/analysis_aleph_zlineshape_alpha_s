@@ -1,0 +1,249 @@
+{
+  "created_utc": "2026-05-25T00:31:14Z",
+  "updated_utc": "2026-05-25T00:45:00Z",
+  "artifact": "phase4_inference/input_recovery/outputs/isr_activation_build_benchmark_20260525T.md",
+  "session_log": "phase4_inference/input_recovery/logs/executor_isr_activation_build_benchmark_20260525T.md",
+  "plan": "phase4_inference/input_recovery/plan_isr_activation_build_benchmark_20260525T.md",
+  "prior_artifacts": [
+    "phase4_inference/input_recovery/outputs/isr_activation_feasibility_20260524T230152Z.md",
+    "phase4_inference/input_recovery/outputs/isr_activation_feasibility_20260524T230152Z.json"
+  ],
+  "process_limitation": "Repository instructions require subagents with model: \"opus\", but this API exposes no opus model option and no subagent-spawning control. This execution cannot claim opus compliance, and the evidence standard was not softened.",
+  "tooling_limitation": "No dedicated Read tool is exposed in this interface; required context was read with non-mutating pixi-managed full-file reads or other non-mutating shell fallbacks. Python commands used pixi run py.",
+  "pixi_changes": {
+    "pixi_toml_changed": true,
+    "pixi_lock_changed_or_resolved_on_disk": true,
+    "pixi_lock_tracked_by_git": false,
+    "commands": [
+      "pixi add fortran-compiler",
+      "pixi install"
+    ],
+    "dependency_added": "fortran-compiler >=1.11.0,<2",
+    "compiler_verified": "/sandbox/work/jfc/analyses/aleph_zlineshape_alpha_s/.pixi/envs/default/bin/gfortran",
+    "compiler_version": "GNU Fortran (conda-forge gcc 14.3.0-19) 14.3.0",
+    "pixi_lock_note": "pixi.lock exists and was resolved/updated on disk by pixi install, but it is ignored by git in this repository."
+  },
+  "current_status": "partial_builds_dizet_selftest_pass_zfitter_diff_fail_topaz0_unbuilt",
+  "current_passes": false,
+  "isr_convoluted_fit_implementation": {
+    "prior_status": "activation_plan_ready_not_implemented",
+    "current_status": "partial_builds_dizet_selftest_pass_zfitter_diff_fail_topaz0_unbuilt",
+    "current_passes": false,
+    "reason_current_passes_false": "DIZET v6.45 built under pixi and passed package self-tests by exact diff; ZFITTER v6.42 built under a conservative modern-gfortran retry but failed its exact shipped benchmark diff against original.log with 15 removed and 15 added lines; TOPAZ0 v4.0 did not build after direct and skip-header retries because unresolved external routines remain. No reviewed ISR-convoluted lineshape implementation is suitable for integration, and no candidate is connected to non-circular full-covariance hadronic inputs."
+  },
+  "provenance_labels_allowed": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "table21_boundary": {
+    "validation_only": true,
+    "used_for_tuning": false,
+    "used_for_calibration": false,
+    "used_for_luminosity_mapping": false,
+    "used_for_correction_efficiency_choice": false,
+    "used_for_covariance_construction": false,
+    "used_for_benchmarking": false,
+    "used_for_fit_input": false,
+    "statement": "ALEPH Table 21 is validation-only and was not used for tuning, calibration, luminosity mapping, correction/efficiency choice, covariance construction, benchmarking, or fit input."
+  },
+  "authorization": {
+    "phase4b_execution_authorized": false,
+    "ten_percent_validation_executed": false,
+    "analysis_note_updated": false,
+    "pdf_updated": false,
+    "human_gate_package_ready": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "full_unblinding_performed": false,
+    "final_results_authorized": false,
+    "final_fits_authorized": false,
+    "final_hadronic_lineshape_results_authorized": false,
+    "cross_sections_authorized": false,
+    "event_shape_thrust_path_authorized": false,
+    "local_lepton_results_authorized": false,
+    "local_R_l_authorized": false,
+    "local_Gamma_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "local_alpha_s_authorized": false,
+    "alpha_s_authorized": false,
+    "fit_performed": false,
+    "benchmark_executed": false,
+    "code_payload_committed_to_repo": false,
+    "third_party_code_integrated": false,
+    "third_party_code_built": false
+  },
+  "temporary_work_area": {
+    "path": "/tmp/isr_activation_build_benchmark_20260525T",
+    "inside_repository": false,
+    "third_party_source_unpacked_inside_repository": false,
+    "third_party_source_committed_to_repo": false,
+    "executables_inside_repository": false
+  },
+  "license_access_boundary": {
+    "overall_decision": "temporary_local_unpack_and_build_attempt_allowed_no_redistribution",
+    "notes": [
+      "ZFITTER and TOPAZ0 saved metadata carry CPC license text allowing academic/non-profit use by the acquiring person or research group and prohibiting redistribution without written permission.",
+      "DIZET saved metadata carries GPLv3.",
+      "Archive-internal readme/license-like files did not override the saved metadata.",
+      "No third-party source or executable was committed or redistributed."
+    ],
+    "packages": [
+      {
+        "package": "ZFITTER",
+        "version": "6.42",
+        "metadata_license": "CPC",
+        "internal_license_override_found": false,
+        "internal_license_files_or_readmes": [
+          "zfitr642/00README"
+        ],
+        "boundary_passes_for_temporary_build_attempt": true,
+        "redistribution_allowed_by_this_pass": false
+      },
+      {
+        "package": "DIZET",
+        "version": "6.45",
+        "metadata_license": "GPLv3",
+        "internal_license_override_found": false,
+        "internal_license_files_or_readmes": [
+          "DIZET_v6.45/README.txt"
+        ],
+        "boundary_passes_for_temporary_build_attempt": true,
+        "redistribution_allowed_by_this_pass": false
+      },
+      {
+        "package": "TOPAZ0",
+        "version": "4.0",
+        "metadata_license": "CPC",
+        "internal_license_override_found": false,
+        "internal_license_files_or_readmes": [],
+        "boundary_passes_for_temporary_build_attempt": true,
+        "redistribution_allowed_by_this_pass": false
+      }
+    ]
+  },
+  "manifest": [
+    {
+      "package": "ZFITTER",
+      "version": "6.42",
+      "archive_path": "/tmp/isr_activation_build_benchmark_20260525T/payloads/zfitter_3s638dgjgh_1.zip",
+      "source_archive_path": "/tmp/isr_activation_feasibility_20260524T230152Z/payloads/zfitter_3s638dgjgh_1.zip",
+      "sha256": "ed9a0806f61fbed169c6da39d1aaaa53f03130d945f9843bb27d425d0867efe1",
+      "unpacked_paths": [
+        "/tmp/isr_activation_build_benchmark_20260525T/unpacked/zfitter/zfitr642"
+      ],
+      "executable_paths": [
+        "/tmp/isr_activation_build_benchmark_20260525T/unpacked/zfitter/zfitr642/zfitr642.exe"
+      ],
+      "unpack_log_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/zfitter_unpack.log",
+      "initial_build_command": "gfortran -g -fno-automatic -fdollar-ok -fno-backslash -finit-local-zero -fno-second-underscore -fugly-logint -ftypeless-boz *.f -o zfitr642.exe",
+      "initial_build_log_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/zfitter_build_pixi_fortran_sh.log",
+      "build_command": "pixi run sh -c 'cd /tmp/isr_activation_build_benchmark_20260525T/unpacked/zfitter/zfitr642 && gfortran -std=legacy -fallow-argument-mismatch -g -fno-automatic -fdollar-ok -fno-backslash -finit-local-zero -fno-second-underscore *.f -o zfitr642.exe'",
+      "build_log_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/zfitter_build_pixi_fortran_modern_flags.log",
+      "build_exit_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/zfitter_build_pixi_fortran_modern_flags.exit",
+      "build_status": "pass_with_conservative_modern_gfortran_retry",
+      "build_exit_code": 0,
+      "benchmark_command": "pixi run sh -c 'cd /tmp/isr_activation_build_benchmark_20260525T/unpacked/zfitter/zfitr642 && ./zfitr642.exe > zfitr642.log && diff -u original.log zfitr642.log > /tmp/isr_activation_build_benchmark_20260525T/logs/zfitter_benchmark_pixi_fortran.diff'",
+      "benchmark_log_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/zfitter_benchmark_pixi_fortran.log",
+      "benchmark_diff_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/zfitter_benchmark_pixi_fortran.diff",
+      "benchmark_exit_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/zfitter_benchmark_pixi_fortran.exit",
+      "benchmark_status": "fail_exact_diff_15_removed_15_added",
+      "benchmark_diff_summary": {
+        "removed_lines": 15,
+        "added_lines": 15,
+        "interpretation": "Mostly formatting and small last-digit numerical differences; treated as build evidence, not benchmark PASS."
+      },
+      "pass_fail_status": "partial_build_evidence_not_benchmark_pass",
+      "suitable_for_integration": false,
+      "final_status": "built_modern_gfortran_exact_diff_failed"
+    },
+    {
+      "package": "DIZET",
+      "version": "6.45",
+      "archive_path": "/tmp/isr_activation_build_benchmark_20260525T/payloads/dizet_2fr58v92xc_1.zip",
+      "source_archive_path": "/tmp/isr_activation_feasibility_20260524T230152Z/payloads/dizet_2fr58v92xc_1.zip",
+      "sha256": "fd1b860fb0b20e0bf757e08a57acfc5c4b4d52636a2d13f2117f8998b724d327",
+      "unpacked_paths": [
+        "/tmp/isr_activation_build_benchmark_20260525T/unpacked/dizet/DIZET_v6.45"
+      ],
+      "executable_paths": [
+        "/tmp/isr_activation_build_benchmark_20260525T/unpacked/dizet/DIZET_v6.45/test1.exe",
+        "/tmp/isr_activation_build_benchmark_20260525T/unpacked/dizet/DIZET_v6.45/test2.exe",
+        "/tmp/isr_activation_build_benchmark_20260525T/unpacked/dizet/DIZET_v6.45/test3.exe"
+      ],
+      "unpack_log_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/dizet_unpack.log",
+      "build_command": "pixi run sh -c 'cd /tmp/isr_activation_build_benchmark_20260525T/unpacked/dizet/DIZET_v6.45 && make clean && make all'",
+      "build_log_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/dizet_build_pixi_fortran_sh.log",
+      "build_exit_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/dizet_build_pixi_fortran_sh.exit",
+      "build_status": "pass_pixi_fortran",
+      "build_exit_code": 0,
+      "benchmark_command": "pixi run sh -c 'cd /tmp/isr_activation_build_benchmark_20260525T/unpacked/dizet/DIZET_v6.45 && ./test1.exe > test1_run.txt && diff -u test1_out.txt test1_run.txt > /tmp/isr_activation_build_benchmark_20260525T/logs/dizet_test1.diff && ./test2.exe > test2_run.txt && diff -u test2_out.txt test2_run.txt > /tmp/isr_activation_build_benchmark_20260525T/logs/dizet_test2.diff && ./test3.exe > test3_run.txt && diff -u test3_out.txt test3_run.txt > /tmp/isr_activation_build_benchmark_20260525T/logs/dizet_test3.diff'",
+      "benchmark_log_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/dizet_benchmark_pixi_fortran.log",
+      "benchmark_diff_paths": [
+        "/tmp/isr_activation_build_benchmark_20260525T/logs/dizet_test1.diff",
+        "/tmp/isr_activation_build_benchmark_20260525T/logs/dizet_test2.diff",
+        "/tmp/isr_activation_build_benchmark_20260525T/logs/dizet_test3.diff"
+      ],
+      "benchmark_exit_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/dizet_benchmark_pixi_fortran.exit",
+      "benchmark_status": "pass_exact_diff_against_shipped_outputs",
+      "pass_fail_status": "pass_package_selftest_only_not_integration",
+      "suitable_for_integration": false,
+      "final_status": "built_selftests_pass_exact_diff"
+    },
+    {
+      "package": "TOPAZ0",
+      "version": "4.0",
+      "archive_path": "/tmp/isr_activation_build_benchmark_20260525T/payloads/topaz0_k5mzn97gnk_1.zip",
+      "source_archive_path": "/tmp/isr_activation_feasibility_20260524T230152Z/payloads/topaz0_k5mzn97gnk_1.zip",
+      "sha256": "ca7ea335ef7e833e7b1872e4a1b930d9735e1594216746358843a08acda545a5",
+      "unpacked_paths": [
+        "/tmp/isr_activation_build_benchmark_20260525T/unpacked/topaz0/acnt_v3_0.f"
+      ],
+      "executable_paths": [],
+      "unpack_log_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/topaz0_unpack.log",
+      "build_command": "pixi run sh -c 'cd /tmp/isr_activation_build_benchmark_20260525T/unpacked/topaz0 && gfortran -O2 acnt_v3_0.f -o topaz0.exe'",
+      "build_log_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/topaz0_build_pixi_fortran_sh.log",
+      "build_exit_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/topaz0_build_pixi_fortran_sh.exit",
+      "build_status": "fail_direct_cpc_deck_header_and_type_errors",
+      "build_exit_code": 1,
+      "secondary_build_command": "pixi run sh -c 'cd /tmp/isr_activation_build_benchmark_20260525T/unpacked/topaz0 && gfortran -std=legacy -fallow-argument-mismatch -O2 acnt_v3_0_skip_header.f -o topaz0_skip_header.exe'",
+      "secondary_build_log_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/topaz0_build_pixi_fortran_skip_header.log",
+      "secondary_build_exit_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/topaz0_build_pixi_fortran_skip_header.exit",
+      "secondary_build_status": "fail_skip_header_unresolved_external_routines",
+      "unresolved_external_routines_seen": [
+        "d01eaf",
+        "s14aaf",
+        "s09aaf",
+        "x02akf",
+        "x02ajf",
+        "c05nbf"
+      ],
+      "benchmark_command": null,
+      "benchmark_log_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/topaz0_benchmark_pixi_fortran_skip_header.log",
+      "benchmark_exit_path": "/tmp/isr_activation_build_benchmark_20260525T/logs/topaz0_benchmark_pixi_fortran_skip_header.exit",
+      "benchmark_status": "not_run_unbuilt",
+      "pass_fail_status": "fail_unbuilt",
+      "suitable_for_integration": false,
+      "final_status": "unbuilt_unresolved_external_routines"
+    }
+  ],
+  "evidence": {
+    "archive_checksum_log": "/tmp/isr_activation_build_benchmark_20260525T/logs/archive_checksums.log",
+    "benchmarks_run": true,
+    "benchmarks_limited_to_package_selftests": true,
+    "local_aleph_data_used": false,
+    "aleph_table21_used": false,
+    "reviewed_activation_evidence_exists": false,
+    "temporary_successful_build_selftest_enough_for_phase4b": false
+  },
+  "remaining_required_evidence_before_passing": [
+    "Independent review of the pixi-managed Fortran compiler/environment change.",
+    "Reviewed tolerance or exact agreement criterion for ZFITTER v6.42 self-test output under modern gfortran, or a reproduced historical compiler/toolchain benchmark.",
+    "TOPAZ0 external numerical-library dependency recovery or a reviewed decision that TOPAZ0 v4.0 is not needed for the selected implementation.",
+    "Citation/version compatibility assessment, including ALEPH ZFITTER 6.10 versus recovered later ZFITTER/TOPAZ0 versions.",
+    "Review of license/access, build logs, benchmark agreement, and integration boundary.",
+    "Connection to non-circular corrected hadronic inputs and full fit covariance."
+  ],
+  "overall_conclusion": "The ISR implementation blocker remains non-passing. DIZET v6.45 now has temporary pixi build plus exact package self-test evidence, ZFITTER v6.42 has build-only evidence with a failed exact self-test diff, and TOPAZ0 v4.0 remains unbuilt. No local ALEPH data or Table 21 were used, and no Phase 4b authorization is granted."
+}

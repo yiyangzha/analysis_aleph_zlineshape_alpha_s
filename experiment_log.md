@@ -1,5 +1,40 @@
 # Experiment Log
 
+## 2026-05-25 UTC - ISR activation build/benchmark continuation
+
+- Continued the targeted Phase 4b input-recovery executor extension for the
+  `isr_convoluted_fit_implementation` blocker.
+- Process limitation recorded: repository instructions require subagents to
+  use `model: "opus"`, but this API exposes no opus option or subagent model
+  control. This execution cannot claim opus compliance and did not lower the
+  evidence standard.
+- Wrote
+  `phase4_inference/input_recovery/plan_isr_activation_build_benchmark_20260525T.md`
+  and maintained
+  `phase4_inference/input_recovery/logs/executor_isr_activation_build_benchmark_20260525T.md`.
+- License/access boundary check allowed temporary local non-redistributed
+  unpack/build attempts under `/tmp` only. No third-party source or executable
+  was committed or unpacked into the repository.
+- Added a maintained pixi-managed Fortran compiler dependency with
+  `pixi add fortran-compiler` and ran `pixi install`. `pixi.toml` now has
+  `fortran-compiler = ">=1.11.0,<2"`; `pixi.lock` was resolved/updated on disk
+  but is ignored by git in this repository.
+- DIZET v6.45 built under pixi and its three shipped package self-tests passed
+  exact diff against shipped outputs. ZFITTER v6.42 built under a conservative
+  modern-gfortran retry, but exact diff against `original.log` failed with 15
+  removed and 15 added lines, so it is build evidence only. TOPAZ0 v4.0 did
+  not build; unresolved external routines remain after the skip-header retry.
+- Wrote
+  `phase4_inference/input_recovery/outputs/isr_activation_build_benchmark_20260525T.md`
+  and matching JSON with status
+  `partial_builds_dizet_selftest_pass_zfitter_diff_fail_topaz0_unbuilt` and
+  `current_passes=false`.
+- No local ALEPH data or Table 21 was used. No Phase 4b execution, 10 percent
+  validation, AN/PDF update, local fit, cross-section result, human gate,
+  Phase 4c, full unblinding, final hadronic lineshape result, event-shape path,
+  local lepton result, local `R_l`/`Gamma_l`/`N_nu`, local alpha-s, or alpha-s
+  result was produced or authorized.
+
 ## 2026-05-25 UTC - Phase 4b input-recovery readiness rollup refresh
 
 - Executed a compact Phase 4b readiness/status aggregation refresh using the

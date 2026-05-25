@@ -26,6 +26,7 @@ mplhep = ">=1.1.0"
 vector = ">=1.1"
 particle = ">=0.23"
 rich = ">=13.0"
+fortran-compiler = ">=1.11.0,<2"
 # --- Uncomment groups below as needed (Phase 3/4 executors: uncomment what you need) ---
 # # Statistical models and fitting
 # pyhf = ">=0.7"
