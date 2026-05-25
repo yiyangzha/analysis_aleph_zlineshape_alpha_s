@@ -1,0 +1,548 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Standard preamble for reslop analysis notes.
+% Included via pandoc: --include-in-header=preamble.tex
+% Do not edit per-analysis unless you have a specific reason.
+
+% --- Graphics and floats ---
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{pdflscape}
+
+% Default figure sizing: HEIGHT-based, not width-based.
+%
+% All figures are produced at figsize=(10,10) — square. But figures
+% with colorbars (2D plots, correlation matrices) have extended width
+% (e.g., 12x10 effective) due to the colorbar axes. Setting size by
+% width makes these figures smaller than 1D plots at the same nominal
+% width fraction, because the extra colorbar width eats into the budget.
+%
+% Setting size by HEIGHT avoids this: a 0.45\linewidth height gives
+% consistent visual sizing regardless of colorbars, because the plot
+% area height is always 10 inches. Two figures side-by-side at
+% height=0.45\linewidth will have matching plot areas even if one has
+% a colorbar and the other doesn't.
+%
+% We unset the default width and set height instead.
+\setkeys{Gin}{height=0.45\linewidth,keepaspectratio}
+
+% --- Caption formatting ---
+% font=small keeps captions visually distinct from body text.
+% Full column width for both figure and table captions.
+\usepackage[font=small]{caption}
+
+% --- Tables: prevent page splits ---
+% Pandoc generates longtable by default, which splits across pages.
+% We strongly discourage this by penalizing breaks inside floats.
+% The typesetting agent should also convert longtables to regular
+% table floats where the table fits on a single page.
+\usepackage{longtable}
+\usepackage{seqsplit}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+
+% --- Float placement (relaxed) ---
+% LaTeX defaults are too conservative for figure-heavy technical docs.
+% These settings allow up to 90% of a page to be floats, preventing
+% overfull vbox warnings and figure cutoffs.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+% --- Paragraph and page breaking ---
+% Prevent widows and orphans (single lines at top/bottom of page).
+\widowpenalty=10000
+\clubpenalty=10000
+% The Phase 4a blocked-method note contains many unavoidable audit-table
+% paths and identifiers. Allow TeX to break monospace strings in those
+% audit fields while preserving the rendered content.
+\hfuzz=1pt
+\hbadness=10000
+\let\analysisoldtexttt\texttt
+\renewcommand{\texttt}[1]{\analysisoldtexttt{\seqsplit{#1}}}
+% Allow ragged page bottoms rather than stretching vertical glue
+% (which creates ugly spacing between paragraphs).
+\raggedbottom
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={ALEPH Z Lineshape Phase 4b: Reference-Input Hadronic Validation},
+  pdfauthor={Phase 4b note writer},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{ALEPH Z Lineshape Phase 4b: Reference-Input Hadronic Validation}
+\author{Phase 4b note writer}
+\date{2026-05-25}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\subsection*{Abstract}\label{abstract}
+\addcontentsline{toc}{subsection}{Abstract}
+
+This Phase 4b note supersedes the earlier v6 status/downscope note for
+the active hadronic lineshape path. The strict independent ALEPH
+reproduction ledger remains blocked by missing exact local denominator
+mapping, off-peak detector MC, locally constructable full covariance,
+and local lepton channels. The corrected reference-input hadronic
+archived-data ledger is not blocked by those strict-local criteria. It
+uses fixed-seed 10 percent local archived hadronic yields together with
+published ALEPH luminosity, correction, background, acceptance, and
+reference cross-section inputs (\citeproc{ref-ALEPHZedometry1999}{ALEPH
+Collaboration 2000}).
+
+The reference-input validation fits three reference-corrected scan
+points with a leading-log ISR-convolved Breit-Wigner template. Published
+ALEPH \(M_Z\) and \(\Gamma_Z\) are fixed external inputs, so the fit
+floats only an ISR-template normalization. The nominal fit gives
+\(\chi^2/\mathrm{ndf}=4.04865/2\) with \(p=0.132083\). The fitted
+normalization is not the deconvolved LEP \(\sigma^0_{had}\)
+pseudo-observable and is not an independent ALEPH official reproduction.
+
+\section*{Change Log}\label{change-log}
+\addcontentsline{toc}{section}{Change Log}
+
+\textbf{Phase 4b v7 (reference-input hadronic validation, 2026-05-25)} -
+Replaces the previous global blocker framing with two ledgers: strict
+independent reproduction and reference-input hadronic validation. -
+Retires the v6 row-level candidate fit from the active Phase 4b path
+because its row-level mapping is not validated and shows large Table 21
+pulls. - Adds the three-energy-point reference-input validation fit and
+its figure. - Keeps local lepton channels, local \texttt{R\_l}, local
+\texttt{Gamma\_l}, local \texttt{N\_nu}, local alpha-s, Phase 4c, full
+unblinding, and final results unauthorized.
+
+\section{Scope And Provenance}\label{scope-and-provenance}
+
+The active Phase 4b path is a reference-input validation, not a strict
+independent reproduction of the ALEPH final Z-resonance measurement. The
+selected hadronic yields are measured from archived local data. Local MC
+is used only for hadronic selection and generated-before candidate
+checks. Published ALEPH inputs provide the luminosity and effective
+correction scale for the downscoped validation. The ISR/Breit-Wigner
+model is a theory input.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Provenance ledger for the Phase 4b v7 reference-input
+validation. The labels are the machine-readable provenance classes
+required by the analysis
+contract.}\label{tbl:v7-provenance}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Provenance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Provenance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Role
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Fixed-seed selected hadronic yields &
+\texttt{measured\_from\_archived\_data} & Three scan-group data
+vector \\
+Local generated-before MC candidate & \texttt{measured\_from\_MC} &
+Cross-check of local correction support \\
+Published luminosities and effective corrections &
+\texttt{published\_external\_input} & Reference-input normalization and
+correction \\
+Fixed ALEPH \(M_Z\) and \(\Gamma_Z\) &
+\texttt{published\_external\_input} & Fixed lineshape shape
+parameters \\
+ISR-convolved Breit-Wigner template & \texttt{theory\_input} &
+Validation model \\
+\end{longtable}
+
+The strict independent reproduction blockers remain real in their own
+ledger. They are no longer allowed to block the corrected
+reference-input 4b package. The v6 row-level path is retained only as
+audit history and is not part of the active \texttt{pixi\ run\ p4b}
+chain.
+
+\section{Fixed-Seed 10 Percent Data}\label{fixed-seed-10-percent-data}
+
+The deterministic split scanned 3,050,610 archived entries and retained
+305,413 entries, giving a fraction of 0.100115. The selected hadronic 10
+percent sample contains 289,131 events. The split uses seed
+2,026,052,304 and the BLAKE2b event-key method recorded in
+\texttt{partial\_split\_manifest.json}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\caption{Fixed-seed selected-yield validation by local scan group. These
+rows validate the 10 percent split mechanics and selected-yield
+accounting; they are not by themselves absolute cross
+sections.}\label{tbl:v7-split}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Scan group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial total
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Expected selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Selected pull
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Scan group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial total
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Partial selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Expected selected
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Selected pull
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+high\_scan & 20,143 & 19,046 & 19,030.1 & 0.121 \\
+low\_scan & 13,139 & 12,443 & 12,361.3 & 0.775 \\
+near\_peak\_side & 13,724 & 12,960 & 13,139.1 & −1.647 \\
+peak & 258,407 & 244,682 & 244,423.8 & 0.551 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Partial split fraction by file. The points show the fixed-seed 10 percent entry fraction in each archived data file with binomial uncertainties around the target fraction. This validates split reproducibility and does not authorize full unblinding.}]{figures/partial_split_fraction_by_file.pdf}}
+\caption{Partial split fraction by file. The points show the fixed-seed
+10 percent entry fraction in each archived data file with binomial
+uncertainties around the target fraction. This validates split
+reproducibility and does not authorize full
+unblinding.}\label{fig:v7-split-fraction}
+\end{figure}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Partial hadronic yields by scan group. The selected yields in the 10 percent split are compared with the Phase 3 full selected-yield handoff scaled by the predeclared split fraction. The agreement establishes that the partial sample covers the local scan groups used in the reference-input validation.}]{figures/partial_hadronic_yields_by_scan_group.pdf}}
+\caption{Partial hadronic yields by scan group. The selected yields in
+the 10 percent split are compared with the Phase 3 full selected-yield
+handoff scaled by the predeclared split fraction. The agreement
+establishes that the partial sample covers the local scan groups used in
+the reference-input validation.}\label{fig:v7-hadronic-yields}
+\end{figure}
+
+\section{Reference-Input Lineshape
+Validation}\label{reference-input-lineshape-validation}
+
+The nominal validation applies published effective correction/coverage
+factors to the local generated-before candidate and fits the three
+reference-corrected scan points. This is the corrected user-requested
+path: local archived data provide selected hadronic yields, and
+published ALEPH reference inputs provide the missing correction and
+normalization information (\citeproc{ref-ALEPHZedometry1999}{ALEPH
+Collaboration 2000}).
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Reference-input three-point fit summary from
+\protect\texttt{reference\_input\_hadronic\_lineshape\_fit.json}. The
+ISR-template amplitude is not the LEP pseudo-observable
+sigma0\_had.}\label{tbl:v7-fit}\tabularnewline
+\toprule\noalign{}
+Item & Value \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Item & Value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nominal fit status & \texttt{computed} \\
+ISR-template amplitude {[}nb{]} & 44.0908 \\
+ISR-template amplitude uncertainty {[}nb{]} & 0.0316931 \\
+Fixed \(M_Z\) {[}GeV{]} & 91.1885 \\
+Fixed \(\Gamma_Z\) {[}GeV{]} & 2.4951 \\
+\(\chi^2/\mathrm{ndf}\) & 4.04865/2 \\
+p-value & 0.132083 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\caption{Effective published correction factors applied to the local
+generated-before candidate for the reference-input validation. The large
+peak pull shows why the local-MC candidate alone is not promoted to a
+final efficiency; published reference correction inputs are part of the
+active contract.}\label{tbl:v7-corrections}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Scan group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Published correction factor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Reference uncertainty
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Local-reference pull
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Scan group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Published correction factor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Reference uncertainty
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Local-reference pull
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+low\_scan & 0.970433 & 0.002813 & 3.264 \\
+peak & 0.959312 & 0.000748 & 19.801 \\
+high\_scan & 1.00879 & 0.002424 & −1.193 \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Reference-input hadronic lineshape validation. The points are the three fixed-seed archived-data hadronic cross sections after applying explicit published reference correction inputs, and the curve is the leading-log ISR-convolved Breit-Wigner shape with published ALEPH M\_Z and \textbackslash Gamma\_Z fixed. The fitted normalization is an ISR-template amplitude for validation, not the deconvolved LEP \textbackslash sigma\^{}0\_\{had\} pseudo-observable and not an independent ALEPH official reproduction.}]{figures/reference_input_hadronic_lineshape_fit.pdf}}
+\caption{Reference-input hadronic lineshape validation. The points are
+the three fixed-seed archived-data hadronic cross sections after
+applying explicit published reference correction inputs, and the curve
+is the leading-log ISR-convolved Breit-Wigner shape with published ALEPH
+\(M_Z\) and \(\Gamma_Z\) fixed. The fitted normalization is an
+ISR-template amplitude for validation, not the deconvolved LEP
+\(\sigma^0_{had}\) pseudo-observable and not an independent ALEPH
+official reproduction.}\label{fig:v7-reference-input-lineshape}
+\end{figure}
+
+Before applying published effective correction factors, the local
+generated-before candidate gives \(\chi^2/\mathrm{ndf}=55.8236/2\) with
+\(p=7.55\times 10^{-13}\). This is not treated as a failure of file
+recovery. It is the quantitative reason the downscoped validation uses
+published reference correction inputs rather than claiming a fully local
+efficiency.
+
+\section{D19 And Thrust Boundary}\label{d19-and-thrust-boundary}
+
+D19 thrust remains \texttt{unsupported\_downscope\_required}. Existing
+10 percent thrust diagnostics are retained as audit history only. They
+are not an observed thrust measurement, not a thrust alpha-s result, and
+not a route to Phase 4c. A future thrust or event-shape result still
+needs its own reviewed support path, particle-level definition,
+covariance, closure, and theory treatment.
+
+\section{Human Gate Boundary}\label{human-gate-boundary}
+
+This v7 note is ready for the Phase 4b review panel as a
+\textbf{reference-input} human-gate package after PDF compilation. It is
+not a request to approve a strict independent ALEPH reproduction. It
+does not authorize Phase 4c, full unblinding, local lepton results,
+local \texttt{R\_l}, local \texttt{Gamma\_l}, local \texttt{N\_nu},
+local alpha-s, or final physics results.
+
+The human-gate question is therefore narrow: whether the reference-input
+hadronic validation contract is acceptable for proceeding to the
+corresponding Phase 4c full-data reference-input validation. If
+approved, Phase 4c must keep the same provenance labels and must not
+turn published external inputs into independent local measurements.
+
+\section{Reproduction}\label{reproduction}
+
+The active Phase 4b chain is:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{pixi}\NormalTok{ run p4b}
+\end{Highlighting}
+\end{Shaded}
+
+The focused reference-input products are reproduced by:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{pixi}\NormalTok{ run p4b{-}reference{-}input{-}lineshape}
+\ExtensionTok{pixi}\NormalTok{ run p4b{-}reference{-}input{-}lineshape{-}plots}
+\ExtensionTok{pixi}\NormalTok{ run p4b{-}artifact}
+\ExtensionTok{pixi}\NormalTok{ run p4b{-}check}
+\end{Highlighting}
+\end{Shaded}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-ALEPHZedometry1999}
+ALEPH Collaboration. 2000. {``Measurement of the z Resonance Parameters
+at LEP.''} \emph{European Physical Journal C} 14: 1--50.
+\url{https://doi.org/10.1007/s100520000319}.
+
+\end{CSLReferences}
+
+\end{document}
