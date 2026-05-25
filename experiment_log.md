@@ -2477,3 +2477,37 @@ compliance.
   final results, event-shape/thrust path, local lepton results, local `R_l`,
   local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final alpha_s was
   produced or authorized.
+
+## 2026-05-25 UTC - Targeted EDM4hep/Mini-DST schema bridge extension
+
+- Executed targeted Phase 4b input-recovery executor extension session
+  `edm4hep_minidst_schema_bridge_20260525T0205Z` for Mini-DST/ALPHA/EDM4hep
+  schema-bridge leads affecting `correction_background_applicability`,
+  `full_generated_to_selected_efficiency`, and
+  `offpeak_acceptance_or_detector_mc`.
+- Model limitation recorded: repository instructions require subagents to use
+  `model: "opus"`, but this API exposes no opus/subagent interface. This
+  executor session cannot claim opus-subagent compliance, and standards were
+  not softened.
+- Retrieved source leads to `/tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z/`
+  only: arXiv 2603.15493, CERN RCS node 3215, Indico 1568843 tutorial,
+  CDS 805824, CDS 805894, and EP-99-104. Committed only small derived
+  manifests/tables/summaries.
+- Local `/eos`, `/eos/experiment/aleph/EDM4HEP`, and `/cvmfs` access was
+  absent in this environment.
+- Source bridge evidence improves provenance for Mini-DST-to-EDM4hep
+  migration, class 16 validation, run-information/class-bitset metadata, 1994
+  hadronic MC context, and ALPHA-vs-FCCAnalyses validation limitations. It does
+  not prove local compact aftercut denominator, correction/background,
+  generated-before, or scan-wide off-peak detector-MC applicability.
+- Result: `correction_background_applicability.current_passes=false`,
+  `full_generated_to_selected_efficiency.current_passes=false`, and
+  `offpeak_acceptance_or_detector_mc.current_passes=false`.
+- Pixi-managed JSON guard passed. Table 21 remains validation-only and was not
+  used for tuning, calibration, luminosity mapping, efficiency/correction
+  choice, covariance construction, benchmark, or fit input.
+- No Phase 4b execution or 10 percent validation, AN/PDF update, human-gate
+  package, Phase 4c, full unblinding, local or final fits, cross sections,
+  final results, event-shape/thrust path, local lepton results, local `R_l`,
+  local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final alpha_s was
+  produced or authorized.

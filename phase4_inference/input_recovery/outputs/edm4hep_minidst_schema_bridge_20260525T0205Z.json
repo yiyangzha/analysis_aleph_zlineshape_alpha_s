@@ -1,0 +1,196 @@
+{
+  "session": "20260525T0205Z",
+  "artifact_type": "phase4b_input_recovery_executor_extension",
+  "model_limitation": "Repository instructions require subagents to use model: \"opus\". This API does not expose subagent spawning or opus model selection to the orchestrator; this limitation is recorded and does not soften standards.",
+  "raw_cache_policy": "All raw third-party source files are cached in /tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z only; committed outputs are small derived manifests and summaries.",
+  "source_manifest_path": "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z/source_manifest.json",
+  "local_access_check": [
+    {
+      "path": "/eos",
+      "exists": false,
+      "status": "absent_in_this_environment"
+    },
+    {
+      "path": "/eos/experiment/aleph/EDM4HEP",
+      "exists": false,
+      "status": "absent_in_this_environment"
+    },
+    {
+      "path": "/cvmfs",
+      "exists": false,
+      "status": "absent_in_this_environment"
+    }
+  ],
+  "source_bridge_inventory_path": "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z/source_bridge_inventory.json",
+  "local_compact_branch_metadata_path": "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z/local_compact_branch_metadata.json",
+  "local_compact_branch_comparison_csv": "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z/local_compact_branch_comparison.csv",
+  "source_bridge_inventory": [
+    {
+      "topic": "Mini-DST source format",
+      "source_keys": [
+        "arxiv_2603.15493_pdf",
+        "cds_805824_record"
+      ],
+      "evidence_summary": "Mini-DST is the high-level ALEPH analysis format; archived Mini-DST files contain tracks, vertices, jets, calorimetric objects, particle identification, and ALEPH particle-flow output.",
+      "activation_relevance": "provenance_only"
+    },
+    {
+      "topic": "Run record semantics",
+      "source_keys": [
+        "arxiv_2603.15493_pdf",
+        "indico_1568843_tutorial_pdf"
+      ],
+      "evidence_summary": "Archived ALEPH files contain a run record describing run or MC conditions; EDM4hep tutorial RunInformation includes magnet and LCAL/SICAL luminosity fields per event.",
+      "activation_relevance": "metadata_bridge_only_not_luminosity_activation"
+    },
+    {
+      "topic": "ALPHA extraction bridge",
+      "source_keys": [
+        "arxiv_2603.15493_pdf",
+        "cds_805894_record"
+      ],
+      "evidence_summary": "A Fortran 77 ALPHA program loops event-by-event over BOS banks and writes an exchange text file for EDM4hep conversion.",
+      "activation_relevance": "supports_archive_to_edm4hep_bridge_but_not_local_compact_aftercut_denominator"
+    },
+    {
+      "topic": "EDM4hep subset mapping",
+      "source_keys": [
+        "arxiv_2603.15493_pdf"
+      ],
+      "evidence_summary": "The ALEPH and EDM4hep data models differ; conversion keeps the subset with direct EDM4hep correspondence and does not exactly map every bank.",
+      "activation_relevance": "negative_evidence_against_exact_denominator_assumption"
+    },
+    {
+      "topic": "Class 16 hadronic criteria",
+      "source_keys": [
+        "arxiv_2603.15493_pdf",
+        "indico_1568843_tutorial_pdf"
+      ],
+      "evidence_summary": "Class 16 requires at least five TPC tracks with D0, Z0, and polar-angle cuts, plus selected-track energy above 10 percent of center-of-mass energy.",
+      "activation_relevance": "selection_validation_context_only"
+    },
+    {
+      "topic": "ClassBitset metadata",
+      "source_keys": [
+        "indico_1568843_tutorial_pdf"
+      ],
+      "evidence_summary": "The EDM4hep tutorial describes a ClassBitset UserDataCollection<uint32_t> encoding event directory class membership.",
+      "activation_relevance": "not_present_in_local_compact_schema_targets"
+    },
+    {
+      "topic": "MC qq sample and metadata",
+      "source_keys": [
+        "arxiv_2603.15493_pdf",
+        "indico_1568843_tutorial_pdf"
+      ],
+      "evidence_summary": "1994 migrated EDM4hep samples include hadronic MC, generator-level information, and metadata/database support; the arXiv validation compares data to qq simulated EDM4hep samples.",
+      "activation_relevance": "supports_1994_edm4hep_context_not_scanwide_local_detector_mc"
+    },
+    {
+      "topic": "ALPHA-vs-FCCAnalyses validation",
+      "source_keys": [
+        "arxiv_2603.15493_pdf"
+      ],
+      "evidence_summary": "Representative 1994 validation reports less than 0.002 percent mis-selected events, with class 16 mismatches of 4 ALPHA-only and 1 FCC-only; mismatches are attributed to ALPHA corrections not easily replicated in migrated data and non-identical routines.",
+      "activation_relevance": "validation_context_but_negative_for_exact_correction_equivalence"
+    }
+  ],
+  "local_compact_comparison_summary": {
+    "target_fields": [
+      "passesAll",
+      "passesNTupleAfterCut",
+      "passesLEP1TwoPC",
+      "RunNo",
+      "Energy",
+      "isMC",
+      "process"
+    ],
+    "metadata_finding": "Requested local compact branches/flags are present in sampled t trees; MC sample also has tgen and tgenBefore trees with the same branch names. Presence is metadata only and does not prove source-level denominator, correction, or scan-wide acceptance equivalence.",
+    "sampled_files": [
+      "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root"
+    ]
+  },
+  "per_blocker_verdicts": {
+    "correction_background_applicability": {
+      "previous_status": "candidate_only_not_activated",
+      "current_status": "candidate_only_not_activated",
+      "current_passes": false,
+      "improved": true,
+      "what_improved": "Source-backed Mini-DST/EDM4hep class 16 and ALPHA bridge context is now inventoried.",
+      "what_remains_unproven": "No direct source-supported mapping from local compact passes* flags to EP-99-104 correction/background denominators or source-specific background categories."
+    },
+    "full_generated_to_selected_efficiency": {
+      "previous_status": "still_blocked_near_peak_candidate_only",
+      "current_status": "still_blocked_near_peak_candidate_only",
+      "current_passes": false,
+      "improved": true,
+      "what_improved": "Sources confirm 1994 hadronic MC and generator-level information in EDM4hep migration context.",
+      "what_remains_unproven": "No direct source-supported mapping from local compact tgen/tgenBefore fields to the official generated-before denominator across the scan; local MC remains near-peak only in prior metadata."
+    },
+    "offpeak_acceptance_or_detector_mc": {
+      "previous_status": "STILL BLOCKED",
+      "current_status": "STILL BLOCKED",
+      "current_passes": false,
+      "improved": true,
+      "what_improved": "Sources confirm /eos/experiment/aleph/EDM4HEP/ as EDM4hep location and 1994 migrated hadronic MC metadata context.",
+      "what_remains_unproven": "No local /eos or /cvmfs access here and no recovered schema-matched off-peak detector MC or acceptance correction applicable to the local compact aftercut archive."
+    }
+  },
+  "guards": {
+    "table21_validation_only": true,
+    "table21_used_for_tuning": false,
+    "table21_used_for_calibration": false,
+    "table21_used_for_luminosity_mapping": false,
+    "table21_used_for_efficiency_or_correction_choice": false,
+    "table21_used_for_covariance_construction": false,
+    "table21_used_for_benchmark": false,
+    "table21_used_for_fit_input": false,
+    "phase4b_execution_authorized": false,
+    "phase4b_10_percent_validation_authorized": false,
+    "ten_percent_validation_executed": false,
+    "analysis_note_update_authorized": false,
+    "analysis_note_updated": false,
+    "pdf_update_authorized": false,
+    "pdf_updated": false,
+    "human_gate_package_ready": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "full_unblinding_authorized": false,
+    "full_unblinding_performed": false,
+    "final_results_authorized": false,
+    "cross_sections_authorized": false,
+    "cross_sections_derived": false,
+    "fits_authorized": false,
+    "local_fit_executed": false,
+    "local_R_l_authorized": false,
+    "local_Gamma_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "local_R_l_Gamma_l_N_nu_authorized": false,
+    "local_R_l_N_nu_authorized": false,
+    "local_alpha_s_authorized": false,
+    "alpha_s_authorized": false,
+    "event_shape_thrust_path_authorized": false
+  },
+  "allowed_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "provenance_labels_used": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input"
+  ],
+  "derived_outputs": [
+    "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z/source_manifest.json",
+    "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z/source_bridge_inventory.json",
+    "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z/source_bridge_inventory.csv",
+    "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z/local_compact_branch_metadata.json",
+    "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z/local_compact_branch_comparison.csv",
+    "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z/json_guard_report.json"
+  ],
+  "final_physics_result_authorized": false,
+  "json_guard_report_path": "phase4_inference/input_recovery/outputs/edm4hep_minidst_schema_bridge_20260525T0205Z/json_guard_report.json"
+}

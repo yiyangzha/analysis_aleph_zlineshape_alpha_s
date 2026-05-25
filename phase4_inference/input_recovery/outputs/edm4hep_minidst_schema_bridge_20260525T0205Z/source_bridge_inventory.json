@@ -1,0 +1,74 @@
+{
+  "session": "20260525T0205Z",
+  "inventory": [
+    {
+      "topic": "Mini-DST source format",
+      "source_keys": [
+        "arxiv_2603.15493_pdf",
+        "cds_805824_record"
+      ],
+      "evidence_summary": "Mini-DST is the high-level ALEPH analysis format; archived Mini-DST files contain tracks, vertices, jets, calorimetric objects, particle identification, and ALEPH particle-flow output.",
+      "activation_relevance": "provenance_only"
+    },
+    {
+      "topic": "Run record semantics",
+      "source_keys": [
+        "arxiv_2603.15493_pdf",
+        "indico_1568843_tutorial_pdf"
+      ],
+      "evidence_summary": "Archived ALEPH files contain a run record describing run or MC conditions; EDM4hep tutorial RunInformation includes magnet and LCAL/SICAL luminosity fields per event.",
+      "activation_relevance": "metadata_bridge_only_not_luminosity_activation"
+    },
+    {
+      "topic": "ALPHA extraction bridge",
+      "source_keys": [
+        "arxiv_2603.15493_pdf",
+        "cds_805894_record"
+      ],
+      "evidence_summary": "A Fortran 77 ALPHA program loops event-by-event over BOS banks and writes an exchange text file for EDM4hep conversion.",
+      "activation_relevance": "supports_archive_to_edm4hep_bridge_but_not_local_compact_aftercut_denominator"
+    },
+    {
+      "topic": "EDM4hep subset mapping",
+      "source_keys": [
+        "arxiv_2603.15493_pdf"
+      ],
+      "evidence_summary": "The ALEPH and EDM4hep data models differ; conversion keeps the subset with direct EDM4hep correspondence and does not exactly map every bank.",
+      "activation_relevance": "negative_evidence_against_exact_denominator_assumption"
+    },
+    {
+      "topic": "Class 16 hadronic criteria",
+      "source_keys": [
+        "arxiv_2603.15493_pdf",
+        "indico_1568843_tutorial_pdf"
+      ],
+      "evidence_summary": "Class 16 requires at least five TPC tracks with D0, Z0, and polar-angle cuts, plus selected-track energy above 10 percent of center-of-mass energy.",
+      "activation_relevance": "selection_validation_context_only"
+    },
+    {
+      "topic": "ClassBitset metadata",
+      "source_keys": [
+        "indico_1568843_tutorial_pdf"
+      ],
+      "evidence_summary": "The EDM4hep tutorial describes a ClassBitset UserDataCollection<uint32_t> encoding event directory class membership.",
+      "activation_relevance": "not_present_in_local_compact_schema_targets"
+    },
+    {
+      "topic": "MC qq sample and metadata",
+      "source_keys": [
+        "arxiv_2603.15493_pdf",
+        "indico_1568843_tutorial_pdf"
+      ],
+      "evidence_summary": "1994 migrated EDM4hep samples include hadronic MC, generator-level information, and metadata/database support; the arXiv validation compares data to qq simulated EDM4hep samples.",
+      "activation_relevance": "supports_1994_edm4hep_context_not_scanwide_local_detector_mc"
+    },
+    {
+      "topic": "ALPHA-vs-FCCAnalyses validation",
+      "source_keys": [
+        "arxiv_2603.15493_pdf"
+      ],
+      "evidence_summary": "Representative 1994 validation reports less than 0.002 percent mis-selected events, with class 16 mismatches of 4 ALPHA-only and 1 FCC-only; mismatches are attributed to ALPHA corrections not easily replicated in migrated data and non-identical routines.",
+      "activation_relevance": "validation_context_but_negative_for_exact_correction_equivalence"
+    }
+  ]
+}

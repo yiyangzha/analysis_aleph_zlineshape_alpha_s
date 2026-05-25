@@ -1,0 +1,299 @@
+{
+  "session": "20260525T0205Z",
+  "sampled_files": [
+    "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+    "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root"
+  ],
+  "rows": [
+    {
+      "file": "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 433947,
+      "field": "passesAll",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 433947,
+      "field": "passesNTupleAfterCut",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 433947,
+      "field": "passesLEP1TwoPC",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 433947,
+      "field": "RunNo",
+      "field_present": true,
+      "typename": "int32_t",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 433947,
+      "field": "Energy",
+      "field_present": true,
+      "typename": "float",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 433947,
+      "field": "isMC",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 433947,
+      "field": "process",
+      "field_present": true,
+      "typename": "int32_t",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "tree": "tgen",
+      "tree_present": false
+    },
+    {
+      "file": "/sandbox/work/data/LEP1Data1994P1_recons_aftercut-MERGED.root",
+      "tree": "tgenBefore",
+      "tree_present": false
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "passesAll",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "passesNTupleAfterCut",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "passesLEP1TwoPC",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "RunNo",
+      "field_present": true,
+      "typename": "int32_t",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "Energy",
+      "field_present": true,
+      "typename": "float",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "isMC",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "t",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "process",
+      "field_present": true,
+      "typename": "int32_t",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgen",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "passesAll",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgen",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "passesNTupleAfterCut",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgen",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "passesLEP1TwoPC",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgen",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "RunNo",
+      "field_present": true,
+      "typename": "int32_t",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgen",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "Energy",
+      "field_present": true,
+      "typename": "float",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgen",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "isMC",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgen",
+      "tree_present": true,
+      "entries": 19158,
+      "field": "process",
+      "field_present": true,
+      "typename": "int32_t",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgenBefore",
+      "tree_present": true,
+      "entries": 24360,
+      "field": "passesAll",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgenBefore",
+      "tree_present": true,
+      "entries": 24360,
+      "field": "passesNTupleAfterCut",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgenBefore",
+      "tree_present": true,
+      "entries": 24360,
+      "field": "passesLEP1TwoPC",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgenBefore",
+      "tree_present": true,
+      "entries": 24360,
+      "field": "RunNo",
+      "field_present": true,
+      "typename": "int32_t",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgenBefore",
+      "tree_present": true,
+      "entries": 24360,
+      "field": "Energy",
+      "field_present": true,
+      "typename": "float",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgenBefore",
+      "tree_present": true,
+      "entries": 24360,
+      "field": "isMC",
+      "field_present": true,
+      "typename": "bool",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    },
+    {
+      "file": "/sandbox/work/mc/LEP1MC1994_recons_aftercut-001.root",
+      "tree": "tgenBefore",
+      "tree_present": true,
+      "entries": 24360,
+      "field": "process",
+      "field_present": true,
+      "typename": "int32_t",
+      "metadata_level_interpretation": "present_local_compact_branch_not_source_equivalence_proof"
+    }
+  ]
+}

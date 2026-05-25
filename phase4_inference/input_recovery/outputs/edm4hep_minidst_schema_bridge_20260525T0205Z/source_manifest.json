@@ -1,0 +1,105 @@
+{
+  "session": "20260525T0205Z",
+  "sources": [
+    {
+      "key": "arxiv_2603.15493_pdf",
+      "url": "https://arxiv.org/pdf/2603.15493",
+      "status": "downloaded_pdf",
+      "raw_cache_path": "/tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z/arxiv_2603.15493.pdf",
+      "raw_cache_policy": "raw third-party file kept under /tmp only; not committed to repository",
+      "text_extraction_status": "extractable_text",
+      "sha256": "95e3f71ce1f7b41114453db06b69815b39af5abd36477ba3829689d5347fe0ac",
+      "bytes": 641434
+    },
+    {
+      "key": "arxiv_2603.15493_eprint",
+      "url": "https://arxiv.org/e-print/2603.15493",
+      "status": "downloaded_source_tarball",
+      "raw_cache_path": "/tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z/arxiv_2603.15493_eprint.tar",
+      "raw_cache_policy": "raw third-party file kept under /tmp only; not committed to repository",
+      "text_extraction_status": "extractable_latex",
+      "sha256": "970deb87f82f25885a22cb524e93fcd1d6ef4b2bb9d0c6457563967e3d43fd9c",
+      "bytes": 309570
+    },
+    {
+      "key": "cern_rcs_node_3215",
+      "url": "https://rcs.web.cern.ch/index.php/node/3215",
+      "status": "downloaded_html",
+      "raw_cache_path": "/tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z/rcs_node_3215.html",
+      "raw_cache_policy": "raw third-party file kept under /tmp only; not committed to repository",
+      "text_extraction_status": "extractable_html_links",
+      "sha256": "816029b8fcf9c59f0ab1345f0d4f0e78fe7cd213030318383685ca13d1c7e4c3",
+      "bytes": 35796
+    },
+    {
+      "key": "indico_1568843_event",
+      "url": "https://indico.cern.ch/event/1568843/",
+      "status": "downloaded_html",
+      "raw_cache_path": "/tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z/indico_1568843.html",
+      "raw_cache_policy": "raw third-party file kept under /tmp only; not committed to repository",
+      "text_extraction_status": "extractable_html_links",
+      "sha256": "7eebe5b3d772067cf8d6f240a7be8b78c6ac65538375af169a698718dceffbcc",
+      "bytes": 103069
+    },
+    {
+      "key": "indico_1568843_tutorial_pdf",
+      "url": "https://indico.cern.ch/event/1568843/contributions/6609104/attachments/3111208/5515107/20250728_ALEPHDataTutorial.pdf",
+      "status": "downloaded_pdf",
+      "raw_cache_path": "/tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z/indico_20250728_ALEPHDataTutorial.pdf",
+      "raw_cache_policy": "raw third-party file kept under /tmp only; not committed to repository",
+      "text_extraction_status": "extractable_text",
+      "sha256": "ad1ede03b6efab06f5c0fd12f6f6f05091dea0af12a15fa2f4b8a07af7f0f638",
+      "bytes": 1153766
+    },
+    {
+      "key": "cds_805824_record",
+      "url": "https://cds.cern.ch/record/805824",
+      "status": "downloaded_html",
+      "raw_cache_path": "/tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z/cds_805824_record.html",
+      "raw_cache_policy": "raw third-party file kept under /tmp only; not committed to repository",
+      "text_extraction_status": "record_extractable_pdf_scan_not_text_extractable",
+      "sha256": "18af2aada267643762c07c9e354f32dee8787fcc2e444d60ca4cd4f77ba9d965",
+      "bytes": 20609
+    },
+    {
+      "key": "cds_805824_pdf",
+      "url": "https://cds.cern.ch/record/805824/files/aleph-93-096.pdf",
+      "status": "downloaded_pdf",
+      "raw_cache_path": "/tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z/cds_805824_aleph_93_096.pdf",
+      "raw_cache_policy": "raw third-party file kept under /tmp only; not committed to repository",
+      "text_extraction_status": "scanned_pdf_text_not_extractable_here",
+      "sha256": "3d4836458b05af70eeacae88f07622072939399aa3998014d1c979f72e0b577f",
+      "bytes": 3606589
+    },
+    {
+      "key": "cds_805894_record",
+      "url": "https://cds.cern.ch/record/805894",
+      "status": "downloaded_html",
+      "raw_cache_path": "/tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z/cds_805894_record.html",
+      "raw_cache_policy": "raw third-party file kept under /tmp only; not committed to repository",
+      "text_extraction_status": "record_extractable_pdf_scan_not_text_extractable",
+      "sha256": "c9894a8cb302c64602d59d98b3fac0be1f316a97f4ef8fda144bac7b2b2ce27a",
+      "bytes": 20748
+    },
+    {
+      "key": "cds_805894_pdf",
+      "url": "https://cds.cern.ch/record/805894/files/aleph-93-026.pdf",
+      "status": "downloaded_pdf",
+      "raw_cache_path": "/tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z/cds_805894_aleph_93_026.pdf",
+      "raw_cache_policy": "raw third-party file kept under /tmp only; not committed to repository",
+      "text_extraction_status": "scanned_pdf_text_not_extractable_here",
+      "sha256": "0ff0ec43a4645c2cd4fd4c88f0f7ebebe0a0f58e2e0c337bac5c23220503792f",
+      "bytes": 8904168
+    },
+    {
+      "key": "ep_99_104_pdf",
+      "url": "https://cds.cern.ch/record/396345/files/ep-99-104.pdf",
+      "status": "downloaded_pdf",
+      "raw_cache_path": "/tmp/aleph_edm4hep_minidst_schema_bridge_20260525T0205Z/ep_99_104.pdf",
+      "raw_cache_policy": "raw third-party file kept under /tmp only; not committed to repository",
+      "text_extraction_status": "extractable_text",
+      "sha256": "d210944a2ef6ea629befcfc082743f3f9debe88848481b1f93cd8991a97e8909",
+      "bytes": 1804964
+    }
+  ]
+}
