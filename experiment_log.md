@@ -1,5 +1,29 @@
 # Experiment Log
 
+## 2026-05-25 UTC - Ref. 41 covariance package boundary re-review
+
+- Ran a fresh critical re-review of the post-ITERATE fix for Ref. 41
+  covariance package recovery finding B1.
+- Process limitation recorded: repository instructions require subagents and
+  reviewers to use `model: "opus"`, but this API does not expose opus to the
+  orchestrator/reviewer surface. This review cannot claim opus compliance, and
+  standards were not softened.
+- Tool limitation recorded: no dedicated Read tool is exposed in this
+  interface, and `rg` is unavailable. Required context was read with
+  non-mutating full-file shell fallbacks and pixi-managed structured JSON
+  checks.
+- Verified the six banned full extracted text/page derivatives are no longer
+  git-tracked under
+  `phase4_inference/input_recovery/outputs/ref41_covariance_package_20260525T`;
+  fixed `derived_file_paths` contains 12 existing compact outputs and zero
+  banned paths; the compact cache manifest points to `/tmp` cache paths and
+  does not embed full extracted text/page JSON.
+- Re-review verdict: PASS for the corrected Ref. 41 recovery evidence only.
+  This does not authorize Phase 4b execution, 10 percent validation, AN/PDF
+  update, human gate, Phase 4c, full unblinding, final fits, cross sections,
+  event-shape/thrust path, local lepton results, local `R_l`, local
+  `Gamma_l`, local `N_nu`, local alpha-s, alpha-s, or final alpha-s.
+
 ## 2026-05-25 UTC - Ref. 41 covariance package boundary fixer
 
 - Used the fixer role definition from `/sandbox/work/jfc/src/agents/fixer.md`
