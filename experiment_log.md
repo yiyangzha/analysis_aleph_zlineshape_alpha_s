@@ -2393,3 +2393,31 @@ compliance.
   lineshape result, event-shape/thrust result, local lepton result, local
   `R_l`, local `Gamma_l`, local `N_nu`, local alpha_s, or final alpha_s result
   was produced or authorized.
+
+## 2026-05-25 UTC - Phase 4b input-recovery readiness rollup refresh
+
+- Executed targeted readiness rollup refresh session
+  `input_recovery_readiness_rollup_20260525T0125Z` using the executor role
+  definition and plan-first workflow. Wrote the plan before the refreshed
+  artifact.
+- Model limitation recorded: repository instructions require subagents to use
+  `model: "opus"`, but this API does not expose `opus` to the orchestrator.
+  This refresh cannot claim opus-subagent compliance, and standards were not
+  softened because of that limitation.
+- Incorporated the newly reviewed ISR build/benchmark evidence and the Ref. 41
+  covariance package recovery plus boundary-fix re-review. Ref. 41 recovery now
+  improves the covariance blocker status to
+  `ref41_published_fit_and_input_correlation_package_recovered_local_covariance_not_constructable`,
+  and ISR status improves to
+  `partial_builds_dizet_selftest_pass_zfitter_diff_fail_topaz0_unbuilt`.
+- The readiness verdict remains
+  `blocked_no_phase4b_execution_all_six_hadronic_lineshape_blockers_nonpassing`;
+  `blockers_currently_passing_count=0`.
+- EP-99-104 Table 21 remains validation-only and was not used for tuning,
+  calibration, luminosity mapping, efficiency/correction choice, covariance
+  construction, benchmark selection, or fit input.
+- No Phase 4b execution or 10 percent validation, AN/PDF update, human gate,
+  Phase 4c, full unblinding, local or final fits, cross sections, final
+  results, event-shape/thrust path, local lepton results, local `R_l`,
+  `Gamma_l`, `N_nu`, local alpha_s, or alpha_s result was produced or
+  authorized.

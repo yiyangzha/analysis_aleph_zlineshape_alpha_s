@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "artifact_type": "phase4b_input_recovery_readiness_rollup",
+  "timestamp_utc": "2026-05-25T01:25:00Z",
+  "session": "input_recovery_readiness_rollup_20260525T0125Z",
+  "process_limitations": {
+    "opus_required_by_repository": true,
+    "opus_option_exposed_by_api": false,
+    "opus_compliance_claimed": false,
+    "standards_softened_due_to_model_limitation": false,
+    "model_limitation_recorded_in": [
+      "phase4_inference/4b_partial/plan_input_recovery_readiness_rollup_20260525T0125Z.md",
+      "phase4_inference/4b_partial/logs/executor_input_recovery_readiness_rollup_20260525T0125Z.md",
+      "phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_ROLLUP_20260525T0125Z.md",
+      "phase4_inference/4b_partial/outputs/results/phase4b_input_recovery_readiness_rollup_20260525T0125Z.json",
+      "experiment_log.md"
+    ],
+    "rollup_only": true,
+    "no_phase4b_execution_performed": true,
+    "no_local_fit_performed": true,
+    "no_cross_sections_derived": true,
+    "no_analysis_note_or_pdf_update": true,
+    "no_final_physics_result": true
+  },
+  "readiness_verdict": "blocked_no_phase4b_execution_all_six_hadronic_lineshape_blockers_nonpassing",
+  "blockers_currently_passing_count": 0,
+  "allowed_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "provenance_labels_used": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "table21_policy": {
+    "role": "validation_only",
+    "used_for_tuning": false,
+    "used_for_calibration": false,
+    "used_for_luminosity_mapping": false,
+    "used_for_efficiency_or_correction_choice": false,
+    "used_for_covariance_construction": false,
+    "used_for_benchmark": false,
+    "used_for_fit_input": false
+  },
+  "authorization": {
+    "phase4b_execution_authorized": false,
+    "phase4b_10_percent_validation_authorized": false,
+    "ten_percent_validation_authorized": false,
+    "ten_percent_validation_executed": false,
+    "analysis_note_update_authorized": false,
+    "analysis_note_updated": false,
+    "pdf_update_authorized": false,
+    "pdf_updated": false,
+    "human_gate_authorized": false,
+    "human_gate_package_ready": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "full_unblinding_authorized": false,
+    "full_unblinding_performed": false,
+    "final_fits_authorized": false,
+    "fits_authorized": false,
+    "local_fit_executed": false,
+    "final_results_authorized": false,
+    "final_hadronic_lineshape_results_authorized": false,
+    "final_physics_results_quoted": false,
+    "cross_sections_authorized": false,
+    "cross_sections_derived": false,
+    "event_shape_measurement_path_open": false,
+    "event_shape_thrust_path_authorized": false,
+    "thrust_path_open": false,
+    "local_lepton_results_authorized": false,
+    "local_R_l_authorized": false,
+    "local_Gamma_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "local_R_l_Gamma_l_N_nu_authorized": false,
+    "local_R_l_N_nu_authorized": false,
+    "local_alpha_s_authorized": false,
+    "alpha_s_authorized": false,
+    "final_alpha_s_authorized": false
+  },
+  "hadronic_lineshape_blockers": [
+    {
+      "name": "exact_local_period_and_luminosity_denominator_mapping",
+      "current_status": "blocked_exact_mapping_not_recovered",
+      "current_passes": false,
+      "evidence_paths": [
+        "phase4_inference/input_recovery/outputs/period_luminosity_mapping_source_extension_20260524T224955Z.md",
+        "phase4_inference/input_recovery/outputs/period_luminosity_mapping_source_extension_20260524T224955Z.json",
+        "phase4_inference/input_recovery/review/critical/period_luminosity_mapping_source_extension_critical_review_20260524T224955Z.md"
+      ],
+      "provenance_labels": [
+        "measured_from_archived_data",
+        "published_external_input"
+      ],
+      "reason_current_passes_false": "Exact local period and luminosity-denominator mapping was not recovered."
+    },
+    {
+      "name": "correction_background_applicability",
+      "current_status": "candidate_only_not_activated",
+      "current_passes": false,
+      "evidence_paths": [
+        "phase4_inference/input_recovery/outputs/correction_background_applicability_extension_20260524T231945Z.md",
+        "phase4_inference/input_recovery/outputs/correction_background_applicability_extension_20260524T231945Z.json",
+        "phase4_inference/input_recovery/review/critical/correction_background_applicability_extension_critical_review_20260524T231945Z.md"
+      ],
+      "provenance_labels": [
+        "published_external_input"
+      ],
+      "reason_current_passes_false": "Correction/background inputs remain candidate-only and not activated for local compact-archive use."
+    },
+    {
+      "name": "full_generated_to_selected_efficiency",
+      "current_status": "still_blocked_near_peak_candidate_only",
+      "current_passes": false,
+      "evidence_paths": [
+        "phase4_inference/input_recovery/outputs/generated_efficiency_semantics_extension_20260524T232113Z.md",
+        "phase4_inference/input_recovery/outputs/generated_efficiency_semantics_extension_20260524T232113Z.json",
+        "phase4_inference/input_recovery/review/critical/generated_efficiency_semantics_extension_critical_review_20260524T232113Z.md"
+      ],
+      "provenance_labels": [
+        "measured_from_MC"
+      ],
+      "reason_current_passes_false": "Recovered evidence supports only a near-peak generated-before candidate, not full generated-to-selected efficiency across the scan."
+    },
+    {
+      "name": "offpeak_acceptance_or_detector_mc",
+      "current_status": "STILL BLOCKED",
+      "current_passes": false,
+      "evidence_paths": [
+        "phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.md",
+        "phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.json",
+        "phase4_inference/input_recovery/review/critical/offpeak_acceptance_extension_critical_review_20260525T000000Z.md"
+      ],
+      "provenance_labels": [
+        "measured_from_MC",
+        "published_external_input"
+      ],
+      "reason_current_passes_false": "No schema-matched off-peak detector MC or accepted off-peak acceptance correction was recovered."
+    },
+    {
+      "name": "full_fit_covariance",
+      "previous_status": "row_level_candidate_covariance_not_final_fit_covariance",
+      "current_status": "ref41_published_fit_and_input_correlation_package_recovered_local_covariance_not_constructable",
+      "current_passes": false,
+      "status_improved_from_prior": true,
+      "evidence_paths": [
+        "phase4_inference/input_recovery/outputs/ref41_covariance_package_recovery_20260525T.md",
+        "phase4_inference/input_recovery/outputs/ref41_covariance_package_recovery_20260525T.json",
+        "phase4_inference/input_recovery/logs/fixer_ref41_covariance_package_boundary_20260525T.md",
+        "phase4_inference/input_recovery/review/critical/ref41_covariance_package_recovery_rereview_critical_review_20260525T.md"
+      ],
+      "provenance_labels": [
+        "measured_from_archived_data",
+        "published_external_input"
+      ],
+      "reason_current_passes_false": "Ref. 41 provides a published external fit/input correlation package, but it does not construct a reviewed local compact-archive covariance for corrected hadronic lineshape rows."
+    },
+    {
+      "name": "isr_convoluted_fit_implementation",
+      "previous_status": "activation_plan_ready_not_implemented",
+      "current_status": "partial_builds_dizet_selftest_pass_zfitter_diff_fail_topaz0_unbuilt",
+      "current_passes": false,
+      "status_improved_from_prior": true,
+      "evidence_paths": [
+        "phase4_inference/input_recovery/outputs/isr_activation_build_benchmark_20260525T.md",
+        "phase4_inference/input_recovery/outputs/isr_activation_build_benchmark_20260525T.json",
+        "phase4_inference/input_recovery/review/critical/isr_activation_build_benchmark_critical_review_20260525T.md"
+      ],
+      "provenance_labels": [
+        "theory_input"
+      ],
+      "reason_current_passes_false": "DIZET v6.45 builds and passes self-tests, but ZFITTER v6.42 fails exact benchmark diff and TOPAZ0 v4.0 is unbuilt; no reviewed ISR-convoluted local fit implementation is integration-ready."
+    }
+  ],
+  "refresh_inputs": {
+    "previous_rollup": [
+      "phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_ROLLUP_20260525T001341Z.md",
+      "phase4_inference/4b_partial/outputs/results/phase4b_input_recovery_readiness_rollup_20260525T001341Z.json",
+      "phase4_inference/4b_partial/review/critical/phase4b_input_recovery_readiness_rollup_critical_review_20260525T001341Z.md"
+    ],
+    "isr_build_benchmark": [
+      "phase4_inference/input_recovery/outputs/isr_activation_build_benchmark_20260525T.md",
+      "phase4_inference/input_recovery/outputs/isr_activation_build_benchmark_20260525T.json",
+      "phase4_inference/input_recovery/review/critical/isr_activation_build_benchmark_critical_review_20260525T.md"
+    ],
+    "ref41_covariance_package": [
+      "phase4_inference/input_recovery/outputs/ref41_covariance_package_recovery_20260525T.md",
+      "phase4_inference/input_recovery/outputs/ref41_covariance_package_recovery_20260525T.json",
+      "phase4_inference/input_recovery/logs/fixer_ref41_covariance_package_boundary_20260525T.md",
+      "phase4_inference/input_recovery/review/critical/ref41_covariance_package_recovery_rereview_critical_review_20260525T.md"
+    ],
+    "other_current_blockers": [
+      "phase4_inference/input_recovery/outputs/period_luminosity_mapping_source_extension_20260524T224955Z.md",
+      "phase4_inference/input_recovery/outputs/period_luminosity_mapping_source_extension_20260524T224955Z.json",
+      "phase4_inference/input_recovery/review/critical/period_luminosity_mapping_source_extension_critical_review_20260524T224955Z.md",
+      "phase4_inference/input_recovery/outputs/correction_background_applicability_extension_20260524T231945Z.md",
+      "phase4_inference/input_recovery/outputs/correction_background_applicability_extension_20260524T231945Z.json",
+      "phase4_inference/input_recovery/review/critical/correction_background_applicability_extension_critical_review_20260524T231945Z.md",
+      "phase4_inference/input_recovery/outputs/generated_efficiency_semantics_extension_20260524T232113Z.md",
+      "phase4_inference/input_recovery/outputs/generated_efficiency_semantics_extension_20260524T232113Z.json",
+      "phase4_inference/input_recovery/review/critical/generated_efficiency_semantics_extension_critical_review_20260524T232113Z.md",
+      "phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.md",
+      "phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.json",
+      "phase4_inference/input_recovery/review/critical/offpeak_acceptance_extension_critical_review_20260525T000000Z.md"
+    ]
+  },
+  "scope_boundary": {
+    "no_phase4b_execution": true,
+    "no_phase4b_10_percent_validation": true,
+    "no_analysis_note_or_pdf_update": true,
+    "no_human_gate": true,
+    "no_phase4c": true,
+    "no_full_unblinding": true,
+    "no_local_fit": true,
+    "no_final_fit": true,
+    "no_cross_sections_derived": true,
+    "no_event_shape_or_thrust_path": true,
+    "no_local_lepton_results": true,
+    "no_local_R_l_Gamma_l_N_nu": true,
+    "no_local_alpha_s": true,
+    "no_alpha_s": true,
+    "no_final_physics_results": true
+  },
+  "self_check_expectations": {
+    "expected_statuses_verified_by_guard": true,
+    "zero_passing_blockers_verified_by_guard": true,
+    "all_authorization_flags_false_verified_by_guard": true,
+    "allowed_provenance_labels_verified_by_guard": true,
+    "source_and_review_paths_exist_verified_by_guard": true,
+    "no_banned_extracted_text_or_page_files_tracked_as_outputs_verified_by_guard": true
+  },
+  "next_action": "pause_for_external_inputs_or_targeted_blocker_resolution"
+}
