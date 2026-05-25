@@ -9,8 +9,8 @@
   "D21": "Published-input anti-tautology rule preserved.",
   "D5": "Resolved guard remains active: no local four-channel classification is attempted.",
   "D7": "Blocked guard remains active: no local R_l is formed from archived aftercut files.",
-  "D8": "Hadronic lineshape remains readiness-only; Phase 4b adds split diagnostics but no fit.",
-  "created_utc": "2026-05-25T03:04:05+00:00",
+  "D8": "Hadronic lineshape strict-independent extraction remains blocked; the corrected reference-input path adds a published-reference closure fit.",
+  "created_utc": "2026-05-25T03:45:08+00:00",
   "downstream_d19_downscope": {
     "d19_status": "unsupported_downscope_required",
     "d19_status_source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
@@ -24,7 +24,7 @@
       "published-input-derived external/reference quantities"
     ],
     "phase4_status": "d19_thrust_blocked_hadronic_lineshape_active",
-    "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
+    "phase4b_human_gate_status": "reference_input_hadronic_review_ready_d19_thrust_blocked",
     "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
     "phase4c_thrust_status": "blocked_by_phase3_d19_downscope",
     "superseded_for": [
@@ -34,7 +34,7 @@
       "phase4c_thrust"
     ]
   },
-  "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
+  "phase4b_human_gate_status": "reference_input_hadronic_review_ready_d19_thrust_blocked",
   "phase4b_validation_status": "review_required_chi2_alarm",
   "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
   "phase4c_thrust_status": "blocked_by_phase3_d19_downscope"

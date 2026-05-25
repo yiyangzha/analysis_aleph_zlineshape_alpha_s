@@ -132,18 +132,37 @@ def main() -> None:
     require(len(split["selected_key_digest_blake2b16"]) == 32, "Selected-key digest is missing or malformed")
 
     require(
-        hadronic_scope["phase4b_executor_status"] == "blocked_status_only_not_human_gate_ready",
-        "Hadronic Phase 4b scope status does not mark the package as status-only",
+        hadronic_scope["phase4b_executor_status"] == "reference_input_review_ready_strict_independent_blocked",
+        "Hadronic Phase 4b scope status does not mark the corrected reference-input status",
     )
     package = hadronic_scope["phase4b_current_package"]
-    require(package["approval_ready"] is False, "Hadronic Phase 4b scope status claims approval readiness")
-    require(package["human_gate_package_ready"] is False, "Hadronic Phase 4b scope status claims human-gate readiness")
-    require(package["status_only"] is True, "Hadronic Phase 4b scope status is not status-only")
+    require(package["approval_ready"] is False, "Hadronic Phase 4b scope status claims approval before review/gate")
+    require(package["status_only"] is False, "Hadronic Phase 4b scope status still marks reference-input package as status-only")
+    require(
+        package["strict_independent_human_gate_package_ready"] is False,
+        "Strict independent ledger is incorrectly human-gate ready",
+    )
+    require(
+        package["reference_input_human_gate_package_ready_after_panel_pass"] is True,
+        "Reference-input package is not marked human-gate ready after panel pass",
+    )
+    require(
+        package["review_ready_for_reference_input_package"] is True,
+        "Reference-input package is not marked review-ready",
+    )
     global_guards = hadronic_scope["global_guards"]
     require(global_guards["fixed_seed_10_percent_only"] is True, "Hadronic status does not enforce 10 percent only")
     require(global_guards["full_unblinding_performed"] is False, "Hadronic status claims full unblinding")
     require(global_guards["phase4c_authorized"] is False, "Hadronic status authorizes Phase 4c")
-    require(global_guards["human_gate_package_ready"] is False, "Hadronic status marks human gate ready")
+    require(global_guards["human_gate_package_ready"] is True, "Hadronic status does not mark reference-input human gate package ready")
+    require(
+        global_guards["strict_independent_human_gate_package_ready"] is False,
+        "Hadronic status marks strict independent human gate ready",
+    )
+    require(
+        global_guards["reference_input_human_gate_package_ready_after_panel_pass"] is True,
+        "Hadronic status does not mark reference-input human gate ready after panel pass",
+    )
     require(global_guards["final_results_authorized"] is False, "Hadronic status authorizes final results")
     require(global_guards["quotes_final_mz_gamma_sigma0_had"] is False, "Hadronic status quotes final lineshape values")
     require(global_guards["quotes_local_leptonic_results"] is False, "Hadronic status quotes local leptonic results")
@@ -154,6 +173,18 @@ def main() -> None:
     require(
         global_guards["uses_table21_or_archive_fraction_for_correction"] is False,
         "Hadronic status uses Table 21/archive fractions for correction",
+    )
+    require(
+        global_guards["uses_published_reference_cross_sections_for_closure"] is True,
+        "Hadronic status does not record the published-reference closure input",
+    )
+    require(
+        hadronic_scope["ledgers"]["strict_independent_reproduction"]["status"] == "blocked",
+        "Strict independent ledger is not blocked",
+    )
+    require(
+        hadronic_scope["ledgers"]["reference_input_hadronic_validation"]["status"] == "review_ready",
+        "Reference-input ledger is not review-ready",
     )
     hadronic_validation = hadronic_scope["hadronic_10_percent_validation"]
     require(hadronic_validation["valid"] is True, "Hadronic 10 percent split/yield validation is not valid")
@@ -188,6 +219,10 @@ def main() -> None:
     require(
         len(hadronic_scope["remaining_blockers"]) >= 5,
         "Hadronic status does not carry the full blocker table",
+    )
+    require(
+        all(row["needed_before_reference_input_human_gate"] is False for row in hadronic_scope["remaining_blockers"]),
+        "Strict blockers are still marked as needed before the reference-input human gate",
     )
     require(
         gate_status["phase4b_gate_attempt_status"] == "candidate_diagnostics_human_gate_blocked",
@@ -493,8 +528,8 @@ def main() -> None:
         "Partial commitment status lacks the reviewed D19 downscope object",
     )
     require(
-        commitments.get("phase4b_human_gate_status") == "blocked_by_phase3_d19_downscope",
-        "Phase 4b human gate is not blocked by the Phase 3 D19 downscope",
+        commitments.get("phase4b_human_gate_status") == "reference_input_hadronic_review_ready_d19_thrust_blocked",
+        "Phase 4b human gate status does not distinguish reference-input readiness from D19 thrust block",
     )
     require(
         commitments.get("phase4c_hadronic_status") == "not_authorized_until_phase4b_hadronic_gate",
@@ -563,6 +598,11 @@ def main() -> None:
     require("not a final observed result" in text.lower(), "Artifact does not clearly distinguish 10 percent diagnostics")
     require("reference-input hadronic validation package" in text.lower(), "Artifact lacks reference-input framing")
     require("strict independent aleph reproduction" in text.lower(), "Artifact does not distinguish strict reproduction ledger")
+    require("published-reference closure" in text.lower(), "Artifact does not identify the nominal fit as a published-reference closure")
+    require(
+        "not an independent archived-data cross-section validation" in text.lower(),
+        "Artifact still frames the published-reference closure as independent archived-data validation",
+    )
     require("count-derived luminosity" in text.lower(), "Artifact lacks count-derived luminosity guard")
     require("d19" in text.lower(), "Artifact does not document the D19 partition scope")
     require("unsupported_downscope_required" in text, "Artifact does not document the reviewed D19 downscope")
@@ -591,6 +631,15 @@ def main() -> None:
     require(
         reference_payload["authorization"]["reference_input_phase4b_validation_result"] is True,
         "Reference payload does not authorize reference-input validation",
+    )
+    require(
+        reference_payload["fit"]["validation_status"]
+        == "published_reference_model_plumbing_closure_not_archived_data_validation",
+        "Reference payload does not label the nominal fit as a published-reference closure",
+    )
+    require(
+        reference_payload["fit"]["published_reference_corrected"]["full_covariance_used"] is False,
+        "Reference payload incorrectly labels diagonal published-reference uncertainties as full covariance",
     )
     require(
         reference_payload["authorization"]["phase4c_authorized"] is False,

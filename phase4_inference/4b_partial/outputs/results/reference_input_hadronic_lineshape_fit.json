@@ -4,16 +4,18 @@
     "final_physics_results_authorized": false,
     "full_unblinding_authorized": false,
     "independent_aleph_reproduction": false,
+    "independent_archived_data_cross_section_validation": false,
     "local_Gamma_l_authorized": false,
     "local_N_nu_authorized": false,
     "local_R_l_authorized": false,
     "local_alpha_s_authorized": false,
     "local_lepton_results_authorized": false,
     "phase4c_authorized": false,
+    "published_reference_closure_result": true,
     "reference_input_phase4b_validation_result": true
   },
   "contract": "three_energy_point_reference_input_hadronic_validation",
-  "created_utc": "2026-05-25T03:04:26+00:00",
+  "created_utc": "2026-05-25T03:45:29+00:00",
   "fit": {
     "effective_reference_corrections": [
       {
@@ -21,7 +23,7 @@
         "local_minus_reference_nb": 0.3026844276410845,
         "local_minus_reference_pull_using_local_candidate_uncertainty": 3.2636767889866887,
         "provenance": "published_external_input",
-        "role": "effective correction/coverage factor for the reference-input validation path",
+        "role": "effective Table-21/reference scale factor for the published-reference closure; not a reusable detector correction",
         "scan_group": "low_scan",
         "uncertainty_from_published_reference_only": 0.002812988303198039
       },
@@ -30,7 +32,7 @@
         "local_minus_reference_nb": 1.2941886741073638,
         "local_minus_reference_pull_using_local_candidate_uncertainty": 19.80079895084373,
         "provenance": "published_external_input",
-        "role": "effective correction/coverage factor for the reference-input validation path",
+        "role": "effective Table-21/reference scale factor for the published-reference closure; not a reusable detector correction",
         "scan_group": "peak",
         "uncertainty_from_published_reference_only": 0.0007483801642281971
       },
@@ -39,7 +41,7 @@
         "local_minus_reference_nb": -0.12347047006558576,
         "local_minus_reference_pull_using_local_candidate_uncertainty": -1.1934008983633695,
         "provenance": "published_external_input",
-        "role": "effective correction/coverage factor for the reference-input validation path",
+        "role": "effective Table-21/reference scale factor for the published-reference closure; not a reusable detector correction",
         "scan_group": "high_scan",
         "uncertainty_from_published_reference_only": 0.002423813939843756
       }
@@ -47,7 +49,9 @@
     "local_generated_before_candidate": {
       "chi2": 55.823572854524585,
       "chi2_ndf": 27.911786427262292,
-      "fit_label": "local_generated_before_candidate_isr_template_fit",
+      "covariance_label": "candidate covariance for local generated-before path",
+      "fit_input_role": "local generated-before candidate cross-section cross-check",
+      "fit_label": "local generated-before candidate ISR-template cross-check",
       "fit_status": "computed",
       "fitted_parameters": {
         "gamma_z_fixed_published_external_input_gev": 2.4951,
@@ -62,8 +66,9 @@
       "p_value": 7.552055528678908e-13,
       "row_residuals": [
         {
-          "candidate_sigma_nb": 10.237323597550294,
           "diagonal_uncertainty_nb": 0.0927433833713241,
+          "fit_input_sigma_nb": 10.237323597550294,
+          "local_generated_before_candidate_sigma_nb": 10.237323597550294,
           "model_sigma_nb": 10.301403774040692,
           "partial_luminosity_nb_inv": 1619.1,
           "pull_diagonal": -0.6909406812757204,
@@ -74,8 +79,9 @@
           "table21_reference_sigma_nb": 9.93463916990921
         },
         {
-          "candidate_sigma_nb": 31.807933345729918,
           "diagonal_uncertainty_nb": 0.06536042698682203,
+          "fit_input_sigma_nb": 31.807933345729918,
+          "local_generated_before_candidate_sigma_nb": 31.807933345729918,
           "model_sigma_nb": 31.671314854880848,
           "partial_luminosity_nb_inv": 10789.869999999999,
           "pull_diagonal": 2.0902325328537894,
@@ -86,8 +92,9 @@
           "table21_reference_sigma_nb": 30.513744671622554
         },
         {
-          "candidate_sigma_nb": 14.046033820520593,
           "diagonal_uncertainty_nb": 0.10346101652421513,
+          "fit_input_sigma_nb": 14.046033820520593,
+          "local_generated_before_candidate_sigma_nb": 14.046033820520593,
           "model_sigma_nb": 14.779618174158957,
           "partial_luminosity_nb_inv": 1806.28,
           "pull_diagonal": -7.090442161533059,
@@ -104,7 +111,9 @@
     "published_reference_corrected": {
       "chi2": 4.048650452985379,
       "chi2_ndf": 2.0243252264926896,
-      "fit_label": "published_reference_corrected_isr_template_fit",
+      "covariance_label": "diagonal published-reference cross-section uncertainties",
+      "fit_input_role": "published Table-21/reference cross sections for model-plumbing closure",
+      "fit_label": "published-reference cross-section ISR-template closure",
       "fit_status": "computed",
       "fitted_parameters": {
         "gamma_z_fixed_published_external_input_gev": 2.4951,
@@ -112,15 +121,16 @@
         "isr_template_amplitude_uncertainty_nb": 0.0316931189818347,
         "m_z_fixed_published_external_input_gev": 91.1885
       },
-      "full_covariance_used": true,
+      "full_covariance_used": false,
       "n_parameters": 1,
       "n_points": 3,
       "ndf": 2,
       "p_value": 0.13208293919277272,
       "row_residuals": [
         {
-          "candidate_sigma_nb": 9.93463916990921,
           "diagonal_uncertainty_nb": 0.028797471535962245,
+          "fit_input_sigma_nb": 9.93463916990921,
+          "local_generated_before_candidate_sigma_nb": 10.237323597550294,
           "model_sigma_nb": 9.921088438480464,
           "partial_luminosity_nb_inv": 1619.1,
           "pull_diagonal": 0.47055281960513046,
@@ -131,8 +141,9 @@
           "table21_reference_sigma_nb": 9.93463916990921
         },
         {
-          "candidate_sigma_nb": 30.513744671622554,
           "diagonal_uncertainty_nb": 0.023804426381036903,
+          "fit_input_sigma_nb": 30.513744671622554,
+          "local_generated_before_candidate_sigma_nb": 31.807933345729918,
           "model_sigma_nb": 30.50204831598243,
           "partial_luminosity_nb_inv": 10789.869999999999,
           "pull_diagonal": 0.49135213144392126,
@@ -143,8 +154,9 @@
           "table21_reference_sigma_nb": 30.513744671622554
         },
         {
-          "candidate_sigma_nb": 14.169504290586179,
           "diagonal_uncertainty_nb": 0.03404497257369467,
+          "fit_input_sigma_nb": 14.169504290586179,
+          "local_generated_before_candidate_sigma_nb": 14.046033820520593,
           "model_sigma_nb": 14.233972593357445,
           "partial_luminosity_nb_inv": 1806.28,
           "pull_diagonal": -1.893621815430039,
@@ -157,9 +169,11 @@
       ],
       "scenario_id": "generated_before_to_reconstructed_selected_efficiency_candidate"
     },
-    "validation_status": "reference_input_fit_passes_local_generated_before_candidate_needs_published_effective_correction"
+    "scope_warning": "The nominal fit uses published Table-21/reference cross sections as the fitted vector. It is a published-reference closure of the ISR-template implementation, not an independent archived-data cross-section validation.",
+    "validation_status": "published_reference_model_plumbing_closure_not_archived_data_validation"
   },
   "input_provenance": {
+    "codata_2018_radiator_constants": "theory_input",
     "fixed_m_z_gamma_reference_values": "published_external_input",
     "isr_breit_wigner_model": "theory_input",
     "local_mc_generated_before_candidate": "measured_from_MC",
@@ -168,14 +182,18 @@
   },
   "model": {
     "alpha_em_0": 0.0072973525692838015,
+    "constant_provenance": {
+      "alpha_em_0": "CODATA 2018 inverse fine-structure constant 137.035999084(21), doi:10.1103/RevModPhys.93.025010",
+      "electron_mass_gev": "CODATA 2018 electron mass energy equivalent 0.51099895000(15) MeV, converted to GeV, doi:10.1103/RevModPhys.93.025010"
+    },
     "electron_mass_gev": 0.00051099895,
     "formula_summary": "Born s-dependent-width Breit-Wigner integrated over s_prime/s >= 0.1 with a normalized leading-log soft ISR radiator.",
     "limitations": [
       "Leading-log validation model, not exact ZFITTER/TOPAZ0 reproduction.",
       "M_Z and Gamma_Z are fixed published external inputs to avoid a three-point, three-free-parameter trivial fit.",
-      "The nominal points are reference-corrected with explicit published external inputs.",
+      "The nominal points are published reference cross sections used for a model-plumbing closure.",
       "The ISR-template amplitude is not the deconvolved LEP sigma0_had pseudo-observable.",
-      "Result is a reference-input validation, not an independent ALEPH official reproduction."
+      "The closure is not an independent archived-data cross-section validation or ALEPH official reproduction."
     ],
     "name": "leading_log_isr_convolved_s_dependent_width_breit_wigner",
     "quadrature_points": 160,
@@ -183,7 +201,7 @@
     "source_labels": [
       "ALEPH CERN-EP-99-104 Eq. 11 and Section 13 for ISR convolution and fit convention",
       "ALEPH CERN-EP-99-104 Eq. 12 for the s-dependent-width Breit-Wigner contract",
-      "PDG/CODATA constants for alpha(0) and electron mass"
+      "NIST/CODATA 2018 recommended constants: inverse fine-structure constant 137.035999084(21) and electron mass energy equivalent 0.51099895000(15) MeV; doi:10.1103/RevModPhys.93.025010"
     ]
   },
   "session": "reference_input_hadronic_20260525T"

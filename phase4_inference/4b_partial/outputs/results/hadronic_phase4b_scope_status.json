@@ -32,19 +32,22 @@
       "status": "blocked_by_missing_local_lepton_channels"
     }
   },
-  "created_utc": "2026-05-25T03:04:05+00:00",
+  "created_utc": "2026-05-25T03:45:08+00:00",
   "global_guards": {
     "derives_luminosity_from_counts": false,
     "final_results_authorized": false,
     "fixed_seed_10_percent_only": true,
     "full_unblinding_performed": false,
-    "human_gate_package_ready": false,
+    "human_gate_package_ready": true,
     "phase4c_authorized": false,
     "quotes_alpha_s": false,
     "quotes_final_mz_gamma_sigma0_had": false,
     "quotes_local_leptonic_results": false,
     "quotes_local_n_nu": false,
     "quotes_local_r_l": false,
+    "reference_input_human_gate_package_ready_after_panel_pass": true,
+    "strict_independent_human_gate_package_ready": false,
+    "uses_published_reference_cross_sections_for_closure": true,
     "uses_table21_or_archive_fraction_for_correction": false
   },
   "hadronic_10_percent_validation": {
@@ -198,26 +201,50 @@
       "unblinding_authorized": false
     }
   },
+  "ledgers": {
+    "reference_input_hadronic_validation": {
+      "final_results_authorized": false,
+      "full_unblinding_authorized": false,
+      "human_gate_package_ready_after_panel_pass": true,
+      "nominal_fit_role": "published-reference cross-section ISR-template closure; not an independent archived-data cross-section validation",
+      "phase4c_authorized": false,
+      "provenance_policy": "missing luminosity, correction, background, acceptance, covariance, and reference cross-section inputs may be published_external_input values with explicit provenance",
+      "status": "review_ready"
+    },
+    "strict_independent_reproduction": {
+      "blocker_summary": [
+        "exact local period/luminosity denominator mapping",
+        "off-peak detector MC or acceptance",
+        "local full fit covariance",
+        "local lepton channels"
+      ],
+      "human_gate_package_ready": false,
+      "status": "blocked"
+    }
+  },
   "note_writer_handoff": {
     "must_state": [
-      "Phase 4b executor output is not human-gate approval ready.",
+      "Strict independent ALEPH reproduction remains blocked.",
+      "The reference-input hadronic path is not blocked by the strict-local blockers.",
       "The fixed-seed 10 percent hadronic split/yield diagnostic passes as a mechanics check.",
+      "The nominal lineshape fit is a published-reference closure, not an independent archived-data validation.",
       "No final hadronic lineshape parameters are quoted.",
       "D19 thrust remains unsupported/downscoped and is legacy audit history only.",
       "Phase 4c remains unauthorized."
     ],
-    "next_document_status": "status_only_not_approval_pdf",
+    "next_document_status": "reference_input_human_gate_pdf_after_panel_pass",
     "recommended_source_note": "Start from Phase 4a v4 for hadronic contracts and use this JSON as the current Phase 4b guard."
   },
   "phase4a_v4_arbiter": "phase4_inference/4a_expected/review/arbiter/analysis_note_4a_v4_arbiter_20260524T.md",
   "phase4b_current_package": {
     "approval_ready": false,
-    "human_gate_package_ready": false,
-    "reason": "The fixed-seed 10 percent hadronic split/yield diagnostic is valid, but final hadronic lineshape inputs remain incomplete.",
-    "review_ready_for_status_package": true,
-    "status_only": true
+    "reason": "The strict independent-reproduction ledger remains blocked, but the corrected reference-input hadronic path is review-ready with explicit published-input provenance.",
+    "reference_input_human_gate_package_ready_after_panel_pass": true,
+    "review_ready_for_reference_input_package": true,
+    "status_only": false,
+    "strict_independent_human_gate_package_ready": false
   },
-  "phase4b_executor_status": "blocked_status_only_not_human_gate_ready",
+  "phase4b_executor_status": "reference_input_review_ready_strict_independent_blocked",
   "process_limitations": {
     "opus_override_available": false,
     "read_tool_available": false,
@@ -227,33 +254,38 @@
     {
       "blocker": "exact_local_period_and_luminosity_denominator_mapping",
       "evidence": "Local year/energy nearest matching exists, but official run boundaries, period labels, and archive denominator semantics remain unrecovered.",
-      "needed_before_human_gate": true,
+      "needed_before_reference_input_human_gate": false,
+      "needed_before_strict_independent_human_gate": true,
       "status": "blocked"
     },
     {
       "blocker": "hadronic_correction_and_background_applicability",
       "evidence": "Published ALEPH correction/background candidates are source-traced but not activated for the local compact aftercut archive.",
-      "needed_before_human_gate": true,
+      "needed_before_reference_input_human_gate": false,
+      "needed_before_strict_independent_human_gate": true,
       "status": "nonfinal_applicability_contract_source_traced"
     },
     {
       "blocker": "offpeak_acceptance_or_detector_mc",
       "evidence": "Local detector MC is peak-only while archived data include off-peak scan points; no schema-matched acceptance correction is active.",
-      "needed_before_human_gate": true,
+      "needed_before_reference_input_human_gate": false,
+      "needed_before_strict_independent_human_gate": true,
       "status": "STILL BLOCKED"
     },
     {
       "blocker": "full_fit_covariance",
       "evidence": "Correction/background covariance, ALEPH Ref. 41, and final corrected-cross-section covariance remain missing or inactive.",
-      "needed_before_human_gate": true,
+      "needed_before_reference_input_human_gate": false,
+      "needed_before_strict_independent_human_gate": true,
       "status": "partial_covariance_contract_recovered_not_fit_ready"
     },
     {
       "blocker": "isr_convoluted_fit_implementation",
       "evidence": "The ISR/Breit-Wigner contract is recovered, but the model is not implemented against non-circular corrected cross sections.",
-      "needed_before_human_gate": true,
+      "needed_before_reference_input_human_gate": false,
+      "needed_before_strict_independent_human_gate": true,
       "status": "contract_recovered_fit_blocked"
     }
   ],
-  "scope": "current_hadronic_preparation_after_phase4a_v4_pass"
+  "scope": "reference_input_hadronic_validation_after_corrected_contract"
 }

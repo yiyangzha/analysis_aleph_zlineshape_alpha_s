@@ -9,7 +9,7 @@
     "nParticle",
     "nChargedHadrons"
   ],
-  "created_utc": "2026-05-25T03:04:05+00:00",
+  "created_utc": "2026-05-25T03:45:08+00:00",
   "deterministic_reproducibility_contract": "Rerunning p4b-partial on the same files must reproduce the selected counts and selected-key digest exactly.",
   "file_rows": [
     {

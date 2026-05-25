@@ -5,7 +5,7 @@
     "status-only package now has a fit-plumbing diagnostic that is explicitly not a final measurement",
     "generated-before MC efficiency candidate is now serialized and scan-aggregate validated as candidate-only"
   ],
-  "created_utc": "2026-05-25T03:04:15+00:00",
+  "created_utc": "2026-05-25T03:45:18+00:00",
   "final_results_authorized": false,
   "full_unblinding_performed": false,
   "global_guards": {

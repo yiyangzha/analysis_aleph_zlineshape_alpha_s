@@ -50,12 +50,15 @@ def update_captions(new_captions: dict[str, str]) -> None:
 def main() -> None:
     payload = read_json(RESULTS / "reference_input_hadronic_lineshape_fit.json")
     fit = payload["fit"]["published_reference_corrected"]
+    local_fit = payload["fit"]["local_generated_before_candidate"]
     params = fit["fitted_parameters"]
     rows = fit["row_residuals"]
+    local_rows = local_fit["row_residuals"]
     x = np.asarray([row["sqrt_s_gev"] for row in rows], dtype=np.float64)
-    y = np.asarray([row["candidate_sigma_nb"] for row in rows], dtype=np.float64)
+    y = np.asarray([row["fit_input_sigma_nb"] for row in rows], dtype=np.float64)
     yerr = np.asarray([row["diagonal_uncertainty_nb"] for row in rows], dtype=np.float64)
-    yref = np.asarray([row["table21_reference_sigma_nb"] for row in rows], dtype=np.float64)
+    ylocal = np.asarray([row["fit_input_sigma_nb"] for row in local_rows], dtype=np.float64)
+    ylocal_err = np.asarray([row["diagonal_uncertainty_nb"] for row in local_rows], dtype=np.float64)
     grid = np.linspace(float(np.min(x)) - 0.15, float(np.max(x)) + 0.15, 300)
     model = isr_convolved_shape(
         grid,
@@ -66,8 +69,25 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(10, 10))
     ax.plot(grid, model, color="black", linewidth=1.5, label="ISR-convolved BW fit")
-    ax.errorbar(x, y, yerr=yerr, marker="o", linestyle="none", capsize=3, label="Reference-corrected input")
-    ax.scatter(x, yref, marker="s", label="Published reference")
+    ax.errorbar(
+        x,
+        y,
+        yerr=yerr,
+        marker="o",
+        linestyle="none",
+        capsize=3,
+        label="Published-reference fit input",
+    )
+    ax.errorbar(
+        x,
+        ylocal,
+        yerr=ylocal_err,
+        marker="s",
+        linestyle="none",
+        capsize=3,
+        fillstyle="none",
+        label="Local generated-before cross-check",
+    )
     ax.set_xlabel(r"Luminosity-weighted $\sqrt{s}$ [GeV]")
     ax.set_ylabel("Hadronic cross section [nb]")
     ax.legend(loc="best", fontsize="x-small")
@@ -76,10 +96,11 @@ def main() -> None:
     update_captions(
         {
             "reference_input_hadronic_lineshape_fit": (
-                "Reference-input hadronic lineshape validation. The points are the three fixed-seed 10 percent "
-                "archived-data hadronic cross sections after applying explicit published reference correction inputs, "
-                "and the curve is the leading-log ISR-convolved Breit-Wigner shape with published ALEPH M_Z and "
-                "Gamma_Z fixed. The fitted normalization is an ISR-template amplitude for validation, not the "
+                "Reference-input hadronic lineshape closure. The fitted points are the three published "
+                "Table-21/reference hadronic cross sections associated with the fixed-seed 10 percent "
+                "selected-yield rows, and the curve is the leading-log ISR-convolved Breit-Wigner shape "
+                "with published ALEPH M_Z and Gamma_Z fixed. The open squares show the local "
+                "generated-before candidate as a cross-check only; the fitted normalization is not the "
                 "deconvolved LEP sigma0_had pseudo-observable and not an independent ALEPH official reproduction."
             )
         }

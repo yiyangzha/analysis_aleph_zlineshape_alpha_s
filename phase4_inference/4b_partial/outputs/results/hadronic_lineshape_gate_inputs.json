@@ -65,7 +65,7 @@
       "status": "diagnostic_only_no_efficiency_or_background_correction"
     }
   },
-  "created_utc": "2026-05-25T03:04:15+00:00",
+  "created_utc": "2026-05-25T03:45:18+00:00",
   "description": "Candidate fixed-seed 10 percent hadronic cross-section inputs for Phase 4b gate diagnostics.",
   "input_sources": {
     "archived_selected_yields": "fixed-seed 10 percent rescan of local archived data using p4b_partial_data split contract",

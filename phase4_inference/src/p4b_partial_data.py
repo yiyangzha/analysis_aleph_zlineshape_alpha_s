@@ -866,7 +866,7 @@ def build_commitment_status(comparison_status_value: str) -> dict[str, Any]:
             "d19_status": "unsupported_downscope_required",
             "d19_status_source": "phase3_selection/outputs/phase3_regression_d19_status_from_4a.json",
             "phase4_status": "d19_thrust_blocked_hadronic_lineshape_active",
-            "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
+            "phase4b_human_gate_status": "reference_input_hadronic_review_ready_d19_thrust_blocked",
             "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
             "phase4c_thrust_status": "blocked_by_phase3_d19_downscope",
             "superseded_for": [
@@ -888,7 +888,7 @@ def build_commitment_status(comparison_status_value: str) -> dict[str, Any]:
         "D1": "Resolved guard remains active: no count-derived luminosity or absolute cross section is formed.",
         "D5": "Resolved guard remains active: no local four-channel classification is attempted.",
         "D7": "Blocked guard remains active: no local R_l is formed from archived aftercut files.",
-        "D8": "Hadronic lineshape remains readiness-only; Phase 4b adds split diagnostics but no fit.",
+        "D8": "Hadronic lineshape strict-independent extraction remains blocked; the corrected reference-input path adds a published-reference closure fit.",
         "D10": "The 10 percent thrust diagnostic is retained as audit history only; thrust alpha_s is downscoped because D19 is unsupported for the current local archive.",
         "D11": "No systematic is resized after seeing 10 percent data; Phase 4a covariance is carried forward.",
         "D15": "Corrected four-channel and hadronic-readiness guards are preserved, but the prior active thrust branch is superseded by the Phase 3 D19 downscope.",
@@ -897,7 +897,7 @@ def build_commitment_status(comparison_status_value: str) -> dict[str, Any]:
         "D19": "unsupported_downscope_required: reviewed Phase 3 nominal peak and 1994_near_peak detector-level thrust gates fail; this Phase 4b artifact is superseded for D19-based human-gate and Phase 4c thrust use.",
         "D21": "Published-input anti-tautology rule preserved.",
         "phase4b_validation_status": comparison_status_value,
-        "phase4b_human_gate_status": "blocked_by_phase3_d19_downscope",
+        "phase4b_human_gate_status": "reference_input_hadronic_review_ready_d19_thrust_blocked",
         "phase4c_hadronic_status": "not_authorized_until_phase4b_hadronic_gate",
         "phase4c_thrust_status": "blocked_by_phase3_d19_downscope",
     }

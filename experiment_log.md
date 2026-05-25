@@ -2478,6 +2478,29 @@ compliance.
   local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final alpha_s was
   produced or authorized.
 
+## 2026-05-25 UTC - Phase 4b v7 reference-input review fixes
+
+- Addressed the Phase 4b v7 physics, critical, constructive, plot, and BibTeX
+  review findings. The strict independent-reproduction blockers remain in a
+  blocked ledger; the corrected reference-input hadronic path is recorded as
+  review-ready and human-gate-ready after panel PASS.
+- Reframed the nominal three-point fit as a published-reference
+  cross-section/model-plumbing closure. It fits the published
+  Table-21/reference cross sections with diagonal published-reference
+  uncertainties, not a full local covariance, and is not an independent
+  archived-data cross-section validation. The local archived-data content is
+  the fixed-seed selected-yield accounting plus the failed generated-before
+  local-candidate cross-check.
+- Added explicit CODATA 2018 provenance for the leading-log radiator constants
+  and fixed the Farhi thrust BibTeX title. The reference bibliography source in
+  Phase 4a was updated as well because `pixi run p4b` copies it into the 4b
+  outputs.
+- Regenerated Phase 4b outputs with `pixi run p4b`; `pixi run p4b-check` and
+  `pixi run lint-plots` pass. Rebuilt `ANALYSIS_NOTE_4b_v7.pdf` with direct
+  pandoc plus Tectonic after the standard postprocessor's known short-table
+  issue; the kept Tectonic log has no overfull, undefined-reference, or
+  citation warnings.
+
 ## 2026-05-25 UTC - Reference-input Phase 4b contract correction
 
 - Human clarified that the previous blockers apply only to strict

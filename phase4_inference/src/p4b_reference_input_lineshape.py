@@ -29,11 +29,16 @@ OUT = PHASE4 / "4b_partial" / "outputs"
 RESULTS = OUT / "results"
 ARTIFACT = OUT / "REFERENCE_INPUT_HADRONIC_LINESHAPE_4B.md"
 
-# PDG/CODATA constants used only for the leading-log ISR validation model.
+# CODATA 2018 constants used only for the leading-log ISR validation model.
 ALPHA_EM_0 = 1.0 / 137.035999084
 ELECTRON_MASS_GEV = 0.00051099895000
 S_PRIME_OVER_S_MIN = 0.1
 ISR_QUADRATURE_POINTS = 160
+CODATA_2018_SOURCE = (
+    "NIST/CODATA 2018 recommended constants: inverse fine-structure constant "
+    "137.035999084(21) and electron mass energy equivalent 0.51099895000(15) MeV; "
+    "doi:10.1103/RevModPhys.93.025010"
+)
 
 
 def created_utc() -> str:
@@ -134,6 +139,9 @@ def fit_template(
     covariance: np.ndarray,
     vectors: dict[str, Any],
     refs: dict[str, Any],
+    covariance_label: str,
+    full_covariance_used: bool,
+    fit_input_role: str,
 ) -> dict[str, Any]:
     m_z = float(refs["fixed_m_z_gev"]["value"])
     gamma_z = float(refs["fixed_gamma_z_gev"]["value"])
@@ -158,7 +166,9 @@ def fit_template(
         "chi2": chi2,
         "chi2_ndf": chi2 / ndf if ndf > 0 else None,
         "p_value": float(chi2_dist.sf(chi2, ndf)) if ndf > 0 else None,
-        "full_covariance_used": True,
+        "full_covariance_used": full_covariance_used,
+        "covariance_label": covariance_label,
+        "fit_input_role": fit_input_role,
         "fitted_parameters": {
             "isr_template_amplitude_nb": amplitude,
             "isr_template_amplitude_uncertainty_nb": amplitude_unc,
@@ -171,7 +181,8 @@ def fit_template(
                 "sqrt_s_gev": float(x[index]),
                 "selected_count": int(vectors["selected_counts"][index]),
                 "partial_luminosity_nb_inv": float(vectors["partial_luminosity_nb_inv"][index]),
-                "candidate_sigma_nb": float(y[index]),
+                "fit_input_sigma_nb": float(y[index]),
+                "local_generated_before_candidate_sigma_nb": float(vectors["sigma_nb"][index]),
                 "model_sigma_nb": float(model[index]),
                 "table21_reference_sigma_nb": float(vectors["table21_reference_nb"][index]),
                 "residual_nb": float(residual[index]),
@@ -185,19 +196,25 @@ def fit_template(
 
 def fit_results(vectors: dict[str, Any], refs: dict[str, Any]) -> dict[str, Any]:
     local_fit = fit_template(
-        label="local_generated_before_candidate_isr_template_fit",
+        label="local generated-before candidate ISR-template cross-check",
         y=vectors["sigma_nb"],
         covariance=vectors["covariance_nb2"],
         vectors=vectors,
         refs=refs,
+        covariance_label="candidate covariance for local generated-before path",
+        full_covariance_used=True,
+        fit_input_role="local generated-before candidate cross-section cross-check",
     )
     reference_cov = np.diag(vectors["table21_reference_uncertainty_nb"] ** 2)
     reference_fit = fit_template(
-        label="published_reference_corrected_isr_template_fit",
+        label="published-reference cross-section ISR-template closure",
         y=vectors["table21_reference_nb"],
         covariance=reference_cov,
         vectors=vectors,
         refs=refs,
+        covariance_label="diagonal published-reference cross-section uncertainties",
+        full_covariance_used=False,
+        fit_input_role="published Table-21/reference cross sections for model-plumbing closure",
     )
     correction_factors = vectors["table21_reference_nb"] / vectors["sigma_nb"]
     correction_uncertainties = vectors["table21_reference_uncertainty_nb"] / vectors["sigma_nb"]
@@ -205,7 +222,12 @@ def fit_results(vectors: dict[str, Any], refs: dict[str, Any]) -> dict[str, Any]
     local_diag_unc = np.sqrt(np.clip(np.diag(vectors["covariance_nb2"]), 0.0, np.inf))
     return {
         "nominal_fit_key": "published_reference_corrected",
-        "validation_status": "reference_input_fit_passes_local_generated_before_candidate_needs_published_effective_correction",
+        "validation_status": "published_reference_model_plumbing_closure_not_archived_data_validation",
+        "scope_warning": (
+            "The nominal fit uses published Table-21/reference cross sections as the fitted vector. "
+            "It is a published-reference closure of the ISR-template implementation, not an "
+            "independent archived-data cross-section validation."
+        ),
         "local_generated_before_candidate": local_fit,
         "published_reference_corrected": reference_fit,
         "effective_reference_corrections": [
@@ -214,7 +236,10 @@ def fit_results(vectors: dict[str, Any], refs: dict[str, Any]) -> dict[str, Any]
                 "factor_applied_to_local_generated_before_candidate": float(correction_factors[index]),
                 "uncertainty_from_published_reference_only": float(correction_uncertainties[index]),
                 "provenance": "published_external_input",
-                "role": "effective correction/coverage factor for the reference-input validation path",
+                "role": (
+                    "effective Table-21/reference scale factor for the published-reference closure; "
+                    "not a reusable detector correction"
+                ),
                 "local_minus_reference_nb": float(local_scale_residuals[index]),
                 "local_minus_reference_pull_using_local_candidate_uncertainty": float(
                     local_scale_residuals[index] / local_diag_unc[index]
@@ -233,7 +258,8 @@ def write_csv(path: Path, fit: dict[str, Any]) -> None:
         "sqrt_s_gev",
         "selected_count",
         "partial_luminosity_nb_inv",
-        "candidate_sigma_nb",
+        "local_generated_before_candidate_sigma_nb",
+        "fit_input_sigma_nb",
         "model_sigma_nb",
         "table21_reference_sigma_nb",
         "residual_nb",
@@ -257,7 +283,8 @@ def write_artifact(payload: dict[str, Any]) -> None:
             row["sqrt_s_gev"],
             row["selected_count"],
             row["partial_luminosity_nb_inv"],
-            row["candidate_sigma_nb"],
+            row["local_generated_before_candidate_sigma_nb"],
+            row["fit_input_sigma_nb"],
             row["model_sigma_nb"],
             row["pull_diagonal"],
         ]
@@ -280,10 +307,12 @@ Session: `reference_input_hadronic_20260525T`
 This Phase 4b artifact implements the corrected three-energy-point
 reference-input hadronic path. It does not use the retired v6 row-level
 candidate fit. The selected yields come from the fixed-seed 10 percent local
-archived hadronic data split. Published reference inputs supply the effective
-correction/coverage factors needed to put those selected yields on the ALEPH
-hadronic cross-section scale. The lineshape model is a cited leading-log
-ISR-convolved Breit-Wigner validation model.
+archived hadronic data split. The nominal fit below uses published
+Table-21/reference cross sections as the fitted vector, so it is a
+published-reference closure of the ISR-template implementation and not an
+independent archived-data cross-section validation. The local archived-data
+contribution is selected-yield accounting plus the local generated-before
+candidate cross-check.
 
 ## Provenance
 
@@ -294,14 +323,17 @@ ISR-convolved Breit-Wigner validation model.
 | Local MC generated-before selection candidate | `measured_from_MC` | Hadronic selection/correction validation candidate |
 | ISR-convolved Breit-Wigner model | `theory_input` | Reference-input validation shape |
 | Fixed ALEPH `M_Z` and `Gamma_Z` | `published_external_input` | Fixed shape parameters; not local measurements |
+| CODATA 2018 constants | `theory_input` | Alpha(0) and electron mass in the leading-log radiator |
 
 ## Fit Result
 
-The nominal reference-input fit floats only the ISR-template normalization. A
-three-point fit with free `M_Z`, `Gamma_Z`, and `sigma0_had` would have zero
-degrees of freedom, so it is not used as the validation result. The fitted
-normalization is an ISR-template amplitude, not the deconvolved LEP
-`sigma0_had` pseudo-observable.
+The nominal published-reference closure floats only the ISR-template
+normalization. A three-point fit with free `M_Z`, `Gamma_Z`, and `sigma0_had`
+would have zero degrees of freedom, so it is not used as the validation result.
+The fitted normalization is an ISR-template amplitude, not the deconvolved LEP
+`sigma0_had` pseudo-observable. Because the effective scale factors are derived
+from the same published reference cross sections used in this fit, this closure
+cannot distinguish a local normalization bias absorbed by those factors.
 
 | Quantity | Value |
 |---|---:|
@@ -311,21 +343,23 @@ normalization is an ISR-template amplitude, not the deconvolved LEP
 | Fixed `Gamma_Z` [GeV] | {params["gamma_z_fixed_published_external_input_gev"]:.6g} |
 | chi2/ndf | {fit["chi2"]:.6g}/{fit["ndf"]} |
 | p-value | {fit["p_value"]:.6g} |
+| Covariance used | {fit["covariance_label"]} |
 
-{md_table(["Scan group", "sqrt(s) GeV", "Selected", "10 percent lumi nb^-1", "Candidate sigma nb", "Model sigma nb", "Pull"], rows)}
+	{md_table(["Scan group", "sqrt(s) GeV", "Selected", "10 percent lumi nb^-1", "Local candidate nb", "Published ref input nb", "Model sigma nb", "Pull"], rows)}
 
-![Reference-input hadronic lineshape validation. The points are the three reference-corrected hadronic cross sections for the fixed-seed 10 percent archived-data validation path, and the curve is the leading-log ISR-convolved Breit-Wigner shape with published ALEPH `M_Z` and `Gamma_Z` fixed. The fitted normalization is an ISR-template amplitude for validation, not the deconvolved LEP `sigma0_had` pseudo-observable and not an independent ALEPH official reproduction.](figures/reference_input_hadronic_lineshape_fit.pdf){{#fig:reference-input-hadronic-lineshape-fit}}
+![Reference-input hadronic lineshape closure. The fitted points are the three published Table-21/reference hadronic cross sections associated with the fixed-seed 10 percent selected-yield rows, and the curve is the leading-log ISR-convolved Breit-Wigner shape with published ALEPH `M_Z` and `Gamma_Z` fixed. The local generated-before candidate is shown only as a cross-check; the fitted normalization is not the deconvolved LEP `sigma0_had` pseudo-observable and not an independent ALEPH official reproduction.](figures/reference_input_hadronic_lineshape_fit.pdf){{#fig:reference-input-hadronic-lineshape-fit}}
 
 ## Local Candidate Cross-Check
 
-Before applying published effective correction/coverage factors, the local
+Before applying effective Table-21/reference scale factors, the local
 generated-before candidate cross sections have fit status
 `{local_fit["fit_status"]}`, chi2/ndf `{local_fit["chi2"]:.6g}/{local_fit["ndf"]}`,
 and p-value `{local_fit["p_value"]:.6g}`. This cross-check shows why the
-correction factors are treated as published external inputs rather than as a
-locally measured efficiency.
+scale factors are treated as published external inputs rather than as a locally
+measured efficiency. The factors are not reusable detector corrections and do
+not validate the local generated-before efficiency.
 
-{md_table(["Scan group", "Reference correction factor", "Reference uncertainty", "Local-reference pull"], correction_rows)}
+{md_table(["Scan group", "Effective Table-21/reference scale factor", "Published-reference-only uncertainty", "Local-reference pull"], correction_rows)}
 
 ## Guards
 
@@ -333,7 +367,7 @@ locally measured efficiency.
 - Table 21 is not used for tuning, calibration, period mapping, covariance
   construction, or the retired v6 row-level fit. Published reference
   cross-section values are used only as explicit `published_external_input`
-  correction/validation inputs for this downscoped path.
+  closure inputs for this downscoped path.
 - The v6 row-level candidate fit is retired for this active path.
 - Local lepton channels, local `R_l`, local `Gamma_l`, local `N_nu`, local
   alpha-s, full unblinding, and Phase 4c remain unauthorized by this artifact.
@@ -361,6 +395,7 @@ def main() -> None:
             "published_luminosity_correction_reference_inputs": "published_external_input",
             "fixed_m_z_gamma_reference_values": "published_external_input",
             "isr_breit_wigner_model": "theory_input",
+            "codata_2018_radiator_constants": "theory_input",
         },
         "model": {
             "name": "leading_log_isr_convolved_s_dependent_width_breit_wigner",
@@ -372,19 +407,25 @@ def main() -> None:
             "source_labels": [
                 "ALEPH CERN-EP-99-104 Eq. 11 and Section 13 for ISR convolution and fit convention",
                 "ALEPH CERN-EP-99-104 Eq. 12 for the s-dependent-width Breit-Wigner contract",
-                "PDG/CODATA constants for alpha(0) and electron mass",
+                CODATA_2018_SOURCE,
             ],
+            "constant_provenance": {
+                "alpha_em_0": "CODATA 2018 inverse fine-structure constant 137.035999084(21), doi:10.1103/RevModPhys.93.025010",
+                "electron_mass_gev": "CODATA 2018 electron mass energy equivalent 0.51099895000(15) MeV, converted to GeV, doi:10.1103/RevModPhys.93.025010",
+            },
             "limitations": [
                 "Leading-log validation model, not exact ZFITTER/TOPAZ0 reproduction.",
                 "M_Z and Gamma_Z are fixed published external inputs to avoid a three-point, three-free-parameter trivial fit.",
-                "The nominal points are reference-corrected with explicit published external inputs.",
+                "The nominal points are published reference cross sections used for a model-plumbing closure.",
                 "The ISR-template amplitude is not the deconvolved LEP sigma0_had pseudo-observable.",
-                "Result is a reference-input validation, not an independent ALEPH official reproduction.",
+                "The closure is not an independent archived-data cross-section validation or ALEPH official reproduction.",
             ],
         },
         "fit": fit,
         "authorization": {
             "reference_input_phase4b_validation_result": True,
+            "published_reference_closure_result": True,
+            "independent_archived_data_cross_section_validation": False,
             "independent_aleph_reproduction": False,
             "local_lepton_results_authorized": False,
             "local_R_l_authorized": False,

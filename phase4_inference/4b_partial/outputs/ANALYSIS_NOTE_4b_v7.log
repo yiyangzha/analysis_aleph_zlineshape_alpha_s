@@ -332,18 +332,7 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@floatcapt=\box65
 ) (needspace.sty
 Package: needspace 2010/09/12 v1.3d reserve vertical space
-) (pdflscape.sty
-Package: pdflscape 2019/12/05 v0.12 Display of landscape pages in PDF (HO)
- (lscape.sty
-Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
-)
-Package pdflscape Info: Auto-detected driver: dvipdfm (xetex) on input line 98.
-
- (atbegshi-ltx.sty
-Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
-package with kernel methods
-))
-(caption.sty
+) (caption.sty
 Package: caption 2022/03/01 v3.6b Customizing captions (AR)
  (caption3.sty
 Package: caption3 2022/03/17 v2.3b caption3 kernel (AR)
@@ -363,13 +352,10 @@ Package caption Info: float package is loaded.
 Package caption Info: longtable package is loaded.
  (ltcaption.sty
 Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
-)) (seqsplit.sty
-Package: seqsplit 2006/08/07 v0.1 Splitting long sequences (DNA, RNA, proteins,
- etc.) 
-) (bookmark.sty
+))
+(bookmark.sty
 Package: bookmark 2020-11-06 v1.29 PDF bookmarks (HO)
-
-(hyperref.sty
+ (hyperref.sty
 Package: hyperref 2022-02-21 v7.00n Hypertext links for LaTeX
  (pdftexcmds.sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
@@ -382,8 +368,7 @@ Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode not found.
 ) (kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-)
-(pdfescape.sty
+) (pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
 ) (hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
@@ -440,6 +425,10 @@ Package hyperref Info: Link coloring with OCG OFF on input line 6052.
 Package hyperref Info: PDF/A mode OFF on input line 6057.
 LaTeX Info: Redefining \ref on input line 6097.
 LaTeX Info: Redefining \pageref on input line 6101.
+ (atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
 \Hy@abspage=\count315
 \c@Item=\count316
 \c@Hfootnote=\count317
@@ -458,12 +447,12 @@ Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 \c@bookmark@seq@number=\count321
  (rerunfilecheck.sty
 Package: rerunfilecheck 2019/12/05 v1.9 Rerun checks for auxiliary files (HO)
- (atveryend-ltx.sty
+
+(atveryend-ltx.sty
 Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
 kage
 with kernel methods
-)
-(uniquecounter.sty
+) (uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
@@ -475,43 +464,44 @@ File: bkm-dvipdfm.def 2020-11-06 v1.29 bookmark driver for dvipdfm (HO)
 \BKM@id=\count322
 )) (xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
-) (ANALYSIS_NOTE_4b_v7.aux)
+)
+(ANALYSIS_NOTE_4b_v7.aux)
 \openout1 = `ANALYSIS_NOTE_4b_v7.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 221.
-LaTeX Font Info:    ... okay on input line 221.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 221.
-LaTeX Font Info:    ... okay on input line 221.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 221.
-LaTeX Font Info:    ... okay on input line 221.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 221.
-LaTeX Font Info:    ... okay on input line 221.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 221.
-LaTeX Font Info:    ... okay on input line 221.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 221.
-LaTeX Font Info:    ... okay on input line 221.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 221.
-LaTeX Font Info:    ... okay on input line 221.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 221.
-LaTeX Font Info:    ... okay on input line 221.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 221.
-LaTeX Font Info:    ... okay on input line 221.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 221.
-LaTeX Font Info:    ... okay on input line 221.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 212.
+LaTeX Font Info:    ... okay on input line 212.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 212.
+LaTeX Font Info:    ... okay on input line 212.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 212.
+LaTeX Font Info:    ... okay on input line 212.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 212.
+LaTeX Font Info:    ... okay on input line 212.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 212.
+LaTeX Font Info:    ... okay on input line 212.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 212.
+LaTeX Font Info:    ... okay on input line 212.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 212.
+LaTeX Font Info:    ... okay on input line 212.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 212.
+LaTeX Font Info:    ... okay on input line 212.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 212.
+LaTeX Font Info:    ... okay on input line 212.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 212.
+LaTeX Font Info:    ... okay on input line 212.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/lmr/m/n --> TU/lmr/m/n on input line 221.
+(Font)                  OT1/lmr/m/n --> TU/lmr/m/n on input line 212.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/lmr/m/it --> TU/lmr/m/it on input line 221.
+(Font)                  OT1/lmr/m/it --> TU/lmr/m/it on input line 212.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/lmr/bx/n --> TU/lmr/bx/n on input line 221.
+(Font)                  OT1/lmr/bx/n --> TU/lmr/bx/n on input line 212.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/lmss/m/n --> TU/lmss/m/n on input line 221.
+(Font)                  OT1/lmss/m/n --> TU/lmss/m/n on input line 212.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/lmss/bx/n --> TU/lmss/bx/n on input line 221.
+(Font)                  OT1/lmss/bx/n --> TU/lmss/bx/n on input line 212.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/lmtt/m/n --> TU/lmtt/m/n on input line 221.
+(Font)                  OT1/lmtt/m/n --> TU/lmtt/m/n on input line 212.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/lmtt/m/n --> TU/lmtt/bx/n on input line 221.
+(Font)                  OT1/lmtt/m/n --> TU/lmtt/bx/n on input line 212.
 
 Package fontspec Info: latinmodern-math scale = 0.9999964596882403.
 
@@ -540,7 +530,7 @@ pt=math;language=dflt;"
 (fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
 
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 221.
+(Font)              scaled to size 10.0pt on input line 212.
 
 Package fontspec Info: latinmodern-math scale = 0.9999964596882403.
 
@@ -579,18 +569,18 @@ pt=math;language=dflt;"
 (fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
 
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 221.
+(Font)              scaled to size 10.0pt on input line 212.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 221.
+(Font)              `operators' in the math version `normal' on input line 212.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/lmr/m/n --> TU/latinmodern-math.otf(1)/m/n on input
- line 221.
+ line 212.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 221.
+(Font)              `operators' in the math version `bold' on input line 212.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/lmr/bx/n --> TU/latinmodern-math.otf(1)/b/n on inpu
-t line 221.
+t line 212.
 
 Package fontspec Info: latinmodern-math scale = 0.9999964596882403.
 
@@ -677,15 +667,15 @@ t=math;language=dflt;"
 (fontspec)             \fontdimen 21\font =0pt\relax 
 
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `normal' on input line 221.
+(Font)              `symbols' in the math version `normal' on input line 212.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
 (Font)                  OMS/lmsy/m/n --> TU/latinmodern-math.otf(2)/m/n on inpu
-t line 221.
+t line 212.
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `bold' on input line 221.
+(Font)              `symbols' in the math version `bold' on input line 212.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
 (Font)                  OMS/lmsy/b/n --> TU/latinmodern-math.otf(2)/b/n on inpu
-t line 221.
+t line 212.
 
 Package fontspec Info: latinmodern-math scale = 0.9999964596882403.
 
@@ -755,35 +745,34 @@ pt=math;language=dflt;"
 
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
 (Font)              `largesymbols' in the math version `normal' on input line 2
-21.
+12.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
 (Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/m/n on inpu
-t line 221.
+t line 212.
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
-(Font)              `largesymbols' in the math version `bold' on input line 221
+(Font)              `largesymbols' in the math version `bold' on input line 212
 .
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/b/n on inpu
-t line 221.
-LaTeX Info: Redefining \microtypecontext on input line 221.
-Package microtype Info: Applying patch `item' on input line 221.
-Package microtype Info: Applying patch `toc' on input line 221.
-Package microtype Info: Applying patch `eqnum' on input line 221.
-Package microtype Info: Applying patch `footnote' on input line 221.
+t line 212.
+LaTeX Info: Redefining \microtypecontext on input line 212.
+Package microtype Info: Applying patch `item' on input line 212.
+Package microtype Info: Applying patch `toc' on input line 212.
+Package microtype Info: Applying patch `eqnum' on input line 212.
+Package microtype Info: Applying patch `footnote' on input line 212.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using protrusion set `basicmath'.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of spacing.
 Package microtype Info: No adjustment of kerning.
-
-(mt-LatinModernRoman.cfg
+ (mt-LatinModernRoman.cfg
 File: mt-LatinModernRoman.cfg 2021/02/21 v1.1 microtype config. file: Latin Mod
 ern Roman (RS)
 )
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 221.
+Package hyperref Info: Link coloring OFF on input line 212.
  (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -793,48 +782,46 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count323
 )
-LaTeX Info: Redefining \ref on input line 221.
-LaTeX Info: Redefining \pageref on input line 221.
-LaTeX Info: Redefining \nameref on input line 221.
+LaTeX Info: Redefining \ref on input line 212.
+LaTeX Info: Redefining \pageref on input line 212.
+LaTeX Info: Redefining \nameref on input line 212.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 12.0pt on input line 223.
+(Font)              scaled to size 12.0pt on input line 214.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 223.
+(Font)              scaled to size 8.0pt on input line 214.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 223.
+(Font)              scaled to size 6.0pt on input line 214.
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 2
-23.
-
-(omllmm.fd
+14.
+ (omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 12.0011pt on input line 223.
+(Font)              scaled to size 12.0011pt on input line 214.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.00073pt on input line 223.
+(Font)              scaled to size 8.00073pt on input line 214.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.00055pt on input line 223.
+(Font)              scaled to size 6.00055pt on input line 214.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 11.99872pt on input line 223.
+(Font)              scaled to size 11.99872pt on input line 214.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 223.
+(Font)              scaled to size 7.99915pt on input line 214.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 223.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 223
+(Font)              scaled to size 5.99936pt on input line 214.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 214
 .
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 223
+LaTeX Font Info:    Trying to load font information for U+msb on input line 214
 .
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
-)
-(ANALYSIS_NOTE_4b_v7.toc
+) (ANALYSIS_NOTE_4b_v7.toc
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
 (Font)              scaled to size 7.0pt on input line 1.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
@@ -857,29 +844,38 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 
  [1
 
-] [2]
-Overfull \hbox (24.3043pt too wide) in paragraph at lines 374--374
-[]|\TU/lmr/m/n/10 near_peak_side|  
+]
+Underfull \hbox (badness 5302) in paragraph at lines 311--314
+[]\TU/lmr/m/n/10 The exact machine-readable labels are \TU/lmtt/m/n/10 measured
+_from_archived_data\TU/lmr/m/n/10 ,
  []
 
+[2]
 File: figures/partial_split_fraction_by_file.pdf Graphic file (type pdf)
 <use figures/partial_split_fraction_by_file.pdf>
 File: figures/partial_hadronic_yields_by_scan_group.pdf Graphic file (type pdf)
 
 <use figures/partial_hadronic_yields_by_scan_group.pdf>
-[3]
+
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
+[]\TU/lmr/m/n/9 Table 3: |Reference-input three-point closure summary from
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
+\TU/lmtt/m/n/9 reference_input_hadronic_lineshape_fit.json\TU/lmr/m/n/9 . The I
+SR-template ampli-
+ []
+
+[3] [4]
 File: figures/reference_input_hadronic_lineshape_fit.pdf Graphic file (type pdf
 )
 <use figures/reference_input_hadronic_lineshape_fit.pdf>
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 9.0pt on input line 484.
+(Font)              scaled to size 9.0pt on input line 472.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 9.00082pt on input line 484.
+(Font)              scaled to size 9.00082pt on input line 472.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 8.99904pt on input line 484.
-
-Overfull \vbox (224.44981pt too high) has occurred while \output is active []
-
-
-[4] [5] (ANALYSIS_NOTE_4b_v7.aux) )
-Output written on ANALYSIS_NOTE_4b_v7.xdv (5 pages, 94380 bytes).
+(Font)              scaled to size 8.99904pt on input line 472.
+ [5] [6] [7] (ANALYSIS_NOTE_4b_v7.aux) )
+Output written on ANALYSIS_NOTE_4b_v7.xdv (7 pages, 107216 bytes).

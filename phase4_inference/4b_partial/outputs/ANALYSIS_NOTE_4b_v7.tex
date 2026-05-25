@@ -145,7 +145,6 @@
 \usepackage{placeins}
 \usepackage{float}
 \usepackage{needspace}
-\usepackage{pdflscape}
 
 % Default figure sizing: HEIGHT-based, not width-based.
 %
@@ -175,7 +174,6 @@
 % The typesetting agent should also convert longtables to regular
 % table floats where the table fits on a single page.
 \usepackage{longtable}
-\usepackage{seqsplit}
 \setlength{\LTpre}{0pt}
 \setlength{\LTpost}{0pt}
 
@@ -195,13 +193,6 @@
 % Prevent widows and orphans (single lines at top/bottom of page).
 \widowpenalty=10000
 \clubpenalty=10000
-% The Phase 4a blocked-method note contains many unavoidable audit-table
-% paths and identifiers. Allow TeX to break monospace strings in those
-% audit fields while preserving the rendered content.
-\hfuzz=1pt
-\hbadness=10000
-\let\analysisoldtexttt\texttt
-\renewcommand{\texttt}[1]{\analysisoldtexttt{\seqsplit{#1}}}
 % Allow ragged page bottoms rather than stretching vertical glue
 % (which creates ugly spacing between paragraphs).
 \raggedbottom
@@ -209,12 +200,12 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
-  pdftitle={ALEPH Z Lineshape Phase 4b: Reference-Input Hadronic Validation},
+  pdftitle={ALEPH Z Lineshape Phase 4b: Reference-Input Hadronic Check},
   pdfauthor={Phase 4b note writer},
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
-\title{ALEPH Z Lineshape Phase 4b: Reference-Input Hadronic Validation}
+\title{ALEPH Z Lineshape Phase 4b: Reference-Input Hadronic Check}
 \author{Phase 4b note writer}
 \date{2026-05-25}
 
@@ -239,13 +230,17 @@ published ALEPH luminosity, correction, background, acceptance, and
 reference cross-section inputs (\citeproc{ref-ALEPHZedometry1999}{ALEPH
 Collaboration 2000}).
 
-The reference-input validation fits three reference-corrected scan
-points with a leading-log ISR-convolved Breit-Wigner template. Published
-ALEPH \(M_Z\) and \(\Gamma_Z\) are fixed external inputs, so the fit
-floats only an ISR-template normalization. The nominal fit gives
-\(\chi^2/\mathrm{ndf}=4.04865/2\) with \(p=0.132083\). The fitted
-normalization is not the deconvolved LEP \(\sigma^0_{had}\)
-pseudo-observable and is not an independent ALEPH official reproduction.
+The selected-yield part of the check is local. The nominal lineshape fit
+is a published-reference closure: it fits the published
+Table-21/reference hadronic cross sections with a leading-log
+ISR-convolved Breit-Wigner template. Published ALEPH \(M_Z\) and
+\(\Gamma_Z\) are fixed external inputs, so the fit floats only an
+ISR-template normalization. The closure gives
+\(\chi^2/\mathrm{ndf}=4.04865/2\) with \(p=0.132083\) using diagonal
+published-reference uncertainties. The fitted normalization is not the
+deconvolved LEP \(\sigma^0_{had}\) pseudo-observable, not an independent
+archived data cross-section validation, and not an independent ALEPH
+official reproduction.
 
 \section*{Change Log}\label{change-log}
 \addcontentsline{toc}{section}{Change Log}
@@ -255,7 +250,7 @@ Replaces the previous global blocker framing with two ledgers: strict
 independent reproduction and reference-input hadronic validation. -
 Retires the v6 row-level candidate fit from the active Phase 4b path
 because its row-level mapping is not validated and shows large Table 21
-pulls. - Adds the three-energy-point reference-input validation fit and
+pulls. - Adds the three-energy-point published-reference closure fit and
 its figure. - Keeps local lepton channels, local \texttt{R\_l}, local
 \texttt{Gamma\_l}, local \texttt{N\_nu}, local alpha-s, Phase 4c, full
 unblinding, and final results unauthorized.
@@ -266,8 +261,8 @@ The active Phase 4b path is a reference-input validation, not a strict
 independent reproduction of the ALEPH final Z-resonance measurement. The
 selected hadronic yields are measured from archived local data. Local MC
 is used only for hadronic selection and generated-before candidate
-checks. Published ALEPH inputs provide the luminosity and effective
-correction scale for the downscoped validation. The ISR/Breit-Wigner
+checks. Published ALEPH inputs provide the luminosity and the reference
+cross-section scale for the downscoped closure. The ISR/Breit-Wigner
 model is a theory input.
 
 \begin{longtable}[]{@{}
@@ -300,20 +295,22 @@ Role
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Fixed-seed selected hadronic yields &
-\texttt{measured\_from\_archived\_data} & Three scan-group data
-vector \\
-Local generated-before MC candidate & \texttt{measured\_from\_MC} &
-Cross-check of local correction support \\
-Published luminosities and effective corrections &
-\texttt{published\_external\_input} & Reference-input normalization and
-correction \\
-Fixed ALEPH \(M_Z\) and \(\Gamma_Z\) &
-\texttt{published\_external\_input} & Fixed lineshape shape
-parameters \\
-ISR-convolved Breit-Wigner template & \texttt{theory\_input} &
-Validation model \\
+Fixed-seed selected hadronic yields & archived data & Three scan-group
+data vector \\
+Local generated-before MC candidate & MC & Cross-check of local
+correction support \\
+Published luminosities and reference cross sections & published input &
+Reference-input normalization and closure \\
+Fixed ALEPH \(M_Z\) and \(\Gamma_Z\) & published input & Fixed lineshape
+shape parameters \\
+ISR-convolved Breit-Wigner template & theory & Validation model \\
+CODATA 2018 constants & theory & Alpha(0) and electron mass in the
+leading-log radiator \\
 \end{longtable}
+
+The exact machine-readable labels are
+\texttt{measured\_from\_archived\_data}, \texttt{measured\_from\_MC},
+\texttt{published\_external\_input}, and \texttt{theory\_input}.
 
 The strict independent reproduction blockers remain real in their own
 ledger. They are no longer allowed to block the corrected
@@ -371,9 +368,13 @@ Selected pull
 \endlastfoot
 high\_scan & 20,143 & 19,046 & 19,030.1 & 0.121 \\
 low\_scan & 13,139 & 12,443 & 12,361.3 & 0.775 \\
-near\_peak\_side & 13,724 & 12,960 & 13,139.1 & −1.647 \\
+near peak side & 13,724 & 12,960 & 13,139.1 & −1.647 \\
 peak & 258,407 & 244,682 & 244,423.8 & 0.551 \\
 \end{longtable}
+
+For the three-point reference-input path, the near-peak side row is
+folded into the peak aggregate. The selected-count arithmetic is 244,682
++ 12,960 = 257,642.
 
 \begin{figure}
 \centering
@@ -396,21 +397,24 @@ the reference-input validation.}\label{fig:v7-hadronic-yields}
 \end{figure}
 
 \section{Reference-Input Lineshape
-Validation}\label{reference-input-lineshape-validation}
+Closure}\label{reference-input-lineshape-closure}
 
-The nominal validation applies published effective correction/coverage
-factors to the local generated-before candidate and fits the three
-reference-corrected scan points. This is the corrected user-requested
-path: local archived data provide selected hadronic yields, and
-published ALEPH reference inputs provide the missing correction and
-normalization information (\citeproc{ref-ALEPHZedometry1999}{ALEPH
-Collaboration 2000}).
+The nominal line-shape exercise is a published-reference closure, not an
+independent local cross-section validation. Local archived data provide
+the fixed-seed selected hadronic yields and the failed generated-before
+candidate cross-check. The fitted vector itself is the published ALEPH
+Table-21/reference hadronic cross sections associated with the three
+scan aggregates (\citeproc{ref-ALEPHZedometry1999}{ALEPH Collaboration
+2000}). The leading-log radiator uses CODATA 2018 values for the inverse
+fine-structure constant and the electron mass
+(\citeproc{ref-CODATA2018Constants}{Tiesinga et al. 2021}).
 
 \begin{longtable}[]{@{}lr@{}}
-\caption{Reference-input three-point fit summary from
+\caption{Reference-input three-point closure summary from
 \protect\texttt{reference\_input\_hadronic\_lineshape\_fit.json}. The
-ISR-template amplitude is not the LEP pseudo-observable
-sigma0\_had.}\label{tbl:v7-fit}\tabularnewline
+ISR-template amplitude is not the LEP pseudo-observable sigma0\_had, and
+the fit is not an independent archived-data cross-section
+validation.}\label{tbl:v7-fit}\tabularnewline
 \toprule\noalign{}
 Item & Value \\
 \midrule\noalign{}
@@ -428,60 +432,44 @@ Fixed \(M_Z\) {[}GeV{]} & 91.1885 \\
 Fixed \(\Gamma_Z\) {[}GeV{]} & 2.4951 \\
 \(\chi^2/\mathrm{ndf}\) & 4.04865/2 \\
 p-value & 0.132083 \\
+Covariance & diagonal ref. uncertainties \\
+Fit role & reference closure \\
 \end{longtable}
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
-\caption{Effective published correction factors applied to the local
-generated-before candidate for the reference-input validation. The large
-peak pull shows why the local-MC candidate alone is not promoted to a
-final efficiency; published reference correction inputs are part of the
-active contract.}\label{tbl:v7-corrections}\tabularnewline
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Effective Table-21/reference scale factors between the local
+generated-before candidate and the published reference cross sections.
+These factors are not reusable detector corrections and do not validate
+the local generated-before efficiency. The large peak pull shows why the
+local-MC candidate alone is not promoted to a final
+efficiency.}\label{tbl:v7-corrections}\tabularnewline
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Scan group
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Published correction factor
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Reference uncertainty
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Local-reference pull
-\end{minipage} \\
+Scan group & Scale factor & Ref-only unc. & Local-ref pull \\
 \midrule\noalign{}
 \endfirsthead
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Scan group
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Published correction factor
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Reference uncertainty
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
-Local-reference pull
-\end{minipage} \\
+Scan group & Scale factor & Ref-only unc. & Local-ref pull \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-low\_scan & 0.970433 & 0.002813 & 3.264 \\
+low scan & 0.970433 & 0.002813 & 3.264 \\
 peak & 0.959312 & 0.000748 & 19.801 \\
-high\_scan & 1.00879 & 0.002424 & −1.193 \\
+high scan & 1.00879 & 0.002424 & −1.193 \\
 \end{longtable}
 
 \begin{figure}
 \centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Reference-input hadronic lineshape validation. The points are the three fixed-seed archived-data hadronic cross sections after applying explicit published reference correction inputs, and the curve is the leading-log ISR-convolved Breit-Wigner shape with published ALEPH M\_Z and \textbackslash Gamma\_Z fixed. The fitted normalization is an ISR-template amplitude for validation, not the deconvolved LEP \textbackslash sigma\^{}0\_\{had\} pseudo-observable and not an independent ALEPH official reproduction.}]{figures/reference_input_hadronic_lineshape_fit.pdf}}
-\caption{Reference-input hadronic lineshape validation. The points are
-the three fixed-seed archived-data hadronic cross sections after
-applying explicit published reference correction inputs, and the curve
-is the leading-log ISR-convolved Breit-Wigner shape with published ALEPH
-\(M_Z\) and \(\Gamma_Z\) fixed. The fitted normalization is an
-ISR-template amplitude for validation, not the deconvolved LEP
-\(\sigma^0_{had}\) pseudo-observable and not an independent ALEPH
-official reproduction.}\label{fig:v7-reference-input-lineshape}
+\pandocbounded{\includegraphics[keepaspectratio,alt={Reference-input hadronic lineshape closure. The fitted points are the three published Table-21/reference hadronic cross sections associated with the fixed-seed selected-yield rows, and the curve is the leading-log ISR-convolved Breit-Wigner shape with published ALEPH M\_Z and \textbackslash Gamma\_Z fixed. The open squares show the local generated-before candidate as a cross-check only; the fitted normalization is not the deconvolved LEP \textbackslash sigma\^{}0\_\{had\} pseudo-observable and not an independent ALEPH official reproduction.}]{figures/reference_input_hadronic_lineshape_fit.pdf}}
+\caption{Reference-input hadronic lineshape closure. The fitted points
+are the three published Table-21/reference hadronic cross sections
+associated with the fixed-seed selected-yield rows, and the curve is the
+leading-log ISR-convolved Breit-Wigner shape with published ALEPH
+\(M_Z\) and \(\Gamma_Z\) fixed. The open squares show the local
+generated-before candidate as a cross-check only; the fitted
+normalization is not the deconvolved LEP \(\sigma^0_{had}\)
+pseudo-observable and not an independent ALEPH official
+reproduction.}\label{fig:v7-reference-input-lineshape}
 \end{figure}
 
 Before applying published effective correction factors, the local
@@ -489,7 +477,10 @@ generated-before candidate gives \(\chi^2/\mathrm{ndf}=55.8236/2\) with
 \(p=7.55\times 10^{-13}\). This is not treated as a failure of file
 recovery. It is the quantitative reason the downscoped validation uses
 published reference correction inputs rather than claiming a fully local
-efficiency.
+efficiency. Because the closure factors are derived from the same
+published reference cross sections used in the nominal fit, the nominal
+fit cannot distinguish a local normalization bias absorbed by those
+factors.
 
 \section{D19 And Thrust Boundary}\label{d19-and-thrust-boundary}
 
@@ -509,11 +500,12 @@ does not authorize Phase 4c, full unblinding, local lepton results,
 local \texttt{R\_l}, local \texttt{Gamma\_l}, local \texttt{N\_nu},
 local alpha-s, or final physics results.
 
-The human-gate question is therefore narrow: whether the reference-input
-hadronic validation contract is acceptable for proceeding to the
-corresponding Phase 4c full-data reference-input validation. If
-approved, Phase 4c must keep the same provenance labels and must not
-turn published external inputs into independent local measurements.
+The human-gate question is therefore narrow: whether the selected-yield
+accounting, published-reference closure, and provenance contract are
+acceptable for proceeding to the corresponding Phase 4c full-data
+reference-input check. If approved, Phase 4c must keep the same
+provenance labels and must not turn published external inputs into
+independent local measurements.
 
 \section{Reproduction}\label{reproduction}
 
@@ -542,6 +534,12 @@ The focused reference-input products are reproduced by:
 ALEPH Collaboration. 2000. {``Measurement of the z Resonance Parameters
 at LEP.''} \emph{European Physical Journal C} 14: 1--50.
 \url{https://doi.org/10.1007/s100520000319}.
+
+\bibitem[\citeproctext]{ref-CODATA2018Constants}
+Tiesinga, Eite, Peter J. Mohr, David B. Newell, and Barry N. Taylor.
+2021. {``CODATA Recommended Values of the Fundamental Physical
+Constants: 2018.''} \emph{Reviews of Modern Physics} 93: 025010.
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
 
 \end{CSLReferences}
 

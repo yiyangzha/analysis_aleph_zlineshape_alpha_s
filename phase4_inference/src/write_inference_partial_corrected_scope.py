@@ -189,7 +189,8 @@ def main() -> None:
         [
             row["blocker"],
             row["status"],
-            row["needed_before_human_gate"],
+            row["needed_before_strict_independent_human_gate"],
+            row["needed_before_reference_input_human_gate"],
             row["evidence"],
         ]
         for row in scope_status["remaining_blockers"]
@@ -257,6 +258,8 @@ def main() -> None:
             "amplitude uncertainty nb",
             reference_nominal_fit["fitted_parameters"]["isr_template_amplitude_uncertainty_nb"],
         ],
+        ["nominal covariance", reference_nominal_fit.get("covariance_label")],
+        ["nominal role", reference_nominal_fit.get("fit_input_role")],
         ["local-MC-only cross-check chi2/ndf", f"{reference_local_fit['chi2']:.5g}/{reference_local_fit['ndf']}"],
         ["local-MC-only cross-check p-value", reference_local_fit["p_value"]],
     ]
@@ -305,7 +308,7 @@ def main() -> None:
 
 This Phase 4b executor artifact is now a **reference-input hadronic validation package**, not a strict independent ALEPH reproduction and not a final observed result. The fixed-seed 10 percent data check uses seed `{split["partial_data_seed"]}`, fraction `{split["partial_fraction"]}`, hash method `{split["hash_method"]}`, and selected-key digest `{split["selected_key_digest_blake2b16"]}`. It verifies partial-unblinding mechanics, selected hadronic yield coverage, and the downscoped three-energy-point reference-input hadronic lineshape path. It does not quote final local `M_Z`, `Gamma_Z`, `sigma0_had`, local lepton-channel quantities, local `R_l`, local `N_nu`, or local alpha_s.
 
-The strict independent-reproduction ledger remains blocked, but the corrected reference-input ledger is not blocked by those strict-local criteria. The nominal reference-input fit uses published effective correction/coverage inputs and a leading-log ISR-convolved Breit-Wigner template with published ALEPH `M_Z` and `Gamma_Z` fixed. It gives chi2/ndf = {fmt(reference_nominal_fit["chi2"], 5)}/{reference_nominal_fit["ndf"]} with p = {fmt(reference_nominal_fit["p_value"], 4)}. Phase 4c and final-result authorization remain false until the 4b package and review pass.
+The strict independent-reproduction ledger remains blocked, but the corrected reference-input ledger is not blocked by those strict-local criteria. The nominal lineshape fit is a **published-reference closure**: it fits the published Table-21/reference cross sections with a leading-log ISR-convolved Breit-Wigner template and fixed published ALEPH `M_Z` and `Gamma_Z`. It gives chi2/ndf = {fmt(reference_nominal_fit["chi2"], 5)}/{reference_nominal_fit["ndf"]} with p = {fmt(reference_nominal_fit["p_value"], 4)} using diagonal published-reference uncertainties. Because the effective scale factors are derived from those same reference cross sections, this fit is not an independent archived-data cross-section validation and cannot distinguish a local normalization bias absorbed by the factors. Phase 4c and final-result authorization remain false until the 4b package and review pass.
 
 D19 thrust remains `unsupported_downscope_required`. Existing 10 percent thrust JSONs and figures are retained as pre-downscope audit history only and cannot be used for a human gate, Phase 4c, observed thrust, or thrust alpha_s. The reviewed Phase 3 regression records nominal peak detector-level `Thrust` chi2/ndf = 23.2301 with p = 4.14e-40 and `1994_near_peak` chi2/ndf = 22.4517 with p = 1.22e-38; this artifact does not tune, bypass, or revive that failed path.
 
@@ -419,7 +422,7 @@ The hadronic lineshape branch remains active as preparation, but it is not appro
 
 The strict-local blocker table is consolidated from the reviewed Phase 4a v4 hadronic contracts. Each listed item remains required for strict independent reproduction, but the active reference-input validation handles the corresponding missing inputs with explicit `published_external_input` provenance.
 
-{md_table(["Blocker", "Status", "Needed before human gate", "Evidence"], blocker_rows)}
+{md_table(["Blocker", "Status", "Needed before strict gate", "Needed before reference-input gate", "Evidence"], blocker_rows)}
 
 {figure_markdown(captions, "partial_lineshape_readiness")}
 
@@ -433,7 +436,7 @@ This continuation adds a candidate hadronic cross-section input table, a user-re
 
 {figure_markdown(captions, "candidate_hadronic_cross_sections")}
 
-The scan-aggregate path sums fixed-seed selected yields and scaled published ALEPH Table 4 luminosities into `low_scan`, `peak`, and `high_scan`. The generated-before MC efficiency candidate brings the three aggregate cross sections near the published hadronic scale, but it remains candidate-only because the `tgenBefore` denominator semantics, correction/background applicability, off-peak acceptance, and full covariance are not reviewed as final. Table 21 is used only as a validation overlay; `table21_used_for_calibration=false` is serialized in every comparison.
+The scan-aggregate path sums fixed-seed selected yields and scaled published ALEPH Table 4 luminosities into `low_scan`, `peak`, and `high_scan`. The `near_peak_side` selected-yield row is folded into the luminosity-weighted peak aggregate, giving 244,682 + 12,960 = 257,642 selected events. The generated-before MC efficiency candidate brings the three aggregate cross sections near the published hadronic scale, but it remains candidate-only because the `tgenBefore` denominator semantics, correction/background applicability, off-peak acceptance, and full covariance are not reviewed as final. Table 21 is used only as an explicit published-reference input for the downscoped closure path; `table21_used_for_calibration=false` remains serialized for the retired strict-local candidate comparisons.
 
 {md_table(["Scan group", "sqrt(s) GeV", "Selected", "10 percent lumi nb^-1", "Generated-before sigma nb", "Table 21 reference nb", "Status"], scan_gate_rows)}
 
@@ -451,11 +454,11 @@ The scan-aggregate path sums fixed-seed selected yields and scaled published ALE
 
 ## Reference-Input Hadronic Lineshape Validation
 
-The active downscoped path applies explicit published reference correction/coverage factors to the local generated-before cross-section candidate and fits the three reference-corrected scan points with a leading-log ISR-convolved Breit-Wigner template. Published ALEPH `M_Z` and `Gamma_Z` are fixed external inputs, so the fit floats only the normalization. The fitted normalization is an ISR-template amplitude, not the deconvolved LEP `sigma0_had` pseudo-observable.
+The active downscoped path records effective Table-21/reference scale factors between the local generated-before candidate and the published reference cross sections. The nominal fit then uses the three published reference cross sections for a leading-log ISR-template closure. Published ALEPH `M_Z` and `Gamma_Z` are fixed external inputs, so the fit floats only the normalization. The fitted normalization is an ISR-template amplitude, not the deconvolved LEP `sigma0_had` pseudo-observable, and the closure is not an independent local cross-section validation.
 
 {md_table(["Item", "Value"], reference_fit_rows)}
 
-{md_table(["Scan group", "Published correction factor", "Reference uncertainty", "Local-reference pull"], reference_correction_rows)}
+{md_table(["Scan group", "Effective Table-21/reference scale factor", "Published-reference-only uncertainty", "Local-reference pull"], reference_correction_rows)}
 
 {figure_markdown(captions, "reference_input_hadronic_lineshape_fit")}
 
