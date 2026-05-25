@@ -1,5 +1,31 @@
 # Experiment Log
 
+## 2026-05-25 UTC - Phase 4b input-recovery readiness rollup refresh
+
+- Executed a compact Phase 4b readiness/status aggregation refresh using the
+  already reviewed 2026-05-25 off-peak acceptance and full-fit covariance
+  blocker audits.
+- Process limitation recorded: repository instructions require subagents to use
+  `model: "opus"`, but this API exposes no opus option. This execution cannot
+  claim opus compliance.
+- Wrote
+  `phase4_inference/4b_partial/plan_input_recovery_readiness_rollup_20260525T.md`
+  before execution, then wrote
+  `phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_ROLLUP_20260525T001341Z.md`
+  and matching JSON under
+  `phase4_inference/4b_partial/outputs/results/`.
+- Updated `offpeak_acceptance_or_detector_mc` and `full_fit_covariance` to
+  cite their 2026-05-25 reviewed artifacts/reviews. All six hadronic lineshape
+  blockers remain non-passing, with statuses
+  `blocked_exact_mapping_not_recovered`, `candidate_only_not_activated`,
+  `still_blocked_near_peak_candidate_only`, `STILL BLOCKED`,
+  `row_level_candidate_covariance_not_final_fit_covariance`, and
+  `activation_plan_ready_not_implemented`.
+- No Phase 4b 10 percent validation, AN/PDF update, local fit, cross-section
+  derivation, human gate, Phase 4c, full unblinding, final hadronic lineshape
+  result, event-shape path, local `R_l`, local `N_nu`, or alpha-s result was
+  produced or authorized.
+
 ## 2026-05-24 UTC - Full-fit covariance source-recovery extension
 
 - Executed a targeted Phase 4b executor extension for the

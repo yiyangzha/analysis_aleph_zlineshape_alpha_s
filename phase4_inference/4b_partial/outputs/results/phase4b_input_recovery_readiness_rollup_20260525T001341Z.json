@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "artifact_type": "phase4b_input_recovery_readiness_rollup",
+  "timestamp_utc": "2026-05-25T00:13:41Z",
+  "session": "input_recovery_readiness_rollup_20260525T001341Z",
+  "process_limitations": {
+    "opus_required_by_repository": true,
+    "opus_option_exposed_by_api": false,
+    "cannot_claim_opus_compliance": true,
+    "read_tool_exposed_by_interface": false,
+    "rg_available_locally": false
+  },
+  "allowed_provenance_labels": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "provenance_labels_used": [
+    "measured_from_archived_data",
+    "measured_from_MC",
+    "published_external_input",
+    "theory_input"
+  ],
+  "authorization": {
+    "phase4b_execution_authorized": false,
+    "phase4b_10_percent_validation_authorized": false,
+    "ten_percent_validation_executed": false,
+    "analysis_note_update_authorized": false,
+    "analysis_note_updated": false,
+    "pdf_update_authorized": false,
+    "pdf_updated": false,
+    "human_gate_authorized": false,
+    "human_gate_package_ready": false,
+    "phase4b_human_gate_authorized": false,
+    "phase4c_authorized": false,
+    "full_unblinding_authorized": false,
+    "full_unblinding_performed": false,
+    "final_results_authorized": false,
+    "final_hadronic_lineshape_results_authorized": false,
+    "final_physics_results_quoted": false,
+    "cross_sections_authorized": false,
+    "cross_sections_derived": false,
+    "fits_authorized": false,
+    "local_fit_executed": false,
+    "event_shape_measurement_path_open": false,
+    "local_R_l_authorized": false,
+    "local_N_nu_authorized": false,
+    "local_R_l_N_nu_authorized": false,
+    "local_alpha_s_authorized": false,
+    "alpha_s_authorized": false,
+    "final_alpha_s_authorized": false
+  },
+  "readiness_verdict": "blocked_no_phase4b_execution_all_six_hadronic_lineshape_blockers_nonpassing",
+  "blockers_currently_passing_count": 0,
+  "hadronic_lineshape_blockers": [
+    {
+      "blocker_id": "exact_local_period_and_luminosity_denominator_mapping",
+      "current_status": "blocked_exact_mapping_not_recovered",
+      "current_passes": false,
+      "provenance": [
+        "measured_from_archived_data",
+        "published_external_input"
+      ],
+      "source_artifact_paths": [
+        "phase4_inference/input_recovery/outputs/period_luminosity_mapping_source_extension_20260524T224955Z.md"
+      ],
+      "review_paths": [
+        "phase4_inference/input_recovery/review/critical/period_luminosity_mapping_source_extension_critical_review_20260524T224955Z.md"
+      ]
+    },
+    {
+      "blocker_id": "correction_background_applicability",
+      "current_status": "candidate_only_not_activated",
+      "current_passes": false,
+      "provenance": [
+        "measured_from_archived_data",
+        "measured_from_MC",
+        "published_external_input"
+      ],
+      "source_artifact_paths": [
+        "phase4_inference/input_recovery/outputs/correction_background_applicability_extension_20260524T231945Z.md"
+      ],
+      "review_paths": [
+        "phase4_inference/input_recovery/review/critical/correction_background_applicability_extension_critical_review_20260524T231945Z.md"
+      ]
+    },
+    {
+      "blocker_id": "full_generated_to_selected_efficiency",
+      "current_status": "still_blocked_near_peak_candidate_only",
+      "current_passes": false,
+      "provenance": [
+        "measured_from_MC"
+      ],
+      "source_artifact_paths": [
+        "phase4_inference/input_recovery/outputs/generated_efficiency_semantics_extension_20260524T232113Z.md"
+      ],
+      "review_paths": [
+        "phase4_inference/input_recovery/review/critical/generated_efficiency_semantics_extension_critical_review_20260524T232113Z.md"
+      ]
+    },
+    {
+      "blocker_id": "offpeak_acceptance_or_detector_mc",
+      "current_status": "STILL BLOCKED",
+      "current_passes": false,
+      "provenance": [
+        "measured_from_MC",
+        "published_external_input"
+      ],
+      "source_artifact_paths": [
+        "phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.md"
+      ],
+      "review_paths": [
+        "phase4_inference/input_recovery/review/critical/offpeak_acceptance_extension_critical_review_20260525T000000Z.md"
+      ]
+    },
+    {
+      "blocker_id": "full_fit_covariance",
+      "current_status": "row_level_candidate_covariance_not_final_fit_covariance",
+      "current_passes": false,
+      "provenance": [
+        "measured_from_archived_data",
+        "measured_from_MC",
+        "published_external_input",
+        "theory_input"
+      ],
+      "source_artifact_paths": [
+        "phase4_inference/input_recovery/outputs/full_covariance_extension_20260525T000000Z.md"
+      ],
+      "review_paths": [
+        "phase4_inference/input_recovery/review/critical/full_covariance_extension_critical_review_20260525T000000Z.md"
+      ]
+    },
+    {
+      "blocker_id": "isr_convoluted_fit_implementation",
+      "current_status": "activation_plan_ready_not_implemented",
+      "current_passes": false,
+      "provenance": [
+        "published_external_input",
+        "theory_input"
+      ],
+      "source_artifact_paths": [
+        "phase4_inference/input_recovery/outputs/isr_activation_feasibility_20260524T230152Z.md"
+      ],
+      "review_paths": [
+        "phase4_inference/input_recovery/review/critical/isr_activation_feasibility_critical_review_20260524T230152Z.md"
+      ]
+    }
+  ],
+  "selected_yield_status": {
+    "selected_yields_available_from_archived_data": true,
+    "provenance": "measured_from_archived_data",
+    "cross_section_or_fit_readiness": false,
+    "source_artifact_path": "phase4_inference/4b_partial/outputs/PHASE4B_SELECTED_YIELD_READINESS_STATUS_20260524T223648Z.md",
+    "review_path": "phase4_inference/4b_partial/review/critical/phase4b_selected_yield_readiness_status_critical_review_20260524T223648Z.md"
+  },
+  "refresh_inputs": {
+    "prior_rollup_artifact": "phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_ROLLUP_20260524T233406Z.md",
+    "prior_rollup_review": "phase4_inference/4b_partial/review/critical/phase4b_input_recovery_readiness_rollup_critical_review_20260524T233406Z.md",
+    "offpeak_acceptance_reviewed_artifact": "phase4_inference/input_recovery/outputs/offpeak_acceptance_extension_20260525T000000Z.md",
+    "offpeak_acceptance_review": "phase4_inference/input_recovery/review/critical/offpeak_acceptance_extension_critical_review_20260525T000000Z.md",
+    "full_covariance_reviewed_artifact": "phase4_inference/input_recovery/outputs/full_covariance_extension_20260525T000000Z.md",
+    "full_covariance_review": "phase4_inference/input_recovery/review/critical/full_covariance_extension_critical_review_20260525T000000Z.md"
+  },
+  "scope_boundary": {
+    "no_phase4b_10_percent_validation": true,
+    "no_analysis_note_or_pdf_update": true,
+    "no_local_fit": true,
+    "no_cross_sections_derived": true,
+    "no_final_physics_results": true,
+    "next_action": "pause_for_external_inputs_or_targeted_blocker_resolution"
+  }
+}
