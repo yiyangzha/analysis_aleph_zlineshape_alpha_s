@@ -2421,3 +2421,23 @@ compliance.
   results, event-shape/thrust path, local lepton results, local `R_l`,
   `Gamma_l`, `N_nu`, local alpha_s, or alpha_s result was produced or
   authorized.
+
+## 2026-05-25 UTC - Critical review of refreshed Phase 4b readiness rollup
+
+- Reviewed
+  `phase4_inference/4b_partial/outputs/PHASE4B_INPUT_RECOVERY_READINESS_ROLLUP_20260525T0125Z.md`
+  and matching JSON as Critical Reviewer.
+- Process limitation recorded: repository instructions require reviewers and
+  subagents to use `model: "opus"`, but this API does not expose `opus` to the
+  orchestrator/reviewer surface. This review cannot claim opus compliance, and
+  standards were not softened.
+- Wrote
+  `phase4_inference/4b_partial/review/critical/phase4b_input_recovery_readiness_rollup_critical_review_20260525T0125Z.md`
+  and
+  `phase4_inference/4b_partial/logs/critical_reviewer_input_recovery_readiness_rollup_20260525T0125Z.md`.
+- Verdict: PASS for scoped readiness bookkeeping only. This does not authorize
+  Phase 4b execution, 10 percent validation, AN/PDF updates, human-gate
+  presentation, Phase 4c, full unblinding, local or final fits, cross sections,
+  final physics results, event-shape/thrust work, local lepton results, local
+  `R_l`, local `Gamma_l`, local `N_nu`, local alpha_s, alpha_s, or final
+  alpha_s.
