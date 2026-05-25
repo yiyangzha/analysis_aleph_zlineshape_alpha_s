@@ -2518,6 +2518,24 @@ compliance.
   `pixi run lint-plots`, `pixi run py -m py_compile ...`, and
   `git diff --check`.
 
+## 2026-05-25 UTC - Phase 4c plot review fix
+
+- Phase 4c plot validation reported local plot-quality blockers in the
+  selected-yield figures: the scaled 10 percent uncertainty was propagated
+  after scaling instead of from the partial count, the ratio plot displayed
+  zero uncertainty for a derived count ratio, and the full-yield plot showed
+  raw `1e6` y-axis offset notation.
+- Updated `phase4_inference/src/plot_p4c_reference_input_observed.py` to use
+  `sqrt(n_partial)/fraction` for the scaled partial-count uncertainty, to add
+  binomial split uncertainties on the full/scaled-partial ratio, and to plot
+  selected yields in units of `10^6` events.
+- Regenerated Phase 4c figures and recompiled
+  `phase4_inference/4c_observed/outputs/ANALYSIS_NOTE_4c_v1.pdf`.
+- Local checks after the fix passed: `pixi run p4c`, `pixi run p4c-check`,
+  `pixi run lint-plots`, `pixi run py -m py_compile
+  phase4_inference/src/plot_p4c_reference_input_observed.py`, and
+  `git diff --check`.
+
 ## 2026-05-25 UTC - Phase 4b v7 reference-input review fixes
 
 - Addressed the Phase 4b v7 physics, critical, constructive, plot, and BibTeX

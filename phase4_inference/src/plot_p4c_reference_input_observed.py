@@ -55,20 +55,33 @@ def plot_full_yields(payload: dict[str, Any]) -> None:
     labels = display_labels(rows)
     x = np.arange(len(rows), dtype=np.float64)
     full = np.asarray([row["fixed_seed_selected_yields"]["full_selected_count"] for row in rows], dtype=np.float64)
+    partial_count = np.asarray(
+        [row["fixed_seed_selected_yields"]["partial_selected_count"] for row in rows],
+        dtype=np.float64,
+    )
+    fraction = np.asarray(
+        [row["fixed_seed_selected_yields"]["partial_fraction"] for row in rows],
+        dtype=np.float64,
+    )
+    scale = 1.0e6
     partial_scaled = np.asarray(
-        [
-            row["fixed_seed_selected_yields"]["partial_selected_count"]
-            / row["fixed_seed_selected_yields"]["partial_fraction"]
-            for row in rows
-        ],
+        partial_count / fraction,
         dtype=np.float64,
     )
     fig, ax = plt.subplots(figsize=(10, 10))
-    ax.errorbar(x - 0.04, full, yerr=np.sqrt(full), marker="o", linestyle="none", capsize=3, label="Full selected")
+    ax.errorbar(
+        x - 0.04,
+        full / scale,
+        yerr=np.sqrt(full) / scale,
+        marker="o",
+        linestyle="none",
+        capsize=3,
+        label="Full selected",
+    )
     ax.errorbar(
         x + 0.04,
-        partial_scaled,
-        yerr=np.sqrt(np.clip(partial_scaled, 0.0, None)) / 0.1,
+        partial_scaled / scale,
+        yerr=np.sqrt(partial_count) / fraction / scale,
         marker="s",
         linestyle="none",
         capsize=3,
@@ -77,7 +90,7 @@ def plot_full_yields(payload: dict[str, Any]) -> None:
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     ax.set_xlabel("Scan aggregate")
-    ax.set_ylabel("Selected hadronic events")
+    ax.set_ylabel(r"Selected hadronic events [$10^6$]")
     ax.legend(loc="best", fontsize="x-small")
     mh.label.exp_label(exp="ALEPH", data=True, llabel="Open Data", rlabel=r"$\sqrt{s} = 89$-93 GeV", loc=0, ax=ax)
     save_figure(fig, "full_hadronic_yields_by_scan_group")
@@ -91,13 +104,28 @@ def plot_partial_ratio(payload: dict[str, Any]) -> None:
         [row["fixed_seed_selected_yields"]["full_over_partial_scaled_ratio"] for row in rows],
         dtype=np.float64,
     )
+    full = np.asarray([row["fixed_seed_selected_yields"]["full_selected_count"] for row in rows], dtype=np.float64)
+    partial_count = np.asarray(
+        [row["fixed_seed_selected_yields"]["partial_selected_count"] for row in rows],
+        dtype=np.float64,
+    )
+    fraction = np.asarray(
+        [row["fixed_seed_selected_yields"]["partial_fraction"] for row in rows],
+        dtype=np.float64,
+    )
+    partial_fraction_observed = partial_count / full
+    ratio_yerr = (
+        fraction
+        / np.square(partial_fraction_observed)
+        * np.sqrt(fraction * (1.0 - fraction) / full)
+    )
     pulls = np.asarray(
         [row["fixed_seed_selected_yields"]["partial_selected_pull_vs_full"] for row in rows],
         dtype=np.float64,
     )
     fig, ax = plt.subplots(figsize=(10, 10))
     ax.axhline(1.0, color="black", linewidth=1)
-    ax.errorbar(x, ratio, yerr=np.zeros_like(ratio), marker="o", linestyle="none", capsize=3, label="Full / scaled partial")
+    ax.errorbar(x, ratio, yerr=ratio_yerr, marker="o", linestyle="none", capsize=3, label="Full / scaled partial")
     ax.scatter(x, 1.0 + 0.03 * pulls, marker="s", label="Split pull mapped near 1")
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
